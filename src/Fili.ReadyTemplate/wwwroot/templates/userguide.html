@@ -27,32 +27,68 @@
  <div class="axial">
  <table border="1" cellpadding="3" cellspacing="2">
   <tr>
-   <th>Product:</th> 
-   <td><a href="http://www.COMPANY.com/products/PRODUCTNAME/">PRODUCTNAME</a></td> 
+   <th>Product:</th>
+   <td><a href="https://PRODUCT-SITE/">PRODUCTNAME</a></td>
   </tr>
   <tr>
-   <th>Release Number:</th> 
+   <th>Release Number:</th>
    <td>
      X.Y.Z
-   </td> 
+   </td>
   </tr>
   <tr>
-   <th>Release Date:</th> 
+   <th>Release Date:</th>
    <td>
-     YEAR/MONTH/DAY
-   </td> 
+     YYYY-MM-DD
+   </td>
   </tr>
   <tr>
-   <th>Customer Support:</th> 
-   <td class="sample1">For more information or support, please visit our 
-      <a href="http://www.COMPANY.com/products/PRODUCTNAME/">website</a>
-       or email us at
-       <a href="mailto:support&#064;COMPANY.com">support&#064;COMPANY.com</a>
-   </td> 
+   <th>Documentation Version:</th>
+   <td class="sample1">Docs for X.Y (latest).  Other versions:
+     <a href="https://DOCS-SITE/versions/">version list</a>.
+     Last updated YYYY-MM-DD.
+   </td>
+  </tr>
+  <tr>
+   <th>Customer Support:</th>
+   <td class="sample1">For more information or support, visit our
+      <a href="https://PRODUCT-SITE/support/">support page</a>,
+      community forum, or SUPPORT-CONTACT.
+   </td>
   </tr>
  </table>
  </div>
  </div> <!-- /projectinfo -->
+
+
+ <div id="audience">
+ <h3>Audience and Delivery</h3>
+
+ <dl>
+  <dt>Who reads this guide, and what do they already know?</dt>
+
+  <dd class="sample1">New and returning end users of PRODUCTNAME; no
+  technical background assumed.  Administrators have a separate guide.</dd>
+
+
+  <dt>Where and in which formats is the documentation delivered?</dt>
+
+  <dd class="sample1">An online documentation site (searchable,
+  responsive, linkable to each section), contextual help inside the
+  product (tooltips, "Learn more" links and a help panel that open the
+  matching page), and a downloadable PDF for offline use.</dd>
+
+
+  <dt>How is the documentation produced and kept in step with the
+  product?</dt>
+
+  <dd class="sample1">Written in Markdown in the product repository
+  ("docs as code"), reviewed in the same change as the feature, built by a
+  static site generator, and published with each release.  Every
+  feature's definition of done includes its documentation.</dd>
+ </dl>
+ </div> <!-- /audience -->
+
 
  <div id="toc">
  <h3>Table of Contents</h3>
@@ -61,9 +97,13 @@
  </div>
 
  <div class="tip">
-  TIP: Consider providing both tutorial (step-by-step) and reference
-  material.  You can organize the user guide by features, by use
-  cases, by roles, or in other ways.
+  TIP: Organize around what readers are trying to do, not around the
+  product's menus.  One proven option is the
+  <a href="https://diataxis.fr/">Diataxis</a> framework, which keeps four
+  kinds of documentation apart: tutorials (learning by doing), how-to
+  guides (solving one task), reference (exact facts) and explanation
+  (background and concepts).  You can also organize by role or by use
+  case.
  </div>
 
 
@@ -72,35 +112,109 @@
    <ul>
     <li>What is PRODUCT-NAME?</li>
     <li>About this user guide</li>
+    <li>What's new in X.Y</li>
    </ul>
   </li>
-  <li>SECTION-NAME
+  <li>Tutorials
    <ul>
-    <li>SUB-SECTION-NAME</li>
-    <li>SUB-SECTION-NAME</li>
-    <li>SUB-SECTION-NAME</li>
+    <li>Get started: your first TASK-RESULT in 10 minutes</li>
+    <li>TUTORIAL-NAME</li>
    </ul>
   </li>
-  <li>SECTION-NAME
+  <li>How-to guides
    <ul>
-    <li>SUB-SECTION-NAME</li>
-    <li>SUB-SECTION-NAME</li>
-    <li>SUB-SECTION-NAME</li>
-    <li>SUB-SECTION-NAME</li>
-    <li>SUB-SECTION-NAME</li>
-    <li>SUB-SECTION-NAME</li>
-    <li>SUB-SECTION-NAME</li>
+    <li>How to TASK</li>
+    <li>How to TASK</li>
+    <li>How to TASK</li>
+    <li>How to TASK</li>
    </ul>
   </li>
-  <li>SECTION-NAME
+  <li>Reference
    <ul>
-    <li>SUB-SECTION-NAME</li>
-    <li>SUB-SECTION-NAME</li>
-    <li>SUB-SECTION-NAME</li>
+    <li>Settings</li>
+    <li>Keyboard shortcuts</li>
+    <li>Error messages and what to do about them</li>
+    <li>REFERENCE-TOPIC</li>
    </ul>
   </li>
+  <li>Explanation
+   <ul>
+    <li>Key concepts</li>
+    <li>Privacy and your data</li>
+    <li>Accessibility features</li>
+   </ul>
+  </li>
+  <li>Troubleshooting and FAQ</li>
+  <li>Getting help and giving feedback</li>
  </ol>
  </div> <!-- toc -->
+
+
+ <div id="quality">
+ <h3>Writing and Accessibility Standards</h3>
+
+ <dl>
+  <dt>Which style guide and writing rules do the docs follow?</dt>
+
+  <dd class="sample1">Plain language: short sentences, active voice,
+  second person, one task per page, and steps as numbered lists that
+  start with the goal.  Terms match the labels shown in the product
+  exactly.  STYLE-GUIDE-NAME for everything else.</dd>
+
+
+  <dt>How are the docs made accessible?</dt>
+
+  <dd class="sample1">The documentation site meets
+  <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> AA.  Headings are
+  structured, every image has alternative text (or is marked
+  decorative), videos have captions and transcripts, and instructions
+  never rely only on color, position or shape ("the green button on the
+  right").  The PDF is tagged.</dd>
+
+
+  <dt>How are screenshots and videos kept current?</dt>
+
+  <dd class="sample1">Screenshots are used only where they help, show the
+  default theme, contain only invented data, and are regenerated
+  automatically from the product by a script on each release.  Each one
+  has a caption that repeats the key information in text.</dd>
+ </dl>
+ </div> <!-- /quality -->
+
+
+ <div id="versions">
+ <h3>Versions, Search and Localization</h3>
+
+ <dl>
+  <dt>How are documentation versions handled?</dt>
+
+  <dd class="sample1">The site defaults to the latest release, with a
+  version switcher for each supported release.  Pages for unsupported
+  versions carry a banner linking to the latest.  Old URLs redirect
+  rather than break.</dd>
+
+
+  <dt>How do readers find what they need?</dt>
+
+  <dd class="sample1">Full-text search on every page, tolerant of typos
+  and synonyms, plus search inside the product's help panel.  Searches
+  with no results are reviewed monthly to find missing topics.</dd>
+
+
+  <dt>Which languages are the docs available in, and how are
+  translations kept up to date?</dt>
+
+  <dd class="sample1">English (source), Portuguese and Spanish.
+  Translated pages that lag behind the source show a notice and link to
+  the English page.  Screenshots are taken in each language.</dd>
+
+
+  <dt>How do readers give feedback on the docs?</dt>
+
+  <dd class="sample1">"Was this page helpful?" on every page and a link to
+  report a problem; feedback is triaged with product issues.</dd>
+ </dl>
+ </div> <!-- /versions -->
 
 </div>
 

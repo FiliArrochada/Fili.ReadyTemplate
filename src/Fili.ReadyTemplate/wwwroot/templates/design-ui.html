@@ -19,17 +19,18 @@
  <h3>Release Information</h3>
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Project:</th> 
-   <td><a href="index.html">PROJECTNAME</a></td> 
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
   </tr>
   <tr>
-   <th>Internal Release Number:</th> 
-   <td>X.Y.Z</td> 
+   <th>Internal Release Number:</th>
+   <td>X.Y.Z</td>
   </tr>
   <tr>
-   <th>Related Documents:</th> 
+   <th>Related Documents:</th>
    <td>
     <div>LINKS TO RELEVANT STANDARDS</div>
+    <div>LINKS TO DESIGN FILES, PROTOTYPES AND THE DESIGN SYSTEM</div>
     <div>LINKS TO OTHER DOCUMENTS</div>
    </td>
   </tr>
@@ -52,7 +53,7 @@
 
   <dd>PARAGRAPH OR BULLETS</dd>
 
- 
+
   <dt>What are the ranked goals for the user interface of this system?</dt>
 
   <dd>
@@ -60,6 +61,8 @@
     <li><a class="def" href="glossary-std.html#dg_use_understand">Understandability and learnability</a></li>
 
     <li><a class="def" href="glossary-std.html#dg_use_efficiency">Task support and efficiency</a></li>
+
+    <li>Accessibility: usable by people with disabilities and with any supported input method</li>
 
     <li><a class="def" href="glossary-std.html#dg_use_safety">Safety</a></li>
 
@@ -75,7 +78,7 @@
  <h3>Metaphors, Exemplars, and Standards</h3>
 
  <dl>
-  <dt>What is the central metaphor of this UI design?</dt>
+  <dt>What is the central metaphor or mental model of this UI design?</dt>
 
   <dd>PARAGRAPH</dd>
 
@@ -85,13 +88,11 @@
 
   <dd>
    <ul class="sample1">
-    <li><a href="http://www.amazon.com">amazon.com</a>: Our e-commerce
-    site will have stores and departments, and search like this site.</li>
+    <li>A large online store: our catalogue will have departments,
+    faceted search and filters, and a persistent basket like such sites.</li>
 
-    <li><a
-    href="http://www.microsoft.com/office/using/default.asp">Microsoft
-    Office</a>: We will use configurable toolbars the same way Office
-    2000 does.</li>
+    <li>A common office suite: we will use a command search box
+    (type a command name to run it) the same way those suites do.</li>
 
     <li><a href="LINK-TO-SYSTEM">EXISTING-UI</a>: DESCRIPTION</li>
    </ul>
@@ -102,10 +103,10 @@
 
   <dd>
    <ul class="sample1">
-    <li><a href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/dnwue/html/welcome.asp">Microsoft UI guidelines</a></li>
-    <li><a href="http://java.sun.com/products/jlf/ed1/guidelines.html">Java UI guidelines</a></li>
-    <li><a href="http://developer.apple.com/techpubs/macosx/Essentials/AquaHIGuidelines/AHIGHIGs/index.html">Mac UI guidelines</a></li>
-    <li><a href="http://www.w3.org/TR/WCAG10/">W3C Accessibility guidelines</a></li>
+    <li><a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a>, level AA</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/">WAI-ARIA Authoring Practices Guide</a> for custom widgets</li>
+    <li>Platform guidelines: Apple Human Interface Guidelines, Material Design (Android), Fluent (Windows)</li>
+    <li>Our own design system: LINK-TO-DESIGN-SYSTEM</li>
    </ul>
   </dd>
 
@@ -121,7 +122,10 @@
  <dl>
   <dt>What types of users will use this system?</dt>
 
-  <dd>See the <a href="user-needs.html">user needs document</a>.</dd>
+  <dd>See the <a href="user-needs.html">user needs document</a>.
+  Include users of assistive technology (screen readers, screen
+  magnifiers, voice control, switch access) and users of every
+  supported language.</dd>
 
 
   <dt>What types of tasks will those users perform?</dt>
@@ -134,40 +138,70 @@
 
 
 
+ <div id="platforms">
+ <h3>Platforms and Form Factors</h3>
+
+ <dl>
+  <dt>Which platforms and form factors are supported, and which is
+  designed first?</dt>
+
+  <dd class="sample1">Responsive web app, designed mobile-first, supported
+  on the current and previous major version of the main desktop and
+  mobile browsers.  Installable as a progressive web app.  No native app
+  in this release.</dd>
+
+  <dd class="sample2">Native mobile apps (iOS, Android) and a desktop app
+  (Windows, macOS, Linux) sharing one design system.</dd>
+
+
+  <dt>What responsive breakpoints or window size classes does the layout
+  use, and what changes at each?</dt>
+
+  <dd class="sample1">Compact (below 600 CSS px): single column, bottom
+  navigation.  Medium (600-1023 px): two columns, navigation rail.
+  Expanded (1024 px and wider): side navigation and detail pane.  Content
+  reflows at 320 CSS px wide and at 400% zoom without horizontal
+  scrolling.</dd>
+ </dl>
+ </div> <!-- /platforms -->
+
+
+
+
  <div id="content">
  <h3>Content Model / Interaction Contexts</h3>
 
  <div class="todo">
   TODO: List interaction contexts.  Each interaction context is a
   "place" where users see information and where they select commands
-  or options.  In a graphical user interface, a interaction context
-  will eventually be implemented as a window or dialog box.  In other
-  applications, an interaction context may be implemented as, e.g., a
-  web page, a voice menu prompt, or a physical control panel.
+  or options.  In a graphical user interface, an interaction context
+  will eventually be implemented as a screen, page, dialog, sheet or
+  panel.  In other applications, an interaction context may be
+  implemented as, e.g., a voice assistant prompt, a chat turn, or a
+  physical control panel.
  </div>
 
  <div class="tip">
   TIP: Each interaction context is an exclusive mode: the user can only
   use one interaction context at a time.  All the components within one
-  context are visible and usable at the same time.  E.g., if a window
+  context are visible and usable at the same time.  E.g., if a screen
   has three tabs, that is three interaction contexts because only one
-  tab can be used at a time.
+  tab can be used at a time.  On small screens a context may need to be
+  split into several; record that here.
  </div>
 
  <div class="todo">
   TODO: For each interaction context, list the abstract components
   within that context.  Each component is a piece of information, or a
   user interface affordance.  In a GUI, each abstract component will
-  eventually become a widget, but the choice of specific widgets
-  happens later. Choice of abstract components
-  corresponds to step 2 in the <a
-  href="http://www.ics.uci.edu/~jrobbins/htmlproto/index.html">HTML
-  prototyping example</a> demonstrated in class.
+  eventually become a component from the design system, but the choice
+  of specific components happens later.  Link each context to its
+  wireframe or prototype.
  </div>
 
  <div class="tip">
   TIP: Most high frequency use cases should be carried out in only one
-  interaction contexts.  A use case that requires three interaction
+  interaction context.  A use case that requires three interaction
   contexts could be hard to use.  However, interaction contexts with
   too many components can also be hard to use.
  </div>
@@ -181,73 +215,80 @@
   </tr>
 
   <tr>
-   <td><a href="LINK-TO-MOCKUP">Login dialog</a></td>
+   <td><a href="LINK-TO-PROTOTYPE">Sign-in screen</a></td>
    <td>Verify that the current user is actually the person that they claim to be.</td>
-   <td></td>
+   <td>Meets WCAG 2.2 Accessible Authentication: no puzzle or memory test is required.</td>
   </tr>
 
   <tr>
-   <td>--Prompt</td>
-   
-   <td>Tell the user that this dialog is to log in.</td>
+   <td>--Heading</td>
 
-   <td>"Please log in".</td>
+   <td>Tell the user that this screen is for signing in.</td>
+
+   <td>"Sign in to PROJECTNAME".  Page title matches.</td>
   </tr>
 
   <tr>
-   <td>--Message area</td>
-   
-   <td>Give the user some feedback about the login process.</td>
+   <td>--Status message</td>
 
-   <td>Initially blank.  Changes to "Checking username and password"
-   when the user presses "Login".  Changes to "Invalid username or
-   password, please try again", if login fails.</td>
+   <td>Give the user feedback about the sign-in process.</td>
+
+   <td>Initially empty.  Announced to screen readers (live region).
+   Shows "Signing in..." while waiting.  On failure: "That email or
+   password is not right. Try again or reset your password."  Never
+   says which of the two was wrong.</td>
   </tr>
 
   <tr>
-   <td>--Username</td>
-   
+   <td>--Passkey sign-in</td>
+
+   <td>Let the user sign in without a password.</td>
+
+   <td>"Sign in with a passkey".  Offered first when the device supports it.</td>
+  </tr>
+
+  <tr>
+   <td>--Username or email</td>
+
    <td>Identify the user account that the current user is trying to access.</td>
 
-   <td>The name of the user account. Regex: <tt>[-_a-z0-9]{1-16}</tt>.
-   The application should not do anything that would help users guess
-   usernames.  E.g., this should not be a combo-box with recent users
-   listed, and it should not offer auto-complete.</td>
+   <td>Visible label (not only a placeholder).  Supports browser and
+   password-manager autofill.  Validation errors are shown next to the
+   field and in text, not by color alone.</td>
   </tr>
 
   <tr>
-   <td>--Password</td> 
+   <td>--Password</td>
 
-   <td>Verify that the current user knows a secret password that only
-   the true user of that user account should know.</td>
+   <td>Verify that the current user knows a secret that only the true
+   user of that account should know.</td>
 
-   <td>The password of 4-16 characters.  Do not display the password
-   on the screen.  The application should not do anything that would
-   help users guess passwords.</td>
+   <td>Masked, with a "Show password" toggle.  Paste and password
+   managers allowed.  Length rules follow NIST SP 800-63B; no
+   composition rules or forced periodic changes.</td>
   </tr>
 
   <tr>
-   <td>--Login</td> 
+   <td>--Sign in</td>
 
-   <td>Allow the user to indicate that they have completed entry of
-   their username and password.</td>
+   <td>Allow the user to indicate that they have completed entry.</td>
 
-   <td>"Login" Only enabled when Username != "". If the username or
-   password is incorrect, delay a few seconds, and then clear all
-   fields.</td>
+   <td>Always enabled; empty fields produce an error message instead of a
+   silently disabled button.  Repeated failures are rate-limited on the
+   server, with a message saying when to try again.</td>
   </tr>
 
   <tr>
-   <td>--Lost Password</td> 
+   <td>--Forgot password</td>
 
-   <td>Allow the current user to start a process of generating a new
-   password for a given username.</td>
+   <td>Allow the current user to start a process of regaining access.</td>
 
-   <td>"Forgot your password? Click here."  Only enabled when Username != "".</td>
+   <td>A link, reachable by keyboard.  Gives the same response whether or
+   not the account exists.</td>
   </tr>
 
   <tr>
-   <td><a href="LINK-TO-MOCKUP">PAGE-NAME</a></td>
+   <td><a href="LINK-TO-PROTOTYPE">SCREEN-NAME</a></td>
    <td>PURPOSE</td>
    <td></td>
   </tr>
@@ -265,25 +306,7 @@
   </tr>
 
   <tr>
-   <td><a href="LINK-TO-MOCKUP">PAGE-NAME</a></td>
-   <td>PURPOSE</td>
-   <td></td>
-  </tr>
-
-  <tr>
-   <td>--ABSTRACT-COMPONENT-NAME</td>
-   <td>PURPOSE</td>
-   <td>CONTENTS</td>
-  </tr>
-
-  <tr>
-   <td>--ABSTRACT-COMPONENT-NAME</td>
-   <td>PURPOSE</td>
-   <td>CONTENTS</td>
-  </tr>
-
-  <tr>
-   <td><a href="LINK-TO-MOCKUP">MAIN-WINDOW-NAME</a></td>
+   <td><a href="LINK-TO-PROTOTYPE">MAIN-SCREEN-NAME</a></td>
    <td>PURPOSE</td>
    <td></td>
   </tr>
@@ -307,13 +330,7 @@
   </tr>
 
   <tr>
-   <td>--ABSTRACT-COMPONENT-NAME</td>
-   <td>PURPOSE</td>
-   <td>CONTENTS</td>
-  </tr>
-
-  <tr>
-   <td><a href="LINK-TO-MOCKUP">DIALOG-NAME</a></td>
+   <td><a href="LINK-TO-PROTOTYPE">DIALOG-NAME</a></td>
    <td>PURPOSE</td>
    <td></td>
   </tr>
@@ -329,43 +346,167 @@
    <td>PURPOSE</td>
    <td>CONTENTS</td>
   </tr>
-
-  <tr>
-   <td>--ABSTRACT-COMPONENT-NAME</td>
-   <td>PURPOSE</td>
-   <td>CONTENTS</td>
-  </tr>
-
-  <tr>
-   <td><a href="LINK-TO-MOCKUP">DIALOG-NAME</a></td>
-   <td>PURPOSE</td>
-   <td></td>
-  </tr>
-
-  <tr>
-   <td>--ABSTRACT-COMPONENT-NAME</td>
-   <td>PURPOSE</td>
-   <td>CONTENTS</td>
-  </tr>
-
-  <tr>
-   <td>--ABSTRACT-COMPONENT-NAME</td>
-   <td>PURPOSE</td>
-   <td>CONTENTS</td>
-  </tr>
-
-  <tr>
-   <td>--ABSTRACT-COMPONENT-NAME</td>
-   <td>PURPOSE</td>
-   <td>CONTENTS</td>
-  </tr>
-
 
  </table>
  </div> <!-- /content -->
 
 
- 
+
+
+ <div id="states">
+ <h3>Empty, Loading, Error and Offline States</h3>
+
+ <div class="tip">
+  TIP: Every screen that shows data has at least five states: first use
+  (empty), loading, partial, error and ideal.  Design them all, not only
+  the ideal one.
+ </div>
+
+ <dl>
+  <dt>What does each main screen show when there is no data yet?</dt>
+
+  <dd class="sample1">The empty project list explains what a project is
+  and offers one primary action, "Create your first project".</dd>
+
+
+  <dt>How are loading, slow and offline conditions shown?</dt>
+
+  <dd class="sample1">Skeleton placeholders sized like the final content
+  (no layout shift).  After 10 seconds, a message with a "Retry"
+  action.  Offline: a persistent banner, and edits are queued and synced
+  later.</dd>
+
+
+  <dt>How are errors written and presented?</dt>
+
+  <dd class="sample1">Plain language: what happened, why if known, and
+  what to do next.  No error codes alone, no blame.  Form errors are
+  listed at the top, linked to each field, and kept next to the field;
+  entered data is never lost.</dd>
+ </dl>
+ </div> <!-- /states -->
+
+
+
+
+ <div id="designsystem">
+ <h3>Design System and Tokens</h3>
+
+ <dl>
+  <dt>Which design system and component library does the UI use, and who
+  owns it?</dt>
+
+  <dd class="sample1">Our in-house design system (LINK), built on an
+  open-source component library.  The design team owns the tokens and
+  component specs; changes go through a design review.</dd>
+
+
+  <dt>How are design tokens defined and shared between design files and
+  code?</dt>
+
+  <dd class="sample1">Color, typography, spacing, radius, elevation and
+  motion are named tokens in one source file in the repository, exported
+  to CSS custom properties and to each native platform.  Components use
+  semantic tokens (e.g., "text-primary", "surface-danger"), never raw
+  values.</dd>
+
+
+  <dt>Which themes are supported?</dt>
+
+  <dd class="sample1">Light and dark, following the operating system
+  setting by default with a user override; a high-contrast / forced-colors
+  mode is respected.  Every theme meets the contrast targets below.</dd>
+ </dl>
+ </div> <!-- /designsystem -->
+
+
+
+
+ <div id="accessibility">
+ <h3>Accessibility</h3>
+
+ <div class="tip">
+  TIP: WCAG 2.2 level AA is a sensible default target and is the level
+  most laws and procurement rules refer to (e.g., the European
+  Accessibility Act through EN 301 549, and the US Section 508).  Check
+  which laws apply to your markets.
+ </div>
+
+ <dl>
+  <dt>What is the accessibility conformance target, and how is it
+  verified?</dt>
+
+  <dd class="sample1">WCAG 2.2 AA for all screens.  Automated checks in
+  CI on every change; manual keyboard and screen-reader testing of each
+  new screen (e.g., NVDA or JAWS on Windows, VoiceOver on macOS and iOS,
+  TalkBack on Android); an audit by people with disabilities before each
+  major release.  An accessibility statement is published.</dd>
+
+
+  <dt>How is keyboard and assistive-technology support designed?</dt>
+
+  <dd class="sample1">Every action works by keyboard alone, in a logical
+  focus order, with a clearly visible focus indicator that is never
+  hidden behind sticky headers.  Native HTML elements first; ARIA only
+  for custom widgets, following the Authoring Practices Guide.  Each page
+  has one h1, landmarks and a "Skip to content" link.</dd>
+
+
+  <dt>What are the visual and motor requirements?</dt>
+
+  <dd class="sample1">Text contrast at least 4.5:1 (3:1 for large text);
+  icons, borders and focus indicators at least 3:1.  Color is never the
+  only way information is shown.  Pointer targets at least 24x24 CSS px
+  (44x44 on touch screens by our own rule).  No action needs dragging or
+  a multi-finger gesture without a single-pointer alternative.  Text can
+  be resized to 200% and spacing increased without loss.</dd>
+
+
+  <dt>How is motion handled?</dt>
+
+  <dd class="sample1">Animations are short and meaningful, and are
+  reduced or removed when the user has asked for reduced motion.
+  Nothing flashes more than three times per second.  Auto-playing media
+  can be paused.</dd>
+ </dl>
+ </div> <!-- /accessibility -->
+
+
+
+
+ <div id="i18n">
+ <h3>Internationalization and Localization</h3>
+
+ <dl>
+  <dt>Which languages and locales are supported at launch and later?</dt>
+
+  <dd class="sample1">English and Portuguese at launch; Arabic (right to
+  left) in release 2.  The UI language follows the user's settings, can
+  be changed at any time, and is marked up so screen readers pronounce it
+  correctly.</dd>
+
+
+  <dt>How does the design handle text expansion and right-to-left
+  scripts?</dt>
+
+  <dd class="sample1">Layouts allow about 40% longer strings and never
+  put text in images.  Layout uses logical (start/end) properties so it
+  mirrors for right-to-left languages; directional icons mirror, others
+  do not.</dd>
+
+
+  <dt>How are plurals, dates, numbers, currencies and names formatted?</dt>
+
+  <dd class="sample1">All strings are externalized with ICU MessageFormat
+  for plurals and gender; no string concatenation.  Dates, times, numbers
+  and currencies use locale-aware formatting (CLDR data); time zones are
+  shown explicitly where they matter.  Name and address fields do not
+  assume a Western structure.</dd>
+ </dl>
+ </div> <!-- /i18n -->
+
+
+
 
  <div id="constraints">
  <h3>Technical Constraints / Operational Contextualization</h3>
@@ -373,25 +514,28 @@
  <dl>
   <dt>What are your assumptions about the output devices?</dt>
 
-  <dd class="sample1">We assume that the user has a 17-inch or larger screen with
-  1024x768 pixels that can display thousands of colors (16 bit or
-  more).  We assume basic audio that can play simple sound files.</dd>
+  <dd class="sample1">Any screen from a 320 CSS px wide phone to a large
+  desktop monitor, at any zoom level, in portrait or landscape, with
+  high-density displays.  Sound is never the only way information is
+  given.</dd>
 
-  <dd class="sample2">We make very few assumptions about the user's screen or web
-  browser, other than the assumption that they can view page
-  somehow. We will not use any audio features.</dd>
+  <dd class="sample2">We make very few assumptions about the user's
+  device or browser, other than that it can render standards-based HTML
+  and CSS.  The core content works without JavaScript.</dd>
 
-  <dd class="sample3">This "pay-at-the-pump" system has a 320x200 16-color display and
-  can beep.</dd>
+  <dd class="sample3">This "pay-at-the-pump" kiosk has a 7-inch touch
+  screen used outdoors in bright sunlight, plus a speaker and a headphone
+  jack for audio guidance.</dd>
 
 
   <dt>What are your assumptions about the input devices that you will use?</dt>
 
-  <dd class="sample2">We assume only that the user has a standard keyboard and
-  mouse.</dd>
+  <dd class="sample2">Touch, mouse, trackpad, keyboard, stylus, voice
+  control and switch devices, alone or mixed.  Hover is never required.</dd>
 
-  <dd class="sample3">This "pay-at-the-pump" system has digits 0-9, "OK", "Cancel",
-  and four menu buttons along the right-hand edge of the screen.</dd>
+  <dd class="sample3">This "pay-at-the-pump" kiosk has a touch screen
+  plus a tactile keypad with digits 0-9, "OK" and "Cancel" for users who
+  cannot use the touch screen.</dd>
 
 
   <dt>What are your assumptions about the amount of time users will
@@ -399,17 +543,85 @@
 
   <dd class="sample1">Use cases UC-02 and UC-04 are expected to take a few minutes
   each.  Use case UC-00 should take less than 5 seconds each.  All other
-  use cases should take less than 30 seconds each.</dd>
+  use cases should take less than 30 seconds each.  Time limits, where
+  unavoidable, can be extended by the user.</dd>
 
 
-  <dt>What windowing systems, UI libraries, or other UI technologies
+  <dt>What UI frameworks, libraries, or other UI technologies
   will you use?</dt>
 
-  <dd class="sample1">Standard Java Swing with no extra libraries.</dd>
+  <dd class="sample1">A component-based web framework with server-side
+  rendering, our design system's component library, and CSS custom
+  properties for tokens.</dd>
 
-  <dd class="sample2">Simple HTML and CSS with simple GIF images.</dd>
+  <dd class="sample2">Native toolkits on each platform (e.g., SwiftUI,
+  Jetpack Compose) sharing design tokens.</dd>
+
+
+  <dt>What are the UI performance budgets?</dt>
+
+  <dd class="sample1">Core Web Vitals "good" at the 75th percentile of
+  real-user page loads: Largest Contentful Paint at most 2.5 s,
+  Interaction to Next Paint at most 200 ms, Cumulative Layout Shift at
+  most 0.1, measured on a mid-range phone over a slow mobile network.
+  JavaScript per route at most NNN KB compressed.</dd>
+
+  <dd class="sample2">Native app: cold start under 2 seconds on our
+  reference low-end device; no dropped frames during scrolling.</dd>
  </dl>
  </div> <!-- /constraints -->
+
+
+
+
+ <div id="privacy">
+ <h3>Privacy and Ethical Design</h3>
+
+ <dl>
+  <dt>How does the UI ask for consent and permissions?</dt>
+
+  <dd class="sample1">Non-essential cookies and tracking are off until the
+  user opts in; "Reject all" is as prominent as "Accept all" and consent
+  can be withdrawn as easily as it was given (GDPR).  Device permissions
+  (location, camera, notifications) are requested only at the moment
+  they are needed, with an explanation.</dd>
+
+
+  <dt>How do you make sure the UI contains no deceptive patterns?</dt>
+
+  <dd class="sample1">Design review rejects pre-ticked boxes, hidden
+  costs, confirmshaming, fake urgency, and cancellation that is harder
+  than sign-up.  Defaults favor the user's privacy.</dd>
+
+
+  <dt>Which personal data is shown on screen, and how is it protected?</dt>
+
+  <dd>1-3 SENTENCES. See also the <a href="design-security.html">security design</a>.</dd>
+ </dl>
+ </div> <!-- /privacy -->
+
+
+
+
+ <div id="usabilitytesting">
+ <h3>Usability Testing and Research</h3>
+
+ <dl>
+  <dt>How and when will the design be tested with real users?</dt>
+
+  <dd class="sample1">Moderated remote tests with 5 participants per round
+  on clickable prototypes before development of each major feature,
+  including at least one participant who uses assistive technology.
+  Tasks come from the high-frequency use cases.</dd>
+
+
+  <dt>What will be measured after release?</dt>
+
+  <dd class="sample1">Task success rate, time on task, error rate and a
+  standard satisfaction questionnaire (e.g., SUS).  Product analytics only
+  with consent, and only for the events listed in DOCUMENT-LINK.</dd>
+ </dl>
+ </div> <!-- /usabilitytesting -->
 
 
 
@@ -425,14 +637,14 @@
  <div class="tier2">
  <h4>Understandability and learnability</h4>
  <dl>
-  <dt>Are there any labels of
-  icons that are likely to be misunderstood?</dt>
+  <dt>Are there any icons or labels that are likely to be
+  misunderstood?  Do icon-only buttons have an accessible name?</dt>
 
   <dd>1-3 SENTENCES</dd>
 
 
   <dt>Is the user's current place and state clearly
-  visible? E.g., wizard step 2 of 5, or edit-mode vs. play-mode.</dt>
+  visible? E.g., step 2 of 5, or edit mode vs. view mode.</dt>
 
   <dd>1-3 SENTENCES</dd>
 
@@ -443,9 +655,8 @@
   <dd>1-3 SENTENCES</dd>
 
 
-  <dt>Are there no invisible
-  options or commands? E.g., hold down the control key when opening a
-  dialog box to see advanced options.</dt>
+  <dt>Are there no invisible options or commands?  E.g., actions shown
+  only on hover, or only through an undiscoverable gesture.</dt>
 
   <dd>1-3 SENTENCES</dd>
 
@@ -461,18 +672,33 @@
   <dd>1-3 SENTENCES</dd>
 
 
-  <dt>Which use cases force the user to
-  perform slow or difficult UI steps? E.g., entering a long code
-  number like an ISBN.  E.g., long mouse-drag operations.</dt>
+  <dt>Which use cases force the user to perform slow or difficult UI
+  steps?  E.g., re-entering information already given, typing long codes
+  on a phone, or long drag operations.</dt>
 
   <dd>1-3 SENTENCES</dd>
   </dl>
 
-  
+
+  <h4>Accessibility</h4>
+  <dl>
+  <dt>Can every use case be completed with keyboard only, with a screen
+  reader, and at 400% zoom?</dt>
+
+  <dd>1-3 SENTENCES</dd>
+
+
+  <dt>Do all themes (light, dark, high contrast) meet the contrast
+  targets, and does the UI respect reduced motion?</dt>
+
+  <dd>1-3 SENTENCES</dd>
+  </dl>
+
+
   <h4>Safety</h4>
   <dl>
   <dt>Are there any dangerous or irreversible actions that are
-  done with only one step?</dt>
+  done with only one step?  Is there an undo where possible?</dt>
 
   <dd>1-3 SENTENCES</dd>
   </dl>
@@ -480,8 +706,8 @@
 
   <h4>Consistency and Familiarity</h4>
   <dl>
-  <dt>Do UI elements in your system work
-  the same as they do in the existing example systems you identified?</dt>
+  <dt>Do UI elements in your system work the same as they do in the
+  existing example systems and platform conventions you identified?</dt>
 
   <dd>1-3 SENTENCES</dd>
 
@@ -492,22 +718,15 @@
   <dd>1-3 SENTENCES</dd>
 
 
-  <dt>Do all elements in your system that
-  appear the same, actually function the same?</dt>
+  <dt>Do all elements use design-system components and tokens, unless
+  there is a recorded reason for them to differ?</dt>
 
   <dd>1-3 SENTENCES</dd>
 
 
-  <dt>Are all elements share consistent
-  visual characteristics such as font and color scheme, unless there
-  is a reason for them to differ?</dt>
-
-  <dd>1-3 SENTENCES</dd>
-
-
-  <dt>Are labels used consistently
-  throughout the system?  E.g., not "forward/back" in some contexts
-  and "next/prev" in others.</dt>
+  <dt>Are labels used consistently throughout the system and across
+  languages?  E.g., not "forward/back" in some contexts and "next/prev"
+  in others.</dt>
 
   <dd>1-3 SENTENCES</dd>
  </dl>

@@ -19,19 +19,23 @@
  <h3>Project Information</h3>
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Project:</th> 
+   <th>Project:</th>
    <td><a href="index.html">PROJECTNAME</a></td>
   </tr>
   <tr>
-   <th>Internal Release Number:</th> 
+   <th>Internal Release Number:</th>
    <td>X.Y.Z</td>
   </tr>
   <tr>
-   <th>Project Time-frame:</th> 
+   <th>Project Time-frame:</th>
    <td>STARTDATE - ENDDATE</td>
   </tr>
   <tr>
-   <th>Related Documents:</th> 
+   <th>Budget Owner:</th>
+   <td>PERSONNAME</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
    <td>
     <div><a href="proposal.html">Project proposal</a></div>
     <div><a href="plan.html">Project plan</a></div>
@@ -46,9 +50,11 @@
  <div id="processimpact">
   <strong>Process impact:</strong> Based on the
   project plan and the worksheet below, this project will need the
-  following resources to meet its goals.  If fewer resources are
-  available, the scope of the release should be reconsidered or the
-  process must be changed.
+  following people, one-off purchases and recurring services to meet
+  its goals.  If fewer resources are available, the scope of the
+  release should be reconsidered or the process must be changed.
+  Recurring costs continue after the project ends and must be owned by
+  whoever runs the product.
  </div> <!-- /processimpact -->
 
 
@@ -64,91 +70,84 @@
  <h3>Human Resource Needs</h3>
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
-   <th>Need</th> 
-   <th>Resource</th> 
-   <th>Amount</th> 
-   <th>Status</th> 
-   <th>Comments/Responsibilities</th> 
+   <th>Need</th>
+   <th>Resource</th>
+   <th>Amount</th>
+   <th>Status</th>
+   <th>Comments/Responsibilities</th>
   </tr>
   <tr>
-   <td>Project Management</td>
+   <td>Product ownership</td>
+   <td>PERSONNAME</td>
+   <td>50% for the whole project</td>
+   <td>Assigned</td>
+   <td>Owns backlog, roadmap and success metrics</td>
+  </tr>
+  <tr>
+   <td>Delivery lead / project management</td>
    <td>PERSONNAME</td>
    <td>20 hours</td>
    <td>Pending</td>
    <td></td>
   </tr>
   <tr>
-   <td>Requirements</td>
+   <td>User research</td>
    <td>PERSONNAME</td>
-   <td>20 hours</td>
+   <td>30 hours</td>
    <td>Assigned</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td>Requirements</td>
-   <td>PERSONNAME, PERSONNAME, PERSONNAME</td>
-   <td>10 hours</td>
-   <td>Assigned</td>
-   <td></td>
+   <td>Includes recruiting participants who use assistive technology</td>
   </tr>
   <tr>
    <td>Consultation with domain expert</td>
-   <td>PERSONNAME</td>
-   <td>2 hours</td>
-   <td>Pending</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td>Consultation with topic expert</td>
    <td>PERSONNAME</td>
    <td>4 hours</td>
    <td>Pending</td>
    <td></td>
   </tr>
   <tr>
-   <td>Training on use of component/technology</td>
+   <td>Privacy and legal review</td>
+   <td>PERSONNAME</td>
+   <td>6 hours</td>
+   <td>Pending</td>
+   <td>Data protection impact assessment, terms of service</td>
+  </tr>
+  <tr>
+   <td>Training on use of platform/technology</td>
    <td>PERSONNAME</td>
    <td>8 hours</td>
    <td>Assigned</td>
    <td></td>
   </tr>
   <tr>
-   <td>Overall Design</td>
+   <td>Architecture and design</td>
    <td>PERSONNAME, PERSONNAME, PERSONNAME</td>
    <td>20 hours</td>
    <td>Assigned</td>
    <td></td>
   </tr>
   <tr>
-   <td>Detailed UI Design</td>
+   <td>UX and accessible UI design</td>
    <td>PERSONNAME</td>
-   <td>5 hours</td>
+   <td>15 hours</td>
    <td>Pending</td>
    <td></td>
   </tr>
   <tr>
-   <td>Detailed Database Design</td>
+   <td>Security review and threat modelling</td>
    <td>PERSONNAME</td>
-   <td>5 hours</td>
+   <td>8 hours</td>
    <td>Pending</td>
-   <td></td>
+   <td>Shared security team</td>
   </tr>
   <tr>
    <td>Development</td>
    <td>PERSONNAME, PERSONNAME, PERSONNAME</td>
-   <td>40 hours</td>
+   <td>120 hours</td>
    <td>Assigned</td>
    <td></td>
   </tr>
   <tr>
-   <td>Development</td>
-   <td>PERSONNAME, PERSONNAME</td>
-   <td>80 hours</td>
-   <td>Assigned</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td>Development</td>
+   <td>Platform, CI/CD and infrastructure as code</td>
    <td>PERSONNAME</td>
    <td>20 hours</td>
    <td>Pending</td>
@@ -162,25 +161,18 @@
    <td></td>
   </tr>
   <tr>
-   <td>QA Planning</td>
-   <td>PERSONNAME</td>
-   <td>10 hours</td>
+   <td>Quality engineering</td>
+   <td>PERSONNAME, PERSONNAME</td>
+   <td>50 hours</td>
    <td>Assigned</td>
-   <td></td>
+   <td>Test strategy, automation, exploratory and accessibility testing</td>
   </tr>
   <tr>
-   <td>QA Testing</td>
-   <td>PERSONNAME, PERSONNAME, PERSONNAME</td>
-   <td>40 hours</td>
-   <td>Assigned</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td>Release Engineering</td>
-   <td>PERSONNAME</td>
-   <td>4 hours</td>
-   <td>Assigned</td>
-   <td></td>
+   <td>On-call and production support</td>
+   <td>PERSONNAME, PERSONNAME</td>
+   <td>Rota from M2; about 2 hours a week each</td>
+   <td>Pending</td>
+   <td>Needs on-call compensation agreed with management</td>
   </tr>
  </table>
  </div> <!-- /humanresources -->
@@ -188,130 +180,142 @@
 
 
  <div id="capitalneeds">
- <h3>Capital Needs</h3>
+ <h3>One-off Purchases and Capital Needs</h3>
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
-   <th>Need</th> 
-   <th>Resource</th> 
-   <th>Amount</th> 
-   <th>Status</th> 
-   <th>Comments</th> 
+   <th>Need</th>
+   <th>Resource</th>
+   <th>Amount</th>
+   <th>Status</th>
+   <th>Comments</th>
   </tr>
   <tr>
-   <td>Training materials</td>
-   <td>Book/Course on specific technology</td>
-   <td>1</td>
-   <td>Allocated</td>
-   <td>Book ordered</td>
-  </tr>
-  <tr>
-   <td>Development Workstations</td>
-   <td>800MHz PC, 256MB RAM</td>
-   <td>4</td>
-   <td>Satisfied</td>
-   <td>Dev group will use existing workstations</td>
-  </tr>
-  <tr>
-   <td>Development DB Server</td>
-   <td>Dual CPU 1GHz PC, 512MB RAM: SERVERNAME.company.com</td>
-   <td>1</td>
-   <td>Allocated</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td>Interactive Testing Workstations</td>
-   <td>800MHz PC, 256MB RAM</td>
+   <td>Training</td>
+   <td>Online course or certification on specific technology</td>
    <td>2</td>
    <td>Allocated</td>
-   <td></td>
+   <td>Seats booked</td>
   </tr>
   <tr>
-   <td>Load Test Server</td>
-   <td>800MHz PC, 256MB RAM: SERVERNAME.company.com</td>
-   <td>1</td>
-   <td>Pending</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td>Load Test Clients</td>
-   <td>500MHz PC or Mac, 128MB RAM</td>
+   <td>Development laptops</td>
+   <td>Standard company laptop</td>
    <td>4</td>
    <td>Satisfied</td>
-   <td>QA group will use existing machines</td>
+   <td>Team will use existing laptops</td>
   </tr>
   <tr>
-   <td>Automated Testing Slave</td>
-   <td>800MHz PC, 256MB RAM: SERVERNAME.company.com</td>
+   <td>Test devices</td>
+   <td>Low-end and current phones; screen reader set-ups</td>
+   <td>3</td>
+   <td>Pending</td>
+   <td>Or a device cloud subscription, see below</td>
+  </tr>
+  <tr>
+   <td>Accessibility audit</td>
+   <td>External audit against WCAG 2.2 AA</td>
    <td>1</td>
-   <td>Satisfied</td>
-   <td>QA group will use existing machine</td>
+   <td>Pending</td>
+   <td>Before public beta</td>
   </tr>
   <tr>
-   <td>Testing DB Server</td>
-   <td>Dual CPU 1GHz PC, 512MB RAM: SERVERNAME.company.com</td>
+   <td>Penetration test</td>
+   <td>External test of the public application</td>
    <td>1</td>
    <td>Rejected</td>
-   <td>Testing group will use development DB server and do load testing in off hours</td>
-  </tr>
-  <tr>
-   <td>IDE Licenses</td>
-   <td>Standard development licenses</td>
-   <td>N/A</td>
-   <td>Satisfied</td>
-   <td>Will use open source tools</td>
-  </tr>
-  <tr>
-   <td>SCM Licenses</td>
-   <td>Standard development licenses</td>
-   <td>N/A</td>
-   <td>Satisfied</td>
-   <td>Will use open source tools</td>
-  </tr>
-  <tr>
-   <td>Testing Tool Licenses</td>
-   <td>Standard development licenses</td>
-   <td>N/A</td>
-   <td>Satisfied</td>
-   <td>Will use open source tools</td>
-  </tr>
-  <tr>
-   <td>DB Licenses</td>
-   <td>Standard development licenses</td>
-   <td>6</td>
-   <td>Pending</td>
-   <td></td>
-  </tr>
-  <tr>
-   <td>DB Licenses</td>
-   <td>Production licenses</td>
-   <td>4 CPU's</td>
-   <td><div>2 Pending</div><div>2 Rejected</div></td>
-   <td>Testing group will use development DB server and do load testing in off hours</td>
+   <td>Postponed to before general availability</td>
   </tr>
   <tr>
    <td>Software component</td>
-   <td>GIS Library w/ source code</td>
+   <td>Mapping library with commercial licence</td>
    <td>1</td>
    <td>Pending</td>
-   <td>One time fee, approx. $10,000</td>
-  </tr>
-  <tr>
-   <td>Software component</td>
-   <td>Encryption library</td>
-   <td>1</td>
-   <td>Pending</td>
-   <td>Revenue sharing at 2%</td>
+   <td>One-time fee, approx. AMOUNT; check licence terms for redistribution</td>
   </tr>
  </table>
  </div> <!-- /capitalneeds -->
- 
+
+
+ <div id="recurringcosts">
+ <h3>Recurring Services, Licences and Operating Costs</h3>
+ <div class="tip">
+  TIP: Estimate each recurring cost per month at expected usage and at
+  ten times that usage.  Set budget alerts with your providers, tag cloud
+  resources by project, and name an owner for each cost.
+ </div>
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Need</th>
+   <th>Resource</th>
+   <th>Monthly Cost</th>
+   <th>Status</th>
+   <th>Comments</th>
+  </tr>
+  <tr>
+   <td>Cloud hosting</td>
+   <td>Compute, managed database, storage, network egress for production and staging</td>
+   <td>AMOUNT (AMOUNT at 10x)</td>
+   <td>Allocated</td>
+   <td>Non-production environments shut down outside working hours</td>
+  </tr>
+  <tr>
+   <td>CI/CD</td>
+   <td>Hosted build minutes and artifact storage</td>
+   <td>AMOUNT</td>
+   <td>Satisfied</td>
+   <td>Within the organisation's existing plan up to N minutes a month</td>
+  </tr>
+  <tr>
+   <td>Observability</td>
+   <td>Logging, metrics, tracing and alerting service</td>
+   <td>AMOUNT</td>
+   <td>Pending</td>
+   <td>Priced by data volume; set retention limits</td>
+  </tr>
+  <tr>
+   <td>SaaS tools</td>
+   <td>Issue tracker, design tool, documentation space, per seat</td>
+   <td>AMOUNT</td>
+   <td>Satisfied</td>
+   <td>Existing company licences</td>
+  </tr>
+  <tr>
+   <td>AI coding assistants</td>
+   <td>Per-seat or usage-based subscription</td>
+   <td>AMOUNT</td>
+   <td>Pending</td>
+   <td>Must be an approved tool with an agreement covering code confidentiality</td>
+  </tr>
+  <tr>
+   <td>Third-party services</td>
+   <td>Payment provider, email delivery, maps API</td>
+   <td>Usage-based</td>
+   <td>Pending</td>
+   <td>Payment fees are passed on to customers</td>
+  </tr>
+  <tr>
+   <td>Security tooling</td>
+   <td>Dependency and container scanning, secrets detection</td>
+   <td>AMOUNT</td>
+   <td>Satisfied</td>
+   <td>Free tier for this repository size</td>
+  </tr>
+  <tr>
+   <td>Device or browser testing cloud</td>
+   <td>Real-device and cross-browser testing</td>
+   <td>AMOUNT</td>
+   <td>Pending</td>
+   <td>Alternative to buying test devices</td>
+  </tr>
+ </table>
+ </div> <!-- /recurringcosts -->
+
  <div class="tier2">
  <h4>Possible Status Values</h4>
  <ul>
   <li>Pending: request is awaiting management decision</li>
   <li>Assigned: task has been assigned to a person in the issue tracker</li>
-  <li>Allocated: capital request approved by management, but resource has not arrived</li>
-  <li>Satisfied: request is satisfied, resource has arrived</li>
+  <li>Allocated: budget approved by management, but resource or account is not yet available</li>
+  <li>Satisfied: request is satisfied, resource is available</li>
   <li>Rejected: requested resource will not be allocated, plan must be
   adjusted to work without this resource</li>
  </ul>
@@ -337,141 +341,89 @@
  <dl>
 
   <dt>Does this project need more than a few days work?</dt>
-  <dd>Yes.  A project manager role is needed to oversee the project.</dd>
+  <dd>Yes.  Product ownership and delivery lead roles are needed.</dd>
   <dd>No.  The developers can manage their own work.</dd>
 
-  <dt>Are the requirements already completely defined and validated?</dt>
-  <dd>Yes.  No additional time is needed for requirements.</dd>
-  <dd>No.  Effort is needed for requirements.</dd>
+  <dt>Are the user needs and requirements already validated?</dt>
+  <dd>Yes.  No additional time is needed for discovery or requirements.</dd>
+  <dd>No.  Effort is needed for user research and requirements.</dd>
 
   <dt>What aspects of the system need to be designed?</dt>
-  <dd>General design.  Group developer effort needed.</dd>
-  <dd>User interface.  UI designer and domain experts effort needed.</dd>
-  <dd>Database design.  Developer and DBA effort needed.</dd>
-  <dd>Security design.  Developer and topic expert effort needed.</dd>
+  <dd>Architecture.  Group developer effort needed.</dd>
+  <dd>User experience and accessibility.  Designer, researcher and domain expert effort needed.</dd>
+  <dd>Data model and data protection.  Developer and privacy specialist effort needed.</dd>
+  <dd>Security.  Developer and security specialist effort needed for threat modelling.</dd>
   <dd>Other design.  Developer, domain, and/or topic expert effort needed.</dd>
 
-  <dt>Does the project plan include any new development?</dt>
-  <dd>Yes. Development resources are needed.</dd>
-  <dd>No. No developers are needed</dd>
-
-  <dt>Does the project plan include complex configuration of existing
-  components?</dt>
-  <dd>Yes. Component expert needed. Also need time to coordinate with
-  development and operations teams.</dd>
-  <dd>No. No component experts  are needed</dd>
-
   <dt>Does the development team have knowledge of all tools,
-  components, and technologies to be used?</dt>
+  platforms and technologies to be used?</dt>
   <dd>Yes.  No training time needed.</dd>
-  <dd>No.  Effort needed for training.  Need training materials,
-  courses, or time with experts or mentors.  List specific training
+  <dd>No.  Effort needed for training.  Need courses, sandbox cloud
+  accounts, or time with experts or mentors.  List specific training
   needs individually.</dd>
 
-  <dt>Is the entire development team have an agreed upon software
+  <dt>Does the entire development team have an agreed upon software
   development methodology?</dt>
   <dd>Yes.  No effort needed for defining a methodology.</dd>
   <dd>Yes.  But, effort is needed to refine the methodology to the
   project at hand.</dd>
   <dd>No.  Effort needed to define and document a methodology and
-  train all team members.  Additional effort needed for refinements
-  throughout the project.</dd>
+  train all team members.</dd>
 
   <dt>Does the project plan include end-user documentation?</dt>
   <dd>Yes. Technical writing resources must be allocated.</dd>
   <dd>No. </dd>
 
-  <dt>What is the complexity of the internal documentation?</dt>
-  <dd>Significant. Technical writing resources must be allocated.</dd>
-  <dd>Average. Developers can produce technical documents as they go.</dd>
+  <dt>Will support, customer success, operations or other teams deal
+  with the product of this project?</dt>
+  <dd>Yes.  Effort must be allocated to train them and write runbooks.</dd>
+  <dd>No, but other developers will need documentation to reuse this component.</dd>
 
-  <dt>Will the technical support, training, operations, or services
-  groups deal with the product of this project?</dt>
-  <dd>Yes.  Effort must be allocated to train the staff in those groups.</dd>
-  <dd>No, but other developers will need training to reuse this component.</dd>
-  <dd>No.  Effort put into producing good technical documentation
-  should be enough.</dd>
+  <dt>Will the product run in production after the project ends?</dt>
+  <dd>Yes.  An on-call rota, incident process, and a budget and owner
+  for recurring costs are needed beyond the project end date.</dd>
+  <dd>No.  It is a one-off; plan for decommissioning and data deletion.</dd>
 
-  <dt>Will the product of this project be sold to customers, directly
+  <dt>Will the product be sold or offered to customers, directly
   or indirectly?</dt>
-  <dd>Yes.  The full SDM must be followed, including effort by a
-  change control board and release engineering.</dd>
-  <dd>No, it is for internal use only but it will be used repeatedly
-  to help build a shipping product.  Release engineering and CCB
-  effort is still needed.</dd>
-  <dd>No, it is for internal use only and will only be used once.
-  Release engineering and CCB effort not needed.</dd>
+  <dd>Yes.  Legal review, a privacy notice, an accessibility statement,
+  release engineering and customer support are needed.  Check whether
+  regulations such as the EU Cyber Resilience Act or European
+  Accessibility Act apply.</dd>
+  <dd>No, it is for internal use only.  Release engineering and
+  support effort is still needed, at a smaller scale.</dd>
 
-  <dt>Does the QA plan call for the running of automated unit
-  tests?</dt>
-  <dd>Yes.  Development effort will be needed to implement unit
-  tests.</dd>
-  <dd>No.  Additional QA effort will be needed for manual testing.</dd>
+  <dt>What does the QA plan call for beyond automated tests in the pipeline?</dt>
+  <dd>Nothing.  Developers write and maintain the automated tests.</dd>
+  <dd>Exploratory, accessibility, performance and security testing.  QA
+  and specialist effort will be needed.</dd>
 
-  <dt>Does the QA plan call for more than the running of automated
-  unit tests?</dt>
-  <dd>Yes.  QA effort will be needed.</dd>
-  <dd>No.  Unit tests will be enough for this component, full QA can
-  be done on products that use this component.</dd>
+  <dt>What environments are needed?</dt>
+  <dd>Local development plus one shared production environment.</dd>
+  <dd>Short-lived preview environments for each pull request, plus staging and production.</dd>
+  <dd>A dedicated environment for load and performance testing, created only when needed.</dd>
 
+  <dt>How will CI/CD be provided?</dt>
+  <dd>Hosted runners.  Estimate build minutes per month and storage for artifacts.</dd>
+  <dd>Self-hosted runners.  Machines, maintenance and security hardening effort needed.</dd>
 
+  <dt>What tools, services and components must be licensed for this project?</dt>
+  <dd>None. All tools and components are open source with licences
+  compatible with how we distribute the product.</dd>
+  <dd>Some, already licensed by the organisation.</dd>
+  <dd>Some, not yet licensed.  Budget must be allocated, and effort
+  to evaluate vendors, review contracts and data processing terms, and
+  plan an exit if the vendor changes prices or terms.</dd>
 
+  <dt>Will AI tools be used in development or in the product?</dt>
+  <dd>No.</dd>
+  <dd>Yes, in development.  Approved tools, seats, and a policy for
+  reviewing generated code are needed.</dd>
+  <dd>Yes, in the product.  Model or API usage costs, evaluation effort,
+  and a review of obligations under the EU AI Act and similar rules are
+  needed.</dd>
 
-  <dt>How many development workstations will be needed?</dt>
-  <dd>1 per developer. </dd>
-  <dd>1 per developer, plus extra for... </dd>
-
-  <dt>What development servers are needed?</dt>
-  <dd>None. </dd>
-  <dd>One for the whole team.</dd>
-  <dd>One for the one aspect of development, another for another aspect.</dd>
-  <dd>One for the one branch of development, another for another branch.</dd>
-
-  <dt>What database servers are needed?</dt>
-  <dd>None. No database is being used.</dd>
-  <dd>None. Database is integrated into product and does not require a
-  separate server.</dd>
-  <dd>One for the whole team.</dd>
-  <dd>One for the developers, one for QA.</dd>
-  <dd>One for one branch of development, another for another branch.</dd>
-  <dd>One for the developers, one for QA, one for load testing.</dd>
-  <dd>One for each developer or tester, plus one for load testing.</dd>
-
-  <dt>What machines are needed for automated testing?</dt>
-  <dd>None. Automated testing will not be done.</dd>
-  <dd>None. Automated testing will be done on workstations.</dd>
-  <dd>One for all nightly automated tests.</dd>
-  <dd>One for one aspect of nightly automated tests, another for another aspect.</dd>
-  <dd>One for one branch of development, another for another branch.</dd>
-
-  <dt>What machines are needed for load testing?</dt>
-  <dd>None. Load testing will not be done.</dd>
-  <dd>None. Load testing will be done on workstations.</dd>
-  <dd>One machine will do all load testing.</dd>
-  <dd>Several machines needed to act as clients and servers.</dd>
-  <dd>One cluster of load testing machines for each branch of development.</dd>
-
-  <dt>What development tools must be licensed for this project?</dt>
-  <dd>None. Everything is implemented by us.</dd>
-  <dd>None. All development tools are open source.</dd>
-  <dd>Some tools: IDE, database, testing tools.  These tools have already
-  been purchased, installed, and configured.</dd>
-  <dd>Some tools: IDE, database, testing tools.  Budget must be
-  allocated to purchase these tools.  Effort must be allocated to
-  research and select tools for purchase, install, and configure them.</dd>
-
-  <dt>What software components must be licensed for this project?</dt>
-  <dd>None. Everything is implemented by us.</dd>
-  <dd>None. All reused components are open source.</dd>
-  <dd>Some components: database, server software, libraries. These
-  components have already been selected, purchased, installed, and
-  configured.</dd>
-  <dd>Some components: database, server software, libraries.  Effort
-  must be allocated to research, select, install and configure these
-  components.  Budget must be allocated to purchase them.</dd>
-
-
-  <dt>Are any of the personnel assignments of capital allocations conditional?</dt>
+  <dt>Are any of the personnel assignments or budget allocations conditional?</dt>
 
   <dd>Yes. All such conditions are written in the comments column
   above.  We have a contingency plan that will still achieve (an
@@ -490,11 +442,11 @@
 
   <dd class="sample1">No, this is a risk that is noted in the <a
   href="plan.html#risks">Risk Management</a> section.</dd>
-  
+
  </dl>
  </div> <!-- /checklist -->
 
- 
+
  <div class="todo">
   TODO:  Check for <a
   href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/resource-needs.html">words

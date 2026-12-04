@@ -17,9 +17,12 @@
 
  <h3>Project Information</h3>
  <div class="todo">
-  TODO: Copy this file for each status report. Fill in the
-  information below.  Email a notification to stakeholders when this
-  report is made available.
+  TODO: Copy this file for each status report, or keep one file in
+  version control and let its history hold the past reports.  Fill in
+  the information below and keep it to one screen where you can: link
+  to dashboards and the issue tracker instead of copying their data.
+  Notify stakeholders in the team channel when this report is
+  available.
  </div>
 
  <div class="todo">
@@ -30,22 +33,31 @@
  <div id="projectinfo">
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Project:</th> 
+   <th>Project:</th>
    <td><a href="index.html">PROJECTNAME</a></td>
   </tr>
   <tr>
-   <th>Status Report Date:</th> 
-   <td>YEAR/MONTH/DAY</td>
+   <th>Status Report Date:</th>
+   <td>YEAR/MONTH/DAY (period covered: YEAR/MONTH/DAY to YEAR/MONTH/DAY)</td>
   </tr>
   <tr>
-   <th>Next Internal Release Number:</th> 
-   <td>X.Y.Z</td>
+   <th>Overall Status:</th>
+   <td>
+    <div class="sample1">Green: on track.  No help needed.</div>
+    <div class="sample2">Amber: at risk.  Problems are being dealt with inside the team.</div>
+    <div class="sample3">Red: off track.  Decision or help from management and stakeholders needed.</div>
+    <div class="sample4">Complete (or Stopped): this is the final status report.</div>
+   </td>
   </tr>
   <tr>
-   <th>Release Date:</th> 
+   <th>Next Milestone / Release:</th>
+   <td>MILESTONE NAME, version X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Milestone Date:</th>
    <td>
     <div>Original estimate: YEAR/MONTH/DAY</div>
-    <div>Current estimate: YEAR/MONTH/DAY</div>
+    <div>Current forecast: YEAR/MONTH/DAY (85% confidence)</div>
 
     <div class="sample1">Change Since Last Report: No change</div>
     <div class="sample2">Change Since Last Report: Slipped 2 days</div>
@@ -53,233 +65,307 @@
    </td>
   </tr>
   <tr>
-   <th>
-    <div>Open Issues:</div>
-    <div>(needing development)</div>
-   </th> 
-   <td class="sample1">
-    <div><a href="ISSUE-TRACKER-QUERY">17 defects</a></div>
-    <div><a href="ISSUE-TRACKER-QUERY">8 enhancements</a></div>
-   </td>
-  </tr>
-  <tr>
-   <th>
-    <div>Resolved Issues:</div>
-    <div>(pending verification)</div>
-   </th> 
-   <td class="sample1">
-    <div><a href="ISSUE-TRACKER-QUERY">0 defects</a></div>
-    <div><a href="ISSUE-TRACKER-QUERY">2 enhancements</a></div>
-   </td>
-  </tr>
-  <tr>
-   <th>Closed Issues:</th> 
-   <td class="sample1">
-    <div><a href="ISSUE-TRACKER-QUERY">34 defects</a></div>
-    <div><a href="ISSUE-TRACKER-QUERY">3 enhancements</a></div>
-   </td>
-  </tr>
-  <tr>
-   <th>Resources used this period:</th> 
-   <td class="sample1">
-    <div>PERSONNAME: 18 hours.</div>
-    <div>PERSONNAME: 15 hours.</div>
-    <div>PERSONNAME: 10 hours.</div>
-    <div>PERSONNAME: 12 hours.</div>
-   </td>
-  </tr>
-  <tr>
-   <th>Status Summary:</th> 
-   <td>
-    <div class="sample1">Project completed. This is the final status report.</div>
-    <div class="sample2">Low risk. Project on track.</div>
-    <div class="sample3">Medium risk.  Problems are being dealt with.</div>
-    <div class="sample4">High risk.  Advice from management and stakeholders needed.</div>
-    <div class="sample1">Project canceled. This is the final status report.</div>
-   </td>
-  </tr>
-  <tr>
-   <th>Related Documents:</th> 
+   <th>Related Documents:</th>
    <td>
     <div><a href="plan.html">Project plan</a> &gt;
          <a href="resource-needs.html">Resource needs</a></div>
-    <div><a href="qa-plan.html">QA plan</a></div>    
+    <div><a href="plan.html">Project plan</a> &gt;
+         <a href="risks.html">Risk list</a></div>
+    <div><a href="qa-plan.html">QA plan</a></div>
+    <div><a href="DASHBOARD-URL">Delivery and product dashboards</a></div>
     <div><a href="glossary.html">Glossary</a></div>
    </td>
   </tr>
  </table>
  </div> <!-- /projectinfo -->
 
-
  <div id="processimpact">
   <strong>Process impact:</strong> This helps keep
   stakeholders informed of project status so that they may correctly
   set expectations.  Reasoned explanations of slight changes in
-  schedule are much better than major unexplained slips.
+  schedule are much better than major unexplained slips, and an early
+  Amber is better than a late Red.
  </div> <!-- /processimpact -->
 
- <div id="detailedstatus">
- <h3>Detailed Status</h3>
+ <div id="ragsummary">
+ <h3>Status by Area</h3>
  <div class="todo">
-  TODO: Provide 1-4 paragraphs describing what has happened on this project. 
-  The text below is just an example, replace it with your own words.
+  TODO: Rate each area Red, Amber or Green, show the trend since the
+  last report, and explain every rating that is not Green in one line.
  </div>
 
- <div class="sample1">
- <p>This week we focused on...</p>
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1" width="100%">
+  <tr>
+   <th>Area</th>
+   <th>Status</th>
+   <th>Trend</th>
+   <th>Comment</th>
+  </tr>
+  <tr>
+   <td>Outcomes and scope</td>
+   <td>Green</td>
+   <td>Improving</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td>Schedule</td>
+   <td>Amber</td>
+   <td>Worsening</td>
+   <td>Payment provider onboarding took 2 weeks longer than planned.</td>
+  </tr>
+  <tr>
+   <td>Budget and running costs</td>
+   <td>Green</td>
+   <td>Stable</td>
+   <td>62% of budget spent at 58% of planned time.</td>
+  </tr>
+  <tr>
+   <td>Quality, security and accessibility</td>
+   <td>Green</td>
+   <td>Stable</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td>Team and resources</td>
+   <td>Amber</td>
+   <td>Stable</td>
+   <td>One developer on leave for 3 weeks from DATE.</td>
+  </tr>
+ </table>
+ </div> <!-- /ragsummary -->
 
- <p>Two major problems have been uncovered...</p>
-
- <p>We are approximately 30% of the way through the project plan, and
- running about 2 days ahead of schedule...</p>
- 
- <p>The reason for the change in estimated release date is...</p>
-
- <p>To stay on schedule, we have slipped enhancements <a
- href="ISSUE-TRACKER-URL">issue 92</a>, <a href="ISSUE-TRACKER-URL">issue 101</a>, and <a href="ISSUE-TRACKER-URL">issue 129</a> to
- a later release.  These issues were selected because ...</p>
+ <div id="metrics">
+ <h3>Key Metrics</h3>
+ <div class="todo">
+  TODO: Report the same few metrics every time, so that trends are
+  visible.  Include the north-star metric and key results from the <a
+  href="proposal.html#successmetrics">proposal</a>, and delivery flow
+  metrics where they apply.  Link each figure to its source.
  </div>
+
+ <div class="tip">
+  TIP: Delivery flow metrics such as those popularised by the <a class="def" href="glossary-std.html#dorametrics">DORA</a>
+  research (deployment frequency, change lead time, change failure rate
+  and failed deployment recovery time) describe the health of the
+  delivery system.  Use them to spot trends and start conversations,
+  never to compare or rank individuals or teams.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1" width="100%">
+  <tr>
+   <th>Metric</th>
+   <th>Last report</th>
+   <th>This report</th>
+   <th>Target</th>
+  </tr>
+  <tr>
+   <td>North star: weekly active clubs</td>
+   <td>85</td>
+   <td>112</td>
+   <td>400 by DATE</td>
+  </tr>
+  <tr>
+   <td>Deployment frequency</td>
+   <td>4 per week</td>
+   <td>6 per week</td>
+   <td>Daily</td>
+  </tr>
+  <tr>
+   <td>Change lead time (median, commit to production)</td>
+   <td>2.5 days</td>
+   <td>1.8 days</td>
+   <td>&lt; 1 day</td>
+  </tr>
+  <tr>
+   <td>Change failure rate</td>
+   <td>8%</td>
+   <td>12%</td>
+   <td>&lt; 10%</td>
+  </tr>
+  <tr>
+   <td>Failed deployment recovery time (median)</td>
+   <td>40 min</td>
+   <td>25 min</td>
+   <td>&lt; 1 hour</td>
+  </tr>
+  <tr>
+   <td>Open defects (critical / high / other); vulnerabilities over 7 days old</td>
+   <td><a href="ISSUE-TRACKER-QUERY">0 / 3 / 21</a>; 1</td>
+   <td><a href="ISSUE-TRACKER-QUERY">0 / 2 / 17</a>; 0</td>
+   <td>0 / 0 / any; 0</td>
+  </tr>
+  <tr>
+   <td>Effort and spend this period</td>
+   <td>PERSON-DAYS; AMOUNT</td>
+   <td>PERSON-DAYS; AMOUNT</td>
+   <td>PLANNED</td>
+  </tr>
+ </table>
+ </div> <!-- /metrics -->
+
+ <div id="detailedstatus">
+ <h3>Highlights and Issues</h3>
+ <div class="todo">
+  TODO: Give 3-6 short bullets: what was delivered, what went wrong,
+  and the reason for any change in the forecast.  The text below is
+  just an example, replace it with your own words.
+ </div>
+
+ <ul class="sample1">
+  <li>Released increment 2 (fixtures and notifications) to the public
+  beta; 112 clubs active this week.</li>
+
+  <li>The change failure rate rose to 12% after two notification
+  releases needed rollbacks.  We have added contract tests for the
+  notification service.</li>
+
+  <li>The milestone forecast slipped 2 days because payment provider
+  onboarding took longer than planned.</li>
+
+  <li>To protect the milestone, we have moved <a
+  href="ISSUE-TRACKER-URL">issue 92</a> and <a
+  href="ISSUE-TRACKER-URL">issue 101</a> to the next release because
+  they matter least to the key results.</li>
+ </ul>
  </div> <!-- /detailedstatus -->
+
+ <div id="decisions">
+ <h3>Decisions and Help Needed</h3>
+ <div class="todo">
+  TODO: List what you need from the readers of this report, who must
+  act, and by when.  Write "None" if nothing is needed.
+ </div>
+
+ <ul class="sample1">
+  <li>Approve the external accessibility audit (AMOUNT) by DATE, or
+  the public beta will move to DATE.  Decision: SPONSOR.</li>
+ </ul>
+ </div> <!-- /decisions -->
 
  <div id="risks">
  <h3>Risk Management</h3>
  <div class="todo">
-  TODO: List 3-10 of the top project risks that are still
-  outstanding.  This list may be an <strong>updated</strong> copy from <a
-  href="plan.html#risks">plan.html</a> or a previous status report.
+  TODO: List 3-5 of the top project risks that are still
+  outstanding, with their status and owner.  This list may be an
+  <strong>updated</strong> copy from the <a href="risks.html">risk
+  list</a>, <a href="plan.html#risks">plan.html</a> or a previous
+  status report.
  </div>
- 
+
  <ul class="sample1">
-  <li>We could face major difficulties with the technology chosen for
-  this project.  HOW TO AVOID/MITIGATE?</li>
+  <li>Red: Key person.  Only one person can deploy the payment
+  integration.  Pairing scheduled for next sprint.  Owner: PERSONNAME.</li>
 
-  <li>We could have low quality that demands significant rework.  HOW
-  TO AVOID/MITIGATE?</li>
+  <li>Amber: Privacy.  Data protection impact assessment not yet
+  signed off; required before general availability.  Owner: PERSONNAME.</li>
 
-  <li>We could incorrectly assess our progress until it is too late to
-  react.  HOW TO AVOID/MITIGATE?</li>
-
-  <li>There may be a mis-alignment of stakeholder goals or expectations.
-  HOW TO AVOID/MITIGATE?</li>
- 
+  <li>Green: Running cost.  Cost per active club is within budget.
+  Owner: PERSONNAME.</li>
  </ul>
  </div> <!-- /risks -->
- 
 
  <div id="upcomingactivity">
  <h3>Upcoming Activity</h3>
  <div class="todo">
   TODO: Provide a few bullets describing what you will do between
   now and the next status report.  The text below is just an
-  example, replace it with your own words.  Link to open issues in
-  the issue tracker whenever possible.
+  example, replace it with your own words.  Link to the sprint or
+  milestone in the issue tracker whenever possible.
  </div>
 
  <ul class="sample1">
-  <li>Fix <a href="ISSUE-TRACKER-URL">issue 130</a></li>
-  <li>Fix <a href="ISSUE-TRACKER-URL">issue 133</a></li>
-  <li>Verify <a href="ISSUE-TRACKER-URL">issue 102</a>,
-             <a href="ISSUE-TRACKER-URL">issue 103</a>,
-             <a href="ISSUE-TRACKER-URL">issue 107</a>, and
-             <a href="ISSUE-TRACKER-URL">issue 109</a>
-  </li>
-  <li>Conduct regular team meeting: Tuesday, 1 hour</li>
-  <li>Conduct review meeting: Wednesday, 2 hours</li>
-  <li>Make major progress on COMPONENT</li>
-  <li>Work through next release checklist</li>
-  <li>Continue functional testing</li>
-  <li>Revise our integration procedure</li>
+  <li>Sprint goal: organisers can collect fees for one fixture (<a
+  href="ISSUE-TRACKER-URL">sprint board</a>)</li>
+  <li>Fix <a href="ISSUE-TRACKER-URL">issue 130</a> and
+  <a href="ISSUE-TRACKER-URL">issue 133</a></li>
+  <li>Usability test with 5 organisers, including 2 screen reader users</li>
+  <li>Sprint review and demo with stakeholders: Thursday, 1 hour</li>
+  <li>Work through the <a href="release-checklist.html">release checklist</a></li>
   <li>Release version X.Y.Z</li>
  </ul>
  </div> <!-- /upcomingactivity -->
 
-
  <div id="trackingtoplan">
  <h3>Tracking to Plan</h3>
  <div class="todo">
-  TODO: Copy the WBS from the <a href="plan.html">project plan</a> and
-  paste it here.  Add a new column for actual effort spent so far by
-  all team members.
+  TODO: Plan-driven teams: copy the WBS from the <a
+  href="plan.html">project plan</a> and paste it here, with a column
+  for actual effort spent so far.  Iterative teams may instead link to
+  a burn-up or cumulative flow chart for the current milestone and
+  delete this table.
  </div>
 
  <div class="sample1">
  <table border="1" cellpadding="3" cellspacing="2">
  <tr><th>Step</th><th>Description</th><th><div>Planned</div><div>Hours</div></th><th><div>Spent</div><div>To-Date</div></th></tr>
 
- <tr><th>1.</th><td>Preparation</td><td></td><td></td></tr>
+ <tr><th>1.</th><td>Discovery and setup</td><td></td><td></td></tr>
 
- <tr><th>1.1.</th><td class="level2">Developer training</td><td>30h</td><td>0h</td></tr>
+ <tr><th>1.1.</th><td class="level2">User research and problem validation</td><td>30h</td><td>0h</td></tr>
 
+ <tr><th>1.2.</th><td class="level2">Team onboarding and training</td><td>20h</td><td>0h</td></tr>
+
+ <tr><th>1.3.</th><td class="level2">Repository, CI/CD pipeline and environments</td><td>15h</td><td>0h</td></tr>
 
  <tr><th>2.</th><td>Inception</td><td></td><td></td></tr>
 
- <tr><th>2.1.</th><td class="level2">Requirements gathering</td><td>30h</td><td>0h</td></tr>
+ <tr><th>2.1.</th><td class="level2">Story mapping and initial backlog</td><td>20h</td><td>0h</td></tr>
 
  <tr><th>2.2.</th><td class="level2">Requirements specification</td><td>20h</td><td>0h</td></tr>
 
- <tr><th>2.3.</th><td class="level2">Requirements validation</td><td>10h</td><td>0h</td></tr>
-
+ <tr><th>2.3.</th><td class="level2">Requirements validation with users</td><td>10h</td><td>0h</td></tr>
 
  <tr><th>3.</th><td>Elaboration</td><td></td><td></td></tr>
 
- <tr><th>3.1.</th><td class="level2">High-level design</td><td>5h</td><td>0h</td></tr>
+ <tr><th>3.1.</th><td class="level2">Architecture and key decision records</td><td>10h</td><td>0h</td></tr>
 
- <tr><th>3.2.</th><td class="level3">Low-level design (break down by component)</td><td></td><td></td></tr>
+ <tr><th>3.2.</th><td class="level3">Detailed design (break down by component)</td><td></td><td></td></tr>
 
- <tr><th>3.2.A.</th><td class="level4">Object design</td><td>10h</td><td>0h</td></tr>
+ <tr><th>3.2.A.</th><td class="level4">Component and API design</td><td>10h</td><td>0h</td></tr>
 
- <tr><th>3.2.B.</th><td class="level4">User interface design</td><td>10h</td><td>0h</td></tr>
+ <tr><th>3.2.B.</th><td class="level4">UX and accessible user interface design</td><td>15h</td><td>0h</td></tr>
 
- <tr><th id="TASK-3.2.C">3.2.C.</th><td class="level4">Database design</td><td>3h</td><td>0h</td></tr>
+ <tr><th id="TASK-3.2.C">3.2.C.</th><td class="level4">Data model and data protection design</td><td>5h</td><td>0h</td></tr>
 
- <tr><th>3.3.</th><td class="level3">Design review and evaluation</td><td>5h</td><td>0h</td></tr>
+ <tr><th>3.3.</th><td class="level3">Threat model and design review</td><td>8h</td><td>0h</td></tr>
 
+ <tr><th>4.</th><td>Construction (in increments)</td><td></td><td></td></tr>
 
- <tr><th>4.</th><td>Construction</td><td></td><td></td></tr>
+ <tr><th>4.1.A.</th><td class="level2">Increment delivery</td><td></td><td></td></tr>
 
- <tr><th>4.1.A.</th><td class="level2">System implementation</td><td></td><td></td></tr>
+ <tr><th>4.1.A.1.</th><td class="level3">Increment 1</td><td>40h</td><td>0h</td></tr>
 
- <tr><th>4.1.A.1.</th><td class="level3">Implement Component 1</td><td>25h</td><td>0h</td></tr>
+ <tr><th>4.1.A.2.</th><td class="level3">Increment 2</td><td>40h</td><td>0h</td></tr>
 
- <tr><th>4.1.A.2.</th><td class="level3">Implement Component 2</td><td>25h</td><td>0h</td></tr>
+ <tr><th>4.1.A.3.</th><td class="level3">Increment 3</td><td>40h</td><td>0h</td></tr>
 
- <tr><th>4.1.A.3.</th><td class="level3">Implement Component 3</td><td>25h</td><td>0h</td></tr>
+ <tr><th>4.1.B.</th><td class="level2">Technical documentation and decision records</td><td>10h</td><td>0h</td></tr>
 
- <tr><th>4.1.A.4.</th><td class="level3">Implement Component 4</td><td>25h</td><td>0h</td></tr>
-
- <tr><th>4.1.A.5.</th><td class="level3">
-  <div>Integrate Components</div>
-  <div>(mostly done during component implementation)</div>
- </td><td>5h</td><td>0h</td></tr>
-
- <tr><th>4.1.B.</th><td class="level2">Technical documentation (break down by component)</td><td>10h</td><td>0h</td></tr>
-
- <tr><th>4.1.C.</th><td class="level2">User documentation (break down by component)</td><td>10h</td><td>0h</td></tr>
+ <tr><th>4.1.C.</th><td class="level2">User documentation and in-product help</td><td>10h</td><td>0h</td></tr>
 
  <tr><th>4.1.D.</th><td class="level2">Testing</td><td></td><td></td></tr>
 
- <tr><th>4.1.D.1.</th><td class="level3">Test planning</td><td>10h</td><td>0h</td></tr>
+ <tr><th>4.1.D.1.</th><td class="level3">Test strategy and planning</td><td>8h</td><td>0h</td></tr>
 
- <tr><th>4.1.D.2.</th><td class="level3">Test code implementation (break down by component)</td><td>30h</td><td>0h</td></tr>
+ <tr><th>4.1.D.2.</th><td class="level3">Automated tests (written with each feature)</td><td>40h</td><td>0h</td></tr>
 
- <tr><th>4.1.D.3.</th><td class="level3">Test execution</td><td>10h</td><td>0h</td></tr>
+ <tr><th>4.1.D.3.</th><td class="level3">Exploratory, accessibility and performance testing</td><td>15h</td><td>0h</td></tr>
 
- <tr><th>4.2.</th><td class="level2">Implementation review and evaluation</td><td>15h</td><td>0h</td></tr>
-
+ <tr><th>4.2.</th><td class="level2">Security and dependency review</td><td>8h</td><td>0h</td></tr>
 
  <tr><th>5.</th><td>Transition</td><td></td><td></td></tr>
 
- <tr><th>5.A.</th><td class="level2">Release packaging</td><td>3h</td><td>0h</td></tr>
- 
- <tr><th>5.B.</th><td class="level2">Documentation for other groups</td><td>3h</td><td>0h</td></tr>
+ <tr><th>5.A.</th><td class="level2">Release automation and packaging</td><td>5h</td><td>0h</td></tr>
 
+ <tr><th>5.B.</th><td class="level2">Monitoring, runbook and on-call handover</td><td>8h</td><td>0h</td></tr>
+
+ <tr><th>5.C.</th><td class="level2">Documentation and training for other groups</td><td>3h</td><td>0h</td></tr>
 
  <tr><th>6.</th><td>Reflection</td><td></td><td></td></tr>
 
- <tr><th>6.1. </th><td class="level2">Postmortem report</td><td>10h</td><td>0h</td></tr>
+ <tr><th>6.1. </th><td class="level2">Retrospectives and outcome review</td><td>12h</td><td>0h</td></tr>
 
-
- <tr><th></th><th>Total</th><th>329 hours</th><th>0h</th></tr>
+ <tr><th></th><th>Total</th><th>402 hours</th><th>0h</th></tr>
  </table>
  </div>
  </div> <!-- /trackingtoplan -->
@@ -289,7 +375,6 @@
   href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/status-report.html">words
   of wisdom</a> and discuss ways to improve this template.
  </div>
-
 
 </div>
 

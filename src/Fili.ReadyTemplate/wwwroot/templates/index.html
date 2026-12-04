@@ -28,19 +28,33 @@
 
  <dl>
 
-  <dt>What problem does this project address?</dt>
+  <dt>What problem does this project address, and for whom?</dt>
 
-  <dd class="sample1">2-4 SENTENCE PROBLEM</dd>
+  <dd class="sample1">2-4 SENTENCE PROBLEM, NAMING THE USERS WHO HAVE IT</dd>
 
 
-  <dt>What is the goal of this project?</dt>
+  <dt>What outcome is this project meant to achieve?</dt>
 
-  <dd class="sample1">2-4 SENTENCE GOAL</dd>
+  <dd class="sample1">2-4 SENTENCE OUTCOME.  State the change in user or
+  business behaviour you expect, not the features you will build.</dd>
+
+
+  <dt>How will we know it is working?</dt>
+
+  <dd class="sample1">North-star metric: METRIC, from BASELINE to TARGET by
+  DATE.  Supporting objectives and key results are in the <a
+  href="proposal.html#successmetrics">project proposal</a>.</dd>
 
 
   <dt>What is the scope of this project?</dt>
 
-  <dd class="sample1">2-4 SENTENCE SCOPE</dd>
+  <dd class="sample1">2-4 SENTENCE SCOPE, INCLUDING WHAT IS EXPLICITLY OUT OF SCOPE</dd>
+
+
+  <dt>Who owns the product and who sponsors it?</dt>
+
+  <dd class="sample1">Product owner: PERSONNAME.  Delivery lead:
+  PERSONNAME.  Sponsor: PERSONNAME.</dd>
 
 
   <dt>What development methodology is being used?</dt>
@@ -48,10 +62,19 @@
   <dd>See our <a href="sdm.html">software development methodology</a> document.</dd>
 
 
+  <dt>Where does the work happen?</dt>
+
+  <dd class="sample1">Source repository: REPOSITORY-URL.  Issue tracker
+  and backlog: ISSUE-TRACKER-URL.  Team chat: CHANNEL.  Roadmap:
+  ROADMAP-URL.  CI/CD pipeline: PIPELINE-URL.</dd>
+
+
   <dt>Where should a new team member start?</dt>
 
-  <dd>For more information, see the <a href="proposal.html">project proposal</a>.</dd>
-  
+  <dd>Read the <a href="proposal.html">project proposal</a>, the latest
+  <a href="status-report.html">status report</a> and the contributing
+  guide in the repository, then pick an issue labelled for newcomers.</dd>
+
  </dl>
  </div> <!-- /scope -->
  </div> <!-- /mission -->
@@ -65,17 +88,21 @@
 
  <div class="todo">
   TODO: Briefly describe the status of this project.  E.g., what phase
-  are you in? And, what is your next major milestone?  Detailed project
-  status is written in the status reports, not here.
+  or roadmap horizon are you in, what is the overall RAG rating, and
+  what is your next increment or milestone?  Detailed, dated status is
+  written in the <a href="status-report.html">status reports</a>, not here.
  </div>
 
  <div class="sample1">
- <p>We have completed our second beta release and are currently working
- on adding more of the functionality described in our product
- <a href="srs.html">specification</a> and fixing defects.</p>
+ <p>Overall: Green.  The second public beta is live behind a feature flag
+ for 10% of users, and we release to production every two weeks.  We are
+ working on the remaining functionality described in our product
+ <a href="srs.html">specification</a> and on the accessibility audit
+ findings.</p>
 
- <p>The next major milestone is a third beta release
- with nearly complete functionality and a wider set of testers.</p>
+ <p>The next milestone is general availability (increment X.Y.Z), gated
+ on the north-star metric reaching TARGET for the beta group and no
+ open critical defects.</p>
  </div>
 
  </div> <!-- /status -->
@@ -134,6 +161,7 @@
   <th>Continuous:</th>
   <td class="linklist">
    <a href="status-report.html">Status report</a>
+   <a href="risks.html">Risk list</a>
   </td>
  </tr>
 
@@ -159,6 +187,7 @@
   <th>For Management:</th>
   <td class="linklist">
    <a href="resource-needs.html">Project resource needs</a>
+   <a href="risks.html">Risk list</a>
    <a href="status-report.html">Status report</a>
   </td>
  </tr>
@@ -212,9 +241,10 @@
 </div>
 
  <div class="tip">
-  TIP: Internet Explorer users can print all documents from this page
-  by selecting the "Print linked documents" option in the IE Print
-  dialog.
+  TIP: Keep these documents in the source repository next to the code,
+  so that they are reviewed, versioned and released together.  Link to
+  the issue tracker, roadmap and dashboards rather than copying their
+  contents here, where they would go stale.
  </div>
 
  <div class="todo">

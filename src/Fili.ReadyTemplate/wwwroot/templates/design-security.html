@@ -19,17 +19,20 @@
  <h3>Release Information</h3>
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Project:</th> 
-   <td><a href="index.html">PROJECTNAME</a></td> 
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
   </tr>
   <tr>
-   <th>Internal Release Number:</th> 
-   <td>X.Y.Z</td> 
+   <th>Internal Release Number:</th>
+   <td>X.Y.Z</td>
   </tr>
   <tr>
-   <th>Related Documents:</th> 
+   <th>Related Documents:</th>
    <td>
     <div>LINKS TO RELEVANT STANDARDS</div>
+    <div><a href="design-architecture.html">Architecture</a>,
+         <a href="legal.html">Legal issues</a>,
+         <a href="plan.html#risks">Risk management</a></div>
     <div>LINKS TO OTHER DOCUMENTS</div>
    </td>
   </tr>
@@ -47,6 +50,12 @@
   needed.
  </div>
 
+ <div class="tip">
+  TIP: Security is designed in, not bolted on. Revisit this page when the
+  architecture, the data handled, or the threat landscape changes, and record
+  significant security decisions as <a class="def" href="glossary-std.html#adr">architecture decision records</a>.
+ </div>
+
  <dl>
 
   <dt>What are the most important facts that a developer should know
@@ -54,186 +63,337 @@
 
   <dd>PARAGRAPH OR BULLETS</dd>
 
- 
+
   <dt>What are the ranked goals for security in this system?</dt>
 
   <dd>
    <ol>
     <li><a class="def" href="glossary-std.html#dg_data_security">Data security</a></li>
-
+    <li><a class="def" href="glossary-std.html#dg_data_privacy">Data privacy</a> (minimisation, purpose limitation)</li>
     <li><a class="def" href="glossary-std.html#dg_no_intrusion">Intrusion prevention</a></li>
-
     <li><a class="def" href="glossary-std.html#dg_no_abuse">Abuse prevention</a></li>
-
+    <li>Integrity of the <a class="def" href="glossary-std.html#supplychain">software supply chain</a></li>
     <li><a class="def" href="glossary-std.html#dg_auditability">Auditability</a></li>
    </ol>
   </dd>
 
+
+  <dt id="standards">Which security standards, policies and regulations
+  apply?</dt>
+
+  <dd class="sample1">OWASP Top 10:2025 as the awareness baseline; NIST
+  SSDF (SP 800-218) for development practice; EU Cyber Resilience Act
+  obligations (see <a href="legal.html#compliance">Regulatory
+  Compliance</a>); PCI DSS for card payments; the organisation's
+  information security policy.</dd>
+
+
+  <dt id="asvs">What verification level is targeted?</dt>
+
+  <dd class="sample1"><a
+  href="https://owasp.org/www-project-application-security-verification-standard/">OWASP
+  ASVS</a> 5.0 Level 2 for the whole application, Level 3 for payment
+  and administration functions.</dd>
+
+  <dd class="sample2">ASVS 5.0 Level 1: internal tool, no personal or
+  confidential data, reachable only from the corporate network.</dd>
+
  </dl>
  </div> <!-- /overview -->
+
+
+ <div id="threatmodel">
+ <h3><a class="def" href="glossary-std.html#threatmodel">Threat Model</a></h3>
+
+ <div class="todo">
+  TODO: Keep a data-flow diagram showing trust boundaries next to the
+  <a href="design-architecture.html">architecture</a> diagrams. Update the
+  model whenever a change crosses a trust boundary.
+ </div>
+
+ <dl>
+  <dt>What assets must be protected?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>User credentials, passkeys and session tokens</li>
+    <li>Personal data of customers (names, addresses, order history)</li>
+    <li>Payment data (tokenised by the payment provider, never stored by us)</li>
+    <li>Signing keys, cloud credentials and deployment pipeline</li>
+    <li>Audit logs</li>
+    <li>Availability of the checkout service</li>
+   </ul>
+  </dd>
+
+
+  <dt>Where are the trust boundaries?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>Browser or mobile client &harr; public API</li>
+    <li>API &harr; database and internal services (private network)</li>
+    <li>Our services &harr; third-party APIs (payment, email, identity provider)</li>
+    <li>CI/CD pipeline &harr; production environment</li>
+    <li>Administration console &harr; everything else</li>
+   </ul>
+  </dd>
+
+
+  <dt>Which threats were identified, and how is each addressed?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr>
+     <th>STRIDE category</th><th>Threat</th><th>Mitigation</th><th>Status</th></tr>
+    <tr><td>Spoofing</td><td>Credential stuffing against login</td><td>Passkeys/MFA, breached-password check, rate limiting</td><td>Done</td></tr>
+    <tr><td>Tampering</td><td>Client changes the price in a checkout request</td><td>Prices are computed on the server only</td><td>Done</td></tr>
+    <tr><td>Repudiation</td><td>Administrator denies changing a user's role</td><td>Append-only audit log of all administrative actions</td><td>Planned</td></tr>
+    <tr><td>Information disclosure</td><td>Changing an id in the URL shows another user's order</td><td>Object-level authorisation check on every query</td><td>Done</td></tr>
+    <tr><td>Denial of service</td><td>Expensive search queries flood the database</td><td>Rate limits, timeouts, maximum page size</td><td>Accepted risk: see <a href="plan.html#risks">risks</a></td></tr>
+    <tr><td>Elevation of privilege</td><td>Mass assignment sets an <code>isAdmin</code> field</td><td>Explicit allow-list of bindable fields</td><td>Done</td></tr>
+   </table>
+  </dd>
+
+
+  <dt>What <a class="def" href="glossary-std.html#abusecase">abuse cases</a> have been considered?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>A script creates thousands of accounts to abuse the free trial.</li>
+    <li>A logged-in user scrapes every public profile.</li>
+    <li>An insider exports the whole customer list.</li>
+    <li>A compromised dependency reads secrets from the build environment.</li>
+   </ul>
+  </dd>
+
+
+  <dt>When and by whom is the threat model reviewed?</dt>
+
+  <dd class="sample1">At the design review of each feature that crosses a
+  trust boundary, and at least once per release. Owner: ROLE.</dd>
+ </dl>
+ </div> <!-- /threatmodel -->
 
 
  <div id="mechanisms">
  <h3>Security Mechanisms</h3>
 
  <dl>
-  <dt>What physical security mechanisms will be used?</dt>
+  <dt>What hosting, cloud and physical security mechanisms will be used?</dt>
 
   <dd class="sample1">
    <ul>
-    <li>Servers will be kept in a locked room with door code known
-    only to administrators.</li>
-
-    <li>Servers will be kept in a locked equipment rack.</li>
-
-    <li>Server case itself has a security cable that prevents the case
-    from being opened (so the hard-disk with sensitive data cannot be
-    removed).</li>
-
-    <li>Backup tapes are stored in a locked cabinet in a locked room.</li>
+    <li>Production runs on a cloud provider with ISO/IEC 27001 and SOC 2
+    attestations; inherited physical controls are recorded in a
+    shared-responsibility matrix.</li>
+    <li>Separate cloud accounts per environment; owner accounts use
+    hardware security keys and are not used day to day.</li>
+    <li>Infrastructure is defined as code, reviewed, and checked for drift.</li>
+    <li>Backups are encrypted, kept in a separate account and region, and
+    a restore is tested every PERIOD.</li>
    </ul>
   </dd>
+
+  <dd class="sample2">On premises: servers in a locked rack in an
+  access-controlled room with logged entry; staff laptops use full-disk
+  encryption and can be wiped remotely.</dd>
 
 
   <dt>What network security mechanisms will be used?</dt>
 
   <dd class="sample1">
    <ul>
-    <li>A firewall device limits access to specific network ports
-    (e.g., port 80 for web server access).</li>
-
-    <li>Firewall software limits access to specific network ports
-    (e.g., port 80 for web server access).</li>
-
-    <li>Only the front-end machines are accessible over the
-    Internet. Other machines in the server cluster communicate over a
-    private LAN only.</li>
-
-    <li>Users can only connect to the server from specific ranges of
-    IP-address (e.g., university-owned computers in networks on
-    campus).</li>
-
-    <li>Certain users (e.g., administrators) can only connect from
-    specific ranges of IP-addresses.</li>
-
-    <li>All network communication takes place over a virtual private
-    network (VPN) that is encrypted and not accessible to outsiders.</li>
-
-    <li>All network communication takes place over a LAN that does not
-    have any connections to the Internet.</li>
+    <li>Only the load balancer or API gateway is reachable from the
+    Internet, behind a web application firewall and DDoS protection;
+    everything else sits in private networks with default-deny rules.</li>
+    <li>Administrative access goes through an identity-aware proxy with
+    SSO and MFA; no SSH or RDP is open to the Internet.</li>
+    <li>Service-to-service traffic uses mutual TLS; outbound traffic is
+    limited to an allow-list.</li>
    </ul>
   </dd>
 
 
-  <dt>What operating system security will be used?</dt>
+  <dt>What platform, container and operating system security will be used?</dt>
 
   <dd class="sample1">
    <ul>
-    <li>Operating system user accounts will never be created on the
-    servers, other than those needed by the application itself.</li>
-
-    <li>Different components in the application execute as different
-    operating system users, have only the least possible
-    privileges, and may only access the particular files needed by that
-    component.</li>
-
-    <li>Operating system permissions on files and directories are set
-    to prevent undesired access or modification.</li>
-
-    <li>Intrusion detection software will be used on the server to
-    detect any modifications made by hackers.</li>
-
-    <li>Administrators will monitor security mailing lists for
-    announcements of security holes in any components that we use and
-    security patches and upgrades will be applied quickly.</li>
-
-    <li>Data on disks and backup tapes is stored using an encrypted
-    file system so that the data is protected if the media itself is
-    stolen or somehow accessed.</li>
+    <li>Minimal base images, rebuilt and redeployed automatically when
+    patches are released; hosts are replaced, not changed by hand.</li>
+    <li>Containers run as non-root with a read-only file system; each
+    component has its own workload identity with least privilege.</li>
+    <li>Runtime threat detection alerts on unexpected processes or file
+    changes.</li>
    </ul>
   </dd>
 
-  
-  <dt>What application security mechanisms will be used?</dt>
+
+  <dt id="authn">How are users and services authenticated?</dt>
 
   <dd class="sample1">
    <ul>
-    <li>Values input into every field are validated before use</li>
+    <li>Single sign-on through OpenID Connect; clients use the OAuth 2.0
+    authorization code flow with PKCE, following the OAuth 2.0 Security
+    Best Current Practice (RFC 9700).</li>
+    <li>Passkeys (WebAuthn/FIDO2) are offered to all users;
+    phishing-resistant MFA is required for administrators.</li>
+    <li>Where passwords exist: minimum length, breached-password check, no
+    forced periodic change, hashed with Argon2id, scrypt or bcrypt (see
+    NIST SP 800-63B). Account recovery is as strong as login.</li>
+    <li>Services authenticate with short-lived workload tokens, not
+    long-lived shared API keys.</li>
+   </ul>
+  </dd>
 
-    <li>Usernames and passwords are required for access</li>
 
-    <li>Passwords are stored encrypted</li>
+  <dt id="sessions">How are sessions handled?</dt>
 
-    <li>Verification of user email address</li>
+  <dd class="sample1">
+   <ul>
+    <li>Session cookies are long random values marked <code>Secure</code>,
+    <code>HttpOnly</code> and <code>SameSite</code>, rotated at login and
+    on privilege change, with idle and absolute timeouts.</li>
+    <li>Access tokens live MINUTES; refresh tokens are rotated and
+    revocable by the user or an administrator.</li>
+    <li>State-changing requests are protected against CSRF by
+    <code>SameSite</code> cookies plus anti-forgery tokens.</li>
+   </ul>
+  </dd>
 
-    <li>The quality of passwords is checked</li>
 
-    <li>Users must have certificate files on their client machine
-    before they can connect to the server</li>
+  <dt id="authz">How is authorisation enforced?</dt>
 
-    <li>Users must have physical security tokens (e.g., hasp, dongle,
-    smartcard, or fingerprint reader)</li>
-
-    <li>Users are given roles that define their permissions.  Those roles are:
+  <dd class="sample1">
+   <ul>
+    <li>Deny by default; every request is checked on the server, including
+    ownership of the specific object requested.</li>
+    <li>Users are given roles that define their permissions (RBAC):
      <ul>
-      <li>Guest: Visitor to the site is not logged in, no permissions to change anything</li>
-      <li>Guest: Visitor to the site is not logged in, can post messages anonymously</li>
-      <li>RegisteredUser: User is logged in, has permissions for X, Y, and Z</li>
-      <li>Administrator: Permission to change anything, even on behalf of other regular users</li>
+      <li>Guest: not logged in, can only read public content</li>
+      <li>RegisteredUser: logged in, has permissions for X, Y, and Z</li>
+      <li>Administrator: manages users and settings; every action is audited</li>
      </ul>
     </li>
+    <li>Attribute rules (ABAC) refine roles, e.g., managers approve
+    expenses only in their own department and below LIMIT. Policies live
+    in one module or policy engine and have their own tests.</li>
+    <li>Sensitive actions require recent re-authentication; access rights
+    are reviewed every PERIOD.</li>
+   </ul>
+  </dd>
 
-    <li>Each action (information display or change) requires that the
-    user has a role with proper permissions</li> 
 
-    <li>Compromised or abused accounts can be quickly disabled by administrators.</li>
+  <dt id="secrets">How are secrets managed?</dt>
 
-    <li>Administrators can review user permissions</li>
+  <dd class="sample1">Secrets live in a secrets manager and are injected at
+  run time, never in source control, images or logs. Secret scanning with
+  push protection runs on every repository; CI/CD reaches the cloud through
+  OIDC federation instead of stored keys; secrets rotate automatically and
+  on staff departure.</dd>
 
-    <li>Administrators can audit all accesses and changes</li>
 
-    <li>All communications with the user are encrypted (e.g., SSL)</li>
+  <dt id="encryption">How is data protected in transit and at rest?</dt>
 
-    <li>Some communications with the user (e.g., the username and
-    password) are encrypted (e.g., SSL)</li>
+  <dd class="sample1">
+   <ul>
+    <li>TLS 1.2 or later (1.3 preferred) everywhere, with HSTS and
+    automated certificate renewal.</li>
+    <li>Storage and backups are encrypted with keys held in a key
+    management service; especially sensitive fields are also encrypted by
+    the application.</li>
+    <li>Card numbers never reach our servers: the payment provider returns
+    a token. Data is deleted automatically when its retention ends.</li>
+   </ul>
+  </dd>
 
-    <li>Sessions are tied to a particular client IP-address so that
-    stolen cookies cannot be used.</li>
 
-    <li>Session cookies are long random strings that cannot be
-    guessed.</li>
+  <dt id="input">How is untrusted input handled?</dt>
 
-    <li>Sessions time out so that unattended terminals cannot be
-    abused.</li>
+  <dd class="sample1">
+   <ul>
+    <li>All input is validated on the server against a schema (allow-list).</li>
+    <li>Parameterised queries only, preventing injection; auto-escaping
+    templates and a Content Security Policy, preventing XSS.</li>
+    <li>Uploads are checked by content, size-limited and stored outside
+    the web root; user-supplied URLs pass an allow-list (no SSRF).</li>
+    <li>Language-model output is treated as untrusted input, and prompt
+    injection is in the threat model (see the OWASP Top 10 for LLM
+    Applications).</li>
+   </ul>
+  </dd>
 
-    <li>Actions that seem to destroy data actually move it to a place
-    where it can still be reviewed by administrators.</li>
 
-    <li>Sensitive data, such as credit card numbers, are processed
-    but not retained in any database or file</li>
+  <dt id="logging">What is logged and audited, and how are the logs protected?</dt>
 
-    <li>The data access layer will be responsible for preventing SQL
-    injection attacks (i.e., hackers attempting to enter SQL
-    statements through application UI fields).</li>
-
-    <li>The data access layer will allow read-only connections, which
-    will be used for most requests, as well as write connections for
-    requests that update the database.</li>
-
-    <li>The HTML generation layer will be responsible for preventing
-    cross-site-scripting (XSS) attacks.</li>
-
-    <li>The application will prevent CSRF attacks.  It will do this by
-    performing updates to the database only after a POST, and checking
-    that the referring page was served by the system for every POST.
-    Browsers that do not report HTTP-Referrer will not be
-    supported.</li>
-    
+  <dd class="sample1">
+   <ul>
+    <li>Security events (logins, MFA and permission changes,
+    administrative actions, data exports) are logged with who, what, when
+    and from where.</li>
+    <li>Logs are centralised, tamper-evident and kept for PERIOD; access to
+    them is restricted and audited.</li>
+    <li>Passwords, tokens, card numbers and unneeded personal data are never
+    logged; identifiers are pseudonymised where possible.</li>
+    <li>Alerts go to the on-call rotation, which follows an incident
+    response runbook.</li>
    </ul>
   </dd>
 
  </dl>
  </div> <!-- /mechanisms -->
+
+
+ <div id="supplychain">
+ <h3>Supply Chain and Vulnerability Management</h3>
+
+ <dl>
+  <dt>How are third-party dependencies chosen and kept current?</dt>
+
+  <dd class="sample1">New dependencies are reviewed for maintenance
+  health and licence (see <a href="legal.html#ip">Intellectual
+  Property</a>). Lock files are committed, update requests are automated,
+  and software composition analysis fails the build on critical or known
+  exploited vulnerabilities. Packages come through an internal registry
+  proxy to limit typosquatting and dependency confusion.</dd>
+
+
+  <dt>How is the build protected?</dt>
+
+  <dd class="sample1">Builds run on ephemeral runners from reviewed code
+  only; CI actions are pinned to commit hashes. Releases carry build
+  provenance (target: SLSA Build Level LEVEL), artifacts and container
+  images are signed, and signatures are verified before deployment.</dd>
+
+
+  <dt>Is a software bill of materials (<a class="def" href="glossary-std.html#sbom">SBOM</a>) produced?</dt>
+
+  <dd class="sample1">Yes. A CycloneDX or SPDX SBOM is generated for
+  every release, published with it, and kept for the whole support
+  period. VEX statements explain vulnerabilities that do not affect
+  us.</dd>
+
+
+  <dt>How are vulnerabilities reported, triaged and fixed?</dt>
+
+  <dd class="sample1">A <code>/.well-known/security.txt</code> (RFC 9116)
+  and a SECURITY file describe a private reporting channel and our
+  coordinated disclosure policy. Reports are acknowledged within N days;
+  fix targets depend on severity (CVSS 4.0) and known exploitation.
+  Fixes ship with security advisories and CVE ids. Where the EU Cyber
+  Resilience Act applies, actively exploited vulnerabilities and severe
+  incidents are reported within its deadlines (early warning within 24
+  hours).</dd>
+
+
+  <dt>What security testing is done?</dt>
+
+  <dd class="sample1">Static analysis, secret scanning, dependency and
+  infrastructure-as-code scanning on every pull request; dynamic scanning
+  against staging; fuzzing of parsers; an independent penetration test
+  every PERIOD. Security requirements have <a href="test-cases.html">test
+  cases</a> like any other requirement.</dd>
+ </dl>
+ </div> <!-- /supplychain -->
 
 
 
@@ -242,6 +402,11 @@
 
  <dl>
   <dt>Protection of data: To what extent has this been achieved?</dt>
+
+  <dd>2-4 SENTENCES</dd>
+
+
+  <dt>Privacy: Is personal data minimised, protected and deleted on time?</dt>
 
   <dd>2-4 SENTENCES</dd>
 
@@ -261,6 +426,18 @@
   <dd>2-4 SENTENCES</dd>
 
 
+  <dt>Supply chain: Are SBOM, signing, provenance and the disclosure
+  process in place?</dt>
+
+  <dd>2-4 SENTENCES</dd>
+
+
+  <dt>Has the targeted verification level been verified, and by whom?</dt>
+
+  <dd class="sample1">Yes, ASVS Level 2 self-assessment completed on
+  DATE; independent review scheduled for DATE.</dd>
+
+
   <dt>Have these security mechanisms been communicated to the
   development team and other stakeholders?</dt>
 
@@ -274,7 +451,7 @@
  </dl>
  </div> <!-- /checklist -->
 
- 
+
 </div>
 
 

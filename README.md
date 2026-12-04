@@ -19,6 +19,7 @@ Directory.Build.props            shared block + this repo's settings (version, p
 Directory.Packages.props         Central Package Management: every package version lives here
 Fili.ReadyTemplate.sln           classic solution; Solution Items and Pipelines folders
 global.json                      opts `dotnet test` into Microsoft.Testing.Platform (xunit v3)
+ROADMAP.md                       proposed templates, site features and follow-ups
 
 src/Fili.ReadyTemplate           the Blazor WebAssembly site (net10.0)
   wwwroot/templates              the templates: plain HTML, standalone, unchanged since 0.1.0

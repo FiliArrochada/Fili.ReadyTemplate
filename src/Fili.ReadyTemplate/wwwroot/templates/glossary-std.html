@@ -23,11 +23,13 @@
  </div>
 
  <div id="processimpact">
-  <strong>Process impact:</strong> This file as a
+  <strong>Process impact:</strong> This file is a
   dictionary of standard terms defined as they are used across
-  projects.  Individual projects should not need to edit this file.
-  Writing out the definitions of terms and acronyms here helps keep
-  other documents more concise and easy to edit.  Check the <a
+  projects.  Individual projects should not need to edit this file;
+  put project-specific terms in the <a href="glossary.html">project
+  glossary</a>.  Other templates link here, so keep each term's id
+  stable.  Writing out the definitions of terms and acronyms here
+  helps keep other documents more concise and easy to edit.  Check the <a
   href="https://filiarrochada.github.io/Fili.ReadyTemplate/templates/glossary-std.html">ReadySET
   glossary</a> for updates.
  </div> <!-- /processimpact -->
@@ -134,20 +136,47 @@
   
   <dt id="api">API (Application Program Interface)</dt>
 
-  <dd>An API is a set of functions that one software component makes
-  available to other software components.  That allows other programs
-  to "call" this program via direct function calls, or more indirect
-  communications such as <a href="#soap" class="def">SOAP</a>
-  messages.</dd>
+  <dd>An API is the set of operations, data formats and rules that one
+  software component makes available to others.  Other programs use it
+  through direct function calls (a library API) or over a network,
+  e.g., HTTP/JSON ("REST") APIs, gRPC, GraphQL, message queues or
+  event streams, or older <a href="#soap" class="def">SOAP</a> web
+  services.  A published API is a contract: changing it can break its
+  consumers, so it is versioned and described in a machine-readable
+  form such as an OpenAPI document.</dd>
 
-    
+
   <dt id="soap">SOAP (Simple Object Access Protocol)</dt>
 
-  <dd>SOAP is the message format used by standard web services.  It
-  entails sending an XML document to a server in order to invoke an
-  operation on the server-side.  <a
-  href="http://directory.google.com/Top/Computers/Programming/Internet/Web_Services/SOAP/?tc=1"
-  >More information on SOAP</a>.</dd>
+  <dd>An XML-based message protocol, standardised by the W3C, for
+  invoking operations on a server.  It is still found in many
+  enterprise and government integrations; most new web APIs use HTTP
+  with JSON instead.</dd>
+
+  <dt id="accessibility">Accessibility (a11y)</dt>
+  <dd>The degree to which people with disabilities, including those
+  using assistive technology such as screen readers, magnifiers, voice
+  control or keyboard-only input, can use the product.  Usually
+  specified by conformance to <a href="#wcag" class="def">WCAG</a>.</dd>
+
+  <dt id="wcag">WCAG (Web Content Accessibility Guidelines)</dt>
+  <dd>The W3C standard for accessible web content, organised as
+  testable success criteria at levels A, AA and AAA.  The current
+  version is <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>;
+  level AA is the usual target.  Accessibility laws and procurement
+  rules, e.g., the European Accessibility Act, refer to WCAG level AA
+  directly or through standards such as EN 301 549.</dd>
+
+  <dt id="i18n">Internationalisation (i18n)</dt>
+  <dd>Designing and building the product so that it can be adapted to
+  other languages and regions without code changes: externalised
+  strings, Unicode text, locale-aware dates, numbers and currencies,
+  right-to-left layouts, and room for longer translations.</dd>
+
+  <dt id="l10n">Localisation (l10n)</dt>
+  <dd>Adapting an internationalised product for a specific locale:
+  translating text, and adjusting formats, content, images and legal
+  text to local expectations.</dd>
 
  </dl>
  </div> <!-- /cs_section -->
@@ -167,14 +196,18 @@
   introduce too much risk or would trigger additional effort (e.g.,
   the need to redo a lot of testing on new code).  A CCB is usually
   composed of managers and representatives of other stakeholders
-  such as the QA group and key customers.</dd>
+  such as the QA group and key customers.  Teams that release
+  continuously often replace a formal CCB with backlog triage by a
+  product owner, pull-request review and a release checklist.</dd>
 
   <dt id="featurecomplete">Feature Complete</dt> <dd>A
   release is called "feature complete" when the development team
   agrees that no new features will be added to this release.  New
   features may still be suggested for later releases.  More
   development work needs to be done to implement all the features and
-  repair defects.</dd>
+  repair defects.  With <a href="#featureflag" class="def">feature
+  flags</a>, unfinished features can be merged but kept switched
+  off.</dd>
 
   <dt id="codecomplete">Code Complete</dt>
   <dd>A release is called "code complete" when the development team
@@ -188,25 +221,110 @@
   <dd>An internal release number is the number that the development
   team gives each release.  Internal release numbers typically count
   up logically, i.e., they do not skip numbers. They may have many
-  parts: e.g., major, minor, patch-level, build number, RC number.</dd>
+  parts: e.g., major, minor, patch-level, pre-release label
+  (-rc.1), and build metadata such as a CI build number or commit
+  hash.</dd>
 
   <dt id="externalreleasenumber">External Release Number</dt>
   <dd>External release numbers are the numbers that users see.  Often,
-  they will be the same as the internal release number.
-  That is especially true if the product being built is a component
-  intended to be reused by another engineering group in the same
-  development organization.  External release numbers can be different
-  for products that face competition.  External release number are
-  simpler, and may not count up logically. E.g., a certain major ISP
-  jumped up to version 8 of their client software because their
-  competition had released version 8.  Later, the competition used
-  version "10 Optimized" rather than "10.1" or "11".</dd>
+  they will be the same as the internal release number, especially for
+  libraries and APIs, which usually follow Semantic Versioning
+  (MAJOR.MINOR.PATCH, where a new major number signals a breaking
+  change).  Products may instead use calendar versions (e.g.,
+  2026.11) or marketing names that do not count up logically.</dd>
 
   <dt id="releasenumber">Release Number</dt>
   <dd>The term "release number" by itself refers to an <a
   href="#externalreleasenumber" class="def">external release
   number</a>.  Users normally are not aware of the existence of any
   internal release numbers.</dd>
+
+  <dt id="cicd">CI/CD (Continuous Integration / Continuous Delivery)</dt>
+  <dd>Continuous integration: every change is merged to the shared
+  mainline often, at least daily, and automatically built and tested.
+  Continuous delivery: every change that passes the pipeline is
+  releasable at any time.  Continuous deployment goes one step further
+  and releases it to production automatically.</dd>
+
+  <dt id="trunkbased">Trunk-based development</dt>
+  <dd>A branching model in which developers integrate small changes
+  into one main branch ("trunk") at least daily, using short-lived
+  branches or none, rather than keeping long-lived feature
+  branches.</dd>
+
+  <dt id="featureflag">Feature flag (feature toggle)</dt>
+  <dd>A configuration switch that turns a feature on or off at run
+  time without redeploying.  Used to separate deployment from release,
+  for gradual rollouts and experiments, and as a kill switch.  Each
+  flag should have an owner and be removed once it is no longer
+  needed.</dd>
+
+  <dt id="definitionofdone">Definition of done</dt>
+  <dd>The checklist, agreed by the whole team, that every work item
+  must satisfy before it counts as finished, e.g., code reviewed,
+  tests written and passing in CI, documentation updated, accessibility
+  and security checks passed.  It applies to all items; <a
+  href="#acceptancecriteria" class="def">acceptance criteria</a> are
+  specific to one item.</dd>
+
+  <dt id="technicaldebt">Technical debt</dt>
+  <dd>The future cost of rework caused by choosing an expedient
+  solution now instead of a better one.  Like financial debt, it can
+  be a sensible trade-off if it is recorded and paid down; unrecorded,
+  its "interest" slows every later change.</dd>
+
+  <dt id="supplychain">Software supply chain</dt>
+  <dd>Everything that goes into building and delivering the software
+  besides the team's own code: third-party and open-source
+  dependencies, build tools, CI/CD systems, container base images and
+  package registries.  Supply-chain security protects each of these
+  links, e.g., with an <a href="#sbom" class="def">SBOM</a>, pinned and
+  verified dependencies, and signed build provenance (see SLSA and the
+  NIST Secure Software Development Framework, SP 800-218).</dd>
+
+  <dt id="sli">SLI (Service Level Indicator)</dt>
+  <dd>A measured quantity of service behaviour that users care about,
+  e.g., the proportion of requests answered successfully in under 300
+  ms.</dd>
+
+  <dt id="slo">SLO (Service Level Objective)</dt>
+  <dd>A target value for an <a href="#sli" class="def">SLI</a> over a
+  period, e.g., 99.9% of requests succeed over 30 days.  An SLO is an
+  internal goal; an SLA (Service Level Agreement) is a contractual
+  promise to customers, usually looser than the SLO.</dd>
+
+  <dt id="errorbudget">Error budget</dt>
+  <dd>The amount of unreliability an <a href="#slo" class="def">SLO</a>
+  allows, e.g., 0.1% of requests over 30 days.  While budget remains,
+  the team ships changes; when it is spent, the team prioritises
+  reliability work over new features.</dd>
+
+  <dt id="sla">SLA (Service Level Agreement)</dt>
+  <dd>A contractual promise to customers about service levels, e.g.,
+  monthly availability, with stated remedies such as service credits
+  if it is missed.  It is usually looser than the internal <a
+  href="#slo" class="def">SLO</a>.</dd>
+
+  <dt id="rporto">RPO and RTO</dt>
+  <dd>Recovery Point Objective: the maximum amount of data, measured
+  in time, that may be lost in a disaster (e.g., 15 minutes).  Recovery
+  Time Objective: the maximum time allowed to restore service.</dd>
+
+  <dt id="dorametrics">DORA metrics</dt>
+  <dd>Software delivery performance measures from the DORA research
+  programme: deployment frequency, change lead time, change failure
+  rate and failed deployment recovery time.  Used as team-level trends,
+  not to compare individuals.</dd>
+
+  <dt id="semver">Semantic versioning (SemVer)</dt>
+  <dd>A release numbering scheme MAJOR.MINOR.PATCH in which MAJOR
+  changes signal incompatible changes, MINOR adds compatible features,
+  and PATCH fixes bugs.  See <a href="https://semver.org/">semver.org</a>.</dd>
+
+  <dt id="okr">OKR (Objectives and Key Results)</dt>
+  <dd>A goal-setting format: a qualitative objective plus two to five
+  measurable key results that show whether it was achieved, usually
+  set per quarter.</dd>
 
  </dl>
  </div> <!-- /process_section -->
@@ -220,31 +338,70 @@
  <dl>
 
   <dt id="vc">Version Control System</dt>
-  <dd>DEFINITION1</dd>
+  <dd>A tool that records every change to a set of files, who made it
+  and why, and lets the team branch, merge, compare and restore
+  versions.  Most teams use a distributed system such as Git, hosted
+  on a platform that adds pull (merge) requests and code review.</dd>
 
   <dt id="logmessage">Commit Log Message</dt>
-  <dd>DEFINITION1</dd>
+  <dd>The description attached to each change in the <a href="#vc"
+  class="def">version control system</a>: a short summary line, then
+  why the change was made, with a reference to the related issue.
+  Some teams use a structured convention (e.g., "fix:", "feat:") so
+  that release notes can be generated.</dd>
 
   <dt id="issuetracker">Issue Tracker</dt>
-  <dd>DEFINITION1</dd>
+  <dd>A shared system for recording, prioritising and following
+  defects, feature requests and tasks through a defined workflow, so
+  that each piece of work has an owner, a status and a history.</dd>
 
   <dt id="unittestauto">Unit Testing Automation</dt>
-  <dd>DEFINITION1</dd>
+  <dd>A test framework and runner that executes small, fast,
+  isolated tests of individual functions or classes automatically,
+  on every build and in <a href="#cicd" class="def">CI</a>, and
+  reports which tests failed and why.</dd>
 
   <dt id="autobuild">Automated Build System</dt>
-  <dd>DEFINITION1</dd>
+  <dd>Scripts and tools that compile, package and test the product
+  from a clean checkout with one command, the same way on every
+  developer machine and in the <a href="#cicd" class="def">CI/CD</a>
+  pipeline.  Reproducible builds give the same output for the same
+  input.</dd>
 
   <dt id="codeanalysis">Source Code Analysis Tool</dt>
-  <dd>DEFINITION1</dd>
+  <dd>A tool that examines source code without running it (static
+  analysis) to find likely defects, security vulnerabilities (SAST),
+  vulnerable or unlicensed dependencies (software composition
+  analysis), or leaked secrets.</dd>
 
   <dt id="stylechecker">Style Checker</dt>
-  <dd>DEFINITION1</dd>
+  <dd>A tool ("linter") that reports code which breaks the team's
+  coding conventions or common-pitfall rules, usually run in the
+  editor and as a CI check.</dd>
 
   <dt id="prettyprinter">Source Code Formatter (Pretty Printer)</dt>
-  <dd>DEFINITION1</dd>
+  <dd>A tool that rewrites source code into a consistent layout
+  automatically, so that reviews focus on substance rather than
+  whitespace.  Usually run on save or as a pre-commit hook.</dd>
 
   <dt id="systestauto">System Test Automation</dt>
-  <dd>DEFINITION1</dd>
+  <dd>Tools that drive the complete, deployed system as a user or
+  client would (e.g., browser automation, API test suites, load
+  generators) and check the results automatically.</dd>
+
+  <dt id="sbom">SBOM (Software Bill of Materials)</dt>
+  <dd>A machine-readable inventory of every component in a piece of
+  software, with versions, suppliers and licences, usually generated
+  by the build in CycloneDX or SPDX format.  It lets you answer "are we
+  affected?" when a vulnerability is published, and is increasingly
+  required by customers and regulation such as the EU Cyber Resilience
+  Act.</dd>
+
+  <dt id="iac">Infrastructure as code (IaC)</dt>
+  <dd>Defining servers, networks, cloud resources and their
+  configuration in version-controlled files that tools apply
+  automatically, instead of configuring them by hand.  Environments
+  become reproducible, reviewable and easy to recreate.</dd>
 
  </dl>
  </div> <!-- /tools_section -->
@@ -275,18 +432,107 @@
 
   <dt id="actor">Actor</dt>  
   <dd>A user or an external system that uses the system being built.</dd>
-  
+
+  <dt id="userstory">User story</dt>
+  <dd>A short statement of a need from a user's point of view, often
+  in the form "As a ROLE, I want GOAL, so that BENEFIT".  A story is a
+  placeholder for a conversation; it is ready to build once it has <a
+  href="#acceptancecriteria" class="def">acceptance criteria</a>.</dd>
+
+  <dt id="acceptancecriteria">Acceptance criteria</dt>
+  <dd>The specific, testable conditions that one requirement or user
+  story must meet to be accepted, e.g., written as
+  "Given CONTEXT, when ACTION, then RESULT".  Each criterion should be
+  verifiable by a test or a demonstration.</dd>
+
+  <dt id="personaldata">Personal data</dt>
+  <dd>Any information relating to an identified or identifiable
+  living person, e.g., name, email address, location, device
+  identifiers or IP address (the GDPR definition; other laws use
+  "personal information" or "PII").  Collecting or processing it needs
+  a lawful basis, a stated purpose and a retention limit.  Some kinds,
+  such as health or biometric data, are "special category" and need
+  extra protection.</dd>
+
+  <dt id="persona">Persona</dt>
+  <dd>A short, research-based description of a typical user (goals,
+  context, skills, frustrations) used to keep design and requirements
+  decisions focused on real people.</dd>
+
+  <dt id="nfr">Non-functional requirement (NFR)</dt>
+  <dd>A requirement on how well the system does something rather than
+  what it does, e.g., performance, security, accessibility or
+  reliability; often grouped by the ISO/IEC 25010 quality
+  characteristics.  It should be measurable.</dd>
+
+  <dt id="moscow">MoSCoW prioritisation</dt>
+  <dd>Ranking requirements as Must have, Should have, Could have and
+  Won't have (this time), so that scope can be cut predictably when
+  time runs short.</dd>
+
+  <dt id="traceability">Traceability</dt>
+  <dd>The ability to follow each requirement forwards to the design,
+  code and tests that realise it, and backwards to the need or source
+  it came from, so that gaps and the impact of changes are visible.</dd>
+
+  <dt id="abusecase">Abuse case (misuse case)</dt>
+  <dd>A use case written from an attacker's or careless user's point of
+  view, describing how the system could be harmed or misused, so that
+  security requirements and tests can be derived from it.</dd>
+
  </dl>
  </div> <!-- /requirements_section -->
 
 
- <div id="design_section"> 
+ <div id="design_section">
  <h3>Design Terms</h3>
 
  <dl>
 
-  <dt id="TERM2">TERM2</dt>
-  <dd>DEFINITION2</dd>
+  <dt id="adr">ADR (Architecture Decision Record)</dt>
+  <dd>A short document that records one significant design decision:
+  its context, the options considered, the decision and its
+  consequences.  ADRs are numbered, kept with the code, and superseded
+  rather than edited.  See <a href="https://adr.github.io/">adr.github.io</a>.</dd>
+
+  <dt id="c4model">C4 model</dt>
+  <dd>A way of diagramming software architecture at four levels of
+  zoom: system context, containers (deployable or runnable units),
+  components, and code.  See <a
+  href="https://c4model.com/">c4model.com</a>.</dd>
+
+  <dt id="threatmodel">Threat model</dt>
+  <dd>A structured analysis of what could go wrong with a system's
+  security: what is being built, what can go wrong (e.g., using STRIDE:
+  spoofing, tampering, repudiation, information disclosure, denial of
+  service, elevation of privilege), what will be done about it, and
+  whether that was enough.  Updated when the design changes.</dd>
+
+  <dt id="privacybydesign">Privacy by design</dt>
+  <dd>Building data protection into the design from the start rather
+  than adding it later: collecting only the <a href="#personaldata"
+  class="def">personal data</a> needed (data minimisation),
+  privacy-protective defaults, limited retention, and transparency to
+  users.  Required by GDPR Article 25 as "data protection by design
+  and by default".</dd>
+
+  <dt id="observability">Observability</dt>
+  <dd>The ability to understand a running system's internal state
+  from its outputs, chiefly logs, metrics and traces, so that the team
+  can detect and diagnose problems in production, including ones it
+  did not anticipate.  OpenTelemetry is a common vendor-neutral
+  standard for collecting this data.</dd>
+
+  <dt id="leastprivilege">Least privilege</dt>
+  <dd>The principle that every user, service and process is given only
+  the permissions it needs for its task, for no longer than needed, so
+  that a mistake or compromise does limited damage.</dd>
+
+  <dt id="passkey">Passkey</dt>
+  <dd>A phishing-resistant sign-in credential based on the FIDO2 /
+  WebAuthn standards: a key pair kept on the user's device or password
+  manager, unlocked with a biometric or PIN, that replaces a
+  password.</dd>
 
  </dl>
  </div> <!-- /design_section -->
@@ -392,6 +638,20 @@
   <dt id="dg_use_consistency">Consistency and familiarity</dt>
   <dd>Users can apply their knowledge
     of similar UIs or UI standards to this system.</dd>
+
+  <dt id="dg_use_accessibility">Accessibility</dt>
+  <dd>People with disabilities can use every function, e.g., by
+    keyboard and screen reader, meeting <a href="#wcag"
+    class="def">WCAG</a> 2.2 level AA.</dd>
+
+  <dt id="dg_data_privacy">Data privacy</dt>
+  <dd>Only the personal data needed is collected, it is used only for
+    its stated purpose, and it is deleted when no longer needed (<a
+    href="#privacybydesign" class="def">privacy by design</a>).</dd>
+
+  <dt id="dg_observability">Observability</dt>
+  <dd>Operators can tell from logs, metrics and traces whether the
+    system is healthy and why it is not.</dd>
  </dl>
  </div> <!-- /designgoals_section -->
 
@@ -404,13 +664,14 @@
 
   <dt id="bug">Bug</dt>
 
-  <dd><i>n.</i> <b>Deprecated</b> since 1991. See <a
-  href="#defect">defect</a>.</dd>
+  <dd><i>n.</i> <b>Informal.</b> Fine in conversation, but too vague
+  for documents: say <a href="#defect">defect</a>, <a
+  href="#fault">fault</a> or <a href="#failure">failure</a>.</dd>
 
 
   <dt id="error">Error</dt>
-  
-  <dd><i>v.</i> A mistaken thought in the developer's mind.  Often
+
+  <dd><i>n.</i> A mistaken thought in the developer's mind.  Often
   caused by miscommunication or bad assumptions.  Errors can create <a
   href="#defect">defects</a>.  E.g., a developer might erroneously
   think that the square root of -4 is -2.</dd>
@@ -441,6 +702,53 @@
   result.  This is evidence that can be reported in a defect report.
   Developers use failure evidence during debugging to eventually find
   and remove <a href="#defect">defects</a>.</dd>
+
+  <dt id="regressiontest">Regression test</dt>
+  <dd><i>n.</i> A test that checks that behaviour which used to work
+  still works after a change.  Every fixed defect should gain a
+  regression test that fails without the fix.  Automated regression
+  suites run in <a href="#cicd" class="def">CI</a> on every
+  change.</dd>
+
+  <dt id="contracttest">Contract test</dt>
+  <dd><i>n.</i> A test that checks that two components, typically an
+  API provider and its consumer, still agree on the requests and
+  responses they exchange, without running both together end to
+  end.</dd>
+
+  <dt id="flakytest">Flaky test</dt>
+  <dd><i>n.</i> A test that sometimes passes and sometimes fails on the
+  same code, e.g., because of timing, test order, shared state or the
+  network.  Flaky tests teach the team to ignore red builds, so they
+  should be quarantined and fixed quickly, not retried until
+  green.</dd>
+
+  <dt id="exploratorytest">Exploratory testing</dt>
+  <dd><i>n.</i> Simultaneous learning, test design and execution by a
+  skilled tester, guided by a short charter (target, resources,
+  information sought) and time-boxed into sessions, rather than
+  following scripted steps.</dd>
+
+  <dt id="qualitygate">Quality gate</dt>
+  <dd><i>n.</i> A set of pass/fail criteria that a change or release
+  must meet before it moves to the next stage, e.g., all tests green,
+  coverage not reduced, no new high-severity findings.  Usually
+  enforced automatically in <a href="#cicd" class="def">CI/CD</a>.</dd>
+
+  <dt id="sast">SAST (Static Application Security Testing)</dt>
+  <dd><i>n.</i> Analysing source code or binaries without running them
+  to find security weaknesses such as injection flaws.</dd>
+
+  <dt id="dast">DAST (Dynamic Application Security Testing)</dt>
+  <dd><i>n.</i> Testing a running application from outside, as an
+  attacker would, by sending crafted requests and observing the
+  responses.</dd>
+
+  <dt id="sca">SCA (Software Composition Analysis)</dt>
+  <dd><i>n.</i> Identifying the third-party and open-source components
+  in a product, usually from its <a href="#sbom" class="def">SBOM</a>
+  or lock files, and flagging known vulnerabilities and licence
+  problems in them.</dd>
 
  </dl>
  </div> <!-- /qa_section -->
@@ -551,9 +859,27 @@
 
    <dd>The system should allow usage only by authorized users, and
    restrict usage based on permissions.  The system
-   should not allow users to side-step security rule or exploit
+   should not allow users to side-step security rules or exploit
    security holes.  E.g., all user input should be validated and any
-   malicious input should be rejected.</dd>
+   malicious input should be rejected; dependencies should be free of
+   known vulnerabilities.  Security requirements can be taken from a
+   standard such as the OWASP Application Security Verification
+   Standard (ASVS).</dd>
+
+   <dt id="qg_Privacy">Privacy</dt>
+
+   <dd>The system should collect, use, keep and share <a
+   href="#personaldata" class="def">personal data</a> only as stated
+   and as the law allows, and let people exercise their rights, e.g.,
+   to see, export or delete their data.</dd>
+
+   <dt id="qg_Use_Accessibility">Usability &gt; Accessibility</dt>
+
+   <dd>People with disabilities should be able to use the system,
+   e.g., with only a keyboard, with a screen reader, with zoomed text
+   or without perceiving colour.  Usually verified against <a
+   href="#wcag" class="def">WCAG</a> 2.2 level AA with automated
+   checkers plus manual and assistive-technology testing.</dd>
 
    <dt id="qg_Rely_ConsistLoad">Reliability &gt; Consistency under load</dt>
 
@@ -642,14 +968,14 @@
  <div id="additional_section">
  <h3>Additional Standard Terms</h3>
  
- <p>For additional standard terms, see the following reference sites:</p>
+ <p>For additional standard terms, see the following references:</p>
  <ul>
-  <li><a href="http://www.dictionary.com/">Dictionary.com</a></li>
-  <li><a href="http://www.whatis.com/">Whatis.com</a></li>
-  <li><a href="http://www.nist.gov/dads/">NIST Dictionary of Algorithms and Data Structures</a></li>
-  <li><a href="http:/http://foldoc.doc.ic.ac.uk/foldoc/index.html">Free on-line dictionary of computing</a></li>
-  <li><a href="http://www-3.ibm.com/ibm/terminology/goc/gocmain.htm">IBM's glossary of computing terms</a></li>
-  <li><a href="http://www.jargon.org/">Jargon File</a></li>
+  <li>ISO/IEC/IEEE 24765, <i>Systems and software engineering &mdash;
+  Vocabulary</i> (also searchable online as SEVOCAB)</li>
+  <li>ISTQB Glossary of software testing terms</li>
+  <li><a href="https://csrc.nist.gov/glossary">NIST Computer Security Resource Center glossary</a></li>
+  <li><a href="https://www.w3.org/WAI/">W3C Web Accessibility Initiative</a>, for accessibility terms</li>
+  <li><a href="https://foldoc.org/">Free On-line Dictionary of Computing (FOLDOC)</a></li>
  </ul>
  </div> <!-- /addtional_section -->
 

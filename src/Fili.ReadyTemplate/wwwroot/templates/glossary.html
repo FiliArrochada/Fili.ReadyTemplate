@@ -23,12 +23,14 @@
  </div>
 
  <div id="processimpact">
-  <strong>Process impact:</strong> This file as a
+  <strong>Process impact:</strong> This file is a
   dictionary of terms defined as they are used during the project.
   Writing out the definitions of terms and acronyms here helps keep
   other documents more concise and precise.  A shared glossary helps
-  prevent misunderstandings and makes it easier for new team members to
-  be productive.
+  prevent misunderstandings, keeps the names used in requirements,
+  code, user interface and support consistent, and makes it easier for
+  new team members and translators to be productive.  Anyone on the team may add a term; one person owns the
+  file and resolves disagreements.
  </div> <!-- /processimpact -->
 
  <div>Jump to: <a href="#A">A</a> | <a href="#B">B</a> | <a
@@ -50,29 +52,40 @@
  <div class="tip">
   TIPs: 
   <ul>
-   <li>Define HTML anchors on your terms with id="TERMNAME" so that
-   other documents can link to the definition of specific terms.</li>
+   <li>Give each term a stable id="TERMNAME" so that other documents
+   can link to it with class="def", e.g., <code>&lt;a class="def"
+   href="glossary.html#student"&gt;student&lt;/a&gt;</code>.  Never
+   rename an id once other documents link to it.</li>
 
    <li>If there is any question about the meaning of a term, note it
-   here.  If someone (e.g., the customer) gave you a definition to
-   use, note that here too.  If something is best defined by using a
-   hyperlink to another document or website, include a hyperlink in
-   the definition.</li>
+   here.  If someone (e.g., the customer, a regulation or a standard)
+   gave you a definition to use, quote it and cite the source.</li>
 
    <li>If a term was used in the past, but is no longer going to be
-   used, you should keep it in the list, mark it as "deprecated", and
-   link to the term or terms that replace it.  E.g., deprecated
-   standard term <a href="glossary-std.html#bug">bug</a>.</li>
+   used, keep it in the list, mark it as "deprecated", and link to the
+   term or terms that replace it.  E.g., <a href="#roster">roster</a>,
+   or the informal standard term <a
+   href="glossary-std.html#bug">bug</a>.</li>
 
    <li>Define only project-specific terms, or ones that a new team
-   member would not know.  Don't define standard textbook terms that
-   can be easily found elsewhere.</li>
+   member would not know.  For general software engineering terms
+   (e.g., <a href="glossary-std.html#slo">SLO</a>, <a
+   href="glossary-std.html#sbom">SBOM</a>), link to the <a
+   href="glossary-std.html">standard terms</a> instead.</li>
 
-   <li>This glossary can serve as simple domain model or data
-   dictionary.  You can define important data objects by describing
-   their meaning and key attributes. For example, see <a
-   href="#student">student</a> and <a href="#gpa">GPA</a>.</li>
-   
+   <li>This glossary can serve as a simple domain model or data
+   dictionary.  Use the same names in requirements, code, database,
+   user interface and support material, so that one word always means
+   one thing.  Define important data objects by their meaning and key
+   attributes, and mark those that hold <a
+   href="glossary-std.html#personaldata">personal data</a>. For
+   example, see <a href="#student">student</a> and <a
+   href="#gpa">GPA</a>.</li>
+
+   <li>If the product is translated, note terms that must not be
+   translated (product and feature names) and give translators the
+   approved translation of key terms.</li>
+
   </ul>
  </div>
 
@@ -105,6 +118,14 @@
 
 <a name="E"></a>
 
+  <dt id="enrollment">Enrollment</dt>
+
+  <dd class="sample1"><i>n.</i> The record that one <a
+  href="#student">student</a> is registered in one course section for
+  one term.  Key attributes: student, section, status (waitlisted,
+  enrolled, dropped), and date of each status change.  Not to be
+  confused with admission to the school.</dd>
+
 <a name="F"></a>
 
 
@@ -112,9 +133,10 @@
 
   <dt id="gef">GEF</dt>
 
-  <dd class="sample1"><i>n.</i> The <a
-  href="http://gef.tigris.org/">Graph Editing Framework</a>.  An open
-  source library for editing diagrams (boxes and arrows).</dd>
+  <dd class="sample1"><i>n.</i> Graph Editing Framework, the
+  third-party open source library the course planner uses to draw
+  prerequisite diagrams (boxes and arrows).  Version and licence are
+  recorded in the SBOM.</dd>
 
   <dt id="gpa">GPA</dt>
 
@@ -131,9 +153,9 @@
 
   <dt id="ics">ICS</dt>
 
-  <dd class="sample1"><i>n.</i> Acronym for the <a
-  href="http://www.ics.uci.edu/">School of Information and Computer
-  Science</a> at <a href="http://www.uci.edu/">UC Irvine</a>. </dd>
+  <dd class="sample1"><i>n.</i> Acronym for the School of Information
+  and Computer Sciences, the first department to use the system.
+  Spell it out on first use in user-facing text.</dd>
 
 <a name="J"></a>
 
@@ -153,13 +175,30 @@
 
 <a name="R"></a>
 
+  <dt id="roster">Roster</dt>
+
+  <dd class="sample1"><i>n.</i> <b>Deprecated.</b> Used in early
+  versions for both the list of students in a section and the list of
+  instructors.  Say <a href="#enrollment">enrollment</a> list or
+  teaching assignment instead.</dd>
+
 <a name="S"></a>
+
+  <dt id="sis">SIS</dt>
+
+  <dd class="sample1"><i>n.</i> Student Information System, the
+  existing university system of record for <a
+  href="#student">student</a> data.  This project reads from it
+  through its API and never writes to it.</dd>
 
   <dt id="student">Student</dt>
 
   <dd class="sample1"><i>n.</i> A person who attends a school to earn
   a degree.  Persistent attributes include: student_id_number (primary key), GPA,
-  major, and years_at_school.</dd>
+  major, and years_at_school.  Holds <a
+  href="glossary-std.html#personaldata">personal data</a>: shown only
+  to the student and authorised staff, and deleted RETENTION-PERIOD
+  after graduation.</dd>
 
   <dt id="senior">Senior</dt>
 
@@ -170,32 +209,32 @@
 
 <a name="T"></a>
 
-  <dt id="term1">Term1</dt>
+  <dt id="term1">TERM1</dt>
 
-  <dd>Definition1</dd>
+  <dd>DEFINITION1</dd>
 
-  <dt id="term2">Term2</dt>
+  <dt id="term2">TERM2</dt>
 
-  <dd>Definition2a</dd>
+  <dd>DEFINITION2A (first meaning)</dd>
 
-  <dd>Definition2b</dd>
+  <dd>DEFINITION2B (second meaning; say which documents use it)</dd>
 
 
-  <dt id="term3">Term3</dt>
+  <dt id="term3">TERM3</dt>
 
-  <dd>Definition3</dd>
+  <dd>DEFINITION3</dd>
 
-  <dt id="term4">Term4</dt>
+  <dt id="term4">TERM4</dt>
 
-  <dd>Definition4</dd>
+  <dd>DEFINITION4</dd>
 
-  <dt id="term5">Term5</dt>
+  <dt id="term5">TERM5</dt>
 
-  <dd>Definition5</dd>
+  <dd>DEFINITION5</dd>
 
-  <dt id="term6">Term6</dt>
+  <dt id="term6">TERM6</dt>
 
-  <dd>Definition6</dd>
+  <dd>DEFINITION6</dd>
 
 <a name="U"></a>
 

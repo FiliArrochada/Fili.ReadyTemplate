@@ -13,139 +13,214 @@
 <nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.2.0</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
 <div class="app">
 <div class="readyset">
- <h2>ReadySET: Recommended Tools</h2>
+ <h2>Recommended Tools</h2>
+
+ <p>The templates need nothing more than a web browser and a text
+ editor.  The tools below help a team keep project documents next to
+ the code and check them automatically.  They are examples of each
+ category, open source and commercial, listed alphabetically; none is
+ required, endorsed or affiliated with this project.  Pick what your
+ team already uses.</p>
 
 
- <h3>Any Operating System</h3>
-
- <dl>
-  <dt>Text Editors</dt>
-
-  <dd>
-   <ul>
-    <li><a href="http://www.netbeans.org/">Netbeans</a></li>
-    <li><a href="http://www.eclipse.org/">Eclipse</a></li>
-    <li><a href="http://www.xemacs.org/">xemacs</a></li>
-   </ul>
-  </dd>
-
-
-  <dt>HTML Editors</dt>
-
-  <dd>
-   <ul>
-    <li><a href="http://www.mozilla.org/">Mozilla Editor</a>: Easy to
-    use.  Spellcheck module available from mozdev.org.</li>
-   </ul>
-  </dd>
-
-
-
-  <dt>Utilities</dt>
-
-  <dd>
-   <ul>
-    <li><a href="http://tidy.sourceforge.net/">Tidy</a>: detects errors in HTML.</li>
-    <li><a href="http://validator.w3.org/">W3 XHTML validator</a></li>
-   </ul>
-  </dd>
-
- </dl>
-
-
- <h3>Windows Operating System</h3>
+ <h3>Writing and Checking Documents</h3>
 
  <dl>
-  <dt>Text Editors</dt>
-
+  <dt>Text and code editors</dt>
   <dd>
    <ul>
-
-    <li>Notepad: already installed on every machine, but lacks HTML
-    support and spell check.</li>
-
-    <li><a href="http://www.textpad.com/">Textpad</a>: Simple text
-    editor.  Includes HTML support and spellcheck.</li>
-
+    <li>Any editor with HTML and Markdown support, live preview and
+    spell checking, e.g., <a href="https://www.gnu.org/software/emacs/">GNU
+    Emacs</a>, JetBrains IDEs, Sublime Text, <a
+    href="https://www.vim.org/">Vim</a>/Neovim, or <a
+    href="https://code.visualstudio.com/">Visual Studio Code</a>.</li>
    </ul>
   </dd>
 
-
-  <dt>HTML Editors</dt>
-
+  <dt>Format conversion</dt>
   <dd>
    <ul>
-    <li><a href="http://www.mozilla.org/">Mozilla Editor</a>: Easy to
-    use.  Spellcheck module available from mozdev.org.</li>
+    <li><a href="https://pandoc.org/">Pandoc</a>: converts between
+    HTML, Markdown, Word, PDF and many other formats, e.g., to turn a
+    filled-in template into a document for people outside the team.</li>
    </ul>
   </dd>
 
-  <dt>XML Editors</dt>
-
+  <dt>Validators and linters</dt>
   <dd>
    <ul>
-    <li>TBD</li>
+    <li><a href="https://validator.w3.org/nu/">Nu HTML Checker</a>
+    (W3C): checks HTML against the current standard.</li>
+    <li>Link checkers (e.g., lychee) and Markdown linters (e.g.,
+    markdownlint) that run in CI.</li>
+    <li>Prose linters such as <a href="https://vale.sh/">Vale</a>, to
+    enforce a style guide and terminology.</li>
    </ul>
   </dd>
  </dl>
 
 
- <h3>Linux Operating System</h3>
+ <h3>Diagrams as Code</h3>
 
  <dl>
-  <dt>Text Editors</dt>
-
+  <dt>Text-based diagram tools</dt>
   <dd>
    <ul>
-    <li>Emacs, vi, etc.</li>
+    <li><a href="https://d2lang.com/">D2</a>, <a
+    href="https://graphviz.org/">Graphviz</a>, <a
+    href="https://mermaid.js.org/">Mermaid</a> (rendered natively by
+    several code hosting platforms), <a
+    href="https://plantuml.com/">PlantUML</a>, and <a
+    href="https://structurizr.com/">Structurizr</a> for <a
+    href="https://c4model.com/">C4 model</a> architecture diagrams.
+    Diagram source lives in version control and diffs like code.</li>
+    <li>Visual editors that save an editable source file, e.g., <a
+    href="https://www.drawio.com/">draw.io</a> (diagrams.net) or
+    Excalidraw.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+ <h3>Collaboration and Delivery</h3>
+
+ <dl>
+  <dt>Version control and code hosting</dt>
+  <dd>
+   <ul>
+    <li><a href="https://git-scm.com/">Git</a>, hosted on a platform
+    with pull (merge) requests and code review, e.g., Azure DevOps,
+    Bitbucket, <a href="https://forgejo.org/">Forgejo</a>, Gitea, <a
+    href="https://github.com/">GitHub</a> or GitLab.</li>
    </ul>
   </dd>
 
-
-  <dt>HTML Editors</dt>
-
+  <dt>Issue tracking and planning</dt>
   <dd>
    <ul>
-    <li><a href="http://quanta.sourceforge.net/">Quanta Plus</a> </li>
+    <li>The issue tracker built into your code host, or a dedicated
+    tool such as Jira, Linear, <a
+    href="https://www.redmine.org/">Redmine</a> or YouTrack.</li>
    </ul>
   </dd>
 
-
-  <dt>XML Editors</dt>
-
+  <dt>CI/CD</dt>
   <dd>
    <ul>
-    <li>TBD</li>
+    <li>The pipelines built into your code host (e.g., Azure
+    Pipelines, Bitbucket Pipelines, Forgejo/Gitea Actions, GitHub
+    Actions, GitLab CI/CD), or a standalone server such as <a
+    href="https://www.jenkins.io/">Jenkins</a> or Woodpecker CI.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+ <h3>Testing</h3>
+
+ <dl>
+  <dt>Unit and integration testing</dt>
+  <dd>
+   <ul>
+    <li>The standard framework for your language, e.g., Go's testing
+    package, Jest or Vitest, <a href="https://junit.org/">JUnit</a>,
+    NUnit or xUnit.net, pytest, RSpec.</li>
+    <li>Contract testing between services, e.g., <a
+    href="https://pact.io/">Pact</a>.</li>
    </ul>
   </dd>
 
+  <dt>End-to-end and performance testing</dt>
+  <dd>
+   <ul>
+    <li>Browser automation, e.g., Cypress, <a
+    href="https://playwright.dev/">Playwright</a> or <a
+    href="https://www.selenium.dev/">Selenium</a>.</li>
+    <li>Load testing, e.g., Apache JMeter, Gatling, k6 or Locust.</li>
+   </ul>
+  </dd>
+
+  <dt>Accessibility checking</dt>
+  <dd>
+   <ul>
+    <li>Automated checkers, e.g., axe-core (and the tools built on it),
+    Lighthouse, <a href="https://pa11y.org/">Pa11y</a> or <a
+    href="https://wave.webaim.org/">WAVE</a>.  They find only part of
+    the problems; test by keyboard and with a screen reader too.</li>
+    <li>Screen readers, e.g., JAWS, <a
+    href="https://www.nvaccess.org/">NVDA</a>, TalkBack or
+    VoiceOver.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+ <h3>Security and Supply Chain</h3>
+
+ <dl>
+  <dt>Code and dependency scanning</dt>
+  <dd>
+   <ul>
+    <li>Static analysis (SAST), e.g., CodeQL, Semgrep or SonarQube.</li>
+    <li>Dependency vulnerability scanning and update bots, e.g.,
+    Dependabot, Grype, OSV-Scanner, Renovate or Trivy.</li>
+    <li>Secret scanning, e.g., Gitleaks or the scanning built into your
+    code host.</li>
+    <li>Dynamic testing of a running web application, e.g., <a
+    href="https://www.zaproxy.org/">ZAP</a>.</li>
+   </ul>
+  </dd>
+
+  <dt>SBOM and provenance</dt>
+  <dd>
+   <ul>
+    <li>SBOM formats <a href="https://cyclonedx.org/">CycloneDX</a> and
+    <a href="https://spdx.dev/">SPDX</a>, generated by tools such as
+    Syft, Trivy or your build tool's plugin.</li>
+    <li>Build provenance and signing, e.g., <a
+    href="https://slsa.dev/">SLSA</a> and <a
+    href="https://www.sigstore.dev/">Sigstore</a>.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+ <h3>Publishing Documentation</h3>
+
+ <dl>
+  <dt>Documentation site generators</dt>
+  <dd>
+   <ul>
+    <li>Static site generators that build a searchable site from files
+    in the repository, e.g., Antora, <a
+    href="https://docusaurus.io/">Docusaurus</a>, <a
+    href="https://gohugo.io/">Hugo</a>, <a
+    href="https://www.mkdocs.org/">MkDocs</a> or <a
+    href="https://www.sphinx-doc.org/">Sphinx</a>, published from CI to
+    any static host.</li>
+   </ul>
+  </dd>
  </dl>
 
 
  <h3>Further Reading and Resources</h3>
 
  <dl>
-  <dt>Books</dt>
-
-  <dd>
-   <ul>
-    <li><a href="http://jrobbins.org/books/">Books on HTML and CSS</a></li>
-   </ul>
-  </dd>
-
-
   <dt>Websites</dt>
-
   <dd>
    <ul>
-    <li><a href="http://www.w3.org/MarkUp/Guide/">Getting started with HTML</a>: a gentle introduction</li>
-    <li><a href="http://w3.org/">W3C standards organization</a> </li>
-    <li><a href="http://w3schools.com/">w3schools.com</a>: Very fast and to-the-point tutorials on web technologies</li>
-    <li><a href="http://htmlhelp.com/">htmlhelp.com</a>: good all-around site for HTML and related info </li>
-    <li><a href="http://directory.google.com/Top/Computers/Data_Formats/Markup_Languages/">OpenDirectory page on markup langugages</a>: Including XHTML and tools</li>
+    <li><a href="https://developer.mozilla.org/">MDN Web Docs</a>:
+    reference and tutorials for HTML, CSS and web APIs.</li>
+    <li><a href="https://www.w3.org/WAI/">W3C Web Accessibility
+    Initiative</a>: WCAG and how to meet it.</li>
+    <li><a href="https://owasp.org/">OWASP</a>: application security
+    standards, cheat sheets and tools.</li>
+    <li><a href="https://diataxis.fr/">Di&aacute;taxis</a>: a framework for
+    organising technical documentation.</li>
+    <li><a href="https://www.writethedocs.org/">Write the Docs</a>: a
+    community and guide for docs-as-code practice.</li>
    </ul>
   </dd>
-
  </dl>
 
 

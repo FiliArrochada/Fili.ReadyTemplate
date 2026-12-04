@@ -20,8 +20,21 @@
  <dl>
   <dt>What is ReadySET?</dt>
 
-  <dd>It is a set of ready-to-use software engineering templates.
-  Please, see the <a href="../index.html">ReadySET homepage</a>.</dd>
+  <dd>It is a set of ready-to-use software engineering templates:
+  HTML pages of questions, placeholders and sample answers that a team
+  fills in to produce its project documents.  Jason Robbins published
+  it from 2003 to 2004; 0.9.3 was its last release.</dd>
+
+
+  <dt>What is Fili.ReadyTemplate?</dt>
+
+  <dd>A continuation of ReadySET.  It keeps the templates available
+  after the original site closed, presents them in more than one
+  language, and updates their content to current practice (e.g.,
+  security and privacy, accessibility, automated testing and
+  continuous delivery) while keeping their fill-in-the-blanks style.
+  Fili.ReadyTemplate is not affiliated with or endorsed by the
+  ReadySET author.  See the <a href="../index.html">home page</a>.</dd>
 
 
   <dt>Where does the name "ReadySET" come from?</dt>
@@ -34,32 +47,28 @@
 
   <dt>Where did the ideas for ReadySET templates come from?</dt>
 
-  <dd>The general idea came from a need for me to provide a lot of
-  guidance to university students learning software engineering
-  without spending time lecturing to them.  This fits well with the
-  tigris.org mission of promoting open source software engineering,
-  and previous efforts, like <a
-  href="http://argouml.tigris.org/">ArgoUML</a> to ease adoption of
-  software engineering tools and practices in industry.  The content
-  of specific templates came from our understanding of software
-  engineering literature, our experience on software development
-  projects, and our understanding of cognitive challenges of
-  engineering decision-making.
+  <dd>The original author needed to give university students learning
+  software engineering a lot of guidance without spending time
+  lecturing to them, and wanted to ease the adoption of software
+  engineering practices in industry.  The content of the templates
+  came from software engineering literature, experience on software
+  development projects, and an understanding of the cognitive
+  challenges of engineering decision-making.  The updates draw on
+  current standards and widely used practice.
   </dd>
 
 
-  <dt>What is the competition for ReadySET?</dt>
+  <dt>What are the alternatives to ReadySET?</dt>
 
-  <dd>The main alternative to ReadySET is to do it yourself and
-  reinvent the wheel or try to generalize from whatever documents you
-  produced on your last project.  That pattern leads to many
-  individuals in our industry trying to develop their own methodology
-  as they move from project to project and company to company.
-  ReadySET is an attempt to gather that same knowledge from many
-  people and share it more effectively.  There are also products such
-  as <a
-  href="http://www.merant.com/News/PR/PR_02182003.asp">EssentialSET</a>
-  and <a href="http://www-306.ibm.com/software/awdtools/rup/">RUP</a>.</dd>
+  <dd>The main alternative is to do it yourself and reinvent the
+  wheel, or to generalise from whatever documents you produced on your
+  last project.  Other options include the outlines in standards such
+  as ISO/IEC/IEEE 29148 (requirements), architecture templates such as
+  <a href="https://arc42.org/">arc42</a>, lightweight records such as
+  <a href="https://adr.github.io/">architecture decision records</a>,
+  and the page templates that come with wiki and issue-tracking
+  tools.  ReadySET's questions and sample answers can be used
+  alongside any of them.</dd>
 
  </dl>
 
@@ -69,14 +78,17 @@
  <dl>
   <dt>How can I obtain ReadySET?</dt>
 
-  <dd><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">Download it</a>.
-  Please, see the <a href="../index.html">ReadySET homepage</a>.</dd>
+  <dd>Read and copy the templates directly from this site, or <a
+  href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">download
+  the repository</a>; the templates are in
+  <code>src/Fili.ReadyTemplate/wwwroot/templates</code>.</dd>
 
 
   <dt>What licence covers ReadySET?</dt>
 
   <dd>The <a href="../templates/readyset-license.html">ReadySET
-  license</a> is a BSD-style license.</dd>
+  license</a> is a BSD-style license.  It allows modification, but the
+  copyright statement must stay in every template.</dd>
 
 
   <dt>What do I need to use ReadySET?</dt>
@@ -84,32 +96,26 @@
   <dd>A web browser and a text editor or HTML editor.  Please see our
   list of <a href="recommended-tools.html">recommended tools</a>.</dd>
 
-  <dd>It is also strongly recommended that you use a web server, a
-  version control system, and web-based issue tracking system.  You
-  can work through setting up these tools yourself, or use a
-  Collaborative Development Environment such as <a
-  href="http://www.collab.net/">CollabNet's SourceCast</a>.</dd>
+  <dd>It is also strongly recommended that you keep your project
+  documents in version control next to the code, on a code hosting
+  platform with issue tracking, code review and CI, so that documents
+  are reviewed and updated with the changes they describe.</dd>
 
 
   <dt>How do I install ReadySET?</dt>
 
-  <dd>Simply unarchive it.  Make a copy of the template files to use
-  as your project documents.</dd>
+  <dd>There is nothing to install.  Copy the template files (and their
+  <code>css</code> folder) into your project's repository, e.g., into a
+  <code>docs</code> folder, and edit the copies as your project
+  documents.</dd>
 
 
   <dt>How do I upgrade from an older version of ReadySET?</dt>
 
-  <dd>For any users not using CVS for their own project:
-   simply copy-and-paste any desired text from the new templates
-    into your project documents.
-  </dd>
-
-  <dd>For users that use CVS for their own project: you can use CVS's
-    <a
-    href="http://cvsbook.red-bean.com/cvsbook.html#Tracking_Third-Party_Sources__Vendor_Branches_">vendor
-    branch</a> feature to help you merge the latest changes from the
-    ReadySET project into your project.  Follow these <a
-    href="HOWTO-upgrade.html">upgrade steps</a>.
+  <dd>Copy and paste any desired text from the new templates into
+  your project documents, or, if your documents are in Git, use a
+  three-way merge as described in the <a
+  href="HOWTO-upgrade.html">upgrade steps</a>.
   </dd>
 
  </dl>
@@ -120,8 +126,8 @@
  <dl>
   <dt>What is a "ReadySET template"?</dt>
 
-  <dd>It is an HTML file that with sample text that you should use to
-  create project documents.</dd>
+  <dd>It is an HTML file with questions and sample text that you use
+  to create a project document.</dd>
 
 
   <dt>What is a "project document"?</dt>
@@ -144,8 +150,8 @@
   <dd>Those bars indicate sections of sample text.  They are
   explicitly marked so that you can see at a glance which parts have
   been filled in and which parts are still the original sample text.
-  Once you edit the text, you should remove the HTML attribute
-  class="sample1" to remove the bar.</dd>
+  Once you edit the text, remove the HTML class (sample1 to sample4)
+  to remove the bar.</dd>
 
   <dt>Why are there multiple answers (and colored bars) to each prompt?</dt>
 
@@ -156,17 +162,17 @@
   of filling in a template is reduced to "chipping away" at the sample
   text by removing text that does not apply to your project.</dd>
 
-  <dt name="chipaway">What is "chipping away"?</dt>
+  <dt id="chipaway">What is "chipping away"?</dt>
 
   <dd>The term "chipping away" comes from an old joke: when a sculptor
   is asked how he carved a marble statue of a horse, he replies "It
-  was easy, I just started with a big block of marble and chiped away
+  was easy, I just started with a big block of marble and chipped away
   everything that did not look like a horse."</dd>
 
 
   <dt>What is an "attached worksheet"?</dt>
 
-  <dd>The idea is similar to filling in an IRS form and using
+  <dd>The idea is similar to filling in a tax form and using
   worksheets to calculate subtotals or make specific decisions.  That
   is to say, there is a hierarchy to the templates: there are the main
   templates, and then worksheets for specific topics.  We have divided
@@ -191,7 +197,7 @@
     you check your work in that template.  Often the sample answers to
     the questions prompt you to take some corrective action.</li>
 
-    <li>For design and code review meetings, there are links to
+    <li>For design and code reviews, there are links to
     guidelines and checklists that help you identify common errors in
     those artifacts.</li>
    </ul>
@@ -200,8 +206,8 @@
 
   <dt>What is a "sticky note"?</dt>
 
-  <dd>The idea is similar to a post-it note attached to a document
-  that tells you do "sign here" or fill in a certain part.  There are
+  <dd>The idea is similar to a sticky note attached to a document
+  that tells you to "sign here" or fill in a certain part.  There are
   two types of sticky notes:
   <ul>
    <li>TODO: Instructs you on how to fill in the template.  This is
@@ -217,16 +223,20 @@
   </ul>
 
   After you have done what the sticky note says, you can delete the
-  sticky note.  In the HTML file, they are marked with class="sticky".
+  sticky note.  In the HTML file, they are marked with class="todo" or
+  class="tip".
   </dd>
 
 
   <dt>Why do some links have dashed underlines?</dt>
 
-  <dd>Those are links to the definitions of terms.  They are visually
-  different so that readers whill know that they can quickly read the
-  definition of that term without being side-tracked.  Also, the
-  dashed underlines do not appear when the document is printed.</dd>
+  <dd>Those are links to the definitions of terms in the <a
+  href="../templates/glossary-std.html">standard</a> or <a
+  href="../templates/glossary.html">project</a> glossary.  They are
+  visually different so that readers will know that they can quickly
+  read the definition of that term without being side-tracked.  Also,
+  the dashed underlines do not appear when the document is
+  printed.</dd>
 
  </dl>
 
@@ -239,28 +249,34 @@
   <dt>One of the ReadySET templates is not needed for my project.  How
   do I remove it?</dt>
 
-  <dd>Just delete it, and remove any links to it.</dd>
+  <dd>Just delete it, and remove any links to it.  For a small project,
+  the single-page <a href="../templates/all-in-one.html">summary</a>
+  template may be all you need.</dd>
 
 
   <dt>How do I add a new file to the set?</dt>
 
-  <dd>Just open a new file in your HTML editor.  Save the file, and
-  add links to it from other templates as you see fit.  You may want
-  to copy an existing template and tear out all its content and put
-  your content there instead, that way the new template will have the
-  proper HTML HEAD elements, but these are simple anyway.</dd>
+  <dd>Copy an existing template, replace its content with yours, and
+  add links to it from other templates as you see fit.  That way the
+  new file keeps the proper HTML head and stylesheet links.</dd>
 
 
-  <dt>How can I use ReadySET for projects using technologie like .NET or J2EE?</dt>
+  <dt>Can I write my documents in Markdown instead of HTML?</dt>
+
+  <dd>Yes.  The value is in the questions, not the file format.  You
+  can convert a template with a tool such as Pandoc and keep the
+  questions as headings; you will lose the sticky-note and sample-text
+  styling.</dd>
+
+
+  <dt>How can I use ReadySET for projects using a particular technology
+  or method?</dt>
 
   <dd>ReadySET does not have any complex customization tools.  There
   are no "plug-ins" or meta-models.  Those layers of abstraction make
-  it harder to get started.  ReadySET is just a set of XHTML
-  templates.  You can edit them any way you like, it is up to you and
-  there is nothing preventing you from doing it.  <a
-  href="https://www.readysetpro.com/">ReadySET&nbsp;Pro</a> takes a more powerful
-  approach that does have a bit of a learning curve, but scales well
-  to corporate usage.</dd>
+  it harder to get started.  ReadySET is just a set of plain HTML
+  templates, independent of language, platform or method (agile or
+  otherwise).  You can edit them any way you like.</dd>
 
   <dt>How can I add "Company Proprietary" to every page?</dt>
 
@@ -269,11 +285,6 @@
   it visible by editing css/inst.css to uncomment the line "display:
   block !important".  If you need to change the text, you can use a
   global search and replace in your text editor.</dd>
-
-
-  <dt>Who uses ReadySET?</dt>
-
-  <dd>Stay tuned to the ReadySET mailing list for user testimonials.</dd>
 
  </dl>
 
@@ -285,18 +296,17 @@
 
  <dt>Who can contribute to this project?</dt>
 
- <dd>Everyone is welcome, especially project managers or team leads
- who have first-hand experience on many projects where templates like
- these would have helped.</dd>
+ <dd>Everyone is welcome, especially project managers, team leads,
+ testers, designers and engineers who have first-hand experience on
+ projects where templates like these would have helped.</dd>
 
 
  <dt>How can someone start to contribute?</dt>
 
- <dd>Make sure that you are familiar with the templates, then send
- your comments to the project mailing list and we will go from there.
- Only a core group of developers will have commit access, but others
- can make contributions via the mailing list and we will review them
- and integrate changes.</dd>
+ <dd>Make sure that you are familiar with the templates, then open an
+ issue or a pull request on the project's <a
+ href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub
+ repository</a>.  Translations of templates are welcome too.</dd>
 
  <dd>Please do not send in any proprietary or copyrighted content.  We
  will have to immediately delete it.  E.g., if you have a document
@@ -307,11 +317,6 @@
  in any actual document that contains any actual information about
  your business, product plans, schedules, budgets, personnel, or
  customers.</dd>
-
-  <dt>Who is contributing to ReadySET?</dt>
-
-  <dd>Stay tuned to the ReadySET mailing list for information.</dd>
-
 
  </dl>
 
@@ -327,7 +332,7 @@
   href="https://web.archive.org/web/2006/http://readyset.tigris.org/servlets/SummarizeList?listName=dev">mail
   archives</a>, preserved by the Internet Archive.  The developers'
   mailing list itself closed with Tigris.org.  If you still don't find
-  an answer, open an issue on this mirror's <a
+  an answer, open an issue on this project's <a
   href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">issue
   tracker</a>.</dd>
 

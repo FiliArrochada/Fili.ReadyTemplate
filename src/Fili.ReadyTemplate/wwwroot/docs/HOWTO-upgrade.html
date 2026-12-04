@@ -16,120 +16,125 @@
  <h2>ReadySET: How to upgrade</h2>
 
 
- <h3>Disclaimer</h3>
+ <h3>Before You Start</h3>
 
- <p>ReadySET is still in fairly early releases that are rapidly
- evolving.  The differences between any two early releases may be
- quite large, making upgrading difficult.</p>
+ <p>These steps bring newer templates into project documents that
+ you made from an older version, whether that is an original ReadySET
+ 0.9.x release or a Fili.ReadyTemplate release.  Fili.ReadyTemplate
+ is a continuation of ReadySET and is not affiliated with or endorsed
+ by the ReadySET author.</p>
 
- <p>As ReadySET matures (i.e., passes v1.0.0), the changes between
- minor versions should become smaller and easier to upgrade.</p>
+ <p>The templates' content is being brought up to current practice,
+ so the differences between releases may be large: questions are
+ reworded, added and removed, and sample answers change.  Read the
+ release notes of each version you skip before you start, and upgrade
+ only the documents that are still in active use.</p>
 
- <p>Also, some of the ReadySET content that is most likely to change
- and grow over time is not part of the templates at all, it is the <a
+ <p>Some of the original ReadySET advice was never part of the
+ templates at all: it is the <a
  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words of
- wisdom</a> hosted on the ReadySET web site.</p>
+ wisdom</a> from the original web site, preserved by the Internet
+ Archive.</p>
 
 
-  
- <h3>Low-Tech Upgrade Proceedure</h3>
 
- <p>You may simply cut and paste sections of HTML source code between
- new ReadySET templates and files that you have been using in your
- project.</p>
+ <h3>Low-Tech Upgrade Procedure</h3>
 
- <p>While potentially tedious and somewhat error-prone, this method
- requires no training or specific tools.  It also has the advantages
- that it is very easy to update only as many or as few files as you
- desire.</p>
+ <p>Open the new template and your project document side by side,
+ and copy any new questions, sections or sample answers you want into
+ your document.</p>
 
- <p>Check the release-notes.html in the new release of ReadySET for a
- summary of changes.</p>
+ <p>While potentially tedious, this method requires no training or
+ specific tools, and it lets you update as many or as few files as
+ you like.  A side-by-side diff of the old and new template (in your
+ editor, or with <code>git diff --no-index OLD-FILE NEW-FILE</code>)
+ shows exactly what changed.</p>
 
 
- 
- <h3>High-Tech Upgrade Proceedure</h3>
 
- <p>For users that use CVS for their own project: you can use CVS's <a
- href="http://cvsbook.red-bean.com/cvsbook.html#Tracking_Third-Party_Sources__Vendor_Branches_">vendor
- branch</a> feature to help you merge the latest changes from the
- ReadySET project into your project.</p>
+ <h3>Upgrade Procedure with Git</h3>
 
- <p>Let's assume that you are upgrading from ReadySET v0.8.2 to
- v0.9.1.  Let's also assume that you consider "Tigris.org" to be the
- vendor of ReadySET.  Note that CVS does not allow periods in tag
- names, and we do not want ReadySET version numbers to conflict with
- any version numbers of your projects, so we will make the names more
- distinctive and use underscores instead: ReadySET_0_8_2,
- ReadySET_0_9_1, Tigris_org.</p>
+ <p>If your project documents are in a Git repository, keep an
+ untouched copy of the templates on a separate "vendor" branch.  Git
+ can then merge the changes between two template versions into your
+ filled-in documents with an ordinary three-way merge, and show
+ conflicts only where both you and the template changed the same
+ lines.</p>
 
- <p>Let's further assume that you are using a CVS server located at
- cvs.yourcompany.com with a repository located at /cvs, your username
- is username, and that you are using ReadySET for a project named
- yourproject.</p>
+ <p>The examples assume the documents live in <code>docs/</code> on
+ your <code>main</code> branch, the vendor branch is called
+ <code>templates-vendor</code>, and you are upgrading from version
+ OLD to version NEW.  Adjust the names to suit your project.</p>
 
  <p>Steps:</p>
- 
+
  <ol>
 
-  <li>Unpack ReadySET v0.8.2 and add it to <strong>your</strong> CVS
-    repository on a vendor branch.
+  <li>Once: create the vendor branch holding the <strong>old</strong>
+  templates, exactly as released.
   <pre>
-  unzip ReadySET-082.zip
-  cd ReadySET-082/templates
-  cvs -d :pserver:username@cvs.yourcompany.com:/cvs import -m 'importing ReadySET v0.8.2' yourproject Tigris_org ReadySET_0_8_2
-  cd ..
+  git switch --orphan templates-vendor
+  # copy the OLD templates (and their css folder) into docs/
+  git add docs
+  git commit -m "Templates OLD"
+  git switch main
   </pre>
   </li>
 
-  <li>Unpack ReadySET v0.9.1 and add it to <strong>your</strong> CVS
-    repository on the same vendor branch.
+  <li>Once: record that your documents already contain that version.
+  If you started from these templates on this branch, the
+  <code>-s ours</code> strategy marks the vendor branch as merged
+  without changing your files.
   <pre>
-  unzip ReadySET-091.zip
-  cd ReadySET-091/templates
-  cvs -d :pserver:username@cvs.yourcompany.com:/cvs import -m 'importing ReadySET v0.9.1' yourproject Tigris_org ReadySET_0_9_1
-  cd ..
+  git merge --allow-unrelated-histories -s ours templates-vendor -m "Record templates OLD"
   </pre>
   </li>
 
-
-  <li>Create a working copy of your project documents (if you don't
-  already have one).
+  <li>Replace the templates on the vendor branch with the
+  <strong>new</strong> version.  Delete the old files first, so that
+  removed and renamed templates show up as such.
   <pre>
-   mkdir workingcopy
-   cd workingcopy
-   cvs -d :pserver:username@cvs.yourcompany.com:/cvs co yourproject
+  git switch templates-vendor
+  git rm -r --quiet docs
+  # copy the NEW templates (and their css folder) into docs/
+  git add docs
+  git commit -m "Templates NEW"
+  git switch main
   </pre>
   </li>
 
-  <li>Merge the <strong>differences</strong> between the two vendor
-  versions of ReadySET into your working copy.
+  <li>Merge the <strong>differences</strong> between the two template
+  versions into your documents, on a branch of their own so that the
+  team can review the result.
   <pre>
-   cd yourproject
-   cvs update -j ReadySET_0_8_2 -j ReadySET_0_9_1
+  git switch -c upgrade-templates-NEW
+  git merge templates-vendor
   </pre>
   </li>
 
-  <li>You are likely to see several messages from CVS about merging
-  files and conflicts.  The CVS output lines that begin with "C"
-  indicate conflicts.</li>
+  <li>Git lists the files with conflicts; <code>git status</code>
+  shows them again at any time.  Edit each one to keep your answers and
+  take the new questions, then <code>git add</code> it.  Files that you
+  deleted from your project but that changed in the template are
+  reported as modify/delete conflicts: delete them again with
+  <code>git rm</code> if you still do not need them.</li>
 
-  <li>Edit your working copy files to resolve all conflicts.  Browse
-  the files to make sure that they look OK.  If any files have changed
-  names, you will have to cut and paste content from the old filename
-  to the new filename.</li>
+  <li>Browse the documents to make sure that they look right and that
+  links between them still work.  If a template was renamed, move your
+  content from the old file name to the new one.</li>
 
-  <li>Commit your updated files to your repository
+  <li>Conclude the merge, and open a pull request so that the team can
+  review the upgrade before it reaches <code>main</code>.
   <pre>
-   cvs commit -m 'updated project documents to use newer ReadySET templates'
+  git commit
   </pre>
   </li>
 
  </ol>
 
- <p>These steps are specific to CVS, but other version control systems
- likely provide analogous functionality.</p>
-  
+ <p>For each later upgrade, repeat steps 3 to 7.  Other version
+ control systems with branch merging support the same approach.</p>
+
 </div>
 </div>
 

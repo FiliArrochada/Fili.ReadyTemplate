@@ -37,7 +37,10 @@
     <div><a href="srs.html">SRS</a> &gt;
          <a href="feature-set.html">Feature set</a></div>
     <div><a href="use-case-format.html">Use case format</a></div>
-    <div><a href="LINK-TO-DIAGRAM">Use case diagram</a></div>
+    <div><a href="srs.html#nonfunctional">Non-functional requirements</a></div>
+    <div><a href="test-suite.html">Test suite</a> &gt;
+         <a href="test-cases.html">Acceptance tests</a></div>
+    <div><a href="LINK-TO-DIAGRAM">Use case diagram</a> or context diagram</div>
     <div>LINKS TO RELEVANT STANDARDS</div>
     <div>LINKS TO OTHER DOCUMENTS</div>
    </td>
@@ -51,23 +54,36 @@
  a table of contents for the individual use cases.  Much like a test
  suite, organizing the suite of use cases by priority, functional area,
  actor, business object, or release can help identify parts of the
- system that need additional use cases.
+ system that need additional use cases.  It is also the place to see,
+ at a glance, which use cases are covered by acceptance tests and
+ which increments deliver them.
 </div> <!-- /processimpact -->
 
-<div class="todo"> 
+<div class="todo">
   TODO: Before writing individual use cases, list the use cases
   that you think you will need.  Organize them in a way that will
   purposely leave visible blanks on this page if you are missing use
-  cases.  E.g., see "Scalability and availability". Choose one or more of the
-  organizations show below.
+  cases.  E.g., see "Grading and transcripts". Choose one or more of the
+  organizations shown below.
 </div>
 
-<div class="tip"> 
-  TIP: Refer back to the user stories in your <a
-  href="user-needs.html">user needs</a> document.  Use them for ideas
-  and make sure that you cover all of them.  Remember that use cases
-  are more precise than user stories, and there may be several use
-  cases for a given user story.
+<div class="tip">
+  TIP: Refer back to the <a href="user-needs.html#userstories">user
+  stories</a> and <a href="user-needs.html#actors">actors</a> in your
+  user needs document, and to any user journey maps, story maps or event
+  storming results.  Make sure you cover all of them.  Use cases are
+  more precise than user stories, and there may be several use cases for
+  a given story.  Each domain event that an outside party causes or
+  waits for usually points to a use case.
+</div>
+
+<div class="tip">
+  TIP: Actors are not only people.  List external systems and APIs,
+  scheduled jobs and AI agents that start a use case or take part in
+  one, so that integrations and automation are not left out.  Purely
+  internal qualities (scalability, availability, response time) belong
+  in the <a href="srs.html#nonfunctional">non-functional requirements</a>,
+  linked from the use cases they affect.
 </div>
 
 <div class="tip"> 
@@ -89,7 +105,7 @@
   <ul>
    <li><a href="use-cases.html#UC-00">UC-00</a> Configure the site</li>
    <li><a href="use-cases.html#UC-01">UC-01</a> Register as a new user</li>
-   <li><a href="use-cases.html#UC-02">UC-02</a> Request new password</li>
+   <li><a href="use-cases.html#UC-02">UC-02</a> Reset forgotten password</li>
    <li><a href="use-cases.html#UC-03">UC-03</a> Edit user profile</li>
    <li><a href="use-cases.html#UC-04">UC-04</a> View user profile</li>
   </ul>
@@ -111,10 +127,18 @@
  </li>
 
 
+ <li>Integrations and scheduled jobs
+  <ul>
+   <li><a href="use-cases.html#UC-31">UC-31</a> Assign course to room
+   (a scheduling service proposes assignments)</li>
+   <li>TODO: nightly wait-list processing; sync with student information system</li>
+  </ul>
+ </li>
+
  <li>Scalability and availability
   <ul>
-   <li>N/A: These features are completely automated and internal,
-   users never interact with them</li>
+   <li>N/A: no actor interacts with these directly; see the
+   non-functional requirements</li>
   </ul>
  </li>
 
@@ -159,11 +183,11 @@
 
 
 <div id="bystakeholder">
-<h3>Use Cases by Stakeholder</h3>
+<h3>Use Cases by Actor and Stakeholder</h3>
 
 <p>This information is shown in the <a href="LINK-TO-DIAGRAM">use case
 diagram</a>, but it is shown here as a list or table so that missing
-use cases are more noticeable.</p>
+use cases are more noticeable.  Include non-human actors.</p>
 
 
 <ul>
@@ -177,7 +201,7 @@ use cases are more noticeable.</p>
  <li>Students
   <ul>
    <li><a href="use-cases.html#UC-01">UC-01</a> Register as a new user</li>
-   <li><a href="use-cases.html#UC-02">UC-02</a> Request new password</li>
+   <li><a href="use-cases.html#UC-02">UC-02</a> Reset forgotten password</li>
    <li><a href="use-cases.html#UC-03">UC-03</a> Edit user profile</li>
    <li><a href="use-cases.html#UC-20">UC-20</a> Enroll in course</li>
    <li><a href="use-cases.html#UC-21">UC-21</a> Drop course</li>
@@ -204,8 +228,17 @@ use cases are more noticeable.</p>
   </ul>
  </li>
 
- <li>Vendors
+ <li>External systems (identity provider, student information system)
   <ul>
+   <li><a href="use-cases.html#UC-01">UC-01</a> Register as a new user (supporting)</li>
+   <li><a href="use-cases.html#UC-20">UC-20</a> Enroll in course (supporting)</li>
+   <li>TODO: use cases started by the student information system</li>
+  </ul>
+ </li>
+
+ <li>Scheduled jobs and AI agents
+  <ul>
+   <li><a href="use-cases.html#UC-31">UC-31</a> Assign course to room (scheduling assistant proposes)</li>
    <li>TODO: need to write use cases here</li>
   </ul>
  </li>
@@ -249,15 +282,13 @@ use cases are more noticeable.</p>
    <li><a href="use-cases.html#UC-11">UC-11</a> View catalog description</li>
    <li><a href="use-cases.html#UC-20">UC-20</a> Enroll in course</li>
    <li><a href="use-cases.html#UC-21">UC-21</a> Drop course</li>
-   <li><a href="use-cases.html#UC-30">UC-30</a> Assign course to room</li>
    <li><a href="use-cases.html#UC-31">UC-31</a> Assign course to room</li>
-
   </ul>
  </li>
 
  <li>Expected
   <ul>
-   <li><a href="use-cases.html#UC-02">UC-02</a> Request new password</li>
+   <li><a href="use-cases.html#UC-02">UC-02</a> Reset forgotten password</li>
    <li><a href="use-cases.html#UC-03">UC-03</a> Edit user profile</li>
    <li><a href="use-cases.html#UC-04">UC-04</a> View user profile</li>
    <li><a href="use-cases.html#UC-70">UC-70</a> NAME OF USE CASE</li>
@@ -305,7 +336,7 @@ use cases are more noticeable.</p>
   </td>
   <td>
    <a href="use-cases.html#UC-01">Register as new user</a>
-   <a href="use-cases.html#UC-02">Request new password</a>
+   <a href="use-cases.html#UC-02">Reset forgotten password</a>
    <a href="use-cases.html#UC-03">Edit user profile</a>
   </td>
   <td><a href="use-cases.html#UC-04">View user profile</a>
@@ -349,6 +380,65 @@ use cases are more noticeable.</p>
  </tr>
 </table>
  </div> <!-- /bybusinessobject -->
+
+
+
+<div id="byslice">
+<h3>Use Case Slices by Release and Test Coverage</h3>
+
+<div class="tip">
+ TIP: Optional.  If you plan increments with Use-Case 2.0 slices, list
+ each slice (one or more paths through a use case) with its target
+ release and the acceptance tests that prove it.  A use case is done
+ when all of its planned slices are verified.  Rows with no tests are
+ the gaps to close first.
+</div>
+
+<table border="1" cellpadding="3" cellspacing="2" class="linklist">
+ <tr>
+  <th>Use case</th>
+  <th>Slice (paths covered)</th>
+  <th>Release</th>
+  <th>Acceptance tests</th>
+  <th>State</th>
+ </tr>
+ <tr>
+  <td><a href="use-cases.html#UC-20">UC-20</a> Enroll in course</td>
+  <td>1: basic flow, seat available</td>
+  <td>1.0</td>
+  <td><a href="test-cases.html">ENROLL-1</a></td>
+  <td>Verified</td>
+ </tr>
+ <tr>
+  <td><a href="use-cases.html#UC-20">UC-20</a> Enroll in course</td>
+  <td>2: extension 3a, section full, join wait-list</td>
+  <td>1.0</td>
+  <td><a href="test-cases.html">ENROLL-2</a></td>
+  <td>Implemented</td>
+ </tr>
+ <tr>
+  <td><a href="use-cases.html#UC-20">UC-20</a> Enroll in course</td>
+  <td>3: extension *a, SIS unavailable</td>
+  <td>1.1</td>
+  <td>TODO: ENROLL-3</td>
+  <td>Scoped</td>
+ </tr>
+ <tr>
+  <td><a href="use-cases.html#UC-01">UC-01</a> Register as a new user</td>
+  <td>1: basic flow with email verification</td>
+  <td>1.0</td>
+  <td><a href="test-cases.html#login-1">login-1</a></td>
+  <td>Verified</td>
+ </tr>
+ <tr>
+  <td>UC-ID</td>
+  <td>SLICE</td>
+  <td>X.Y</td>
+  <td>TEST-ID</td>
+  <td>Scoped | Prepared | Analyzed | Implemented | Verified</td>
+ </tr>
+</table>
+</div> <!-- /byslice -->
 
 
 </div>

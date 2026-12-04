@@ -32,9 +32,11 @@
    <th>Related Documents:</th> 
    <td>
     <div><a href="proposal.html">Project proposal</a> &gt;
-         <a href="user-needs.html">Use needs</a></div>
+         <a href="user-needs.html">User needs</a></div>
     <div><a href="feature-set.html">Feature set</a></div>
     <div><a href="use-case-format.html">Use case format</a></div>
+    <div><a href="srs.html#nonfunctional">Non-functional requirements</a></div>
+    <div><a href="test-cases.html">Acceptance tests</a></div>
     <div><a href="LINK-TO-DIAGRAM">Use case diagram</a></div>
     <div>LINKS TO RELEVANT STANDARDS</div>
     <div>LINKS TO OTHER DOCUMENTS</div>
@@ -46,28 +48,50 @@
 <div class="todo">
  TODO: Note any aspects that are common to all use cases here.  This
  helps keep the use cases themselves short.  If any use case is an
- exception, note it's specific value to replace or add to the default.
-</div> 
+ exception, note its specific value to replace or add to the default.
+</div>
 
 <div id="defaults">
 <h3>Default Aspects of All Use Cases</h3>
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
-  <th>Direct Actors:</th>
+  <th>System under Design:</th>
+  <td>PROJECTNAME web and mobile clients and their back-end services</td>
+ </tr>
+ <tr>
+  <th>Actors:</th>
   <td>
-   <div>User: end-user in any role</div>
-   <div>System: The system being built</div>
-   <div>When actors are not listed, assume User is doing it.</div>
-   <div>Items beginning with &quot;see&quot; indicate that System has presented a new screen.</div>
+   <div>Student, Instructor, Admin: people, on any supported device</div>
+   <div>System: the system being built</div>
+   <div>Identity provider, student information system (SIS), email and
+   push notification services: external systems</div>
+   <div>Scheduling assistant: an AI agent that proposes room assignments for an Admin to approve</div>
+   <div>When the primary actor is not listed, assume Student.</div>
+   <div>Steps beginning with &quot;see&quot; indicate that System has presented new information.</div>
   </td>
  </tr>
  <tr>
-  <th>Stakeholders:</th>
-  <td>Project Owners and other members</td>
+  <th>Goal Level:</th>
+  <td>User goal</td>
  </tr>
  <tr>
- <th>Prereq:</th>
-  <td>User is logged in</td>
+  <th>Stakeholders and Interests:</th>
+  <td>Students: accurate, fair enrollment; Registrar: records match
+  the SIS; Operators: an audit trail of every change</td>
+ </tr>
+ <tr>
+ <th>Preconditions:</th>
+  <td>Actor is signed in</td>
+ </tr>
+ <tr>
+  <th>Minimal Guarantee:</th>
+  <td>No partial changes are saved; failures are logged without personal data</td>
+ </tr>
+ <tr>
+  <th>Applicable NFRs:</th>
+  <td>Accessibility: <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>
+  level AA on every screen; usable on phones as well as desktops;
+  personal data handled as stated in the privacy notice</td>
  </tr>
 </table>
 </div> <!-- /defaults -->
@@ -75,8 +99,11 @@
 <div class="todo">
  TODO: For each use case listed in the <a
  href="use-case-suite.html">use case suite</a>, create an HTML anchor
- and heading with it's unique ID, then fill in the rows of the table
- to specify the use case in detail.  
+ and heading with its unique ID, then fill in the rows of the table
+ to specify the use case in detail.  Copy further rows (Trigger,
+ Supporting Actors, Related NFRs and Abuse Cases, Slices) from the <a
+ href="use-case-format.html">use case format</a> when a use case needs
+ them.
 </div>
 
 
@@ -84,7 +111,8 @@
   TIP: It is OK to simply list the names of a lot of use cases without
   actually writing the use case in detail.  Document the most
   important use cases first and come back to less important ones
-  later.
+  later.  Write extensions and their acceptance tests before polishing
+  the main success scenario: that is where the surprises are.
 </div>
 
 <div class="tip">
@@ -101,9 +129,8 @@
  <tr>
   <th>Summary:</th>
 
-  <td>The administrator navigates to the site configuration page and
-  uses it to change the behavior of the web application.
-  Specifically, the user-visible timezone is being set.</td>
+  <td>The administrator changes site-wide settings.  Specifically,
+  the default time zone used to show dates is being set.</td>
 
  </tr>
  <tr>
@@ -115,43 +142,47 @@
   <td>Rarely</td>
  </tr>
  <tr>
-  <th>Direct Actors:</th>
+  <th>Primary Actor:</th>
   <td>
-   <div>Admin: Web-site administrator</div>
+   <div>Admin: site administrator</div>
   </td>
  </tr>
  <tr>
   <th>Main Success Scenario:</th>
   <td>
    <ol>
-    <li>visit SiteConfiguration page</li>
-    <li>see site configuration options</li>
-    <li>enter timezone abbreviation for date displays</li>
-    <li>submit form</li>
-    <li>confirm changes</li>
-    <li>see SiteConfiguration page again, with updated values</li>
+    <li>go to site settings</li>
+    <li>see current settings, including the default time zone</li>
+    <li>search for and choose a time zone by city or region (e.g., Europe/Lisbon)</li>
+    <li>see a preview of an example date in the chosen zone</li>
+    <li>save changes</li>
+    <li>see confirmation and the updated settings</li>
    </ol>
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If the timezone abbreviation is incorrect, an error message
-    will be displayed and no changes will be made.
-    </li>
+    <li>5a. The admin's sign-in is older than the step-up limit: System
+    asks the admin to confirm their identity again, then saves.</li>
+    <li>5b. The change fails to save: System keeps the old value and
+    the admin's choice, and offers to retry.</li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>New default time zone applies to every user who has not chosen
+  their own; the change is in the audit log with who and when.</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
   <td>
    <ul>
 
-    <li>How will administrators know the right timezone abbreviation?
-    They would know it if they live in that timezone.  Maybe we could
-    provide a drop-down list of all choices, but each would need some
-    explanation.</li>
+    <li>Should each user's own time zone, taken from their device, override
+    the site default?  Times are stored in UTC either way.</li>
 
    </ul>
   </td>
@@ -165,7 +196,8 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Summary:</th>
-  <td>Users need to register themselves in this web application.</td>
+  <td>A new student creates an account, either directly or by signing
+  in with the institution's identity provider.</td>
  </tr>
  <tr>
   <th>Priority:</th>
@@ -176,49 +208,68 @@
   <td>Once per user</td>
  </tr>
  <tr>
+  <th>Supporting Actors:</th>
+  <td>Identity provider; email service</td>
+ </tr>
+ <tr>
+  <th>Preconditions:</th>
+  <td>None (actor is not signed in)</td>
+ </tr>
+ <tr>
   <th>Main Success Scenario:</th>
   <td>
    <ol>
-    <li>visit Login page</li>
-    <li>click to register as new user</li>
-    <li>enter identifying information: username, email, real name, password (twice)</li>
-    <li>submit form</li>
-    <li>check email</li>
-    <li>reply to confirmation message</li>
-    <li>log in</li>
+    <li>choose to create an account</li>
+    <li>enter display name and email address</li>
+    <li>accept the terms and see the privacy notice</li>
+    <li>System sends a single-use, time-limited verification link</li>
+    <li>open the link on any device</li>
+    <li>create a passkey or set a password</li>
+    <li>see the home page, signed in</li>
    </ol>
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If the username is taken, then the system will suggest an
-    available username based on the user's email address and/or real name.
-    </li>
+    <li>1a. Student chooses the institution's identity provider:
+    identity provider authenticates the student and returns name and
+    email; continue at step 3.</li>
+    <li>2a. The email address is already registered: System shows the
+    same message as for a new address and emails the owner a sign-in
+    link instead, so the page does not reveal who has an account.</li>
+    <li>5a. The link has expired: System offers to send a new one.</li>
    </ul>
   </td>
  </tr>
  <tr>
-  <th>Notes and Questions</th>
+  <th>Success Guarantee:</th>
+  <td>Account exists with a verified email address; consent is recorded with date and version.</td>
+ </tr>
+ <tr>
+  <th>Related NFRs and Abuse Cases:</th>
   <td>
-   <ul>
-    <li>NOTE</li>
-    <li>QUESTION</li>
-   </ul>
+   <div>Abuse: scripted mass sign-ups; System rate-limits by address and network, with a challenge that is accessible without vision.</div>
+   <div>Privacy: collect only name and email at this point.</div>
   </td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td><a href="test-cases.html#login-1">login-1</a>, <a href="test-cases.html#login-2">login-2</a></td>
  </tr>
 </table>
 </div>
 
 
 <div id="UC-02"> 
-<h3>UC-02: Request new password</h3>
+<h3>UC-02: Reset forgotten password</h3>
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Summary:</th>
-  <td>If a user forgets their password, they can request a new one be
-  emailed to them.</td>
+  <td>A user who has forgotten their password receives a single-use,
+  time-limited link to set a new one.  The system never sends a
+  password by email.</td>
  </tr>
  <tr>
   <th>Priority:</th>
@@ -229,6 +280,10 @@
   <td>Rarely</td>
  </tr>
  <tr>
+  <th>Preconditions:</th>
+  <td>None (actor is not signed in)</td>
+ </tr>
+ <tr>
   <th>Main Success Scenario:</th>
   <td>
    <ol>
@@ -237,10 +292,17 @@
   </td>
  </tr>
  <tr>
+  <th>Related NFRs and Abuse Cases:</th>
+  <td>Abuse: an attacker requests resets to find out which addresses
+  have accounts, or to flood a victim's inbox.  System answers the
+  same way for every address and limits requests per address.</td>
+ </tr>
+ <tr>
   <th>Notes and Questions</th>
   <td>
    <ul>
-    <li>Alternatively, we could use password hints.</li>
+    <li>Should users with a passkey be offered passkey sign-in first, so a reset is rarely needed?</li>
+    <li>Does a reset sign the user out of all other devices?</li>
    </ul>
   </td>
  </tr>
@@ -254,7 +316,8 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Summary:</th>
-  <td>Users can edit their own account preferences.</td>
+  <td>Users can edit their own account preferences, such as display
+  name, language, time zone and notification channels.</td>
  </tr>
  <tr>
   <th>Priority:</th>
@@ -272,6 +335,15 @@
    </ol>
   </td>
  </tr>
+ <tr>
+  <th>Notes and Questions</th>
+  <td>
+   <ul>
+    <li>Are downloading and deleting one's own personal data part of
+    this use case or separate ones?  Either way, someone must own them.</li>
+   </ul>
+  </td>
+ </tr>
 </table>
 </div>
 
@@ -282,13 +354,19 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Summary:</th>
-  <td>Users can view the profiles of other users under certain circumstances.</td>
+  <td>Instructors can view the profiles of students enrolled in their
+  courses.  Only the fields needed for teaching are shown.</td>
  </tr>
  <tr>
-  <th>Direct Actors:</th>
+  <th>Primary Actor:</th>
   <td>
-   <div>Admin: Web-site administrator</div>
+   <div>Instructor</div>
   </td>
+ </tr>
+ <tr>
+  <th>Related NFRs and Abuse Cases:</th>
+  <td>Privacy: an instructor sees no profile outside their own
+  courses; each view is logged.</td>
  </tr>
  <tr>
   <th>Priority:</th>
@@ -319,9 +397,9 @@
   beginning of each school term.</td>
  </tr>
  <tr>
-  <th>Direct Actors:</th>
+  <th>Primary Actor:</th>
   <td>
-   <div>Admin: Web-site administrator</div>
+   <div>Admin: site administrator</div>
   </td>
  </tr>
  <tr>
@@ -336,12 +414,24 @@
   <th>Main Success Scenario:</th>
   <td>
    <ol>
-    <li>visit administrative function menu</li>
-    <li>click add course</li>
-    <li>enter course information: name, number, instructor, capacity</li>
-    <li>submit form</li>
+    <li>go to course administration</li>
+    <li>choose to add a course</li>
+    <li>enter course information: name, number, instructor, capacity, delivery mode (in person, online, hybrid)</li>
+    <li>save the course</li>
     <li>see course list with new course added</li>
    </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensions:</th>
+  <td>
+   <ul>
+    <li>2a. Admin imports the term's courses from the student
+    information system instead: System shows what will be created,
+    updated or rejected, and applies it only after the admin confirms.</li>
+    <li>4a. A course with the same number exists this term: System
+    shows it and asks whether to edit it instead.</li>
+   </ul>
   </td>
  </tr>
 </table>
@@ -367,21 +457,35 @@
   <td>Sometimes</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Subfunction (reached from several other use cases)</td>
+ </tr>
+ <tr>
+  <th>Preconditions:</th>
+  <td>None: the catalog is public and needs no sign-in</td>
+ </tr>
+ <tr>
   <th>Main Success Scenario:</th>
   <td>
    <ol>
-    <li>visit one of several in application pages that deal with courses</li>
-    <li>click link to course description</li>
-    <li>see course description in pop-up window</li>
-    <li>close pop-up window to continue using application</li>
+    <li>go to any view that lists courses</li>
+    <li>open a course description</li>
+    <li>see the description, prerequisites and delivery mode without losing the current place</li>
+    <li>return to the view, with the list where the student left it</li>
    </ol>
   </td>
+ </tr>
+ <tr>
+  <th>Related NFRs and Abuse Cases:</th>
+  <td>Accessibility: the description can be opened, read and closed
+  by keyboard and screen reader, and focus returns to the course the
+  student opened; it fits a phone screen without horizontal scrolling.</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
   <td>
    <ul>
-    <li>How do we accommodate users that configure their browsers to block pop-ups?</li>
+    <li>Should each description also have its own shareable address, so students can send it to an advisor?</li>
    </ul>
   </td>
  </tr>
@@ -394,7 +498,9 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Summary:</th>
-  <td>Students will enroll in courses</td>
+  <td>A student enrolls in a section of a course for the coming term.
+  This sample shows every row of the <a href="use-case-format.html">use
+  case format</a>.</td>
  </tr>
  <tr>
   <th>Priority:</th>
@@ -402,35 +508,78 @@
  </tr>
  <tr>
   <th>Use Frequency:</th>
-  <td>Often</td>
+  <td>Often (peaks of thousands per hour when enrollment opens)</td>
+ </tr>
+ <tr>
+  <th>Supporting Actors:</th>
+  <td>Student information system (SIS): checks prerequisites and holds
+  the official record; notification service</td>
+ </tr>
+ <tr>
+  <th>Trigger:</th>
+  <td>Student decides to enroll, often from a reminder sent when their enrollment window opens</td>
+ </tr>
+ <tr>
+  <th>Preconditions:</th>
+  <td>Student is signed in; the student's enrollment window is open</td>
  </tr>
  <tr>
   <th>Main Success Scenario:</th>
   <td>
    <ol>
-    <li>visit main menu</li>
-    <li>click link to enroll in courses</li>
-    <li>enter major and course number</li>
-    <li>select course section from list of available sections</li>
-    <li>submit choice</li>
-    <li>confirm choice</li>
-    <li>see list of current enrolled courses</li>
+    <li>perform Find course (by subject, number or keyword)</li>
+    <li>see the course's sections, with schedule, delivery mode and free seats</li>
+    <li>choose a section</li>
+    <li>System asks the SIS to check prerequisites and timetable clashes; both pass</li>
+    <li>confirm enrollment</li>
+    <li>see the updated timetable, and receive a confirmation notification</li>
    </ol>
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If a course is full, then the student may join the wait-list.
+    <li>3a. The section is full: System offers a place on the wait-list.
      <ul>
-      <li>Course capacity and number of students currently waiting
-      should be shown so that students may choose the section that
+      <li>Show capacity and wait-list length so that students may choose the section that
       they are most likely to be able to get into.</li>
      </ul>
     </li>
+    <li>4a. A prerequisite is missing: System says which one and links
+    to <a href="#UC-11">its catalog description</a>; use case ends.</li>
+    <li>*a. The SIS does not answer: System holds the seat for 15
+    minutes, tells the student the request is pending, and notifies them
+    of the result.</li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>Student holds a seat in exactly one section of the course, and the SIS record matches.</td>
+ </tr>
+ <tr>
+  <th>Related NFRs and Abuse Cases:</th>
+  <td>
+   <div>Performance: confirmation within 2 seconds for 95% of requests at peak load.</div>
+   <div>Abuse: a script grabs seats the moment enrollment opens; System limits requests per student and holds are released when unconfirmed.</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>
+   <div class="sample1">Scenario: ENROLL-2 Section is full<br />
+   Given the student is signed in and section 101-A has no free seats<br />
+   When the student chooses section 101-A<br />
+   Then the student is offered a place on the wait-list<br />
+   And no enrollment is recorded</div>
+   <div>Others: ENROLL-1 (basic flow), ENROLL-3 (SIS unavailable)</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Slices:</th>
+  <td>1: basic flow (release 1.0); 2: 3a wait-list (1.0); 3: *a SIS unavailable (1.1).
+  See the <a href="use-case-suite.html#byslice">use case suite</a>.</td>
  </tr>
 </table>
 </div>
@@ -455,14 +604,26 @@
   <th>Main Success Scenario:</th>
   <td>
    <ol>
-    <li>visit list of currently enrolled courses</li>
-    <li>select course from list</li>
-    <li>click button to drop course</li>
-    <li>see warning that they may not be able to add this course again</li>
-    <li>confirm choice</li>
-    <li>see revised list of currently enrolled courses</li>
+    <li>go to the timetable of currently enrolled courses</li>
+    <li>choose a course to drop</li>
+    <li>see the consequences: that the seat may go to the wait-list, and any refund or grade effect for the current date</li>
+    <li>confirm the drop</li>
+    <li>see the revised timetable, and receive a confirmation notification</li>
    </ol>
   </td>
+ </tr>
+ <tr>
+  <th>Extensions:</th>
+  <td>
+   <ul>
+    <li>2a. The drop deadline has passed: System explains who can
+    approve a late drop; use case ends.</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>Student no longer holds the seat; the first wait-listed student is offered it.</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -484,7 +645,8 @@
  <tr>
   <th>Summary:</th>
   <td>Users can view descriptions of classrooms.  E.g., is it a
-  lecture hall or a lab?  E.g., does it have a built-in LCD projector?</td>
+  lecture hall or a lab?  Is it equipped for hybrid teaching?  Does it
+  have step-free access and a hearing loop?</td>
  </tr>
  <tr>
   <th>Priority:</th>
@@ -511,7 +673,9 @@
  <tr>
   <th>Summary:</th>
   <td>An administrator assigns each course to a room.  This is often
-  done after a course is created, but it can be redone at any time.</td>
+  done after a course is created, but it can be redone at any time.
+  A scheduling assistant may propose assignments for the whole term;
+  nothing is assigned until the administrator approves.</td>
  </tr>
  <tr>
   <th>Priority:</th>
@@ -522,11 +686,32 @@
   <td>Often</td>
  </tr>
  <tr>
+  <th>Primary Actor:</th>
+  <td>Admin</td>
+ </tr>
+ <tr>
+  <th>Supporting Actors:</th>
+  <td>Scheduling assistant (AI agent): proposes assignments from
+  capacity, equipment and accessibility needs, with its reasons;
+  acts only with the administrator's approval</td>
+ </tr>
+ <tr>
   <th>Main Success Scenario:</th>
   <td>
    <ol>
     <li>TODO</li>
    </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Notes and Questions</th>
+  <td>
+   <ul>
+    <li>What does the administrator do when the assistant is unavailable,
+    or proposes a room that clashes or lacks needed access?  Manual
+    assignment must always remain possible.</li>
+    <li>Which course and student data may be sent to the assistant, and where is it processed?</li>
+   </ul>
   </td>
  </tr>
 </table>
@@ -539,6 +724,14 @@
  <tr>
   <th>Summary:</th>
   <td>1-3 SENTENCES</td>
+ </tr>
+ <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
  </tr>
  <tr>
   <th>Priority:</th>
@@ -559,21 +752,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -596,6 +792,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -614,21 +818,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -650,6 +857,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -668,21 +883,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -705,6 +923,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -723,21 +949,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -760,6 +989,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -778,21 +1015,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -814,6 +1054,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -832,21 +1080,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -869,6 +1120,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -887,21 +1146,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -924,6 +1186,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -942,21 +1212,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -978,6 +1251,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -996,21 +1277,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -1033,6 +1317,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -1051,21 +1343,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -1088,6 +1383,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -1106,21 +1409,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -1142,6 +1448,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -1160,21 +1474,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -1198,6 +1515,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -1216,21 +1541,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -1252,6 +1580,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -1270,21 +1606,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -1307,6 +1646,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -1325,21 +1672,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -1363,6 +1713,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -1381,21 +1739,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
@@ -1418,6 +1779,14 @@
   <td>1-3 SENTENCES</td>
  </tr>
  <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
+ </tr>
+ <tr>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent)</td>
+ </tr>
+ <tr>
   <th>Priority:</th>
   <td>Essential | Expected | Desired | Optional</td>
  </tr>
@@ -1436,21 +1805,24 @@
   </td>
  </tr>
  <tr>
-  <th><div>Alternative</div> Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
-    </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
+    <li>Na. CONDITION at step N: ALTERNATIVE STEPS; resume at step N | use case ends.
      <ul>
       <li>NOTES or DETAILS.</li>
      </ul>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION</td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td>TEST-CASE-ID, SCENARIO NAME</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>

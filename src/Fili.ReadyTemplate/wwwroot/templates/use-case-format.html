@@ -20,8 +20,12 @@
 
 <div id="processimpact">
  <b>Process impact:</b> This reference page
- documents the format of use cases and gives tips on writing use cases.
- You can copy and paste the sample use case into your <a
+ documents the format of <a class="def" href="glossary-std.html#usecase">use
+ cases</a> and gives tips on writing them.  The format follows the
+ widely used fully dressed style (goal level, actors, trigger,
+ preconditions, main success scenario, extensions, guarantees) and adds
+ links to acceptance tests and <a class="def" href="glossary-std.html#nfr">non-functional requirements</a>.  You can
+ copy and paste the sample use case into your <a
  href="use-cases.html">Use Cases</a> document.  This file itself should
  not be edited to hold specific use cases.
 </div> <!-- /processimpact -->
@@ -36,21 +40,40 @@
 <h3>Aspects common to all use cases</h3>
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
-  <th>Direct Actors:</th>
+  <th>System under Design:</th>
+  <td>PROJECTNAME (the scope boundary: what is inside the system and what is an external actor)</td>
+ </tr>
+ <tr>
+  <th>Actors:</th>
   <td>
-   <div>User: end-user in any role</div>
-   <div>System: The system being built</div>
-   <div>When actors are not listed, assume User is doing it.</div>
-   <div>Items beginning with &quot;see&quot; indicate that System has presented a new screen.</div>
+   <div>User: a person in any role, on any supported device</div>
+   <div>System: the system being built</div>
+   <div>Supporting actors, named in each use case: external systems
+   and APIs (e.g., identity provider, payment provider, email or push
+   service), scheduled jobs, and AI agents acting for a user or for the
+   system.</div>
+   <div>When the primary actor is not listed, assume User.</div>
+   <div>Steps beginning with &quot;see&quot; indicate that System has presented new information.</div>
   </td>
  </tr>
  <tr>
-  <th>Stakeholders:</th>
-  <td>The user who is entering the data, and those who will read it</td>
+  <th>Stakeholders and Interests:</th>
+  <td>The user who is entering the data, and those who will read it;
+  the operator, who needs an audit trail</td>
  </tr>
  <tr>
- <th>Prereq:</th>
-  <td>Project is set up</td>
+  <th>Preconditions:</th>
+  <td>Project is set up; the actor is signed in</td>
+ </tr>
+ <tr>
+  <th>Minimal Guarantee:</th>
+  <td>No partial changes are saved; failures are logged without personal data</td>
+ </tr>
+ <tr>
+  <th>Applicable NFRs:</th>
+  <td><a href="srs.html#nonfunctional">Non-functional requirements</a>
+  that apply to every use case, e.g., accessibility (WCAG 2.2 AA),
+  privacy, security, supported devices and locales.</td>
  </tr>
 </table>
 </div>
@@ -63,11 +86,15 @@
 </div>
 
 <div id="UC-00">
-<h3>UC-00: USE CASE NAME</h3>
+<h3>UC-00: USE CASE NAME (verb + object, e.g., &quot;Enroll in course&quot;)</h3>
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Summary:</th>
   <td>1-3 SENTENCES</td>
+ </tr>
+ <tr>
+  <th>Goal Level:</th>
+  <td>Summary | User goal | Subfunction</td>
  </tr>
  <tr>
   <th>Priority:</th>
@@ -78,17 +105,24 @@
   <td>Always | Often | Sometimes | Rarely | Once</td>
  </tr>
  <tr>
-  <th>Direct Actors:</th>
-  <td>ACTOR1, ACTOR2, ACTOR3</td>
+  <th>Primary Actor:</th>
+  <td>ACTOR (person, external system, scheduled job or AI agent whose goal this is)</td>
  </tr>
  <tr>
-  <th>Stakeholders:</th>
-  <td>STAKEHOLDER, STAKEHOLDER, STAKEHOLDER</td>
+  <th>Supporting Actors:</th>
+  <td>EXTERNAL SYSTEM, API, SCHEDULED JOB, AI AGENT</td>
  </tr>
  <tr>
- <th>Prereq:</th>
+  <th>Stakeholders and Interests:</th>
+  <td>STAKEHOLDER: INTEREST; STAKEHOLDER: INTEREST</td>
+ </tr>
+ <tr>
+  <th>Trigger:</th>
+  <td>EVENT that starts the use case (actor request, message from another system, time of day)</td>
+ </tr>
+ <tr>
+ <th>Preconditions:</th>
   <td>
-   <div>PRECONDITION</div>
    <div>PRECONDITION</div>
    <div>PRECONDITION</div>
   </td>
@@ -104,31 +138,53 @@
   </td>
  </tr>
  <tr>
-  <th>Alternative Scenario Extensions:</th>
+  <th>Extensions:</th>
   <td>
    <ul>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
+    <li>Na. CONDITION detected at step N:
+     <ol>
+      <li>ALTERNATIVE STEP</li>
+     </ol>
+     Resume at step N | Use case ends in failure.
     </li>
-    <li>If CONDITION, then ALTERNATIVE STEPS.
-     <ul>
-      <li>NOTES or DETAILS.</li>
-     </ul>
+    <li>*a. At any time, CONDITION (e.g., session expires, external system unavailable):
+     <ol>
+      <li>ALTERNATIVE STEP</li>
+     </ol>
     </li>
    </ul>
   </td>
+ </tr>
+ <tr>
+  <th>Success Guarantee:</th>
+  <td>POSTCONDITION that holds when the goal is met</td>
+ </tr>
+ <tr>
+  <th>Minimal Guarantee:</th>
+  <td>POSTCONDITION that holds even when the goal fails</td>
+ </tr>
+ <tr>
+  <th>Related NFRs and <a class="def" href="glossary-std.html#abusecase">Abuse Cases</a>:</th>
+  <td>
+   <div>Accessibility: REQUIREMENT OR N/A</div>
+   <div>Privacy: PERSONAL DATA TOUCHED, PURPOSE, RETENTION</div>
+   <div>Security: abuse case &quot;ATTACKER tries to MISUSE&quot;, and the required response</div>
+   <div>Performance and availability: REQUIREMENT OR N/A</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance Tests:</th>
+  <td><a href="test-cases.html">TEST-CASE-ID</a>, SCENARIO NAME in FEATURE FILE</td>
+ </tr>
+ <tr>
+  <th>Slices:</th>
+  <td>Optional. SLICE NAME: STEPS AND EXTENSIONS COVERED, TARGET RELEASE</td>
  </tr>
  <tr>
   <th>Notes and Questions</th>
   <td>
    <ul>
     <li>NOTE</li>
-
-    <li>NOTE</li>
-
-    <li>QUESTION</li>
 
     <li>QUESTION</li>
 
@@ -139,63 +195,112 @@
 </div>
 
 
+<div id="goallevels">
+<h3>Goal Levels and Actors</h3>
+
+<dl>
+ <dt>Summary goal</dt>
+ <dd>Spans several sessions or actors, e.g., &quot;Complete a term of
+ study&quot;; groups the user goals beneath it.</dd>
+ <dt>User goal</dt>
+ <dd>What one primary actor achieves in one sitting, e.g., &quot;Enroll in
+ course&quot;.  Most use cases belong here.</dd>
+ <dt>Subfunction</dt>
+ <dd>A step reused by several user goals, e.g., &quot;Find course&quot;.</dd>
+ <dt>Non-human actors</dt>
+ <dd>An <a class="def" href="glossary-std.html#actor">actor</a> is
+ anything outside the system under design that has behaviour: an
+ external system or API, a scheduled job (&quot;every night at 02:00&quot; is
+ the trigger), a device, or an AI agent.  For an AI agent, state whose
+ authority it acts under, which steps need a person to approve, and what
+ the system does when the agent's output is wrong or unavailable.</dd>
+</dl>
+</div> <!-- /goallevels -->
 
 
 <div id="steps">
 <h3>Format of Use Case Steps</h3>
 
-<p>Try to start each step with one of these action words:</p>
+<p>Write each step as &quot;ACTOR does something&quot;, in the present tense,
+naming intent rather than controls.  Try to start each step with one of
+these action words:</p>
 
 <dl>
- <dt>login [as ROLE or USER]</dt>
-
- <dd>Log into the system with a given user or a user of the given
- type. Usually usually only stated explicitly when the test case
- involves a workflow between different users.</dd>
-
- <dt>visit LOCATION</dt>
-
- <dd>Visit a page or GUI window.  State the user's intention, don't
- say too much about UI choices that could change later.  E.g., WRONG:
- "Press the 'Advanced...' button on the File | Page Setup dialog".
- RIGHT: "Visit the page margin configuration dialog".
+ <dt>sign in [as ROLE or USER]</dt>
+ <dd>Authenticate with a given user or a user of the given role.
+ Usually only stated explicitly when the use case involves a workflow
+ between different users or a step-up check (e.g., re-entering a passkey
+ before a sensitive change).</dd>
+ <dt>go to LOCATION</dt>
+ <dd>Open a page, screen or view.  State the user's intention, don't
+ say too much about UI choices that could change later, and don't
+ assume one device.  E.g., WRONG: &quot;Click the gear icon, then the
+ Advanced tab&quot;.  RIGHT: &quot;Go to notification settings&quot;.
  </dd>
-
  <dt>enter INFORMATION</dt>
-
- <dd>Fill in specific information.  Try to state the information in
- some detail.  E.g., WRONG: "Enter customer information." RIGHT:
- "Enter customer shipping address and discount code." Don't commit to
- details of a particular UI, i.e., don't name specific UI fields that
- might change later.</dd>
-
+ <dd>Provide specific information, by any input method (keyboard,
+ touch, voice, paste, autofill).  State the information in some detail.
+ E.g., WRONG: &quot;Enter customer information.&quot; RIGHT: &quot;Enter customer
+ shipping address and discount code.&quot; Don't name specific UI fields
+ that might change later.</dd>
  <dt>COMMAND</dt>
-
  <dd>Describe a command that the user can tell the system to do. State
- the user's intent, not the label on a particular UI widget.  This
- will usually be followed by a "see" step where the user sees a
- confirmation of their action. E.g., WRONG: "Control-P, OK". RIGHT:
- "Print the current document with default settings".</dd>
-
+ the user's intent, not the label or gesture on a particular widget.
+ This will usually be followed by a &quot;see&quot; step where the user sees a
+ confirmation of their action. E.g., WRONG: &quot;Tap the share icon, then
+ PDF&quot;.  RIGHT: &quot;Share the current report as a document&quot;.</dd>
  <dt>see CONTENT</dt>
-
- <dd>The user should see the specified information on the currently
- presented web page or GUI window.  Try to be specific about the
- information that is seen, but try not to refer to specific UI
- elements. E.g., WRONG: "see UserList.jsp" (what is the user supposed
- to notice on that page?) RIGHT: "see list of users with the newly
- added user in the list". </dd>
-
+ <dd>The user should perceive the specified information, whether it is
+ shown, announced by a screen reader or sent as a notification.  Be
+ specific about the information, not the UI elements.  E.g., WRONG:
+ &quot;see UserList screen&quot; (what is the user supposed to notice?) RIGHT:
+ &quot;see list of users with the newly added user in the list&quot;. </dd>
+ <dt>System / EXTERNAL SYSTEM / JOB VERB</dt>
+ <dd>A step performed by a non-human actor, e.g., &quot;System asks the
+ payment provider to authorise the amount&quot;, &quot;Nightly job sends
+ reminders&quot;.  Say what is exchanged, not which protocol carries it.</dd>
  <dt>perform USE-CASE-NAME</dt>
-
- <dd>This is like a subroutine call.  The user will do all the steps
+ <dd>This is like a subroutine call.  The actor will do all the steps
  of the named use case and then continue on with the next step of this
  use case.</dd>
-
-
 </dl>
+
+<div class="tip">
+ TIP: Number extensions after the step they branch from (3a, 3b, *a
+ for &quot;at any step&quot;).  Each extension is a candidate acceptance test;
+ most defects hide there, not in the main success scenario.
+</div>
 </div> <!-- /steps -->
 
+
+<div id="traceability">
+<h3>From Use Cases to Tests and Increments</h3>
+
+<dl>
+ <dt>Acceptance tests and BDD scenarios</dt>
+ <dd>Write at least one test per success path and per extension, and
+ record its id or scenario name in the Acceptance Tests row.  In BDD
+ style, preconditions become Given, the trigger and steps When, and the
+ guarantees Then:
+ <div class="sample1">Scenario: Course is full<br />
+ Given the student is signed in and section 101-A has no free seats<br />
+ When the student enrolls in section 101-A<br />
+ Then the student is offered a place on the wait-list<br />
+ And no enrollment is recorded</div></dd>
+ <dt>Non-functional requirements and abuse cases</dt>
+ <dd>Link only the NFRs that change how this use case behaves (a time
+ limit, a screen-reader flow, data that must not be kept).  When a use
+ case touches money, personal data or permissions, add an abuse case:
+ what an attacker would try, and what the system must do instead.</dd>
+ <dt>Use-case slices (optional)</dt>
+ <dd>In Use-Case 2.0, a use case is delivered in slices: one or more
+ paths through it (basic flow first, then &quot;course is full&quot;, then
+ &quot;student information system unavailable&quot;), each small enough for one iteration and
+ each with its own tests.  Plan them in the <a
+ href="use-case-suite.html">use case suite</a> if you plan increments
+ that way.</dd>
+</dl>
+</div> <!-- /traceability -->
 
 
 <div id="furtherinfo">
@@ -210,6 +315,10 @@
 
  <li>Words of wisdom on <a
  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/use-cases.html">use cases</a>.</li>
+
+ <li>Alistair Cockburn, <i>Writing Effective Use Cases</i> (goal
+ levels, fully dressed format), and Ivar Jacobson, Ian Spence and Kurt
+ Bittner, <i>Use-Case 2.0</i> (use-case slices).</li>
 </ul>
 
 </div> <!-- /furtherinfo -->

@@ -37,15 +37,19 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS (or story points)</td>
  </tr>
  <tr>
   <th>Risk:</th>
-  <td>Dangerous | 3-Risk | 2-Risk | 1-Risk | Safe</td>
+  <td>Dangerous | 3-Risks | 2-Risks | 1-Risk | Safe</td>
  </tr>
  <tr>
   <th>Functional area(s):</th>
@@ -56,17 +60,31 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.
+  (Need: <a href="user-needs.html#jobs">JOB OR NEED ID</a>)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
    LINK TO WORKSHEETS OR ADDITIONAL INFORMATION.</p>
-   
+
    <p>Precise Details:</p>
    <ul>
     <li>LOGICAL CONSTRAINT</li>
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OBSERVABLE OUTCOME.</li>
+    <li>AC-2: RULE THAT CAN BE CHECKED AS TRUE OR FALSE.</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -88,41 +106,60 @@
 <h3>Feature Attribute Values</h3>
 
 <ul>
- <li>Priority
+ <li>Priority (<a class="def" href="glossary-std.html#moscow">MoSCoW</a>; the older ReadySET names are given in
+ brackets)
   <ul>
 
-   <li>Essential: The system could not or would never be used without
-   this feature.  It would be much harder to test, document, or
-   package the product without this feature.</li>
+   <li>Must (Essential): The release could not or would never be used
+   without this feature, or a law or contract requires it.  It would
+   be much harder to test, document, or package the product without
+   this feature.</li>
 
-   <li>Expected: Key stakeholders strongly desire and expect this
-   feature.  It may have been promised to them in a certain release.
-   It's absence would substantially reduce the success of the
-   project.</li>
+   <li>Should (Expected): Key stakeholders strongly desire and expect
+   this feature.  It may have been promised to them in a certain
+   release.  Its absence would substantially reduce the success of the
+   release, but there is a workaround.</li>
 
-   <li>Desired: Stakeholders desire this feature.  It's absence would
-   reduce the success of the project.</li>
+   <li>Could (Desired): Stakeholders desire this feature.  Its absence
+   would reduce the success of the project.  It is the first to drop
+   when time runs short.</li>
 
-   <li>Optional: This feature would be nice to have.  Adding it could
-   have some advantage, but delaying it would not have a big effect on
-   the success of the project.</li>
+   <li>Won't (Optional or later): Agreed to be out of this release.
+   Recording it avoids the same discussion next month.</li>
+
+   <li>Keep Must features to well under the team's capacity (a common
+   rule of thumb is no more than about 60% of the effort), so the
+   release survives surprises.</li>
+  </ul>
+ </li>
+
+ <li>Status
+  <ul>
+   <li>Proposed: Written down, not yet agreed.  Approved: Agreed for
+   a release.  In progress.  Done: Built and meeting its acceptance
+   criteria in the team's own checks.  Verified: Accepted by QA or the
+   product owner.  Deferred: Moved to a later release.  Rejected: Will
+   not be built; keep the entry and the reason.</li>
   </ul>
  </li>
 
  <li>Effort
   <ul>
-   <li>Months: A very large feature that is too big to estimate and
-   should be broken in to smaller, better-defined features.</li>
+   <li>XL: Too big to estimate.  Split it into smaller features
+   (an epic and its stories) before planning it.</li>
 
-   <li>Weeks: A large feature that will take 40 to 160 hours to add.</li>
+   <li>L: Several weeks of team effort.  Consider splitting.</li>
 
-   <li>Days: An average or easy feature that would take less than 40 hours to add.</li>
+   <li>M: Up to about a week.  S: A day or two.  XS: Hours.</li>
 
-   <li>Hours: A very easy feature that would take less than 8 hours to add</li>
+   <li>Teams that estimate in story points may record those instead;
+   either way, sizes are relative and only comparable within one
+   team.</li>
 
-   <li>Note that "adding" a feature means doing all of it's design,
-   implementation, technical documentation, user documentation, and
-   testing.  Even the easiest feature takes hours to add.</li>
+   <li>Note that "adding" a feature means doing all of its design,
+   implementation, technical and user documentation, accessibility
+   and security checks, testing and release.  Even the easiest feature
+   takes hours to add.</li>
 
   </ul>
  </li>
@@ -152,7 +189,44 @@
 
    <li>A "risk factor" is a task or fact that is currently in doubt,
    but that must turn out well in order for the feature to be
-   successfully implemented.  See tips on managing risk below. </li>
+   successfully implemented.  Record the risk factors in the feature's
+   notes and in the <a href="plan.html#risks">project plan</a>.</li>
+  </ul>
+ </li>
+
+ <li>User story
+  <ul>
+   <li>One sentence from the user's point of view: "As a ROLE, I want
+   GOAL, so that BENEFIT."  The role should be a real actor or <a class="def" href="glossary-std.html#persona">persona</a>
+   from the <a href="user-needs.html#actors">user needs</a>, and the
+   benefit should trace to one of their jobs.</li>
+
+   <li>A good story is independent, negotiable, valuable, estimable,
+   small and testable (INVEST).  A story too large for one iteration is
+   an epic; split it by workflow step, business rule or data variation,
+   not by technical layer.</li>
+  </ul>
+ </li>
+
+ <li>Acceptance criteria
+  <ul>
+   <li>The conditions that must all be true for the feature to be
+   accepted.  Together they are the feature's testable functional
+   requirements; each should become at least one <a
+   href="test-cases.html">test case</a>.</li>
+
+   <li>Write them as rules ("Usernames are 3-32 characters") or as
+   scenarios in Given/When/Then form (as used by BDD tools such as
+   those that read Gherkin): <i>Given</i> a context, <i>when</i> an
+   event happens, <i>then</i> an observable outcome follows.  Describe
+   behaviour, not UI clicks.</li>
+
+   <li>Include unhappy paths (invalid input, no permission, service
+   unavailable) and any accessibility, privacy or performance
+   condition specific to this feature.  Quality requirements that apply
+   to every feature belong in the <a
+   href="srs.html#nonfunctional">SRS</a> or the team's definition of
+   done.</li>
   </ul>
  </li>
 

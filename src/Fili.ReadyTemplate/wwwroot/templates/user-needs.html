@@ -46,12 +46,16 @@
  <div id="processimpact">
   <strong>Process impact:</strong> The statement of
   user needs documents and explains the actual desires of stakeholders
-  in roughly their own words.  What they <i>desire</i> is never exactly
-  what the product <i>provides</i>.  Documenting user needs here,
-  independently from the <a href="srs.html">SRS</a>, helps to keep the
-  SRS precise and makes the tasks of verification and validation more
-  effective.  This document is <em>not</em> an informal draft of the
-  SRS, it is different document with a complementary purpose.
+  in roughly their own words: who they are, what jobs they are trying
+  to get done, and what gets in their way.  What they <i>desire</i> is
+  never exactly what the product <i>provides</i>.  Documenting user
+  needs here, independently from the <a href="srs.html">SRS</a>, keeps
+  the SRS precise and gives validation something to check against
+  ("did we build the right thing?").  In ISO/IEC/IEEE 29148 terms this
+  is the stakeholder needs and requirements view; every requirement in
+  the SRS should trace back to a need on this page.  This document is
+  <em>not</em> an informal draft of the SRS, it is a different document
+  with a complementary purpose.
  </div> <!-- /processimpact -->
 
  <div id="agreedgoals">
@@ -77,6 +81,15 @@
  visions of what this project needs to achieve.  When a single joint
  vision is agreed to, it will be hyper-linked from here.</p>
 
+ <p>How will we know the goal is met?  List one to three observable
+ outcomes, each with a baseline and a target:</p>
+
+ <ul class="sample1">
+  <li>New members find their clan's next match without asking anyone:
+  from about 40% today (support chat survey) to 90% within six months
+  of launch.</li>
+  <li>OUTCOME: from BASELINE to TARGET by DATE (measured by METHOD)</li>
+ </ul>
 
  </div> <!-- /agreedgoals -->
 
@@ -100,63 +113,77 @@
   commissions.  Information on specific available homes changes daily,
   and this tool must help them keep up.</dd>
 
-  <dd class="sample2">Game players may visit several free web sites to
-  find information about teams or "clans".  There is usually more
-  information available than they would choose to read, the challenge
-  is in having the most fun with the least effort.  This website must
-  be familiar to players who have used other sites, but it must also
-  be better.</dd>
+  <dd class="sample2">Game players already use several free sites, chat
+  servers and social feeds to follow teams or "clans".  There is
+  usually more information available than they would choose to read,
+  the challenge is in having the most fun with the least effort.  This
+  site must feel familiar to players who use those tools, but it must
+  also be better at something they care about.</dd>
 
 
-  <dt>What is the system's physical environment?</dt>
+  <dt>What is the system's physical and social environment?</dt>
 
-  <dd class="sample1">This system is a web server that will run on a
-  machine in a co-located data center with 24x7 monitoring, UPS,
-  air-conditioning, etc.  Users of this system are typically at their
-  offices.</dd>
+  <dd class="sample1">Players mostly visit on a phone, often in short
+  sessions between matches or while commuting, sometimes on a shared
+  or borrowed computer.  Many play late at night and from several time
+  zones.</dd>
 
   <dd class="sample2">This application runs on hand-held devices that
   will often be used while the user is walking from one section of the
-  warehouse to another.  Lighting is good in that environment, but
-  there are many noises and distractions.</dd>
+  warehouse to another, sometimes wearing gloves.  Lighting is good in
+  that environment, but there are many noises and distractions, and
+  network coverage drops in some aisles.</dd>
 
 
-  <dt>What is the system's technology environment (hardware and software)?</dt>
+  <dt>What is the system's technology environment (devices, platforms,
+  connectivity)?</dt>
 
-  <dd class="sample1">60% of game players have machines with P-II or
-  equivalent processors, while 30% have P-I machines, and 10% have
-  less powerful machines.  While many users have 17-inch monitors,
-  15-inch monitors or laptops with 1024x768 resolution are also
-  common.</dd>
+  <dd class="sample1">According to our analytics, 70% of visits come
+  from phones (mostly recent Android and iOS versions), 25% from
+  desktop browsers and 5% from tablets.  Screen widths range from 320
+  CSS pixels to large desktop monitors.  About 15% of visits are on
+  slow or metered mobile connections.</dd>
 
-  <dd class="sample2">65% of game players are using Windows 98 or
-  Me. 30% are using NT, 2000, or XP. The remaining 5% use Mac OS X,
-  Mac OS 9, or Linux.</dd>
+  <dd class="sample2">Players use the current and previous major
+  versions of the common evergreen browsers.  Some use screen readers,
+  browser zoom at 200% or more, or high-contrast and reduced-motion
+  settings.</dd>
+
+
+  <dt>What laws, policies or contracts constrain the environment?</dt>
+
+  <dd class="sample1">Players live in the EU, the UK and North
+  America, so privacy law (e.g., GDPR) applies; some players are under
+  16.  The game publisher's fan-site policy limits how we may use its
+  logos and assets.</dd>
 
 
  </dl>
  </div> <!-- /environment -->
 
  <div id="actors">
- <h3>Stakeholders / Actors</h3>
+ <h3>Stakeholders, Actors and Personas</h3>
 
  <div class="todo">
   TODO: List and describe the stakeholders for this product.  These
-  can be named individuals or roles that people play.  For each
-  stakeholder, list/rank their key needs.  Consider the expected
-  technical expertise of the stakeholders and how often they are
-  likely to use the system, as well as key strengths, weaknesses,
-  preferences, or other characteristics.  Use a greater-than sign to
-  indicate inheritance among types of actors.
+  can be named individuals or roles that people play, including people
+  who never touch the system but are affected by it (moderators,
+  parents, support staff, regulators).  For each stakeholder, list and
+  rank their key needs.  Consider their technical expertise, how often
+  they will use the system, their context of use, and any access needs
+  (disability, language, device, bandwidth).  Where it helps, describe
+  a primary <a href="glossary-std.html#actor" class="def">actor</a> as
+  a persona: a short, research-based portrait of a typical user.  Use a
+  greater-than sign to indicate inheritance among types of actors.
  </div>
 
  <div class="tip">
-  TIP: To get information on types of users, you can talk to actual
-  users.  You may also want to talk to user surrogates (people who
-  work with users), such as domain experts, technical trainers,
-  technical support staff, technical writers, supervisors of users,
-  and your own sales and marketing department.  You can find clues in
-  manuals and marketing materials for competing products.
+  TIP: Base personas on evidence (interviews, support tickets,
+  analytics), not on guesses, and note the source of each claim.  Talk
+  to actual users first.  User surrogates (domain experts, trainers,
+  support staff, technical writers, supervisors of users, sales and
+  marketing) add context but are not a substitute.  Include users with
+  disabilities in your research rather than imagining their needs.
  </div>
 
  <dl class="sample1">
@@ -164,8 +191,11 @@
 
   <dd>All stakeholders share the following key needs:  
    <ol>
-    <li>Security against abuses by other site visitors</li>
-    <li>Convenient access to the site any time over the Internet</li>
+    <li>Safety from harassment, spam and account takeover by other
+    visitors</li>
+    <li>Convenient access at any time, from any common device,
+    including with assistive technology</li>
+    <li>Control over what personal data is shown, kept and shared</li>
    </ol>
   </dd>
 
@@ -181,12 +211,18 @@
   of the site, but they may not have much knowledge of computer
   science.
 
+   <p>Persona (sample): <i>Sam, 19, student, plays about 15 hours a
+   week, mostly on a phone between classes; colour-blind, so cannot
+   tell team colours apart on small match charts.</i>  (Source:
+   interviews 1-4, support tickets.)</p>
+
    <p>Key needs:</p>
    <ol>
     <li>Easily find information about clans</li>
-    <li>Keep in touch with members of his/her own clan</li>
-    <li>Understand the date and time of tournament play</li>
-    <li>Easily report cheaters</li>
+    <li>Keep in touch with members of their own clan</li>
+    <li>Understand the date and time of tournament play in their own
+    time zone</li>
+    <li>Easily report cheaters and abusive players</li>
    </ol>
   </dd>
 
@@ -220,17 +256,49 @@
 
   <dd>PARAGRAPH</dd>
  </dl>
- </div> <!-- end section -->
- 
+ </div> <!-- /actors -->
+
+ <div id="jobs">
+ <h3>Jobs to Be Done</h3>
+
+ <div class="todo">
+  TODO: For each key stakeholder, state the jobs they are trying to
+  get done, independent of any product (including ours).  Write each
+  job as "When SITUATION, I want to MOTIVATION, so I can EXPECTED
+  OUTCOME."  Note how they get the job done today, what frustrates
+  them, and how they would judge a better way.  Give each job an id so
+  that features and requirements can trace back to it.
+ </div>
+
+ <dl class="sample1">
+  <dt id="J-01">J-01 (Player)</dt>
+  <dd>When a clan match is about to start, I want to know exactly
+  where and when to join, so I can turn up on time without asking
+  around.  <i>Today:</i> scrolls back through group chat; often
+  misreads the time zone.  <i>Better means:</i> fewer missed matches,
+  under a minute to find the details.</dd>
+
+  <dt id="J-02">J-02 (Clan leader)</dt>
+  <dd>When a new player shows promise, I want to invite them and see
+  whether they fit, so I can keep my roster strong.</dd>
+
+  <dt id="JOB1">J-NN (STAKEHOLDER)</dt>
+  <dd>When SITUATION, I want to MOTIVATION, so I can OUTCOME.
+  <i>Today:</i> CURRENT WORKAROUND.  <i>Better means:</i> MEASURE.</dd>
+ </dl>
+ </div> <!-- /jobs -->
+
  <div id="notes">
  <h3>Notes from Interviews and Brainstorming</h3>
 
  <div class="todo">
-  TODO: Keep a log of your requirements gathering.  Paste in notes
-  from any face-to-face or telephone conversations with stakeholders
-  or from brainstorming sessions with members of the development team.
-  If the communication took place via email, link to it in the archive
-  or paste it here.
+  TODO: Keep a log of your discovery research.  Link each
+  <a href="interview-notes.html">interview notes</a> page, and add
+  notes from workshops, surveys, usability tests, support-ticket
+  reviews and analytics.  Record where each finding came from so it
+  can be traced later.  Store recordings and raw notes only where your
+  consent and retention rules allow, and link to them rather than
+  pasting personal data here.
  </div>
 
  <dl class="sample1">
@@ -248,26 +316,38 @@
 
   <dt>DATE, PARTICIPANTS</dt>
 
-  <dd>NOTES FROM BRAINSTORMING SESSION...(pasted here)</dd>
+  <dd>NOTES FROM WORKSHOP OR BRAINSTORMING SESSION...(pasted here)</dd>
 
-  <dt>DATE, PARTICIPANTS</dt>
+  <dt>DATE, SOURCE</dt>
 
-  <dd><a href="LINK-TO-ARCHIVE">email from INTERVIEWEE</a></dd>
+  <dd><a href="LINK-TO-ARCHIVE">survey results, ticket review or
+  message thread</a>: KEY FINDINGS</dd>
 
  </dl>
- </div> <!-- /actors -->
+
+ <p>Synthesis: the recurring themes across sources so far, each with
+ the number of sources that support it:</p>
+ <ul class="sample1">
+  <li>Time zones cause most missed matches (7 of 9 interviews, 30% of
+  support tickets)</li>
+  <li>THEME (EVIDENCE)</li>
+ </ul>
+ </div> <!-- /notes -->
 
  <div id="userstories">
  <h3>User Stories</h3>
 
  <div class="todo">
-  TODO: Write brief user stories to explain how various actors would
-  interact with the system (directly and indirectly) to accomplish a
-  real-world goal.  User stories are <em>not</em> use cases: user
-  stories are brief (3-5 sentences) paragraphs that describe one
-  specific scenario in concrete terms.  In this description of user
-  needs, do not make assumptions about details of the system, instead
-  focus on the users. Note the source of each user story.
+  TODO: Write brief user stories (scenarios) to explain how various
+  actors would interact with the system, directly and indirectly, to
+  accomplish a real-world goal.  Here a story is a brief (3-5
+  sentences) narrative of one specific situation in concrete terms; it
+  is <em>not</em> a <a href="glossary-std.html#usecase"
+  class="def">use case</a> and not yet a backlog item.  Do not make
+  assumptions about details of the system, focus on the users.  Note
+  the source of each story and the job it illustrates.  The short
+  "As a ROLE, I want GOAL, so that BENEFIT" form belongs with each
+  feature in the <a href="features.html">features</a> document.
  </div>
 
 
@@ -282,7 +362,8 @@
   some duels.  Bob is a member of the RedDawn clan. That clan plays a
   tournament on a private server Friday nights.  Bob invites John to
   visit the RedDawn website and join.  (Source: <a
-  href="interview-notes.html">INTERVIEWEE</a>)</dd>
+  href="interview-notes.html">INTERVIEWEE</a>; job <a
+  href="#J-02">J-02</a>)</dd>
 
 
 
@@ -290,9 +371,10 @@
 
   <dd>Bob is visiting his friend.  He tries to use his
   friend's computer to log onto the RedDawn SuperShooter tournament.
-  But, he does not remember the exact name of the server.  So, he
-  visits the RedDawn clan website to find that information.  (Source:
-  PERSONNAME)</dd>
+  But, he does not remember the exact name of the server, and he does
+  not want to sign in to his account on someone else's machine.  So,
+  he opens the RedDawn clan page to find that information.  (Source:
+  PERSONNAME; job <a href="#J-01">J-01</a>)</dd>
 
   
   <dt id="STORYNAME1">STORYNAME1</dt>
@@ -316,26 +398,75 @@
  <h3>Performance and Capacity Needs</h3>
 
  <div class="todo">
-  TODO: Briefly list the stakeholders' desired values for various
-  aspects of the system capacity.  If you have a good idea about
-  averages or rates of increase, note that as well.
+  TODO: Briefly list the stakeholders' expectations for capacity and
+  responsiveness, in their terms.  If you have a good idea about
+  averages, peaks or rates of growth, note that as well.  The
+  <a href="srs.html#nonfunctional">SRS</a> turns these into measurable
+  requirements.
  </div>
 
- <p>By the end of the first year of service, we should to reach the
- following system capacity:</p>
+ <p>By the end of the first year of service, we expect to reach the
+ following:</p>
 
  <ul class="sample1">
-  <li>50,000 user records in the clan website account database (rate:
-  50-500 new registrations each day)</li>
-
-  <li>1000 users browsing the web site any given time</li>
-  <li>1000 gaming clans</li>
-  <li>1000 members of a single clan (average: 8)</li>
-  <li>4 MB max disk space for each clan (average: 0.5 MB)</li>
-  <li>100 game vendors posting advertisements on the site</li>
-  <li>1000 actual advertisements in the database</li>
+  <li>50,000 registered players (rate: 50-500 new registrations each
+  day)</li>
+  <li>1,000 players using the site at the same time, with peaks of
+  5,000 in the hour before big tournaments</li>
+  <li>1,000 gaming clans; up to 1,000 members in a single clan
+  (average: 8)</li>
+  <li>Pages "feel instant" on a mid-range phone over a mobile
+  connection</li>
  </ul>
  </div> <!-- /capacity -->
+
+ <div id="accessibility">
+ <h3>Accessibility and Inclusion Needs</h3>
+
+ <div class="todo">
+  TODO: Describe who may be excluded by the product and what they
+  need: people with visual, hearing, motor, cognitive or speech
+  disabilities, older users, non-native speakers, people on low-end
+  devices or poor connections.  Note any legal or contractual
+  obligation (e.g., the European Accessibility Act, public-sector
+  procurement rules) and the conformance target the stakeholders
+  expect, usually <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>
+  level AA.
+ </div>
+
+ <ul class="sample1">
+  <li>Players who use screen readers must be able to find and join a
+  match without sighted help.</li>
+  <li>Information conveyed by team colour must also be conveyed by
+  text or shape (colour-blind players, see persona Sam).</li>
+  <li>Everything must work with keyboard only and at 200% zoom.</li>
+  <li>NEED (WHO, SOURCE)</li>
+ </ul>
+ </div> <!-- /accessibility -->
+
+ <div id="privacy">
+ <h3>Privacy and Trust Needs</h3>
+
+ <div class="todo">
+  TODO: Describe what personal data stakeholders expect to share, with
+  whom, and what they expect never to happen with it.  Note groups who
+  need extra protection (children, people at risk of harassment), the
+  laws that apply (e.g., GDPR), and stakeholder expectations about
+  consent, data export and deletion, tracking, and automated
+  decisions.  These needs feed the security and privacy requirements
+  in the <a href="srs.html#nonfunctional">SRS</a>.
+ </div>
+
+ <ul class="sample1">
+  <li>Players want to use a gamer tag, never their real name, in
+  public.</li>
+  <li>Players expect to delete their account and everything they
+  posted, without contacting support.</li>
+  <li>Parents of players under 16 expect no behavioural advertising
+  to be shown to their children.</li>
+  <li>NEED (WHO, SOURCE)</li>
+ </ul>
+ </div> <!-- /privacy -->
 
 
 </div>

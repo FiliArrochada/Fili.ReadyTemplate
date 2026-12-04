@@ -28,16 +28,28 @@
    <td>PERSONNAME</td>
   </tr>
   <tr>
-   <th>Interviewee(s):</th> 
-   <td>PERSONNAME</td>
+   <th>Interviewee(s):</th>
+   <td>PARTICIPANT ID (e.g., P-07) and ROLE.  Keep names and contact
+   details in the access-controlled participant list, not here.</td>
   </tr>
   <tr>
-   <th>Date of Interview:</th> 
-   <td>DATE</td>
+   <th>Date of Interview:</th>
+   <td>DATE, DURATION</td>
   </tr>
   <tr>
-   <th>Interview Location:</th> 
-   <td>LOCATION</td>
+   <th>Interview Location:</th>
+   <td>In person at LOCATION | Video call | Phone | On site
+   (contextual inquiry)</td>
+  </tr>
+  <tr>
+   <th>Research goal:</th>
+   <td>WHAT WE NEEDED TO LEARN FROM THIS SESSION</td>
+  </tr>
+  <tr>
+   <th>Consent:</th>
+   <td>Informed consent given on DATE for: notes | audio | video |
+   transcript | quotes in reports.  Recording stored at LOCATION,
+   deleted by DATE.</td>
   </tr>
   <tr>
    <th>Related Documents:</th> 
@@ -54,17 +66,20 @@
  <div class="todo">
   TODO: Copy this file once for each interview.  Fill in the details.
   Link to this file from the "Notes from Interviews and Brainstorming"
-  section of user-needs.html.
+  section of <a href="user-needs.html#notes">user needs</a>.  Do not
+  record or quote anyone without their consent, and keep personal data
+  out of this page.
  </div>
 
  <div id="processimpact">
   <strong>Process impact:</strong> Planning questions for interviews
-  with stakeholders is key to effective requirements gathering.  Good
-  requirements are needed to build the right system.  These notes
-  should be kept as part of the documentation on <a
-  href="user-needs.html">user needs</a> are referred to when the <a
-  href="srs.html">software requirements specification</a> is written
-  or updated.
+  with stakeholders is key to effective discovery.  Good requirements
+  are needed to build the right system, and they start with an accurate
+  picture of what people actually do today.  These notes are evidence:
+  they are kept with the <a href="user-needs.html">user needs</a>, and
+  the needs, jobs and requirements derived from them in the <a
+  href="srs.html">software requirements specification</a> should cite
+  them as their source.
  </div> <!-- /processimpact -->
 
 
@@ -73,31 +88,50 @@
  <h3>Interview Questions and Answers</h3>
 
  <div class="todo">
-  TODO: Before the interview, plan the questions you will ask.
-  Afterwords, type up the answers you received and any additional
-  questions and answers, and any new follow-up questions.  
+  TODO: Before the interview, plan the questions you will ask (see
+  the <a href="interview-checklist.html">interview checklist</a>).
+  Prefer open questions about what the person actually did, recently
+  and specifically, over questions about what they might do or would
+  like.  Afterwards, write up the answers, separating what was said
+  (quote it, in quotation marks) from what you observed and from your
+  own interpretation (mark it "Interpretation:").
  </div>
 
 
  <dl>
 
-  <dt>How did you learn about the need for this product?</dt>
+  <dt>Tell me about the last time you had to JOB OR TASK.  What
+  happened, step by step?</dt>
 
   <dd>ANSWER</dd>
- 
 
-  <dt>What types of users are likely to use this product?</dt>
 
-  <dd>ANSWER</dd>
- 
-
-  <dt>Can you give an example of how a user might actually use the
-  product?</dt>
+  <dt>What was the hardest or most frustrating part?  What did you
+  do about it?</dt>
 
   <dd>ANSWER</dd>
- 
 
-  <dt>Is there any risk or downside to using the product?</dt>
+
+  <dt>What do you use today to get this done (tools, workarounds,
+  other people)?  What does it cost you in time or money?</dt>
+
+  <dd>ANSWER</dd>
+
+
+  <dt>Who else is involved or affected?  Who else should we talk
+  to?</dt>
+
+  <dd>ANSWER</dd>
+
+
+  <dt>Is there anything that makes this harder for you or people you
+  know (device, connection, language, disability, environment)?</dt>
+
+  <dd>ANSWER</dd>
+
+
+  <dt>What would worry you about sharing information with a tool like
+  this, or relying on it?</dt>
 
   <dd>ANSWER</dd>
  
@@ -138,19 +172,43 @@
  </div>
 
  <ul>
-  <li>Can we do X?</li>
+  <li>Open question: does X happen for other roles too?</li>
 
-  <li>Do we support Y?</li>
+  <li>Assumption to test: Y matters more than Z</li>
 
-  <li>Action item: research topic Z</li>
+  <li>Action item: research topic Z (OWNER, DATE)</li>
 
-  <li>Action item: Send follow-up email as per <a
+  <li>Action item: send follow-up message as per <a
   href="interview-checklist.html">post-interview checklist</a></li>
-  
-  <li>Action item: prepare for next interview with PERSON(S) on DATE</li>
+
+  <li>Action item: prepare for next interview with PARTICIPANT(S) on DATE</li>
 
  </ul>
  </div> <!-- /actionitems -->
+
+
+ <div id="synthesis">
+ <h3>Key Findings</h3>
+
+ <div class="todo">
+  TODO: Within a day of the interview, distil the session into a few
+  findings.  For each, note the evidence (a quote or an observation)
+  and which <a href="user-needs.html#actors">need</a> or <a
+  href="user-needs.html#jobs">job</a> it supports, challenges or adds.
+  Later, compare findings across interviews (e.g., with affinity
+  mapping) before treating any of them as a requirement: one person's
+  wish is an anecdote, a pattern across participants is a need.
+ </div>
+
+ <ul class="sample1">
+  <li>Misses about one match a month because the time is posted in
+  the organiser's time zone. Evidence: "I just guess and show up
+  early." Supports job <a href="user-needs.html#J-01">J-01</a>.</li>
+
+  <li>FINDING.  Evidence: QUOTE OR OBSERVATION.  Supports | Challenges
+  | Adds NEED OR JOB.</li>
+ </ul>
+ </div> <!-- /synthesis -->
 
 
  <div id="notes">
@@ -160,8 +218,10 @@
   TODO: Note anything else that came out of the interview, either
   explicitly or implicitly.  Remember to confirm things that you
   picked up implicitly if there is any doubt.  E.g., make a note if
-  the interviewee uses an unusual meaning for a certain term.  Add
-  links to any documents provided to you by the interviewee.
+  the interviewee uses an unusual meaning for a certain term (and add
+  it to the <a href="glossary.html">glossary</a>), or if you saw a
+  workaround in use.  Add links to any documents or screenshots the
+  interviewee provided, with confidential details removed.
  </div>
 
  <ul>

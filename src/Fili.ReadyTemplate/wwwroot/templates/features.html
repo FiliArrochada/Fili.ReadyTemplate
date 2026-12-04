@@ -47,25 +47,35 @@
 
  <div id="processimpact">
   <b>Process impact:</b> This is a set of detailed
-  feature descriptions.
+  feature descriptions.  Each feature is a <a class="def" href="glossary-std.html#userstory">user story</a> with acceptance
+  criteria; the acceptance criteria are the testable functional
+  requirements of the <a href="srs.html#functional">SRS</a> and the
+  basis for its <a href="test-cases.html">test cases</a>.  If the
+  team keeps its backlog in an issue tracker, this page may instead
+  link each feature id to its tracker item, as long as the same
+  attributes are recorded there.
  </div> <!-- /processimpact -->
 
 <div class="todo">
  TODO: For each feature listed in the <a
  href="feature-set.html">feature set</a>, give a detailed description
- of the feature here.  Describe each feature in enough detail that it
- could be implemented by any member of the development team (not only
- someone who already informally knows what to do).
+ of the feature here, in the format given in the <a
+ href="feature-format.html">feature format</a>.  Describe each feature
+ in enough detail that it could be implemented and tested by any
+ member of the team (not only someone who already informally knows
+ what to do).  Keep the priority and status of each feature current.
 </div>
 
 <div class="tip">
- TIP: Start with a short textual description of each feature.  Then,
- add more formal information as needed to make each
- description precise and unambiguous.  E.g.,
+ TIP: Start with the user story and a short textual description of
+ each feature.  Then, add acceptance criteria and more formal
+ information as needed to make each description precise and
+ unambiguous.  E.g.,
     <ul>
      <li>Precisely define valid inputs, and error handling</li>
-     <li>Specify data structures with UML or logical schema</li>
-     <li>Specify UI aspects of features with tiny mock-ups</li>
+     <li>Specify data structures with a diagram or logical schema</li>
+     <li>Specify UI aspects of features with small wireframes or links
+     to the design prototype</li>
      <li>Specify key decisions with decision trees or tables</li>
      <li>Specify key algorithms with pseudo-code or flow charts</li>
      <li>Specify state-based behavior with state machines or tables</li>
@@ -83,11 +93,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential</td>
+  <td>Must</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Approved</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Days</td>
+  <td>S</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -102,13 +116,33 @@
   <td><a href="use-cases.html#UC-00">UC-00</a> <a href="use-cases.html#UC-11">UC-11</a> </td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a site administrator, I want to change site-wide settings
+  without a new release, so that I can respond to the community
+  quickly.</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    The site administrators will be able to configure:
    <ul>
-    <li>The site appearance by choosing a predefined CSS file</li>
+    <li>The site appearance by choosing one of the predefined themes
+    (each meeting the contrast requirements of the SRS)</li>
     <li>Whether the site makes new clans public or private by default</li>
-    <li>The email address to be used to send critical error reports</li> 
+    <li>The channel (e.g., an on-call alerting service or a team
+    mailbox) that receives critical error alerts</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given I am an administrator, when I save a setting, then
+    it takes effect for all visitors within one minute.</li>
+    <li>AC-2: Users who are not administrators cannot view or change
+    settings.</li>
+    <li>AC-3: Every settings change is recorded in the audit log.</li>
    </ul>
   </td>
  </tr>
@@ -132,15 +166,19 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential</td>
+  <td>Must</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>In progress</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Days</td>
+  <td>M</td>
  </tr>
  <tr>
   <th>Risk:</th>
-  <td>Safe</td>
+  <td>1-Risk (delivery of verification messages)</td>
  </tr>
  <tr>
   <th>Functional area(s):</th>
@@ -151,27 +189,58 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a player who has been invited to a clan, I want to create an
+  account in under a minute, so that I can join my friends' next
+  match.  (Need: <a href="user-needs.html#J-02">J-02</a>, story <a
+  href="user-needs.html#invited-to-join">invited-to-join</a>)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
-   Visitors can come to the site and register themselves.  They must
-   provide the following information:
+   Visitors can come to the site and register themselves, either with
+   an existing game-platform account or by providing:
    <ul>
-    <li>username</li>
-    <li>email address (twice to catch typos)</li>
-    <li>real name</li>
-   </ul>
-   
-   <p>Precise Details:</p>
-   <ul>
-    <li>username must be unique (not equal to any other existing user name)</li>
-    <li>username must be of the form <tt>[a-zA-Z0-9]{2,16}</tt> and is not case sensitive</li>
-    <li>email address must be of the form <tt>[-a-zA-Z0-9_.]{2,16}@[-a-zA-Z0-9_.]{6,64}</tt></li>
-    <li>both entries of the email address must match</li>
-    <li>email address will be verified by sending the user's initial password there</li>
-    <li>real name must not be empty</li>
-    <li>leading and trailing spaces are stripped from all fields</li>
+    <li>username (public gamer tag)</li>
+    <li>email address (private, never shown to other users)</li>
+    <li>password, or a passkey where the device supports it</li>
    </ul>
 
+   <p>Precise Details:</p>
+   <ul>
+    <li>username must be unique, compared case-insensitively</li>
+    <li>username is 3-32 characters: Unicode letters, digits, "_" and
+    "-"; names that impersonate staff are refused</li>
+    <li>email address is validated only loosely in the form, then
+    confirmed by a single-use link that expires after 24 hours; no
+    password is ever sent by email</li>
+    <li>real name is not collected</li>
+    <li>leading and trailing spaces are stripped from all fields</li>
+    <li>players under the minimum age set in the <a
+    href="legal.html">legal</a> review cannot register without the
+    required parental consent</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given no account uses "RedFox", when I register as
+    "redfox" with a valid email, then my account is created as
+    unverified and a confirmation link is sent to that address.</li>
+    <li>AC-2: Given an account "RedFox" exists, when I try to register
+    as "REDFOX", then I am told the name is taken and offered
+    alternatives, and the form keeps what I typed.</li>
+    <li>AC-3: Given an unverified account, when I open the
+    confirmation link within 24 hours, then the account becomes
+    verified; after 24 hours the link is refused and I can request a
+    new one.</li>
+    <li>AC-4: The form can be completed with keyboard only and with a
+    screen reader, and every error is announced and tied to its
+    field.</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -193,11 +262,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -212,6 +285,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -223,6 +300,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -242,11 +328,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -261,6 +351,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -272,6 +366,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -291,11 +394,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -310,6 +417,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -321,6 +432,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -340,11 +460,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -359,6 +483,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -370,6 +498,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -389,11 +526,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -408,6 +549,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -419,6 +564,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -438,11 +592,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -457,6 +615,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -468,6 +630,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -488,11 +659,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -507,6 +682,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -518,6 +697,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -537,11 +725,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -556,6 +748,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -567,6 +763,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -586,11 +791,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -605,6 +814,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -616,6 +829,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -635,11 +857,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -654,6 +880,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -665,6 +895,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -685,11 +924,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -704,6 +947,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -715,6 +962,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -734,11 +990,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -753,6 +1013,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -764,6 +1028,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -783,11 +1056,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -802,6 +1079,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -813,6 +1094,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>
@@ -832,11 +1122,15 @@
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Priority:</th>
-  <td>Essential | Expected | Desired | Optional </td>
+  <td>Must | Should | Could | Won't (this release)</td>
+ </tr>
+ <tr>
+  <th>Status:</th>
+  <td>Proposed | Approved | In progress | Done | Verified | Deferred | Rejected</td>
  </tr>
  <tr>
   <th>Effort:</th>
-  <td>Months | Weeks | Days | Hours</td>
+  <td>XL | L | M | S | XS</td>
  </tr>
  <tr>
   <th>Risk:</th>
@@ -851,6 +1145,10 @@
   <td><a href="use-cases.html#UC-01">UC-01</a></td>
  </tr>
  <tr>
+  <th>User story:</th>
+  <td>As a ROLE, I want GOAL, so that BENEFIT.  (Need: JOB OR NEED ID)</td>
+ </tr>
+ <tr>
   <th>Description:</th>
   <td>
    <p>1-4 PARAGRAPHS.  USE BULLETS OR TABLES TO ORGANIZE INFORMATION.
@@ -862,6 +1160,15 @@
     <li>LOGICAL CONSTRAINT</li>
    </ul>
 
+  </td>
+ </tr>
+ <tr>
+  <th>Acceptance criteria:</th>
+  <td>
+   <ul>
+    <li>AC-1: Given CONTEXT, when ACTION, then OUTCOME.</li>
+    <li>AC-2: RULE</li>
+   </ul>
   </td>
  </tr>
  <tr>

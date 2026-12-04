@@ -36,7 +36,8 @@
     <div><a href="srs.html">SRS</a> &gt;
          <a href="use-case-suite.html">Use case suite</a></div>
     <div><a href="feature-format.html">Feature format</a></div>
-    <div><a href="LINK-TO-DIAGRAM">Use case diagram</a></div>
+    <div><a href="LINK-TO-DIAGRAM">User story map or use case diagram</a></div>
+    <div><a href="LINK-TO-TRACKER">Product backlog in the issue tracker</a></div>
     <div>LINKS TO RELEVANT STANDARDS</div>
     <div>LINKS TO OTHER DOCUMENTS</div>
    </td>
@@ -48,10 +49,11 @@
 
  <div id="processimpact">
   <b>Process impact:</b> A feature set is simply a
-  table of contents for the individual feature descriptions.  Much like
-  a test suite, organizing the feature set by priority, functional area,
-  actor, business object, or release can help identify missing, extra,
-  or poorly motivated features early.
+  table of contents for the individual feature descriptions: a view of
+  the product backlog.  Much like a test suite, organizing the feature
+  set by priority, risk, user activity, actor, business object, or
+  release can help identify missing, extra, or poorly motivated
+  features early.
  </div> <!-- /processimpact -->
 
 <div class="todo"> TODO: Before writing individual feature
@@ -59,15 +61,17 @@
   Organize them so that missing features appear as blanks on this
   page, and extra features will appear to be extras that don't
   fit anywhere.  See the <a href="feature-format.html">feature
-  format</a> document for more tips on specifying features and feature
-  sets.
+  format</a> document for the meaning of priority, status, effort and
+  risk.  If the backlog lives in an issue tracker, keep the same
+  feature ids there and link them from here.
 </div>
 
-<div class="tip"> 
- TIP: Refer back to the user stories in your <a
- href="user-needs.html">user needs</a> document and to the <a
- href="use-case-suite.html">use case suite</a>.  Use them for ideas and
- make sure that you cover all of them.
+<div class="tip">
+ TIP: Refer back to the jobs, user stories and accessibility and
+ privacy needs in your <a href="user-needs.html">user needs</a>
+ document and to the <a href="use-case-suite.html">use case
+ suite</a>.  Every feature should serve at least one of them, and
+ every need should be served by at least one feature.
 </div>
 
 
@@ -76,18 +80,20 @@
 <h3>Features by Release and Priority</h3>
 
 <div class="todo"> 
- TODO: Select subset of features can be implemented for a given
- release.  When features are listed in priority order, choosing the
- features to implement in a release simply becomes a matter of
+ TODO: Select the subset of features that can be implemented for a
+ given release.  When features are listed in priority order, choosing
+ the features to implement in a release simply becomes a matter of
  "drawing a line": features below the line must wait for a later
- release.  Make sure to also consider estimated effort and risk.
+ release.  Make sure to also consider estimated effort, risk and
+ dependencies, and keep Must features well within capacity.  Record
+ what is agreed as Won't for this release, too.
 </div>
 
 
 <ul>
  <li class="drawtheline">Release 1.0
  <ul>
- <li>Essential
+ <li>Must have
   <ul>
    <li><a href="features.html#F-00">F-00</a> Site configuration</li>
    <li><a href="features.html#F-01">F-01</a> User registration</li>
@@ -96,7 +102,7 @@
   </ul>
  </li>
 
- <li>Expected
+ <li>Should have
   <ul>
    <li><a href="features.html#F-02">F-02</a> NAME OF FEATURE</li>
    <li><a href="features.html#F-03">F-03</a> NAME OF FEATURE</li>
@@ -108,7 +114,7 @@
 
  <li class="drawtheline">Release 1.1
  <ul>
- <li>Expected
+ <li>Should have
   <ul>
    <li><a href="features.html#F-22">F-22</a> NAME OF FEATURE</li>
    <li><a href="features.html#F-23">F-23</a> NAME OF FEATURE</li>
@@ -116,7 +122,7 @@
   </ul>
  </li>
 
- <li>Desired
+ <li>Could have
   <ul>
    <li><a href="features.html#F-10">F-10</a> NAME OF FEATURE</li>
    <li><a href="features.html#F-11">F-11</a> NAME OF FEATURE</li>
@@ -128,7 +134,7 @@
 
  <li>Later Releases
  <ul>
- <li>Optional
+ <li>Won't have in releases 1.x
   <ul>
    <li><a href="features.html#F-30">F-30</a> NAME OF FEATURE</li>
    <li><a href="features.html#F-32">F-32</a> NAME OF FEATURE</li>
@@ -187,6 +193,14 @@
 
 <div id="byfunction">
 <h3>Features by Functional Area</h3>
+
+<div class="tip">
+ TIP: To turn this list into a user story map, name each functional
+ area after a user activity (e.g., "Find a match", "Join a clan") and
+ order the areas in the sequence a user goes through them.  The first
+ release is then a thin slice across every activity, not one area
+ completed in full.
+</div>
 
 <ul>
  <li>FUNCTIONAL AREA ONE

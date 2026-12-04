@@ -19,26 +19,30 @@
  <h3>Release Information</h3>
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Project:</th> 
-   <td><a href="index.html">PROJECTNAME</a></td> 
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
   </tr>
   <tr>
-   <th>Internal Release Number:</th> 
-   <td>X.Y.Z</td> 
+   <th>Internal Release Number:</th>
+   <td>X.Y.Z</td>
   </tr>
   <tr>
-   <th>Attached worksheets:</th> 
+   <th>Document status:</th>
+   <td>Draft | In review | Baselined on DATE by APPROVERS</td>
+  </tr>
+  <tr>
+   <th>Attached worksheets:</th>
    <td>
     <div>SRS &gt; <a href="use-case-suite.html">Use case suite</a></div>
     <div>SRS &gt; <a href="feature-set.html">Feature set</a></div>
    </td>
   </tr>
   <tr>
-   <th>Related Documents:</th> 
+   <th>Related Documents:</th>
    <td>
     <div><a href="proposal.html">Project proposal</a> &gt;
          <a href="user-needs.html">User needs</a></div>
-    <div>LINKS TO RELEVANT STANDARDS</div>
+    <div>LINKS TO RELEVANT STANDARDS, LAWS AND CONTRACTS</div>
     <div>LINKS TO OTHER DOCUMENTS</div>
     <div><a href="glossary.html">Glossary</a></div>
    </td>
@@ -56,25 +60,77 @@
   requirements that must be satisfied by the <a
   href="design.html">system design</a>.  The SRS is verified and
   validated by activities outlined in the <a href="qa-plan.html">QA
-  plan</a>.
+  plan</a>.  Its structure follows the concepts of ISO/IEC/IEEE
+  29148:2018 (requirements engineering), and its <a class="def" href="glossary-std.html#nfr">non-functional</a>
+  requirements are organised by the product quality characteristics of
+  ISO/IEC 25010:2023.  In an iterative project the SRS is a living
+  document: baseline it per release and change it through the agreed
+  change process.
  </div> <!-- /processimpact -->
 
  <div id="introduction">
  <h3>Introduction</h3>
 
  <div class="todo">
-  TODO: Provide a brief overview of this release of the product.  You
-  can copy text from the project proposal, paste it here, and shorten it.
+  TODO: Provide a brief overview of this release of the product: its
+  purpose, scope, and what is explicitly out of scope.  You can copy
+  text from the project proposal, paste it here, and shorten it.  List
+  the assumptions and constraints the requirements depend on.
  </div>
 
  <p>PARAGRAPH</p>
 
- <p>PARAGRAPH</p>
+ <dl>
+  <dt>What is in scope for this release?</dt>
+  <dd>LIST</dd>
+
+  <dt>What is out of scope?</dt>
+  <dd>LIST</dd>
+
+  <dt>What assumptions, dependencies and constraints apply?</dt>
+  <dd class="sample1">Players sign in with an existing game-platform
+  account; we rely on that platform's identity service being
+  available.  The site must comply with GDPR.  Budget allows one
+  hosting region.</dd>
+ </dl>
 
  <p>For more information, see the project <a
  href="proposal.html">proposal</a>.</p>
  </div> <!-- /introduction -->
 
+
+ <div id="conventions">
+ <h3>Requirement Conventions</h3>
+
+ <div class="todo">
+  TODO: Agree how requirements are written and identified, then keep
+  to it.  Adjust the sample below to your project.
+ </div>
+
+ <ul class="sample1">
+  <li>Every requirement has a unique, permanent id: <tt>FR-NN</tt>
+  (functional, usually a <a href="features.html">feature</a>
+  <tt>F-NN</tt>), <tt>NFR-AREA-NN</tt> (non-functional, e.g.,
+  <tt>NFR-SEC-03</tt>), <tt>ENV-NN</tt> (environmental).  Ids are never
+  reused; a dropped requirement is marked Rejected or Deleted.</li>
+
+  <li>"Shall" marks a binding requirement, "should" a goal, "may" an
+  option.  Each statement says one thing (singular), in testable
+  terms, without naming a design solution unless it is a real
+  constraint.</li>
+
+  <li>Each requirement records: statement, rationale, source (need,
+  job, stakeholder or regulation), priority (Must | Should | Could |
+  Won't this release), verification method (inspection | analysis |
+  demonstration | test), and status (Proposed | Approved | Implemented
+  | Verified | Deferred | Rejected).</li>
+
+  <li>Before baselining, review each requirement against the
+  ISO/IEC/IEEE 29148 characteristics: necessary, appropriate,
+  unambiguous, complete, singular, feasible, verifiable, correct and
+  conforming.</li>
+ </ul>
+ </div> <!-- /conventions -->
 
 
  <div id="usecases">
@@ -84,13 +140,13 @@
 
  <p>Details:</p>
  <ul>
-  <li>Actors are described in the <a href="user-needs.html">user
-  needs</a> document.</li>
-  
+  <li>Actors, <a class="def" href="glossary-std.html#persona">personas</a> and their jobs are described in the <a
+  href="user-needs.html">user needs</a> document.</li>
+
   <li>The <a href="use-case-suite.html">use case suite</a> lists all
   use cases in an organized way.</li>
 
- </ul> 
+ </ul>
  </div> <!-- /usecases -->
 
 
@@ -103,7 +159,10 @@
  <p>Details:</p>
  <ul>
   <li>The <a href="feature-set.html">feature set</a> lists all
-   features in an organized way.</li>
+   features in an organized way, by release, priority and risk.</li>
+  <li>Each <a href="features.html">feature</a> is stated as a user
+   story with acceptance criteria; the acceptance criteria are the
+   verifiable functional requirements.</li>
  </ul>
  </div> <!-- /functional -->
 
@@ -111,59 +170,75 @@
  <h3>Non-Functional Requirements</h3>
 
  <div class="todo">
-  TODO: Describe the non-functional requirements for this release.
-  Some examples are provided below.
+  TODO: Describe the non-functional (quality) requirements for this
+  release, grouped by the ISO/IEC 25010:2023 product quality
+  characteristics below.  Delete a group only after deciding it does
+  not matter for this product.  Make every requirement measurable:
+  state the metric, the target, the conditions, and how it will be
+  verified.  "Fast", "secure" and "user-friendly" are goals, not
+  requirements.
+ </div>
+
+ <div class="tip">
+  TIP: A useful pattern is <i>ID: SYSTEM shall QUALITY, measured as
+  METRIC, at least | at most TARGET, under CONDITIONS.  Verified by
+  METHOD.</i>  Where a stakeholder cannot give a number, record a
+  range (worst acceptable, planned, best) and refine it later.
  </div>
 
  <dl>
 
-  <dt>What are the usability requirements?</dt>
+  <dt>What are the interaction capability (usability) and
+  accessibility requirements?</dt>
 
   <dd class="sample1">
-   <p>Our main criteria for making the system usable is the difficulty
-   of performing each high-frequency use case.  Difficulty depends on
-   the number of steps, the knowledge that the user must have at each
-   step, the decisions that the user must make at each step, and the
-   mechanics of each step (e.g., typing a book title exactly is hard,
-   clicking on a title in a list is easy).</p>
-  
-   <p>The user interface should be as familiar as possible to users
-   who have used other web applications and Windows desktop
-   applications.  E.g., we will follow the UI guidelines for naming
-   menus, buttons, and dialog boxes whenever possible.
-   </p>
-
-   <p>PARAGRAPH</p>
+   <p>Covers appropriateness recognizability, learnability,
+   operability, user error protection, user engagement, inclusivity,
+   user assistance and self-descriptiveness.  Our main criterion is
+   the difficulty of performing each high-frequency use case: the
+   number of steps, the knowledge and decisions needed at each step,
+   and the mechanics of each step (e.g., typing a title exactly is
+   hard, picking it from a list is easy).</p>
 
    <p>Details:</p>
 
    <ul>
-    <li>Government customers will demand <a
-    href="http://www.section508.gov/">section508 compliance</a></li>
+    <li>NFR-USE-01: 90% of first-time players shall find the time and
+    server of their next match within 60 seconds, without help,
+    measured in moderated usability tests with at least 8
+    participants.</li>
 
-    <li>Support learnability with principles of <a
-    href="http://www.foruse.com/articles/instructive.htm">Instructive
-    Interaction</a></li>
+    <li>NFR-USE-02: The site shall conform to <a
+    href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> level AA,
+    verified by automated checks in the build and a manual audit with
+    screen reader and keyboard before each major release.  (Source:
+    European Accessibility Act; public-sector customers may also cite
+    EN 301 549 or Section 508.)</li>
 
-    <li>The customer wants extensive on-line help, but is not
-    demanding a printed manual.</li>
-
+    <li>NFR-USE-03: Every destructive action (leave clan, delete post)
+    shall be undoable for 10 seconds or require confirmation.</li>
    </ul>
   </dd>
 
 
-  <dt>What are the reliability and up-time requirements?</dt>
+  <dt>What are the reliability and availability requirements?</dt>
 
   <dd class="sample1">
-   <p>PARAGRAPH</p>
-
-   <p>PARAGRAPH</p>
+   <p>Covers faultlessness, availability, fault tolerance and
+   recoverability.</p>
 
    <p>Details:</p>
 
    <ul>
-    <li>DETAIL</li>
-    <li>DETAIL</li>
+    <li>NFR-REL-01: The public site shall be available at least 99.9%
+    of each calendar month (about 43 minutes of downtime), excluding
+    announced maintenance, measured by external probes every
+    minute.</li>
+
+    <li>NFR-REL-02: After a regional outage, service shall be restored
+    within 4 hours (RTO) with at most 15 minutes of data lost (RPO),
+    verified by a restore drill each quarter.</li>
+
     <li>DETAIL</li>
    </ul>
   </dd>
@@ -172,78 +247,110 @@
   <dt>What are the safety requirements?</dt>
 
   <dd class="sample1">
-   <p>PARAGRAPH</p>
-
-   <p>PARAGRAPH</p>
+   <p>Covers operational constraint, risk identification, fail safe,
+   hazard warning and safe integration.  Answer this even for software
+   that seems harmless: could a failure or misuse harm people, property
+   or the environment?</p>
 
    <p>Details:</p>
 
    <ul>
-    <li>DETAIL</li>
-    <li>DETAIL</li>
+    <li>NFR-SAF-01: HAZARD shall be prevented or detected within TIME,
+    after which the system shall enter SAFE STATE.</li>
     <li>DETAIL</li>
    </ul>
   </dd>
 
 
-  <dt>What are the security requirements?</dt>
+  <dt>What are the security and privacy requirements?</dt>
 
   <dd class="sample1">
-   <p>Access will be controlled with usernames and passwords.</p>
-
-   <p>Only administrator users will have access to administrative
-   functions, average users will not.</p>
+   <p>Covers confidentiality, integrity, non-repudiation,
+   accountability, authenticity and resistance.  Use a recognised
+   verification standard, e.g., <a
+   href="https://owasp.org/www-project-application-security-verification-standard/">OWASP
+   ASVS</a>, choose a level, and list only the project-specific
+   additions here.  Privacy requirements come from the <a
+   href="user-needs.html#privacy">privacy needs</a> and applicable law
+   (e.g., GDPR).</p>
 
    <p>Details:</p>
 
    <ul>
-    <li>Passwords must be 4-14 characters long</li>
-    <li>We will not use encrypted communications (SSL) for this website</li>
+    <li>NFR-SEC-01: The site shall meet OWASP ASVS level 2, verified
+    by a security review before each major release.</li>
+    <li>NFR-SEC-02: All traffic shall use TLS 1.2 or later; passwords,
+    if any, shall be at least 12 characters, checked against known
+    breached passwords, and stored with a slow salted hash.
+    Multi-factor sign-in shall be offered to every user.</li>
+    <li>NFR-SEC-03: Only administrators shall reach administrative
+    functions, and every administrative action shall be logged with
+    who, what and when, kept for 12 months.</li>
+    <li>NFR-PRV-01: A player shall be able to export and delete their
+    personal data from their account settings; deletion completes
+    within 30 days.</li>
+   </ul>
+  </dd>
+
+
+  <dt>What are the performance efficiency requirements?</dt>
+
+  <dd class="sample1">
+   <p>Covers time behaviour, resource utilization and capacity.  Base
+   targets on the <a href="user-needs.html#capacity">capacity
+   needs</a>, and state the load at which each must hold.</p>
+
+   <p>Details:</p>
+
+   <ul>
+    <li>NFR-PERF-01: At 1,000 concurrent users, 95% of page requests
+    shall complete server-side within 300 ms, measured by load
+    tests before release and by monitoring in production.</li>
+    <li>NFR-PERF-02: The match page shall reach Largest Contentful
+    Paint within 2.5 s at the 75th percentile of real mobile
+    visits.</li>
     <li>DETAIL</li>
    </ul>
   </dd>
 
 
-  <dt>What are the performance and scalability requirements requirements?</dt>
+  <dt>What are the compatibility requirements?</dt>
 
   <dd class="sample1">
-   <p>PARAGRAPH</p>
-
-   <p>PARAGRAPH</p>
+   <p>Covers co-existence and interoperability with other systems.</p>
 
    <p>Details:</p>
 
    <ul>
-    <li>DETAIL</li>
-    <li>DETAIL</li>
+    <li>NFR-COMP-01: The site shall work in the current and previous
+    major versions of the common evergreen browsers on desktop, Android
+    and iOS.</li>
     <li>DETAIL</li>
    </ul>
   </dd>
 
 
-  <dt>What are the maintainability and upgradability requirements?</dt>
+  <dt>What are the maintainability and flexibility requirements?</dt>
 
   <dd class="sample1">
-   <p>Maintainability is our ability to make changes to the product
-   over time.  We need strong maintainability in order to retain our
-   early customers.  We will address this by anticipating several
-   types of change, and by carefully documenting our design and
-   implementation.</p>
-
-   <p>Upgradability is our ability to cost-effectively deploy new
-   versions of the product to customers with minimal downtime or
-   disruption.  A key feature supporting this goal is automatic
-   download of patches and upgrade of the end-user's machine.  Also,
-   we shall use data file formats that include enough meta-data to
-   allow us to reliably transform existing customer data during an
-   upgrade.</p>
+   <p>Maintainability (modularity, reusability, analysability,
+   modifiability, testability) is our ability to change the product
+   over time.  Flexibility (adaptability, scalability, installability,
+   replaceability) is our ability to move it to new environments and
+   loads and to deploy new versions with minimal disruption.  We will
+   use data formats with enough metadata to transform existing customer
+   data reliably during an upgrade.</p>
 
    <p>Details:</p>
 
    <ul>
-    <li>DETAIL</li>
-    <li>DETAIL</li>
-    <li>DETAIL</li>
+    <li>NFR-MNT-01: A new release shall be deployable without downtime,
+    and rollback to the previous release shall take under 15
+    minutes.</li>
+    <li>NFR-MNT-02: Automated tests shall run on every change and cover
+    every acceptance criterion marked Must.</li>
+    <li>NFR-FLX-01: The system shall scale to 5,000 concurrent users by
+    adding capacity, without code changes.</li>
    </ul>
   </dd>
 
@@ -253,24 +360,23 @@
   <dd class="sample1">
 
    <p>Supportability is our ability to provide cost effective
-   technical support.  Our goal is to limit our support costs to only
-   5% of annual licensing fees.  The product's automatic upgrade
-   feature will help us easily deploy defect fixes to end-users.  The
-   user guide and product website will include a troubleshooting guide
-   and checklist of information to have at hand before contacting
-   technical support.</p>
+   technical support.  Our goal is to limit support costs to 5% of
+   annual revenue.  The user guide and product site will include a
+   troubleshooting guide and a checklist of information to have at
+   hand before contacting support.</p>
 
-   <p>Operability is our ability to host and operate the software as
-   an ASP (Application Service Provider).  The product features should
-   help us achieve our goal of 99.9% uptime (at most 43 minutes
-   downtime each month).  Key features supporting that are the ability
-   to do hot data backups, and application monitoring.</p>
+   <p>Operability is our ability to run the service: deployment,
+   monitoring, alerting, backups and incident response.</p>
 
    <p>Details:</p>
 
    <ul>
-    <li>DETAIL</li>
-    <li>DETAIL</li>
+    <li>NFR-OPS-01: Every service shall emit structured logs, metrics
+    and traces; an alert shall reach the on-call person within 5
+    minutes of an availability or error-rate objective being at
+    risk.</li>
+    <li>NFR-OPS-02: Backups shall run at least hourly and be restored
+    in a test environment at least monthly.</li>
     <li>DETAIL</li>
    </ul>
   </dd>
@@ -289,15 +395,18 @@
    <p>Details:</p>
 
    <ul>
-    <li>Customers must be able to manage the number of licenses that
-    they have and make informed decisions to purchase more licenses
-    when needed</li>
+    <li>Customers must be able to manage their subscriptions and make
+    informed decisions to buy more seats when needed</li>
 
     <li>The product shall support daily operations and our year-end
     audit</li>
 
-    <li>The customer data shall be stored in a format that is still
-    accessible even after the application has been retired</li>
+    <li>Personal data shall be kept no longer than the retention period
+    stated in the privacy notice, then deleted automatically</li>
+
+    <li>The customer data shall be exportable in a documented, open
+    format that stays usable after the application has been
+    retired</li>
    </ul>
   </dd>
 
@@ -311,42 +420,43 @@
  <div class="todo">
   TODO: Describe the environmental requirements for this release.
   Environmental requirements describe the larger system of hardware,
-  software, and data that this product must work within.  Some
-  examples are provided below.
+  software, services, and data that this product must work within.
+  Some examples are provided below.
  </div>
 
  <dl>
 
-  <dt>What are the system hardware requirements?</dt>
+  <dt>What are the hosting and hardware requirements?</dt>
 
   <dd class="sample1">
-   <p>PARAGRAPH</p>
-
    <p>PARAGRAPH</p>
 
    <p>Details:</p>
 
    <ul>
-    <li>DETAIL</li>
-    <li>DETAIL</li>
+    <li>ENV-01: The service shall run on CONTAINER PLATFORM | CLOUD
+    PROVIDER | ON-PREMISES SERVERS in REGION (data residency).</li>
+    <li>ENV-02: Client devices: MINIMUM DEVICE, SCREEN SIZE AND
+    CONNECTION SPEED.</li>
     <li>DETAIL</li>
    </ul>
   </dd>
 
 
-  <dt>What are the system software requirements?</dt>
+  <dt>What are the system software and third-party service
+  requirements?</dt>
 
   <dd class="sample1">
-   <p>PARAGRAPH</p>
-
    <p>PARAGRAPH</p>
 
    <p>Details:</p>
 
    <ul>
-    <li>DETAIL</li>
-    <li>DETAIL</li>
-    <li>DETAIL</li>
+    <li>Operating systems, runtimes, databases and their supported
+    versions</li>
+    <li>External services we depend on (identity, payments, email,
+    maps) and what happens when each is unavailable</li>
+    <li>Licences allowed for third-party components</li>
    </ul>
   </dd>
 
@@ -357,13 +467,13 @@
   <dd class="sample1">
    <p>PARAGRAPH</p>
 
-   <p>PARAGRAPH</p>
-
    <p>Details:</p>
 
    <ul>
     <li>We must implement this <a href="LINK-TO-STANDARD">standard API</a>.</li>
-    <li>DETAIL</li>
+    <li>Our public API shall be described in a machine-readable
+    contract (e.g., OpenAPI), versioned, and deprecated with at least
+    NN months' notice.</li>
     <li>DETAIL</li>
    </ul>
   </dd>
@@ -374,14 +484,14 @@
   <dd class="sample1">
    <p>PARAGRAPH</p>
 
-   <p>PARAGRAPH</p>
-
    <p>Details:</p>
 
    <ul>
-    <li>The system will store all data in a standard SQL database, where it can be accessed by other programs.</li>
+    <li>The system will store all data in a standard relational
+    database, where it can be accessed by reporting tools.</li>
 
-    <li>The system will store all data in an XML file, using a <a href="LINK-TO-STANDARD">standard DTD</a>.</li>
+    <li>The system will import and export data as CSV and JSON, using
+    a <a href="LINK-TO-STANDARD">documented schema</a>.</li>
 
     <li>The system will read and write valid .XYZ files used by OTHER APPLICATION</li>
 
@@ -392,7 +502,52 @@
  </dl>
 
  </div> <!-- /environmental -->
- 
+
+
+ <div id="traceability">
+ <h3>Traceability</h3>
+
+ <div class="todo">
+  TODO: Show where each requirement comes from and how it will be
+  verified, so that no need is forgotten and no requirement is
+  unexplained.  Keep this table here, or generate it from your issue
+  tracker and link to it.  Every Must requirement needs at least one
+  source and one verification.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr>
+   <th>Requirement</th>
+   <th>Source (need, job, law)</th>
+   <th>Feature / use case</th>
+   <th>Verified by</th>
+   <th>Status</th>
+  </tr>
+  <tr class="sample1">
+   <td><a href="features.html#F-01">F-01</a> User registration</td>
+   <td><a href="user-needs.html#J-02">J-02</a></td>
+   <td><a href="use-cases.html#UC-01">UC-01</a></td>
+   <td><a href="test-suite.html">TEST SUITE OR CASE</a></td>
+   <td>Approved</td>
+  </tr>
+  <tr class="sample1">
+   <td>NFR-USE-02 WCAG 2.2 AA</td>
+   <td><a href="user-needs.html#accessibility">Accessibility needs</a>;
+   European Accessibility Act</td>
+   <td>All</td>
+   <td>Accessibility audit</td>
+   <td>Proposed</td>
+  </tr>
+  <tr>
+   <td>REQ-ID</td>
+   <td>SOURCE</td>
+   <td>FEATURE OR USE CASE</td>
+   <td>TEST OR REVIEW</td>
+   <td>STATUS</td>
+  </tr>
+ </table>
+ </div> <!-- /traceability -->
+
 </div>
 
 

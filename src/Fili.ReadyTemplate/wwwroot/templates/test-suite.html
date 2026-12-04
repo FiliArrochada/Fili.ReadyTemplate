@@ -40,28 +40,40 @@
  </div> <!-- /releaseinfo -->
 
 <div id="processimpact">
- <b>Process impact:</b> This is a test suite for
- manual system testing.  It is just one activity in the overall <a
- href="qa-plan.html">QA plan</a>.  A test case suite is simply a table
- of contents for the individual test cases.  Organizing the suite of
- test cases by priority, functional area, actor, business object, or
- release can help identify parts of the system that need additional
- test cases.
+ <b>Process impact:</b> This is the table of contents
+ for the system-level test cases: automated end-to-end tests and the
+ manual or exploratory tests that cannot sensibly be automated.  It is
+ just one activity in the overall <a href="qa-plan.html">QA plan</a>;
+ unit, integration and contract tests live in the code and are
+ summarised by the CI reports.  Organizing the suite by priority,
+ functional area, actor, business object, or release can help identify
+ parts of the system that need additional test cases, and links each
+ test back to the requirement or use case it verifies.
 </div> <!-- /processimpact -->
 
-<div class="todo"> 
+<div class="todo">
   TODO: Before writing individual test cases, list the test cases
   that you think you will need.  Organize them in a way that will
   purposely leave visible blanks on this page if you are missing use
-  cases.  Choose one or more of the organizations show below.
+  cases.  Choose one or more of the organizations shown below.
 </div>
 
-<div class="tip"> 
+<div class="tip">
   TIP: Refer back to your <a href="use-cases.html">use cases</a>
-  document.  Use them for ideas and make sure that you cover all of
-  them.  Remember that test cases are more precise than use cases,
-  test cases should reference specific details of your implementation,
-  and there may be several test cases for a given use case.
+  and <a href="features.html">feature specs</a>.  Use them for ideas
+  and make sure that you cover all of them.  Remember that test cases
+  are more precise than use cases, test cases should reference specific
+  details of your implementation, and there may be several test cases
+  for a given use case.  Test only what matters most at this level;
+  push detailed checks down to unit and integration tests.
+</div>
+
+<div class="tip">
+  TIP: This page can be kept in the repository next to the code (e.g.,
+  as <code>docs/test-suite.md</code>) and updated in the same pull
+  request as the tests.  Give each test case a stable id and use the
+  same id in the automated test's name or tag, so that CI results,
+  this page and the requirements can be cross-referenced.
 </div>
 
 <div class="tip"> 
@@ -94,19 +106,19 @@
  <tr>
   <th>Student</th>
   <td>
-   <a href="test-cases.html#student-add-1">student-add-1</a>
-   <a href="test-cases.html#student-add-2">student-add-2</a>
-   <a href="test-cases.html#student-add-3">student-add-3</a>
+   <a href="test-cases.html">student-add-1</a>
+   <a href="test-cases.html">student-add-2</a>
+   <a href="test-cases.html">student-add-3</a>
   </td>
-  <td><a href="test-cases.html#student-list-1">student-list-1</a></td>
+  <td><a href="test-cases.html">student-list-1</a></td>
   <td>
-   <a href="test-cases.html#student-edit-1">student-edit-1</a>
-   <a href="test-cases.html#student-edit-2">student-edit-2</a>
+   <a href="test-cases.html">student-edit-1</a>
+   <a href="test-cases.html">student-edit-2</a>
   </td>
-  <td><a href="test-cases.html#student-delete-1">student-delete-1</a></td>
+  <td><a href="test-cases.html">student-delete-1</a></td>
   <td>
-   <a href="test-cases.html#student-search-1">student-search-1</a>
-   <a href="test-cases.html#student-search-2">student-search-2</a>
+   <a href="test-cases.html">student-search-1</a>
+   <a href="test-cases.html">student-search-2</a>
   </td>
   <td><a href="#enroll-grid">See grid below</a></td>
  </tr>
@@ -114,27 +126,27 @@
  <tr>
   <th>Course</th>
   <td>
-   <a href="test-cases.html#course-add-1">course-add-1</a>
-   <a href="test-cases.html#course-add-2">course-add-2</a>
+   <a href="test-cases.html">course-add-1</a>
+   <a href="test-cases.html">course-add-2</a>
   </td>
-  <td><a href="test-cases.html#course-list-1">course-list-1</a></td>
+  <td><a href="test-cases.html">course-list-1</a></td>
   <td>
-   <a href="test-cases.html#course-edit-1">course-edit-1</a>
-   <a href="test-cases.html#course-move-1">course-move-1</a>
-   <a href="test-cases.html#course-add-prereq-1">course-add-prereq-1</a>
+   <a href="test-cases.html">course-edit-1</a>
+   <a href="test-cases.html">course-move-1</a>
+   <a href="test-cases.html">course-add-prereq-1</a>
   </td>
-  <td><a href="test-cases.html#course-cancel-1">course-cancel-1</a></td>
-  <td><a href="test-cases.html#course-search-1">course-search-1</a></td>
+  <td><a href="test-cases.html">course-cancel-1</a></td>
+  <td><a href="test-cases.html">course-search-1</a></td>
   <td>N/A</td>
  </tr>
 
  <tr>
   <th>Room</th>
   <td>
-   <a href="test-cases.html#room-add-1">room-add-1</a>
-   <a href="test-cases.html#room-add-2">room-add-2</a>
+   <a href="test-cases.html">room-add-1</a>
+   <a href="test-cases.html">room-add-2</a>
   </td>
-  <td><a href="test-cases.html#room-list-1">room-list-1</a></td>
+  <td><a href="test-cases.html">room-list-1</a></td>
   <td>TODO</td>
   <td>TODO</td>
   <td>TODO</td>
@@ -143,14 +155,14 @@
 
  <tr>
   <th>Instructor</th>
-  <td><a href="test-cases.html#inst-add-1">inst-add-1</a></td>
+  <td><a href="test-cases.html">inst-add-1</a></td>
   <td>N/A</td>
-  <td><a href="test-cases.html#inst-edit-1">inst-edit-1</a></td>
-  <td><a href="test-cases.html#inst-delete-1">inst-delete-1</a></td>
+  <td><a href="test-cases.html">inst-edit-1</a></td>
+  <td><a href="test-cases.html">inst-delete-1</a></td>
   <td>N/A</td>
   <td>
-   <a href="test-cases.html#inst-eval-1">inst-eval-1</a>
-   <a href="test-cases.html#inst-eval-2">inst-eval-2</a>
+   <a href="test-cases.html">inst-eval-1</a>
+   <a href="test-cases.html">inst-eval-2</a>
   </td>
  </tr>
 
@@ -170,36 +182,36 @@
 	
  <tr>
   <th>In Major</th>
-  <td><a href="test-cases.html#enroll-priority-2">enroll-priority-2</a></td>
-  <td><a href="test-cases.html#enroll-priority-1">enroll-priority-1</a></td>
-  <td><a href="test-cases.html#enroll-priority-1">enroll-priority-1</a></td>
+  <td><a href="test-cases.html">enroll-priority-2</a></td>
+  <td><a href="test-cases.html">enroll-priority-1</a></td>
+  <td><a href="test-cases.html">enroll-priority-1</a></td>
   <td>
-   <a href="test-cases.html#enroll-1">enroll-1</a>
-   <a href="test-cases.html#enroll-2">enroll-2</a>
-   <a href="test-cases.html#enroll-3">enroll-3</a>
+   <a href="test-cases.html">enroll-1</a>
+   <a href="test-cases.html">enroll-2</a>
+   <a href="test-cases.html">enroll-3</a>
   </td>
  </tr>
 
  <tr>
   <th>Non-Major</th>
-  <td><a href="test-cases.html#enroll-priority-2">enroll-priority-2</a></td>
-  <td><a href="test-cases.html#enroll-priority-1">enroll-priority-1</a></td>
-  <td><a href="test-cases.html#enroll-priority-1">enroll-priority-1</a></td>
+  <td><a href="test-cases.html">enroll-priority-2</a></td>
+  <td><a href="test-cases.html">enroll-priority-1</a></td>
+  <td><a href="test-cases.html">enroll-priority-1</a></td>
   <td>
-   <a href="test-cases.html#enroll-1">enroll-1</a>
-   <a href="test-cases.html#enroll-2">enroll-2</a>
-   <a href="test-cases.html#enroll-3">enroll-3</a>
+   <a href="test-cases.html">enroll-1</a>
+   <a href="test-cases.html">enroll-2</a>
+   <a href="test-cases.html">enroll-3</a>
   </td>
  </tr>
 
  <tr>
   <th>Honors Course</th>
-  <td><a href="test-cases.html#enroll-priority-1">enroll-priority-1</a></td>
-  <td><a href="test-cases.html#enroll-priority-1">enroll-priority-1</a></td>
+  <td><a href="test-cases.html">enroll-priority-1</a></td>
+  <td><a href="test-cases.html">enroll-priority-1</a></td>
   <td>
-   <a href="test-cases.html#enroll-priority-1">enroll-priority-1</a>
+   <a href="test-cases.html">enroll-priority-1</a>
   </td>
-  <td><a href="test-cases.html#enroll-restricted-1">enroll-restricted-1</a></td>
+  <td><a href="test-cases.html">enroll-restricted-1</a></td>
  </tr>
 </table>
 </div> <!-- /enroll-grid -->
@@ -225,17 +237,17 @@
  <li>Essential
   <ul>
    <li><a href="features.html#F-01">F-01</a>:  
-       <a href="test-cases.html#student-add-1">student-add-1</a> 
-       <a href="test-cases.html#student-add-2">student-add-2</a>
-       <a href="test-cases.html#student-add-3">student-add-3</a>
+       <a href="test-cases.html">student-add-1</a> 
+       <a href="test-cases.html">student-add-2</a>
+       <a href="test-cases.html">student-add-3</a>
    </li>
    <li><a href="features.html#F-02">F-02</a>:  
-       <a href="test-cases.html#enroll-1">enroll-1</a>
-       <a href="test-cases.html#enroll-2">enroll-2</a>
-       <a href="test-cases.html#enroll-3">enroll-3</a>
-       <a href="test-cases.html#enroll-priority-1">enroll-priority-1</a>
-       <a href="test-cases.html#enroll-priority-2">enroll-priority-2</a>
-       <a href="test-cases.html#enroll-restricted-1">enroll-restricted-1</a>
+       <a href="test-cases.html">enroll-1</a>
+       <a href="test-cases.html">enroll-2</a>
+       <a href="test-cases.html">enroll-3</a>
+       <a href="test-cases.html">enroll-priority-1</a>
+       <a href="test-cases.html">enroll-priority-2</a>
+       <a href="test-cases.html">enroll-restricted-1</a>
    </li>
   </ul>
  </li>
@@ -243,14 +255,14 @@
  <li>Expected
   <ul>
    <li><a href="features.html#F-22">F-22</a>: 
-       <a href="test-cases.html#student-search-1">student-search-1</a> 
-       <a href="test-cases.html#student-search-2">student-search-2</a> 
-       <a href="test-cases.html#course-search-1">course-search-1</a> 
+       <a href="test-cases.html">student-search-1</a> 
+       <a href="test-cases.html">student-search-2</a> 
+       <a href="test-cases.html">course-search-1</a> 
    </li>
    <li><a href="features.html#F-23">F-23</a>: 
-    <a href="test-cases.html#room-add-1">room-add-1</a>
-    <a href="test-cases.html#room-add-2">room-add-2</a>
-    <a href="test-cases.html#room-edit-1">room-edit-1</a> TODO
+    <a href="test-cases.html">room-add-1</a>
+    <a href="test-cases.html">room-add-2</a>
+    <a href="test-cases.html">room-edit-1</a> TODO
    </li>
   </ul>
  </li>
@@ -258,8 +270,8 @@
  <li>Desired
   <ul>
    <li><a href="features.html#F-31">F-31</a>: 
-       <a href="test-cases.html#inst-eval-1">inst-eval-1</a> 
-       <a href="test-cases.html#inst-eval-2">inst-eval-2</a> 
+       <a href="test-cases.html">inst-eval-1</a> 
+       <a href="test-cases.html">inst-eval-2</a> 
    </li>
   </ul>
  </li>
@@ -285,51 +297,51 @@
  <li>Essential
   <ul>
    <li><a href="use-cases.html#UC-01">UC-01</a>: 
-       <a href="test-cases.html#student-add-1">student-add-1</a>
-       <a href="test-cases.html#student-add-2">student-add-2</a>
+       <a href="test-cases.html">student-add-1</a>
+       <a href="test-cases.html">student-add-2</a>
    </li>
    <li><a href="use-cases.html#UC-01">UC-01</a>: 
-       <a href="test-cases.html#student-add-3">student-add-3</a>
+       <a href="test-cases.html">student-add-3</a>
    </li>
    <li><a href="use-cases.html#UC-02">UC-02</a>:  
-       <a href="test-cases.html#enroll-1">enroll-1</a>
+       <a href="test-cases.html">enroll-1</a>
    </li>
    <li><a href="use-cases.html#UC-03">UC-03</a>:  
-       <a href="test-cases.html#enroll-2">enroll-2</a>
+       <a href="test-cases.html">enroll-2</a>
    </li>
    <li><a href="use-cases.html#UC-04">UC-04</a>:  
-       <a href="test-cases.html#enroll-3">enroll-3</a>
+       <a href="test-cases.html">enroll-3</a>
    </li>
-   <li><a href="use-cases.html#UC-05">UC-05</a>:  
-       <a href="test-cases.html#enroll-priority-1">enroll-priority-1</a>
-       <a href="test-cases.html#enroll-priority-2">enroll-priority-2</a>
+   <li><a href="use-cases.html">UC-05</a>:  
+       <a href="test-cases.html">enroll-priority-1</a>
+       <a href="test-cases.html">enroll-priority-2</a>
    </li>
-   <li><a href="use-cases.html#UC-06">UC-06</a>:  
-       <a href="test-cases.html#enroll-restricted-1">enroll-restricted-1</a>
+   <li><a href="use-cases.html">UC-06</a>:  
+       <a href="test-cases.html">enroll-restricted-1</a>
    </li>
   </ul>
  </li>
 
  <li>Expected
   <ul>
-   <li><a href="use-cases.html#UC-22">UC-22</a>: 
-       <a href="test-cases.html#student-search-1">student-search-1</a> 
-       <a href="test-cases.html#student-search-2">student-search-2</a> 
+   <li><a href="use-cases.html">UC-22</a>: 
+       <a href="test-cases.html">student-search-1</a> 
+       <a href="test-cases.html">student-search-2</a> 
    </li>
-   <li><a href="use-cases.html#UC-23">UC-23</a>: 
-       <a href="test-cases.html#course-search-1">course-search-1</a> 
+   <li><a href="use-cases.html">UC-23</a>: 
+       <a href="test-cases.html">course-search-1</a> 
    </li>
    <li><a href="use-cases.html#UC-30">UC-30</a>: 
-    <a href="test-cases.html#room-add-1">room-add-1</a>
-    <a href="test-cases.html#room-add-2">room-add-2</a>
+    <a href="test-cases.html">room-add-1</a>
+    <a href="test-cases.html">room-add-2</a>
    </li>
    <li><a href="use-cases.html#UC-31">UC-31</a>: 
-    <a href="test-cases.html#room-edit-1">room-edit-1</a> TODO
+    <a href="test-cases.html">room-edit-1</a> TODO
    </li>
-   <li><a href="use-cases.html#UC-32">UC-32</a>: 
+   <li><a href="use-cases.html">UC-32</a>: 
     TODO
    </li>
-   <li><a href="use-cases.html#UC-33">UC-33</a>: 
+   <li><a href="use-cases.html">UC-33</a>: 
     TODO
    </li>
   </ul>
@@ -338,14 +350,66 @@
  <li>Desired
   <ul>
    <li><a href="use-cases.html#UC-40">UC-40</a>: 
-       <a href="test-cases.html#inst-eval-1">inst-eval-1</a> 
-       <a href="test-cases.html#inst-eval-2">inst-eval-2</a> 
+       <a href="test-cases.html">inst-eval-1</a> 
+       <a href="test-cases.html">inst-eval-2</a> 
    </li>
   </ul>
  </li>
 </ul>
 </div>
 </div> <!-- /byusecase -->
+
+
+
+<div id="bylevel">
+<h3>Test Cases by Level and Location</h3>
+
+<div class="todo">
+ TODO: For each test case, say how it is run and where it lives, so
+ that nobody maintains the same check twice and gaps in automation
+ are visible.  Mark candidates for automation with "TODO".
+</div>
+
+<div class="sample1">
+<table border="1" cellpadding="3" cellspacing="2" width="100%" class="linklist">
+ <tr>
+  <th>Test case</th>
+  <th>Verifies</th>
+  <th>Level</th>
+  <th>How run</th>
+  <th>Location</th>
+ </tr>
+ <tr>
+  <td><a href="test-cases.html#login-1">login-1</a></td>
+  <td><a href="use-cases.html#UC-01">UC-01</a></td>
+  <td>End-to-end</td>
+  <td>Automated, every pull request</td>
+  <td>tests/e2e/login.spec.ts</td>
+ </tr>
+ <tr>
+  <td><a href="test-cases.html#login-2">login-2</a></td>
+  <td><a href="use-cases.html#UC-01">UC-01</a></td>
+  <td>End-to-end</td>
+  <td>Automated, nightly</td>
+  <td>tests/e2e/login.spec.ts</td>
+ </tr>
+ <tr>
+  <td>enroll-explore-1</td>
+  <td><a href="features.html#F-02">F-02</a></td>
+  <td>Exploratory</td>
+  <td>Manual charter, each release candidate</td>
+  <td><a href="test-cases.html">test cases</a></td>
+ </tr>
+ <tr>
+  <td>a11y-audit-1</td>
+  <td>WCAG 2.2 AA</td>
+  <td>System</td>
+  <td>Manual, screen reader and keyboard, each release</td>
+  <td><a href="test-cases.html">test cases</a></td>
+ </tr>
+</table>
+</div>
+</div> <!-- /bylevel -->
 
 
 <div class="todo">

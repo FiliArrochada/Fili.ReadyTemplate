@@ -41,8 +41,18 @@
  </div> <!-- /releaseinfo -->
 
 <div class="todo">
- TODO: Use this file to record the results of each test run.  Or, use
- your issue tracking tool to plan and track test runs.
+ TODO: Use this file to record the results of each test run that the
+ CI system does not record for you: manual runs, exploratory sessions,
+ accessibility audits, performance and security test campaigns.  For
+ automated runs, link to the CI run and its stored report instead of
+ copying results.  Or, use your issue tracker or test management tool
+ to plan and track test runs.
+</div>
+
+<div class="tip">
+ TIP: Keep evidence with each run (reports, screenshots, traces or
+ recordings) for as long as your release and audit policy requires,
+ and make sure it contains no real personal data.
 </div>
 
 
@@ -59,25 +69,32 @@
 
  <tr>
   <th>Tested by:</th>
-  <td>EMAIL-ADDRESS-OF-TEST-ENGINEER</td>
+  <td>PERSONNAME | CI PIPELINE NAME</td>
+ </tr>
+
+ <tr>
+  <th>Build Under Test:</th>
+  <td>VERSION, COMMIT-SHA</td>
  </tr>
 
  <tr>
   <th>Location or Configuration:</th>
-  <td>NAME-OF-SERVER | DESCRIPTION-OF-TEST-ENVIRONMENT</td>
+  <td>ENVIRONMENT (e.g., staging) | OS, BROWSER OR DEVICE, ASSISTIVE TECHNOLOGY, LOCALE</td>
  </tr>
 
  <tr>
   <th>Test Description:</th>
   <td>
-   Performed all <a href="test-cases.html">manual system tests</a>.
+   Ran all <a href="test-cases.html">system test cases</a> | Exploratory charter: CHARTER | LINK-TO-CI-RUN
   </td>
  </tr>
 
  <tr>
   <th>Test Run Results:</th>
   <td>
-   Pending | Passed | FAILED 
+   Pending | Passed | FAILED | Blocked
+   <div>N passed, N failed, N skipped, N quarantined as flaky</div>
+   <div>Defects filed: ISSUE-LINKS</div>
   </td>
  </tr>
 
@@ -107,25 +124,32 @@
 
  <tr>
   <th>Tested by:</th>
-  <td>EMAIL-ADDRESS-OF-TEST-ENGINEER</td>
+  <td>PERSONNAME | CI PIPELINE NAME</td>
+ </tr>
+
+ <tr>
+  <th>Build Under Test:</th>
+  <td>VERSION, COMMIT-SHA</td>
  </tr>
 
  <tr>
   <th>Location or Configuration:</th>
-  <td>NAME-OF-SERVER | DESCRIPTION-OF-TEST-ENVIRONMENT</td>
+  <td>ENVIRONMENT (e.g., staging) | OS, BROWSER OR DEVICE, ASSISTIVE TECHNOLOGY, LOCALE</td>
  </tr>
 
  <tr>
   <th>Test Description:</th>
   <td>
-   Performed all <a href="test-cases.html">manual system tests</a>.
+   Ran all <a href="test-cases.html">system test cases</a> | Exploratory charter: CHARTER | LINK-TO-CI-RUN
   </td>
  </tr>
 
  <tr>
   <th>Test Run Results:</th>
   <td>
-   Pending | Passed | FAILED 
+   Pending | Passed | FAILED | Blocked
+   <div>N passed, N failed, N skipped, N quarantined as flaky</div>
+   <div>Defects filed: ISSUE-LINKS</div>
   </td>
  </tr>
 
@@ -155,25 +179,32 @@
 
  <tr>
   <th>Tested by:</th>
-  <td>EMAIL-ADDRESS-OF-TEST-ENGINEER</td>
+  <td>PERSONNAME | CI PIPELINE NAME</td>
+ </tr>
+
+ <tr>
+  <th>Build Under Test:</th>
+  <td>VERSION, COMMIT-SHA</td>
  </tr>
 
  <tr>
   <th>Location or Configuration:</th>
-  <td>NAME-OF-SERVER | DESCRIPTION-OF-TEST-ENVIRONMENT</td>
+  <td>ENVIRONMENT (e.g., staging) | OS, BROWSER OR DEVICE, ASSISTIVE TECHNOLOGY, LOCALE</td>
  </tr>
 
  <tr>
   <th>Test Description:</th>
   <td>
-   Performed all <a href="test-cases.html">manual system tests</a>.
+   Ran all <a href="test-cases.html">system test cases</a> | Exploratory charter: CHARTER | LINK-TO-CI-RUN
   </td>
  </tr>
 
  <tr>
   <th>Test Run Results:</th>
   <td>
-   Pending | Passed | FAILED 
+   Pending | Passed | FAILED | Blocked
+   <div>N passed, N failed, N skipped, N quarantined as flaky</div>
+   <div>Defects filed: ISSUE-LINKS</div>
   </td>
  </tr>
 
@@ -203,25 +234,32 @@
 
  <tr>
   <th>Tested by:</th>
-  <td>EMAIL-ADDRESS-OF-TEST-ENGINEER</td>
+  <td>PERSONNAME | CI PIPELINE NAME</td>
+ </tr>
+
+ <tr>
+  <th>Build Under Test:</th>
+  <td>VERSION, COMMIT-SHA</td>
  </tr>
 
  <tr>
   <th>Location or Configuration:</th>
-  <td>NAME-OF-SERVER | DESCRIPTION-OF-TEST-ENVIRONMENT</td>
+  <td>ENVIRONMENT (e.g., staging) | OS, BROWSER OR DEVICE, ASSISTIVE TECHNOLOGY, LOCALE</td>
  </tr>
 
  <tr>
   <th>Test Description:</th>
   <td>
-   Performed all <a href="test-cases.html">manual system tests</a>.
+   Ran all <a href="test-cases.html">system test cases</a> | Exploratory charter: CHARTER | LINK-TO-CI-RUN
   </td>
  </tr>
 
  <tr>
   <th>Test Run Results:</th>
   <td>
-   Pending | Passed | FAILED 
+   Pending | Passed | FAILED | Blocked
+   <div>N passed, N failed, N skipped, N quarantined as flaky</div>
+   <div>Defects filed: ISSUE-LINKS</div>
   </td>
  </tr>
 
@@ -251,25 +289,32 @@
 
  <tr>
   <th>Tested by:</th>
-  <td>EMAIL-ADDRESS-OF-TEST-ENGINEER</td>
+  <td>PERSONNAME | CI PIPELINE NAME</td>
+ </tr>
+
+ <tr>
+  <th>Build Under Test:</th>
+  <td>VERSION, COMMIT-SHA</td>
  </tr>
 
  <tr>
   <th>Location or Configuration:</th>
-  <td>NAME-OF-SERVER | DESCRIPTION-OF-TEST-ENVIRONMENT</td>
+  <td>ENVIRONMENT (e.g., staging) | OS, BROWSER OR DEVICE, ASSISTIVE TECHNOLOGY, LOCALE</td>
  </tr>
 
  <tr>
   <th>Test Description:</th>
   <td>
-   Performed all <a href="test-cases.html">manual system tests</a>.
+   Ran all <a href="test-cases.html">system test cases</a> | Exploratory charter: CHARTER | LINK-TO-CI-RUN
   </td>
  </tr>
 
  <tr>
   <th>Test Run Results:</th>
   <td>
-   Pending | Passed | FAILED 
+   Pending | Passed | FAILED | Blocked
+   <div>N passed, N failed, N skipped, N quarantined as flaky</div>
+   <div>Defects filed: ISSUE-LINKS</div>
   </td>
  </tr>
 
@@ -299,25 +344,32 @@
 
  <tr>
   <th>Tested by:</th>
-  <td>EMAIL-ADDRESS-OF-TEST-ENGINEER</td>
+  <td>PERSONNAME | CI PIPELINE NAME</td>
+ </tr>
+
+ <tr>
+  <th>Build Under Test:</th>
+  <td>VERSION, COMMIT-SHA</td>
  </tr>
 
  <tr>
   <th>Location or Configuration:</th>
-  <td>NAME-OF-SERVER | DESCRIPTION-OF-TEST-ENVIRONMENT</td>
+  <td>ENVIRONMENT (e.g., staging) | OS, BROWSER OR DEVICE, ASSISTIVE TECHNOLOGY, LOCALE</td>
  </tr>
 
  <tr>
   <th>Test Description:</th>
   <td>
-   Performed all <a href="test-cases.html">manual system tests</a>.
+   Ran all <a href="test-cases.html">system test cases</a> | Exploratory charter: CHARTER | LINK-TO-CI-RUN
   </td>
  </tr>
 
  <tr>
   <th>Test Run Results:</th>
   <td>
-   Pending | Passed | FAILED 
+   Pending | Passed | FAILED | Blocked
+   <div>N passed, N failed, N skipped, N quarantined as flaky</div>
+   <div>Defects filed: ISSUE-LINKS</div>
   </td>
  </tr>
 
@@ -347,25 +399,32 @@
 
  <tr>
   <th>Tested by:</th>
-  <td>EMAIL-ADDRESS-OF-TEST-ENGINEER</td>
+  <td>PERSONNAME | CI PIPELINE NAME</td>
+ </tr>
+
+ <tr>
+  <th>Build Under Test:</th>
+  <td>VERSION, COMMIT-SHA</td>
  </tr>
 
  <tr>
   <th>Location or Configuration:</th>
-  <td>NAME-OF-SERVER | DESCRIPTION-OF-TEST-ENVIRONMENT</td>
+  <td>ENVIRONMENT (e.g., staging) | OS, BROWSER OR DEVICE, ASSISTIVE TECHNOLOGY, LOCALE</td>
  </tr>
 
  <tr>
   <th>Test Description:</th>
   <td>
-   Performed all <a href="test-cases.html">manual system tests</a>.
+   Ran all <a href="test-cases.html">system test cases</a> | Exploratory charter: CHARTER | LINK-TO-CI-RUN
   </td>
  </tr>
 
  <tr>
   <th>Test Run Results:</th>
   <td>
-   Pending | Passed | FAILED 
+   Pending | Passed | FAILED | Blocked
+   <div>N passed, N failed, N skipped, N quarantined as flaky</div>
+   <div>Defects filed: ISSUE-LINKS</div>
   </td>
  </tr>
 
@@ -395,25 +454,32 @@
 
  <tr>
   <th>Tested by:</th>
-  <td>EMAIL-ADDRESS-OF-TEST-ENGINEER</td>
+  <td>PERSONNAME | CI PIPELINE NAME</td>
+ </tr>
+
+ <tr>
+  <th>Build Under Test:</th>
+  <td>VERSION, COMMIT-SHA</td>
  </tr>
 
  <tr>
   <th>Location or Configuration:</th>
-  <td>NAME-OF-SERVER | DESCRIPTION-OF-TEST-ENVIRONMENT</td>
+  <td>ENVIRONMENT (e.g., staging) | OS, BROWSER OR DEVICE, ASSISTIVE TECHNOLOGY, LOCALE</td>
  </tr>
 
  <tr>
   <th>Test Description:</th>
   <td>
-   Performed all <a href="test-cases.html">manual system tests</a>.
+   Ran all <a href="test-cases.html">system test cases</a> | Exploratory charter: CHARTER | LINK-TO-CI-RUN
   </td>
  </tr>
 
  <tr>
   <th>Test Run Results:</th>
   <td>
-   Pending | Passed | FAILED 
+   Pending | Passed | FAILED | Blocked
+   <div>N passed, N failed, N skipped, N quarantined as flaky</div>
+   <div>Defects filed: ISSUE-LINKS</div>
   </td>
  </tr>
 
@@ -443,25 +509,32 @@
 
  <tr>
   <th>Tested by:</th>
-  <td>EMAIL-ADDRESS-OF-TEST-ENGINEER</td>
+  <td>PERSONNAME | CI PIPELINE NAME</td>
+ </tr>
+
+ <tr>
+  <th>Build Under Test:</th>
+  <td>VERSION, COMMIT-SHA</td>
  </tr>
 
  <tr>
   <th>Location or Configuration:</th>
-  <td>NAME-OF-SERVER | DESCRIPTION-OF-TEST-ENVIRONMENT</td>
+  <td>ENVIRONMENT (e.g., staging) | OS, BROWSER OR DEVICE, ASSISTIVE TECHNOLOGY, LOCALE</td>
  </tr>
 
  <tr>
   <th>Test Description:</th>
   <td>
-   Performed all <a href="test-cases.html">manual system tests</a>.
+   Ran all <a href="test-cases.html">system test cases</a> | Exploratory charter: CHARTER | LINK-TO-CI-RUN
   </td>
  </tr>
 
  <tr>
   <th>Test Run Results:</th>
   <td>
-   Pending | Passed | FAILED 
+   Pending | Passed | FAILED | Blocked
+   <div>N passed, N failed, N skipped, N quarantined as flaky</div>
+   <div>Defects filed: ISSUE-LINKS</div>
   </td>
  </tr>
 
@@ -491,25 +564,32 @@
 
  <tr>
   <th>Tested by:</th>
-  <td>EMAIL-ADDRESS-OF-TEST-ENGINEER</td>
+  <td>PERSONNAME | CI PIPELINE NAME</td>
+ </tr>
+
+ <tr>
+  <th>Build Under Test:</th>
+  <td>VERSION, COMMIT-SHA</td>
  </tr>
 
  <tr>
   <th>Location or Configuration:</th>
-  <td>NAME-OF-SERVER | DESCRIPTION-OF-TEST-ENVIRONMENT</td>
+  <td>ENVIRONMENT (e.g., staging) | OS, BROWSER OR DEVICE, ASSISTIVE TECHNOLOGY, LOCALE</td>
  </tr>
 
  <tr>
   <th>Test Description:</th>
   <td>
-   Performed all <a href="test-cases.html">manual system tests</a>.
+   Ran all <a href="test-cases.html">system test cases</a> | Exploratory charter: CHARTER | LINK-TO-CI-RUN
   </td>
  </tr>
 
  <tr>
   <th>Test Run Results:</th>
   <td>
-   Pending | Passed | FAILED 
+   Pending | Passed | FAILED | Blocked
+   <div>N passed, N failed, N skipped, N quarantined as flaky</div>
+   <div>Defects filed: ISSUE-LINKS</div>
   </td>
  </tr>
 

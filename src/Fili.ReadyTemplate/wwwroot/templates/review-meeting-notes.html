@@ -17,10 +17,19 @@
 
  <div id="meetinginfo">
  <h3>Review Meeting Information</h3>
+
+ <div class="tip">
+  TIP: Most code is reviewed asynchronously in pull requests, and the
+  review comments are the record.  Use this page for reviews that need
+  a conversation: designs, architecture decisions, threat models,
+  requirements, documentation, or a walkthrough of a large or risky
+  change.
+ </div>
+
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
    <th>Product:</th> 
-   <td><a href="http://www.COMPANY.com/products/PRODUCTNAME/">PRODUCTNAME</a></td> 
+   <td><a href="index.html">PRODUCTNAME</a></td> 
   </tr>
   <tr>
    <th>Release Number:</th> 
@@ -29,30 +38,41 @@
    </td> 
   </tr>
   <tr>
+   <th>Type of Review:</th> 
+   <td>
+    <div class="sample1">Design review</div>
+    <div class="sample2">Threat model review</div>
+    <div class="sample3">Requirements or document review</div>
+    <div class="sample4">Code walkthrough of a pull request</div>
+   </td> 
+  </tr>
+  <tr>
    <th>Location of Meeting:</th> 
    <td>
-     LOCATION, BUILDING, ROOM
+     LOCATION, ROOM | VIDEO-CALL LINK | ASYNCHRONOUS (comment period YEAR-MONTH-DAY to YEAR-MONTH-DAY)
    </td> 
   </tr>
   <tr>
    <th>Date and Time of Meeting:</th> 
    <td>
-     YEAR/MONTH/DAY  HH:MM
+     YEAR-MONTH-DAY  HH:MM TIMEZONE
    </td> 
   </tr>
   <tr>
-   <th>Attendees:</th> 
+   <th>Attendees and Roles:</th> 
    <td>
-    <div>PERSONNAME</div>
-    <div>PERSONNAME</div>
-    <div>PERSONNAME</div>
-    <div>PERSONNAME</div>
+    <div>PERSONNAME, moderator</div>
+    <div>PERSONNAME, author</div>
+    <div>PERSONNAME, reviewer (security)</div>
+    <div>PERSONNAME, reviewer (accessibility)</div>
+    <div>PERSONNAME, scribe</div>
    </td> 
   </tr>
   <tr>
    <th>Related documents:</th> 
    <td>
     <div><a href="review-meeting-checklists.html">Review Meeting Checklists</a></div>
+    <div><a href="qa-plan.html">QA Plan</a></div>
    </td> 
   </tr>
  </table>
@@ -63,11 +83,10 @@
  <h3>Documents and Code Reviewed at this Meeting</h3>
 
  <ul class="sample1">
-    <li><a href="/requirements.html#functional">Feature list section of requirements</a></li>
-    <li><a href="/requirements.html#multiuser">Multi-user section of requirements</a></li>
-    <li><a href="/source/browse/PROJECTNAME/src/Hello.java">Hello.java</a></li>
-    <li><a href="/source/browse/PROJECTNAME/src/HelloStream.java">HelloStream.java</a></li>
-    <li><a href="/source/browse/PROJECTNAME/src/HelloPanel.java">HelloPanel.java</a></li>
+    <li><a href="srs.html">Multi-user section of requirements</a>, version or commit COMMIT-SHA</li>
+    <li><a href="design-architecture.html">Architecture</a> and ADR-0007 "Use a message queue for enrolment requests"</li>
+    <li>Threat model for the enrolment service (data-flow diagram and STRIDE table)</li>
+    <li>Pull request #123: src/enrolment/EnrolmentService.cs, src/enrolment/EnrolmentQueue.cs</li>
  </ul>
  </div> <!-- /documents -->
 
@@ -81,37 +100,52 @@
  </div>
 
  <div class="sample1">
- <p>We started on time with 3 members and the other team members
- arrived shortly thereafter.</p>
+ <p>Reviewers read the material and left comments in the pull request
+ and the design document during the two days before the meeting.  The
+ 45-minute meeting was spent only on the comments that needed
+ discussion.</p>
 
- <p>In the first hour of the review meeting, we went over issues that
- the team had entered individually.  Most of the issues raised
- questions about the error handling capability of Hello.java, but
- there were also issues about multi-user robustness requirements and
- UI.</p>
+ <p>Most comments concerned error handling when the queue is
+ unavailable, and whether a student can be enrolled twice if a message
+ is delivered twice.  The checklist prompted us to ask how an on-call
+ engineer would notice a stuck queue: no metric or alert exists yet.
+ The threat model review found that enrolment requests are not
+ authorised per course; this was rated high severity.  The
+ accessibility reviewer noted that the new error banner is not
+ announced to screen readers.</p>
 
- <p>In the second hour, we read through all of the methods of
- HelloStream.java.  All team members agreed that they understood each
- method and thought is was correct before we moved on to the next
- method. We raised issues of consistency between the constructors in
- that class and other classes.  The checklist was helpful in
- identifying the fact that we needed to implement hash() and equals().
- All raised issues were entered into the issue tracker and marked with
- the word "review".</p>
- 
- <p>Although, some issues were found, we do not feel that Hello.java
- and HelloStream.java need to be inspected again.  HelloPanel was not
- inspected, it still needs review.</p>
+ <p>Large parts of EnrolmentService were generated with an AI coding
+ assistant.  The author walked through them; reviewers asked for tests
+ of the retry logic, which had none, and found one call to a library
+ method that does not exist in the version we use.</p>
  </div>
 
  </div> <!-- /meetingminutes -->
+
+
+ <div id="outcome">
+ <h3>Outcome and Decisions</h3>
+
+ <dl>
+  <dt>What is the result of the review?</dt>
+  <dd class="sample1">Accepted.</dd>
+  <dd class="sample2">Accepted after the action items are resolved; no
+  further meeting needed.</dd>
+  <dd class="sample3">Re-review needed after major changes.</dd>
+
+  <dt>Which decisions were made?</dt>
+  <dd class="sample1">Enrolment messages will carry an idempotency key.
+  Recorded in ADR-0008.</dd>
+ </dl>
+ </div> <!-- /outcome -->
 
 
  <div id="actionitems">
  <h3>Action Items</h3>
 
  <p>All defects and tasks identified in this review are being tracked
- in the issue tracker.</p> <!-- If you start to write some other
+ in the <a class="def" href="glossary-std.html#issuetracker">issue
+ tracker</a> with the label "review" and a link to these notes.</p> <!-- If you start to write some other
  action item, why not put it in the issue tracker instead?  -->
 
  </div> <!-- /actionitems -->

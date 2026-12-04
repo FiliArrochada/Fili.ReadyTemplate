@@ -24,12 +24,16 @@
   paste the sample test case into your test-cases.html file.  This file
   itself should not be edited to hold specific test cases.
 
-  <p>This test case format is suitable for manual system test
-  cases.</p>
+  <p>This format suits system-level test cases, whether they are run by
+  a person or automated.  The same fields work in a Markdown file kept
+  beside the code, in a test management tool, or as the description of
+  an automated test.  <a class="def" href="glossary-std.html#exploratorytest">Exploratory testing</a> uses the lighter
+  <a href="#charter">charter format</a> below.</p>
 
   The test cases should be written in enough detail that they could
   be given to a new team member who would be able to quickly start to
-  carry out the tests and find defects.
+  carry out the tests and find defects, and precise enough that the
+  expected result could be automated without guessing.
  </div> <!-- /processimpact -->
 
 <div id="unique-test-case-id">
@@ -46,11 +50,40 @@
  </tr>
 
  <tr>
+  <th>Verifies:</th>
+  <td>
+   Links to the requirements, <a class="def"
+   href="glossary-std.html#usecase">use cases</a> or <a class="def"
+   href="glossary-std.html#featurespec">feature specs</a> this test
+   case checks, e.g., <a href="use-cases.html">UC-01</a>,
+   <a href="features.html">F-01</a>.  A test that verifies nothing
+   specified is either testing a missing requirement or is not needed.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Priority and Level:</th>
+  <td>
+   Essential | Expected | Desired, from the risk of the feature.
+   End-to-end | System | Accessibility | Performance | Security.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Automation:</th>
+  <td>
+   Automated: PATH-OR-TEST-NAME | Manual: REASON | Candidate for automation
+  </td>
+ </tr>
+
+ <tr>
   <th>Prereq:</th>
   <td>
    Assumptions that must be met before the test case can be run. E.g.,
    &quot;logged in&quot;, &quot;guest login allowed&quot;, &quot;user
-   testuser exists&quot;.
+   testuser exists&quot;.  Prefer state that the test creates for
+   itself through an API or fixture, so it can run in any order and in
+   parallel.
   </td>
  </tr>
 
@@ -58,11 +91,12 @@
   <th>Test Data:</th>
   <td>
    List of variables and their possible values used in the test case.
-   You can list specific values or describe value ranges. The test
-   case should be performed once for each <em>combination</em> of
-   values.  These values are written in set notation, one per
-   line. E.g.:
-   <div>loginID = {Valid loginID, invalid loginID, valid email, invalid email, empty}</div> 
+   You can list specific values or describe value ranges, using
+   equivalence classes and boundary values.  When combinations
+   multiply, pick them with pairwise testing rather than testing every
+   <em>combination</em>.  These values are written in set notation,
+   one per line.  Use synthetic data, never real personal data. E.g.:
+   <div>loginID = {valid loginID, invalid loginID, valid email, invalid email, empty, 255 characters}</div>
    <div>password = {valid, invalid, empty}</div>
   </td>
  </tr>
@@ -178,7 +212,58 @@ steps in the middle or at the end.  Having multiple verify steps can
 be useful if you want a smaller number of long tests rather than a
 large number of short tests.</p>
 
+<p>Name UI elements by their visible label or accessible role (e.g.,
+&quot;click the Submit button&quot;), not by position or colour.  Tests
+written this way read well, survive layout changes, are easy to
+automate with role-based locators, and fail when a control loses its
+accessible name.</p>
+
+<p>Teams that use behaviour-driven development may write the steps as
+Given / When / Then scenarios instead.  The meaning is the same:
+&quot;Given&quot; holds the prerequisites and data, &quot;When&quot; the
+actions, and &quot;Then&quot; the verify steps.</p>
+
+<div class="sample1">
+ <div>Given user testuser exists and is not logged in</div>
+ <div>When she logs in with a valid password</div>
+ <div>Then she sees her personal page with a welcome message naming her</div>
+</div>
+
 </div> <!-- /steps -->
+
+
+
+<div id="charter">
+<h3>Exploratory test charter</h3>
+
+<p>Exploratory testing is planned with a charter instead of steps, run
+in a time-boxed session, and recorded in brief notes.</p>
+
+<table border="0" cellspacing="2" cellpadding="3" width="100%" class="axial">
+ <tr>
+  <th>Charter:</th>
+  <td>Explore TARGET with RESOURCES to discover INFORMATION, e.g.,
+  &quot;Explore course enrolment with two browsers open as the same
+  student to discover concurrency defects&quot;.</td>
+ </tr>
+ <tr>
+  <th>Time box:</th>
+  <td>60-90 MINUTES</td>
+ </tr>
+ <tr>
+  <th>Tester and date:</th>
+  <td>PERSONNAME, YEAR-MONTH-DAY</td>
+ </tr>
+ <tr>
+  <th>Notes:</th>
+  <td>What was tried, what was learned, coverage gaps noticed.</td>
+ </tr>
+ <tr>
+  <th>Issues and new test ideas:</th>
+  <td>Links to defects filed; ideas worth turning into automated tests.</td>
+ </tr>
+</table>
+</div> <!-- /charter -->
 
 
 

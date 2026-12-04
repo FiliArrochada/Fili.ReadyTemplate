@@ -40,13 +40,14 @@
  </div> <!-- /releaseinfo -->
 
 <div id="processimpact">
- <b>Process impact:</b> This is a test run log for
- manual system testing.  A test run is logged whenever the manual
- system test suite is carried out.  The log overview helps visualize
- the set of system configurations that have been tested and those that
- have not.  Clearly understanding the degree to which the system has
- been tested helps to assess progress, assess risk, and focus ongoing
- testing efforts.
+ <b>Process impact:</b> This is the overview of test
+ runs for system testing: automated end-to-end runs on the CI
+ pipeline's browser and device matrix, and manual runs such as
+ exploratory sessions and accessibility audits.  The overview helps
+ visualize the set of system configurations that have been tested and
+ those that have not.  Clearly understanding the degree to which the
+ system has been tested helps to assess progress, assess risk, and
+ focus ongoing testing efforts.
 </div> <!-- /processimpact -->
 
 <div class="todo"> 
@@ -58,17 +59,22 @@
        requirements</a>, and <a
        href="design-architecture.html#deployment">possible
        deployments</a> to understand the set of possible system
-       configurations that could be tested.</li>
+       configurations that could be tested.  Use product analytics,
+       where you have them, to see which configurations users really
+       have.</li>
   
    <li>Use a table or list to describe that set of possible
        configurations.  Mark each possibility with Pending, N/A, or
-       Waived.</li>
+       Waived (with the reason).</li>
 
-   <li>Track each test run with an issue in the issue tracker or an
-       item in the <a href="test-runs.html">test-runs</a> document.</li>
+   <li>Link each cell to the CI run or to an item in the <a
+       href="test-runs.html">test-runs</a> document.  Automated matrix
+       runs only need a link to the latest result for the release
+       candidate.</li>
        
    <li>Periodically review the set of possible system configurations
-       to identify any additional needed test runs.</li>
+       to identify any additional needed test runs, and drop
+       configurations nobody uses any more.</li>
   </ul>
 </div>
 
@@ -81,14 +87,14 @@
 <table border="1" cellpadding="3" cellspacing="2">	
  <tr>
   <th>OS \ Browser</th>
-  <th>IE</th>
-  <th>Netscape/Mozilla</th>
-  <th>Konqueror/Safari</th>
+  <th>Chromium (Chrome, Edge)</th>
+  <th>Firefox</th>
+  <th>Safari (WebKit)</th>
   <th>other</th>
  </tr>
 	
  <tr>
-  <th>Windows</th>
+  <th>Windows 11</th>
   <td><a href="test-runs.html#TR-01">Passed</a></td>
   <td><a href="test-runs.html#TR-02">Passed</a></td>
   <td>N/A</td>
@@ -96,15 +102,7 @@
  </tr>
 
  <tr>
-  <th>Linux</th>
-  <td>N/A</td>
-  <td><a href="test-runs.html#TR-03">Passed</a></td>
-  <td>Pending</td>
-  <td>N/A</td>
- </tr>
-
- <tr>
-  <th>Mac</th>
+  <th>macOS</th>
   <td><a href="test-runs.html#TR-10">FAILED</a></td>
   <td>Pending</td>
   <td><a href="test-runs.html#TR-11">Passed</a></td>
@@ -112,17 +110,57 @@
  </tr>
 
  <tr>
-  <th>Palm</th>
-  <td>N/A</td>
-  <td>N/A</td>
-  <td>N/A</td>
+  <th>Linux</th>
+  <td><a href="test-runs.html#TR-03">Passed</a></td>
   <td>Pending</td>
+  <td>N/A</td>
+  <td>N/A</td>
+ </tr>
+
+ <tr>
+  <th>Android</th>
+  <td><a href="test-runs.html#TR-12">Passed</a></td>
+  <td>Waived, low usage</td>
+  <td>N/A</td>
+  <td>Samsung Internet: Pending</td>
+ </tr>
+
+ <tr>
+  <th>iOS and iPadOS</th>
+  <td>N/A (uses WebKit)</td>
+  <td>N/A (uses WebKit)</td>
+  <td><a href="test-runs.html#TR-13">Passed</a></td>
+  <td>N/A</td>
  </tr>
 
 </table>
 
 </div>
-</div> <!-- /bybusinessobject -->
+</div> <!-- /byosbrowser -->
+
+
+
+<div id="byassistive">
+<h3>Test Runs by Assistive Technology</h3>
+
+<div class="tip">
+ TIP: Automated accessibility scans run with the browser matrix above.
+ Manual runs with assistive technology are listed here.  Test the
+ combinations your users actually rely on.
+</div>
+
+<div class="sample1">
+<ul>
+ <li>Keyboard only, all browsers:      <a href="test-runs.html#TR-20">Passed</a></li>
+ <li>NVDA with Firefox or Chrome on Windows:  <a href="test-runs.html#TR-21">FAILED</a></li>
+ <li>JAWS with Chrome on Windows:      Pending</li>
+ <li>VoiceOver with Safari on macOS and iOS:  Pending</li>
+ <li>TalkBack with Chrome on Android:  Pending</li>
+ <li>200% zoom and 320 px reflow:      Pending</li>
+ <li>Windows contrast themes / forced colors:  Pending</li>
+</ul>
+</div>
+</div> <!-- /byassistive -->
 
 
 
@@ -132,17 +170,21 @@
 <div class="tip">
  TIP: Use this outline to guide the testing of internationalized
  applications.  Each locale indicates a native language as well as
- formats for presenting money, dates, times, etc.
+ formats for presenting money, dates, times, etc.  A pseudo-localized
+ build (accented, lengthened strings) run in CI catches hard-coded and
+ truncated text before translations arrive.  Include at least one
+ right-to-left language if you support any.
 </div>
 
 <div class="sample1">
 <ul>
+ <li>Pseudo-locale:  <a href="test-runs.html#TR-00">Passed</a></li>
  <li>English US:  <a href="test-runs.html#TR-00">Passed</a></li>
  <li>English UK:  <a href="test-runs.html#TR-01">Passed</a></li>
  <li>English CA:  <a href="test-runs.html#TR-02">Passed</a></li>
  <li>Japanese:    <a href="test-runs.html#TR-10">Passed</a></li>
+ <li>Arabic (right-to-left):  Pending</li>
  <li>Spanish:     Pending</li>
- <li>Russian:     Pending</li>
  <li>German:      Pending</li>
  <li>French:      Pending</li>
  <li>French CA:   Waived, French + English Canadian is good enough</li>
@@ -157,31 +199,30 @@
 <h3>Test Runs by Hardware Configuration</h3>
 
 <div class="tip">
- TIP: Use this outline for products that depend on specific hardware.
- E.g., a disk crash recovery product would depend on the type of
- drive, a game might depend on processor speed and graphics cards,
- other products might depend on memory or other hardware specs.
+ TIP: Use this outline for products that depend on specific hardware
+ or on the capacity of the device.  E.g., a backup product depends on
+ the type of storage, a game on the CPU and GPU, a mobile app on
+ low-end devices with little memory and slow networks.
 </div>
 
 <div class="sample1">
 <ul>
- <li>PCs
+ <li>Desktop
   <ul>
-   <li>IDE drive:   Pending</li>
-   <li>EIDE drive:  Waived because we only use IDE features</li>
-   <li>ATA drive:   <a href="test-runs.html#TR-00">Passed</a></li>
-   <li>SCSI drive:  <a href="test-runs.html#TR-01">Passed</a></li>
-   <li>SATA drive:  <a href="test-runs.html#TR-02">Passed</a></li>
-   <li>USB drive:   <a href="test-runs.html#TR-03">FAILED</a></li>
+   <li>x64, 8 GB RAM:     <a href="test-runs.html#TR-00">Passed</a></li>
+   <li>ARM64:             <a href="test-runs.html#TR-01">Passed</a></li>
+   <li>NVMe SSD:          <a href="test-runs.html#TR-02">Passed</a></li>
+   <li>USB external drive:  <a href="test-runs.html#TR-03">FAILED</a></li>
+   <li>Network drive (SMB):  Pending</li>
   </ul>
  </li>
 
- <li>Macs
+ <li>Mobile
   <ul>
-   <li>EIDE drive:     <a href="test-runs.html#TR-10">Passed</a></li>
-   <li>SCSI drive:     <a href="test-runs.html#TR-11">Passed</a></li>
-   <li>Firewire drive: Pending</li>
-   <li>USB drive:      <a href="test-runs.html#TR-12">FAILED</a></li>
+   <li>Low-end Android, 3 GB RAM, throttled 3G network:  <a href="test-runs.html#TR-10">Passed</a></li>
+   <li>Current iPhone:        <a href="test-runs.html#TR-11">Passed</a></li>
+   <li>Tablet, landscape:     Pending</li>
+   <li>Offline and flaky connection:  <a href="test-runs.html#TR-12">FAILED</a></li>
   </ul>
  </li>
 

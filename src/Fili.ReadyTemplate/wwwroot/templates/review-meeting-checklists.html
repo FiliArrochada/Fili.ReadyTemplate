@@ -19,26 +19,152 @@
  <div id="artifacts">
  <h3>Checklists for Types of Artifacts</h3>
 
+ <div class="todo">
+  TODO: Trim these checklists to the questions that catch real defects
+  in your project, and add a question whenever a defect escapes that a
+  reviewer could have caught.  A short checklist that is used beats a
+  long one that is skipped.  Anything a tool can check (formatting,
+  style, known-vulnerable dependencies) belongs in CI, not here.
+ </div>
+
+ <div class="tip">
+  TIP: Copy the pull-request checklist into your repository's pull
+  request template so authors check it before asking for review.
+  Prefix review comments with their weight (e.g., "blocking:",
+  "suggestion:", "nit:") so the author knows what must change.
+ </div>
+
+ <div id="pullrequest">
+ <h4>Pull request (code review)</h4>
+
+ <dl>
+  <dt>Scope and intent</dt>
+  <dd>
+   <ul>
+    <li>Is the change small and focused on one purpose, with a description of why?</li>
+    <li>Does it link to the issue, requirement or <a class="def" href="glossary-std.html#usecase">use case</a> it implements?</li>
+    <li>Does it do what the description says, and nothing unrelated?</li>
+   </ul>
+  </dd>
+
+  <dt>Correctness and design</dt>
+  <dd>
+   <ul>
+    <li>Are edge cases, empty and null values, time zones and concurrency handled?</li>
+    <li>Are errors handled, not swallowed, and are failures of external calls retried or reported sensibly?</li>
+    <li>Is the code readable, consistent with the existing design, and no more complex than needed?</li>
+    <li>Are breaking changes to APIs, schemas or configuration versioned and migrated?</li>
+   </ul>
+  </dd>
+
+  <dt>Tests</dt>
+  <dd>
+   <ul>
+    <li>Are there tests at the right level for the change, and would they fail if the change were reverted?</li>
+    <li>Does a bug fix include a test that reproduces the bug?</li>
+    <li>Are the tests deterministic (no sleeps, shared state or reliance on test order)?</li>
+    <li>Do the tests assert behaviour rather than implementation details?</li>
+   </ul>
+  </dd>
+
+  <dt>Security</dt>
+  <dd>
+   <ul>
+    <li>Is all untrusted input validated, and is output encoded for its context (HTML, SQL, shell, logs)?</li>
+    <li>Are authentication and authorisation checked on every new endpoint or action?</li>
+    <li>Are there no secrets, keys or personal data in code, logs, tests or error messages?</li>
+    <li>Are new dependencies needed, maintained, licensed acceptably and free of known vulnerabilities?</li>
+    <li>Have <a class="def" href="glossary-std.html#sast">SAST</a> and dependency-scan findings for this change been resolved or justified?</li>
+   </ul>
+  </dd>
+
+  <dt>Accessibility (user interface changes)</dt>
+  <dd>
+   <ul>
+    <li>Can everything be done with the keyboard, with a visible focus indicator?</li>
+    <li>Do controls have accessible names and roles, and images text alternatives?</li>
+    <li>Are colour contrast, text resizing and reflow acceptable (<a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> AA)?</li>
+    <li>Are errors and status messages announced to screen-reader users?</li>
+   </ul>
+  </dd>
+
+  <dt>Observability and operations</dt>
+  <dd>
+   <ul>
+    <li>Will an on-call engineer be able to tell, from logs, metrics or traces, when this code fails and why?</li>
+    <li>Are log levels appropriate, with no personal data logged?</li>
+    <li>Is the change behind a <a class="def" href="glossary-std.html#featureflag">feature flag</a> or otherwise safe to roll back?</li>
+    <li>Are performance-sensitive paths (queries, loops over user data) bounded?</li>
+   </ul>
+  </dd>
+
+  <dt>AI-assisted code</dt>
+  <dd>
+   <ul>
+    <li>Does the author understand, and can they explain, every line, whoever or whatever wrote it?</li>
+    <li>Do all APIs, library functions and package names really exist in the versions we use?</li>
+    <li>Was any generated code checked for licence issues and for secrets or internal data pasted into prompts?</li>
+    <li>Do the generated tests check meaningful behaviour, rather than repeat the implementation?</li>
+    <li>Does the change follow our conventions, or does it add a second way of doing something we already do?</li>
+   </ul>
+  </dd>
+
+  <dt>Documentation and release</dt>
+  <dd>
+   <ul>
+    <li>Are user documentation, API descriptions, the changelog and release notes updated?</li>
+    <li>Are new configuration settings documented, with safe defaults?</li>
+   </ul>
+  </dd>
+ </dl>
+ </div> <!-- /pullrequest -->
+
+ <div id="designreview">
+ <h4>Design and architecture review</h4>
  <ul>
-  <li><a href="http://processimpact.com/pr_goodies.shtml">Checklists for peer reviews</a> by Karl E. Wiegers</li>
-  <li><a href="http://www.modelingstyle.info/">Checklists for UML design</a> by Scott W. Ambler</li>
+  <li>Does the design meet the requirements and the quality goals in the <a href="qa-plan.html#goals">QA plan</a>?</li>
+  <li>Are the alternatives considered and the reasons for the choice recorded (e.g., in an <a class="def" href="glossary-std.html#adr">architecture decision record</a>)?</li>
+  <li>Has a <a class="def" href="glossary-std.html#threatmodel">threat model</a> been made or updated: assets, trust boundaries, threats and mitigations?</li>
+  <li>How will the design be tested, deployed, monitored and rolled back?</li>
+  <li>What happens when each dependency is slow or unavailable?</li>
+  <li>Does it handle personal data lawfully and minimally (privacy by design)?</li>
+  <li>Is it accessible by design, not left to be fixed after the UI is built?</li>
+ </ul>
+ </div> <!-- /designreview -->
+
+ <div id="docreview">
+ <h4>Requirements and document review</h4>
+ <ul>
+  <li>Is each requirement necessary, unambiguous, verifiable and traceable to a need?</li>
+  <li>Does each requirement have <a class="def" href="glossary-std.html#acceptancecriteria">acceptance criteria</a> that a test could check?</li>
+  <li>Are quality requirements (performance, security, accessibility) stated with measurable targets?</li>
+  <li>Is the document correct, complete for its audience, and consistent with the other documents?</li>
+  <li>Is it written in plain language, with accessible headings, tables and images?</li>
+ </ul>
+ </div> <!-- /docreview -->
+
+ <p>Further reading:</p>
+ <ul>
+  <li><a href="https://google.github.io/eng-practices/review/">Google engineering practices: code review</a></li>
+  <li><a href="https://owasp.org/www-project-code-review-guide/">OWASP Code Review Guide</a></li>
  </ul>
  </div> <!-- /artifacts -->
  
  <div id="style">
  <h3>Style Guides</h3>
 
- <ul>
-  <li><a href="http://java.sun.com/docs/codeconv/html/CodeConvTOC.doc.html">Sun's java style guide</a></li>
-  <li><a href="http://java.sun.com/j2se/javadoc/writingdoccomments/">Sun's javadoc guide</a></li>
-  <li><a href="http://www.phpbuilder.com/columns/tim20010101.php3">PHPBuilder.com's PHP style guide</a></li>
-  <li><a href="http://alltasks.net/code/php_coding_standard.html">Alltasks.net PHP style guide</a></li>
-  <li><a href="http://msdn.microsoft.com/library/default.asp?url=/library/en-us/cpgenref/html/cpconnetframeworkdesignguidelines.asp">C# style guide</a></li>
-  <li><a href="http://directory.google.com/Top/Computers/Programming/Languages/C%2B%2B/Style/">More
-   C++ style guides</a></li>
-  <li><a href="http://directory.google.com/Top/Computers/Programming/Languages/Java/Coding_Standards/">More
-   Java style guides</a></li>
-  
+ <div class="todo">
+  TODO: Name the style guide for each language you use, and the
+  formatter and linter configuration in the repository that enforces
+  it.  Reviewers should not have to comment on formatting.
+ </div>
+
+ <ul class="sample1">
+  <li>LANGUAGE: STYLE-GUIDE, enforced by FORMATTER and LINTER in CI</li>
+  <li><a href="https://google.github.io/styleguide/">Google style guides</a> for many languages</li>
+  <li><a href="https://peps.python.org/pep-0008/">PEP 8</a> for Python</li>
+  <li>Your platform's API design and naming guidelines</li>
+  <li>Your organisation's writing style guide for documentation and UI text</li>
  </ul>
  </div> <!-- /style -->
 

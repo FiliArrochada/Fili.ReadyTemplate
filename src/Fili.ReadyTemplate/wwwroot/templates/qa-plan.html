@@ -48,12 +48,14 @@
     <div>QA plan &gt; <a href="review-meeting-notes.html">Review meeting notes</a></div>
     <div>QA plan &gt; <a href="test-suite.html">System test case suite</a></div>
     <div>QA plan &gt; <a href="test-run-suite.html">System test runs</a></div>
+    <div>QA plan &gt; <a href="review-meeting-checklists.html">Review checklists</a></div>
    </td>
   </tr>
   <tr>
    <th>Related Documents:</th> 
    <td>
     <div><a href="srs.html">Software Requirements Specification</a></div>
+    <div><a href="use-cases.html">Use cases</a></div>
     <div><a href="design.html">Design</a></div>
     <div><a href="plan.html">Project plan</a></div>
     <div><a href="sdm.html">Software development methodology</a></div>
@@ -78,32 +80,38 @@
   <dt>Why is this QA plan needed?</dt> 
 
   <dd>"Quality" refers to all the good things that we
-  would like to see in our product.  We build a quality product and
-  assure its quality by keeping quality in mind all the time and
-  performing the selected activities below.  Testing is one QA
-  activity, but it is not the best or only one, other QA activities
-  include the use of style guides and checklists, review meetings, use
-  of analysis tools, and careful quality measurements and estimates.  
-  A plan is needed to select and coordinate all the QA activities.</dd>
+  would like to see in our product.  We build quality in from the
+  start ("shift left") and keep checking it after release ("shift
+  right").  Testing is one QA activity, but not the only one: others
+  include pull-request review, static analysis, dependency scanning,
+  design reviews, production monitoring and learning from incidents.
+  Most checks run automatically in the CI pipeline; people spend their
+  time on reviews, <a class="def" href="glossary-std.html#exploratorytest">exploratory testing</a> and the risks that automation
+  cannot judge.  A plan is needed to choose, based on risk, which
+  activities to invest in and how much.</dd>
 
 
   <dt>What QA lessons were learned in previous releases?</dt>
 
   <dd class="sample1">None yet.  This is the first release.</dd>
- 
+
   <dd class="sample2">
    <ul>
-    <li>Different browsers render the same HTML page differently, so
-    we must test each version of each supported browser.</li>
+    <li>A layout that worked in desktop browsers broke at 320 CSS pixels
+    wide and with 200% text zoom.  We now include narrow viewports and
+    zoom in our accessibility checks.</li>
 
-    <li>In a previous release, customers found that punctuation (e.g.,
-    quotation marks and less-than signs) were entered and processed
-    properly, but not displayed properly.  From now on, we must test
-    both validation and display of special characters.</li>
+    <li>User-entered text containing quotation marks and less-than
+    signs was stored correctly but rendered unescaped, which was an
+    XSS defect.  We now test output encoding as well as input
+    validation, and SAST rules for it block merges.</li>
 
-    <li>Large datasets can sometimes make our system fail if the space
-    used for temporary data is used up.  Our test plans should include
-    more data volume tests.</li>
+    <li>Three end-to-end tests failed intermittently for weeks and the
+    team learned to ignore red builds.  We now quarantine flaky tests
+    within one day (see the <a href="#flaky">flaky-test policy</a>).</li>
+
+    <li>Large datasets exhausted temporary storage in production.  Our
+    performance tests now include data-volume scenarios.</li>
    </ul>
   </dd>
  
@@ -135,18 +143,34 @@
  
   <dd class="sample1">In this release we will continue to use
   development practices that support all of our quality goals, but we
-  will focus on functional correctness and robustness.  We will do that
-  with the following major activities:
- 
+  will focus on functional correctness, security and accessibility,
+  which our risk analysis rates highest.  We will do that with the
+  following major activities:
+
   <ul>
-   <li>using if-statements to test preconditions and assert statements
-       to test invariants and postconditions</li>
-   <li>conducting frequent reviews</li>
-   <li>performing automated unit and regression testing with JUnit</li>
-   <li>carrying out structured manual system testing</li>
-   <li>keeping all issues up-to-date in an issue tracking database</li>
+   <li>reviewing every change in a pull request before it merges</li>
+   <li>running unit, integration and contract tests, static analysis
+       and dependency scanning on every pull request, with quality
+       gates that block merging</li>
+   <li>automating end-to-end tests for the critical user journeys only</li>
+   <li>time-boxed exploratory testing sessions on each release candidate</li>
+   <li>automated plus manual accessibility testing against WCAG 2.2 AA</li>
+   <li>keeping all issues up-to-date in the <a class="def"
+       href="glossary-std.html#issuetracker">issue tracker</a></li>
   </ul>
   </dd>
+
+  <dt>Which standards and regulations does this plan need to satisfy?</dt>
+
+  <dd class="sample1">None beyond our own definition of done.</dd>
+
+  <dd class="sample2">ISO/IEC 25010:2023 (quality model),
+  <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> level AA (required
+  for us by the European Accessibility Act),
+  <a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP
+  ASVS</a> level 2, GDPR for test data, and the EU Cyber Resilience Act
+  for vulnerability handling.  The test process loosely follows
+  ISO/IEC/IEEE 29119.</dd>
  </dl>
  </div> <!-- /introduction -->
 
@@ -156,45 +180,59 @@
  <h3>Quality Goals for this Release</h3>
  <div class="todo">
   TODO: Add or edit goals to fit your project.  Group them by priorities
-  that make sense for your project on this particular release.
+  that make sense for your project on this particular release.  The
+  goals are arranged by the product quality characteristics of
+  ISO/IEC 25010:2023 (shown before the "&gt;"); the linked term is the
+  more specific goal.  Delete characteristics that do not apply, e.g.,
+  Safety for software that cannot cause physical or financial harm.
+ </div>
+
+ <div class="tip">
+  TIP: A goal is only useful if you can tell whether it was met.  For
+  each Essential goal, write a measurable target next to it, e.g.,
+  "zero open critical or high defects", "no WCAG 2.2 AA failures on
+  critical journeys", "p95 response time under 300 ms at 500 requests
+  per second", "99.9% monthly availability (<a class="def" href="glossary-std.html#slo">SLO</a>)".
  </div>
 
  <ul>
   <li>Essential
    <ul>
-    <li><a class="def" href="glossary-std.html#qg_Func_Correctness">Functionality &gt; Correctness</a></li>
-    <li><a class="def" href="glossary-std.html#qg_Func_Robustness">Functionality &gt; Robustness</a></li>
+    <li>Functional suitability &gt; <a class="def" href="glossary-std.html#qg_Func_Correctness">Correctness</a>: TARGET</li>
+    <li>Reliability &gt; Fault tolerance: <a class="def" href="glossary-std.html#qg_Func_Robustness">Robustness</a>: TARGET</li>
+    <li>Security &gt; Confidentiality, integrity, authenticity, resistance: <a class="def" href="glossary-std.html#qg_Security">Security</a>: TARGET</li>
+    <li>Interaction capability &gt; Inclusivity: accessibility to WCAG 2.2 level AA: TARGET</li>
    </ul>
   </li>
   <li>Expected
   <ul>
-   <li><a class="def" href="glossary-std.html#qg_Func_Accuracy">Functionality &gt; Accuracy</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Func_Compatibility">Functionality &gt; Compatibility</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Func_Factual">Functionality &gt; Factual correctness</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Use_Understand">Usability &gt; Understandability and Readability</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Use_Learnability">Usability &gt; Learnability and Memorability</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Use_Task">Usability &gt; Task support</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Use_Efficiency">Usability &gt; Efficiency</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Use_Safety">Usability &gt; Safety</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Use_Consistency">Usability &gt; Consistency and Familiarity</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Use_Subjective">Usability &gt; Subjective satisfaction</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Security">Security</a></li>
+   <li>Functional suitability &gt; Correctness: <a class="def" href="glossary-std.html#qg_Func_Accuracy">Accuracy</a></li>
+   <li>Functional suitability &gt; Correctness: <a class="def" href="glossary-std.html#qg_Func_Factual">Factual correctness</a></li>
+   <li>Compatibility &gt; Interoperability and co-existence: <a class="def" href="glossary-std.html#qg_Func_Compatibility">Compatibility</a></li>
+   <li>Interaction capability &gt; Appropriateness recognizability: <a class="def" href="glossary-std.html#qg_Use_Understand">Understandability and readability</a></li>
+   <li>Interaction capability &gt; <a class="def" href="glossary-std.html#qg_Use_Learnability">Learnability</a></li>
+   <li>Interaction capability &gt; Operability: <a class="def" href="glossary-std.html#qg_Use_Task">Task support</a></li>
+   <li>Interaction capability &gt; Operability: <a class="def" href="glossary-std.html#qg_Use_Efficiency">Efficiency of use</a></li>
+   <li>Interaction capability &gt; User error protection: <a class="def" href="glossary-std.html#qg_Use_Safety">Safety from user error</a></li>
+   <li>Interaction capability &gt; Self-descriptiveness: <a class="def" href="glossary-std.html#qg_Use_Consistency">Consistency and familiarity</a></li>
+   <li>Interaction capability &gt; User engagement: <a class="def" href="glossary-std.html#qg_Use_Subjective">Subjective satisfaction</a></li>
   </ul>
   </li>
   <li>Desired
   <ul>
-   <li><a class="def" href="glossary-std.html#qg_Rely_ConsistLoad">Reliability &gt; Consistency under load</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Rely_ConsistConcur">Reliability &gt; Consistency under concurrency</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Rely_AvailLoad">Reliability &gt; Availability under load</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Rely_Longevity">Reliability &gt; Longevity</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Efficiency">Efficiency</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Scalability">Scalability</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Scalability_PerformLoad">Scalability &gt; Performance under load</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Scalability_Volume">Scalability &gt; Large data volume</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Operability">Operability</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Maintainability_Understand">Maintainability &gt; Understandability</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Maintainability_Evolvability">Maintainability &gt; Evolvability</a></li>
-   <li><a class="def" href="glossary-std.html#qg_Maintainability_Testability">Maintainability &gt; Testability</a></li>
+   <li>Reliability &gt; Faultlessness: <a class="def" href="glossary-std.html#qg_Rely_ConsistLoad">Consistency under load</a></li>
+   <li>Reliability &gt; Faultlessness: <a class="def" href="glossary-std.html#qg_Rely_ConsistConcur">Consistency under concurrency</a></li>
+   <li>Reliability &gt; Availability: <a class="def" href="glossary-std.html#qg_Rely_AvailLoad">Availability under load</a></li>
+   <li>Reliability &gt; Recoverability: <a class="def" href="glossary-std.html#qg_Rely_Longevity">Longevity</a></li>
+   <li>Performance efficiency &gt; Resource utilization: <a class="def" href="glossary-std.html#qg_Efficiency">Efficiency</a></li>
+   <li>Performance efficiency &gt; Time behaviour: <a class="def" href="glossary-std.html#qg_Scalability_PerformLoad">Performance under load</a></li>
+   <li>Performance efficiency &gt; Capacity: <a class="def" href="glossary-std.html#qg_Scalability_Volume">Large data volume</a></li>
+   <li>Flexibility &gt; <a class="def" href="glossary-std.html#qg_Scalability">Scalability</a></li>
+   <li>Flexibility &gt; Installability: <a class="def" href="glossary-std.html#qg_Operability">Operability</a> (deployment, configuration, observability)</li>
+   <li>Maintainability &gt; Analysability: <a class="def" href="glossary-std.html#qg_Maintainability_Understand">Understandability</a></li>
+   <li>Maintainability &gt; Modifiability: <a class="def" href="glossary-std.html#qg_Maintainability_Evolvability">Evolvability</a></li>
+   <li>Maintainability &gt; <a class="def" href="glossary-std.html#qg_Maintainability_Testability">Testability</a></li>
+   <li>Safety &gt; Fail safe, hazard warning (only if the product can cause harm)</li>
   </ul>
   </li>
  </ul>
@@ -207,11 +245,37 @@
  <h3>QA Strategy</h3>
 
  <div class="todo">
-  TODO: Consider the activities listed below and delete those that are
-  not applicable to your project.  Edit and add new activities if
-  needed.  For each activity, specify the coverage or frequency that
-  you plan to achieve.  If you do not plan to perform an activity, write "N/A".
+  TODO: First rate the product risks, then consider the activities
+  listed below and delete those that are not applicable to your
+  project.  Edit and add new activities if needed.  For each activity,
+  specify the coverage or frequency that you plan to achieve.  If you
+  do not plan to perform an activity, write "N/A".
  </div>
+
+ <div id="riskbased">
+ <h4>Risk-based test strategy</h4>
+
+ <dl>
+  <dt>Which product risks most deserve testing effort?</dt>
+
+  <dd>Rate each feature or component by likelihood of failure (new,
+  complex, changed often, many dependencies) and impact of failure
+  (money, data loss, safety, legal, reputation).  High-risk areas get
+  more test levels, deeper techniques and specialist testing; low-risk
+  areas get basic automated checks.  Project-level risks belong in the
+  <a href="plan.html#risks">Risk Management</a> section of the project plan.</dd>
+
+  <dd class="sample1">
+   <table border="1" cellpadding="3" cellspacing="2">
+    <tr><th>Area</th><th>Likelihood</th><th>Impact</th><th>Test depth</th></tr>
+    <tr><td>Payment and checkout</td><td>Medium</td><td>High</td><td>Unit, contract, E2E, DAST, exploratory every release</td></tr>
+    <tr><td>Login and account recovery</td><td>Medium</td><td>High</td><td>Unit, E2E, security testing, accessibility audit</td></tr>
+    <tr><td>Reporting</td><td>High</td><td>Medium</td><td>Unit, integration, data-volume performance test</td></tr>
+    <tr><td>Help pages</td><td>Low</td><td>Low</td><td>Automated link and accessibility scan only</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /riskbased -->
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
@@ -221,210 +285,311 @@
   </tr>
 
   <tr>
-   <td>Preconditions</td>
+   <td>Input validation and assertions</td>
    <td>
-    <div class="sample1">Every public method</div>
-    <div class="sample2">Every public method in COMPONENT-NAME</div>
-    <div class="sample3">All public methods that modify data</div>
+    <div class="sample1">Every public API and trust boundary</div>
+    <div class="sample2">All code that modifies data</div>
    </td>
-
-   <td>We will use if-statements at the beginning of public methods to
-   validate each argument value.  This helps to document assumptions
-   and catch invalid values before they can cause faults.</td>
+   <td>Public entry points validate their arguments and reject invalid
+   input with clear errors; assertions and the type system document
+   internal assumptions.  Validation at trust boundaries (HTTP
+   requests, files, messages) is a security control, not just a
+   convenience.</td>
   </tr>
 
   <tr>
-   <td>Assertions</td>
+   <td>Static analysis and SAST</td>
    <td>
-    <div class="sample1">Every private method</div>
-    <div class="sample2">Every private method in COMPONENT-NAME</div>
-    <div class="sample3">All private methods that modify data</div>
+    <div class="sample1">Every pull request, blocking on new high findings</div>
+    <div class="sample2">Compiler warnings as errors, linter and formatter</div>
    </td>
-
-   <td>Assertions will be used to validate all arguments to private
-   methods.  Since these methods are only called from our other
-   methods, arguments passed to them should always be valid, unless
-   our code is defective.  Assertions will also be used to test class
-   invariants and some postconditions.</td>
+   <td><a class="def" href="glossary-std.html#codeanalysis">Code
+   analysis</a> runs in CI: strict compiler or type-checker settings,
+   linters and <a class="def" href="glossary-std.html#stylechecker">style
+   checkers</a> (e.g., ESLint, Ruff, .NET analyzers), and static
+   application security testing (e.g., CodeQL, Semgrep, SonarQube).
+   Only new findings block a merge; existing ones are triaged as a
+   backlog.</td>
   </tr>
 
   <tr>
-   <td>Static analysis</td>
+   <td>Dependency and supply-chain scanning</td>
    <td>
-    <div class="sample1">Strict compiler warnings</div>
-    <div class="sample2">Automated style checking</div>
-    <div class="sample3">XML validation</div>
-    <div class="sample4">Detect common errors</div>
+    <div class="sample1">Every pull request and daily on the default branch</div>
+    <div class="sample2">SBOM for every release</div>
    </td>
-
-   <td>We will use source code analysis tools to automatically detect 
-   errors.  Style checkers will help make all of our code
-   consistent with our coding standards.  XML validation ensures that
-   each XML document conforms to its DTD.  Lint-like tools help detect
-   common programming errors.  E.g.:
-    <a href="http://www.freebsd.org/cgi/man.cgi?query=lint">lint</a>, 
-    <a href="http://www.splint.org/">lclint/splint</a>, 
-    <a href="http://artho.com/jlint/">jlint</a>, 
-    <a href="http://sourceforge.net/projects/checkstyle/">checkstyle</a>,
-    <a href="http://sourceforge.net/projects/jcsc">Jcsc</a>,
-    <a href="http://www.logilab.org/projects/pylint">PyLint</a>,
-    <a href="http://pychecker.sourceforge.net/">PyChecker</a>,
-    <a href="http://tidy.sourceforge.net/">Tidy</a>
-   </td>
-
+   <td>Software composition analysis flags dependencies with known
+   vulnerabilities or unacceptable licences; automated update pull
+   requests keep them current (e.g., Dependabot, Renovate).  Secret
+   scanning stops credentials from being committed.  Each release ships
+   a software bill of materials (CycloneDX or SPDX).</td>
   </tr>
 
   <tr>
-   <td>Buddy review</td>
+   <td>Pull-request review</td>
    <td>
-    <div class="sample1">All changes to release branches</div>
-    <div class="sample2">All changes to COMPONENT-NAME</div>
-    <div class="sample3">All changes</div>
+    <div class="sample1">All changes, at least one approving reviewer</div>
+    <div class="sample2">Two reviewers for security-sensitive code</div>
    </td>
-
-   <td>Whenever changes must be made to code on a release branch
-   (e.g., to prepare a maintenance release) the change will be
-   reviewed by another developer before it is committed.  The goal is
-   to make sure that fixes do not introduce new defects.</td>
+   <td>Every change is reviewed before it merges, using the
+   <a href="review-meeting-checklists.html">review checklists</a>.
+   Branch protection requires a passing build and an approval.  Small
+   pull requests are reviewed faster and better.</td>
   </tr>
 
   <tr>
-   <td nowrap="nowrap">Review meetings</td>
+   <td nowrap="nowrap">Design and document reviews</td>
    <td>
-    <div class="sample1">Weekly</div>
-    <div class="sample2">Once before release</div>
-    <div class="sample3">Every source file</div>
+    <div class="sample1">Each architecture decision record</div>
+    <div class="sample2">Requirements and threat model, once per release</div>
    </td>
-
-   <td>We will hold review meetings where developers will
-   perform formal inspections of selected code or documents.  We
-   choose to spend a small, predetermined amount of time and try to
-   maximize the results by selecting review documents carefully.  In
-   the review process we will use and maintain a variety of
-   checklists.</td>
+   <td>Reviewers examine designs, requirements and threat models
+   before they are built, when defects are cheapest to fix.  Findings
+   are recorded in <a href="review-meeting-notes.html">review notes</a>
+   or as review comments.</td>
   </tr>
 
   <tr>
    <td>Unit testing</td>
    <td>
-    <div class="sample1">100% of public methods, and 75% of statements</div>
-    <div class="sample2">100% of public methods</div>
-    <div class="sample3">75% of statements</div>
+    <div class="sample1">Every module with logic; boundary values for each input</div>
+    <div class="sample2">Coverage watched, not targeted (see quality gates)</div>
    </td>
-
-   <td>We will develop and maintain a unit test suite using the JUnit
-   framework.  We will consider the boundary conditions for each
-   argument and test both sides of each boundary.  Tests must be run
-   and passed before each commit, and they will also be run by the
-   testing team. Each public method will have at least one test.  And,
-   the overall test suite will exercise at least 75% of all executable
-   statements in the system.</td>
+   <td>Developers write fast, isolated <a class="def"
+   href="glossary-std.html#unittestauto">automated unit tests</a>
+   alongside the code (e.g., xUnit, JUnit 5, pytest, Vitest).  Every
+   bug fix adds a test that fails without the fix.</td>
   </tr>
 
   <tr>
-   <td>Manual system testing</td>
+   <td>Integration testing</td>
    <td>
-    <div class="sample1">100% of UI screens and fields</div>
-    <div class="sample2">100% of specified requirements</div>
+    <div class="sample1">Every database, queue and external adapter</div>
    </td>
-
-   <td>The QA team will author and maintain a detailed written suite
-   of manual tests to test the entire system through the user
-   interface.  This plan will be detailed enough that a person could
-   repeatably carry out the tests from the test suite document and
-   other associated documents.</td>
+   <td>Tests exercise our code against real dependencies started in
+   throwaway containers (e.g., Testcontainers) rather than mocks, to
+   catch mapping, query and configuration defects.</td>
   </tr>
 
   <tr>
-   <td>Automated system testing</td>
+   <td>Contract testing</td>
    <td>
-    <div class="sample1">100% of UI screens and fields</div>
-    <div class="sample2">100% of specified requirements</div>
+    <div class="sample1">Every API we publish or consume</div>
    </td>
-
-   <td>The QA team will use a system test automation tool to author
-   and maintain a suite of test scripts to test the entire system
-   through the user interface.</td>
+   <td>Consumer-driven contracts (e.g., Pact) or schema checks against
+   the OpenAPI or AsyncAPI description catch breaking interface
+   changes without running the whole system.</td>
   </tr>
 
   <tr>
-   <td>Regression testing</td>
+   <td>End-to-end testing</td>
    <td>
-    <div class="sample1">Run all unit tests before each commit</div>
-    <div class="sample2">Run all unit tests nightly</div>
-    <div class="sample3">Add new unit test when verifying fixes</div>
+    <div class="sample1">Critical user journeys only (about 10-20 tests)</div>
+    <div class="sample2">100% of Essential use cases</div>
    </td>
-
-   <td>We will adopt a policy of frequently re-running all automated
-   tests, including those that have previously been successful.  This
-   will help catch regressions (bugs that we thought were fixed, but
-   that appear again).</td>
+   <td><a class="def" href="glossary-std.html#systestauto">Automated
+   system tests</a> drive the deployed system through its UI or API
+   (e.g., Playwright).  They are slow and brittle, so we keep few of
+   them, following the test pyramid.  Details are in the
+   <a href="test-suite.html">test suite</a>.</td>
   </tr>
 
   <tr>
-   <td>Load, stress, and capacity testing</td>
+   <td>Exploratory testing</td>
    <td>
-    <div class="sample1">Simple load testing</div>
-    <div class="sample2">Detailed analysis of each scalability parameter</div>
+    <div class="sample1">One 90-minute session per high-risk area per release</div>
+    <div class="sample2">Scripted manual tests only where automation is impractical</div>
    </td>
-
-   <td>We use a load testing tool and/or custom scripts to simulate
-   heavy usage of the system.  Load will be defined by scalability
-   parameters such as number of concurrent users, number of
-   transactions per second, or number/size of data items
-   stored/processed. We will verify that the system can handle loads
-   within its capacity without crashing, producing incorrect results,
-   mixing up results for distinct users, or corrupting the data.  We
-   will verify that when capacity limits are exceeded, the system
-   safely rejects, ignores, or defers requests that it cannot
-   handle.</td>
+   <td>Skilled testers explore the product guided by a charter (target,
+   resources, information sought), and record notes, defects and new
+   test ideas.  Exploration finds the defects nobody wrote a test
+   for.</td>
   </tr>
 
   <tr>
-   <td>Beta testing</td>
+   <td>Regression testing in CI</td>
+   <td>
+    <div class="sample1">All automated tests on every pull request</div>
+    <div class="sample2">Slow suites nightly and on each release candidate</div>
+   </td>
+   <td>Every automated test runs in the CI pipeline, and the
+   <a href="#gates">quality gates</a> below decide whether a change may
+   merge or a build may be released.</td>
+  </tr>
+
+  <tr>
+   <td>Mutation testing (optional)</td>
+   <td>
+    <div class="sample1">Core domain modules, weekly</div>
+    <div class="sample2">N/A</div>
+   </td>
+   <td>A mutation testing tool (e.g., Stryker, PIT, mutmut) plants small
+   faults and reports which ones no test detects.  It measures how good
+   the tests are, which coverage cannot.</td>
+  </tr>
+
+  <tr>
+   <td>Accessibility testing</td>
+   <td>
+    <div class="sample1">Automated scan on every pull request; manual audit per release</div>
+   </td>
+   <td>Automated checks (e.g., axe-core, Lighthouse) find only some
+   WCAG failures.  The rest needs people: keyboard-only use,
+   screen readers (e.g., NVDA, VoiceOver), zoom and reflow, colour
+   contrast, and, when possible, testing with disabled users.</td>
+  </tr>
+
+  <tr>
+   <td>Performance testing</td>
+   <td>
+    <div class="sample1">Load test of critical journeys per release</div>
+    <div class="sample2">Stress, spike and soak tests before major releases</div>
+   </td>
+   <td>Load tools (e.g., k6, Gatling, JMeter) simulate expected and peak
+   load, defined by parameters such as concurrent users, requests per
+   second and data volume.  We verify response-time targets, that
+   results are never mixed between users or corrupted, and that the
+   system sheds or defers excess load safely.</td>
+  </tr>
+
+  <tr>
+   <td>Security testing</td>
+   <td>
+    <div class="sample1">DAST scan of the staging environment weekly</div>
+    <div class="sample2">Independent penetration test before GA and yearly</div>
+   </td>
+   <td>Dynamic application security testing (e.g., OWASP ZAP) probes
+   the running system; tests verify the ASVS requirements we committed
+   to; a threat model directs a penetration test by people outside the
+   team.  Findings are triaged with a fix-by date per severity.</td>
+  </tr>
+
+  <tr>
+   <td>Beta and early access</td>
    <td>
     <div class="sample1">4 current customers</div>
-    <div class="sample2">40 members of our developers network</div>
-    <div class="sample3">1000 members of the public</div>
+    <div class="sample2">5% of users behind a feature flag</div>
    </td>
-
-   <td>We will involve outsiders in a beta test, or early access,
-  program.  We will beta testers directions to focus on specific
-  features of the system.  We will actively follow up with beta
-  testers to encourage them to report issues.</td>  
+   <td>Outsiders use the release before general availability, or a
+   small percentage of users get a canary or feature-flagged release.
+   We give them a focus and actively ask for feedback.</td>
   </tr>
 
   <tr>
-   <td>Instrumentation and monitoring</td>
+   <td>Observability and monitoring</td>
    <td>
-    <div class="sample1">Monitor our ASP servers</div>
-    <div class="sample2">Remotely monitor customer servers</div>
+    <div class="sample1">SLOs with alerts on error budget burn</div>
+    <div class="sample2">Synthetic checks of critical journeys every 5 minutes</div>
    </td>
-
-   <td>As part of our SLA, we will monitor the behavior of servers to
-  automatically detect service outages or performance degradation.  We
-  have policies and procedures in place for failure notification,
-  escalation, and correction.</td>
-
+   <td>Logs, metrics and traces (e.g., via OpenTelemetry) show how the
+   system behaves in production.  Alerts lead to an on-call response,
+   and incidents end with a blameless review that may add tests.</td>
   </tr>
 
   <tr>
    <td>Field failure reports</td>
    <td>
-    <div class="sample1">Prompt users to report failures</div>
-    <div class="sample2">Automatically report failures</div>
+    <div class="sample1">In-app "report a problem"</div>
+    <div class="sample2">Automatic crash and error reporting, with user consent</div>
    </td>
-
-   <td>We want to understand each post-deployment system failure and
-   actively take steps to correct the defect.  The system has built-in
-   capabilities for gathering detailed information from each system
-   failure (e.g., error message, stack traceback, operating system
-   version).  This information will be transmitted back to us so that
-   we may analyze it and act on it.</td>
-
-  </tr>  
+   <td>We want to understand each post-deployment failure.  Crash
+   reports carry the error, stack trace and version, with personal
+   data removed, so that we can analyse and fix the
+   <a class="def" href="glossary-std.html#defect">defect</a>.</td>
+  </tr>
  </table>
  </div> <!-- /strategy -->
+
+
+
+ <div id="gates">
+ <h3>Quality Gates in CI</h3>
+
+ <div class="todo">
+  TODO: List the automated checks that must pass before a change merges
+  and before a build is released.  Keep the list short and enforced;
+  a gate that is routinely overridden is not a gate.
+ </div>
+
+ <dl>
+  <dt>What must pass before a pull request can merge?</dt>
+  <dd class="sample1">Build, all unit, integration and contract tests,
+  linters, SAST with no new high findings, dependency scan with no new
+  critical vulnerabilities, secret scan, automated accessibility scan,
+  and one approving review.</dd>
+
+  <dt>What must pass before a release?</dt>
+  <dd class="sample1">All of the above on the release commit, end-to-end
+  tests, performance test within targets, DAST with no open high
+  findings, an exploratory testing session per high-risk area, signed
+  artifacts with an SBOM, and no open Essential-priority defects.</dd>
+
+  <dt>How is code coverage used?</dt>
+  <dd>As a signal, not a target.  We look at uncovered code in a
+  change during review, and we fail the build only if coverage of new
+  code drops sharply (e.g., below 80%).  We do not chase a global
+  percentage: tests written to raise a number tend to assert nothing.
+  Mutation score, where used, says more about test quality.</dd>
+ </dl>
+ </div> <!-- /gates -->
+
+
+
+ <div id="flaky">
+ <h3>Flaky-Test Policy</h3>
+ <dl>
+  <dt>What happens when a test passes and fails without a code change?</dt>
+  <dd class="sample1">Whoever sees it opens an issue labelled
+  "flaky" within a day.  The test is quarantined (still run, but not
+  blocking) and assigned an owner.  A quarantined test is fixed or
+  deleted within two weeks.  Automatic retries are allowed only to
+  collect evidence, never to hide a failure.  We track the flaky rate
+  and keep it below 1% of runs.</dd>
+ </dl>
+ </div> <!-- /flaky -->
+
+
+
+ <div id="testdata">
+ <h3>Test Data and Privacy</h3>
+ <dl>
+  <dt>Where does test data come from?</dt>
+  <dd class="sample1">Synthetic data generated by fixtures and
+  factories in the test code, versioned with the code.</dd>
+  <dd class="sample2">A masked or anonymised subset of production data,
+  refreshed monthly, approved by the data protection officer.</dd>
+
+  <dt>How is personal data protected?</dt>
+  <dd>Production personal data is never copied to test environments
+  unmasked (GDPR data minimisation).  Test accounts, keys and secrets
+  are separate from production and are kept in a secrets manager, never
+  in the repository.  Logs and screenshots from test runs contain no
+  real personal data.</dd>
+ </dl>
+ </div> <!-- /testdata -->
+
+
+
+ <div id="environments">
+ <h3>Test Environments</h3>
+ <dl>
+  <dt>Which environments are used for testing?</dt>
+  <dd class="sample1">
+   <ul>
+    <li>Local and CI: containers started per test run</li>
+    <li>Ephemeral preview environment per pull request</li>
+    <li>Staging: production-like, infrastructure defined as code, used
+        for end-to-end, performance and DAST</li>
+    <li>Production: canary release, synthetic checks and monitoring</li>
+   </ul>
+  </dd>
+
+  <dt>Which platforms and configurations must be covered?</dt>
+  <dd>See the <a href="test-run-suite.html">test run suite</a> for the
+  matrix of browsers, devices, operating systems, assistive
+  technologies and locales.</dd>
+ </dl>
+ </div> <!-- /environments -->
 
 
 
@@ -432,129 +597,117 @@
  <h3>QA Strategy Evaluation</h3>
  <div class="todo">
   TODO: Use the following table to evaluate how well your QA Strategy
-  will assure your QA goals.
+  will assure your QA goals.  Use one row per quality characteristic you
+  kept above and one column per activity you kept.
  </div>
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
   <tr>
    <th>Goal</th>
-   <th>Preconditions</th>
-   <th>Assertions</th>
-   <th>Buddy review</th>
-   <th>Review meeting</th>
-   <th>Unit testing</th>
-   <th>Manual system testing</th>
+   <th>Static analysis and SAST</th>
+   <th>PR review</th>
+   <th>Unit</th>
+   <th>Integration and contract</th>
+   <th>End-to-end</th>
+   <th>Exploratory</th>
+   <th>Specialist (a11y, perf, security)</th>
    <th>Overall assurance</th>
   </tr>
 
   <tr>
-   <td nowrap="nowrap">Functionality</td>
-   <td>Medium</td>
-   <td>Medium</td>
+   <td nowrap="nowrap">Functional suitability</td>
+   <td>Low</td>
    <td>Medium</td>
    <td>High</td>
    <td>High</td>
+   <td>Medium</td>
    <td>High</td>
+   <td>None</td>
    <td>Strong</td>
   </tr>
 
   <tr>
-   <td nowrap="nowrap">&nbsp;&nbsp; Correctness</td>
-   <td>High</td>
-   <td>High</td>
+   <td nowrap="nowrap">Reliability</td>
    <td>Medium</td>
-   <td>Medium</td>
-   <td>High</td>
-   <td>Medium</td>
-   <td>Strong</td>
-  </tr>
-
-  <tr>
-   <td nowrap="nowrap">&nbsp;&nbsp; Robustness</td>
-   <td>High</td>
-   <td>High</td>
    <td>Medium</td>
    <td>Medium</td>
    <td>High</td>
+   <td>Low</td>
    <td>Medium</td>
-   <td>Strong</td>
-  </tr>
-
-  <tr>
-   <td nowrap="nowrap">Usability</td>
-   <td>None</td>
-   <td>None</td>
-   <td>None</td>
-   <td>High</td>
-   <td>None</td>
    <td>Medium</td>
    <td>Strong</td>
   </tr>
 
   <tr>
    <td nowrap="nowrap">Security</td>
+   <td>High</td>
    <td>Medium</td>
-   <td>None</td>
+   <td>Low</td>
+   <td>Low</td>
+   <td>Low</td>
    <td>Medium</td>
    <td>High</td>
-   <td>None</td>
-   <td>Medium</td>
    <td>Strong</td>
   </tr>
 
   <tr>
-   <td nowrap="nowrap">Reliability</td>
-   <td>None</td>
-   <td>Medium</td>
+   <td nowrap="nowrap">Interaction capability</td>
    <td>Low</td>
    <td>Medium</td>
-   <td>Medium</td>
+   <td>None</td>
+   <td>None</td>
+   <td>Low</td>
+   <td>High</td>
+   <td>High</td>
+   <td>Strong</td>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Performance efficiency</td>
+   <td>Low</td>
+   <td>Low</td>
+   <td>None</td>
+   <td>Low</td>
+   <td>Low</td>
+   <td>Low</td>
    <td>Medium</td>
    <td>Weak</td>
   </tr>
 
   <tr>
-   <td nowrap="nowrap">Efficiency</td>
-   <td>None</td>
-   <td>None</td>
-   <td>Low</td>
-   <td>Medium</td>
+   <td nowrap="nowrap">Compatibility</td>
    <td>None</td>
    <td>Low</td>
-   <td>At-Risk</td>
-  </tr>
-
-  <tr>
-   <td nowrap="nowrap">Scalability</td>
    <td>None</td>
-   <td>None</td>
-   <td>Low</td>
+   <td>High</td>
    <td>Medium</td>
    <td>Low</td>
-   <td>Low</td>
-   <td>At-Risk</td>
-  </tr>
-
-  <tr>
-   <td nowrap="nowrap">Operability</td>
    <td>None</td>
-   <td>None</td>
-   <td>None</td>
-   <td>Low</td>
-   <td>None</td>
-   <td>Low</td>
-   <td>At-Risk</td>
+   <td>Weak</td>
   </tr>
 
   <tr>
    <td nowrap="nowrap">Maintainability</td>
-   <td>Medium</td>
-   <td>Low</td>
-   <td>Medium</td>
    <td>High</td>
+   <td>High</td>
+   <td>Medium</td>
    <td>Low</td>
    <td>None</td>
-   <td>Weak</td>
+   <td>None</td>
+   <td>None</td>
+   <td>Strong</td>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Flexibility</td>
+   <td>None</td>
+   <td>Low</td>
+   <td>None</td>
+   <td>Low</td>
+   <td>Low</td>
+   <td>None</td>
+   <td>Low</td>
+   <td>At-Risk</td>
   </tr>
  </table>
  </div> <!-- /evaluation -->
@@ -596,87 +749,70 @@
  </div>
  <div class="todo">
   TODO: Once the plan is outlined, tasks should be assigned to
-  individuals and tracked to completion.
+  individuals and tracked to completion in the issue tracker.
  </div>
 
  <ol class="sample1">
-  <li>Preconditions and Assertions
+  <li>Risk analysis
    <ul>
-    <li>Refine requirements document whenever preconditions are not already determined</li>
-
-    <li>Create validation functions for use by preconditions and assertions, as needed</li>
-
-    <li>Write preconditions and assertions in code</li>
+    <li>Rate product risks with the team and product owner at the start of the release</li>
+    <li>Revisit the ratings whenever scope changes or an incident occurs</li>
    </ul>
   </li>
 
-
-  <li>Review meetings
+  <li>Pipeline and quality gates
    <ul>
-    <li>Assign buddy reviewers whenever a change to a release branch is considered</li>
-    <li>Select an at-risk document or section of code for weekly review meetings</li>
-    <li>Each week, identify reviewers and schedule review meetings</li>
-    <li>Reviewers study the material individually for 2 hours</li>
-    <li>Reviewers meet to inspect the material for 2 hours</li>
-    <li>Place <a href="review-meeting-notes.html">review meeting
-    notes</a> in the repository and track any issues identified in
-    review meetings</li>
+    <li>Configure CI to run tests, linters, SAST, dependency and secret
+    scanning, and the accessibility scan on every pull request</li>
+    <li>Enable branch protection: passing checks and one approval required</li>
+    <li>Generate and sign release artifacts with an SBOM</li>
    </ul>
   </li>
 
-  <li>Unit tests
+  <li>Reviews
    <ul>
-    <li>Set up infrastructure for easy execution of JUnit tests (this is just
-    an Ant target)</li>
-
-    <li>Create unit tests for each class when the class is created</li>
-
-    <li>Execute unit tests before each commit.  All tests must pass
-    before developer can commit, otherwise open new issue(s) for
-    failed tests.  These "smoke tests" will be executed in each
-    developer's normal development environment.</li>
-
-    <li>Execute unit tests completely on each release candidate to
-    check for regressions. These regression tests will be executed on
-    a dedicated QA machine.</li>
-
-    <li>Update unit tests whenever requirements change</li>
+    <li>Review every pull request using the <a
+    href="review-meeting-checklists.html">checklists</a>; aim for a
+    first response within one working day</li>
+    <li>Review the threat model and each architecture decision before it is built</li>
+    <li>Record design and document reviews in <a href="review-meeting-notes.html">review
+    notes</a> and track any issues they raise</li>
    </ul>
   </li>
 
-  <li>System tests
+  <li>Automated tests
    <ul>
-    <li>Design and specify a detailed manual <a
-    href="test-suite.html">test suite</a>.</li>
+    <li>Write unit tests with the code; every fix adds a regression test</li>
+    <li>Add integration tests per adapter and contract tests per API</li>
+    <li>Automate end-to-end tests for the critical journeys in the
+    <a href="test-suite.html">test suite</a></li>
+    <li>Apply the <a href="#flaky">flaky-test policy</a></li>
+   </ul>
+  </li>
 
-    <li>Review the system test suite to make sure that every UI screen
-    and element is covered</li>
-
-    <li>Execute system tests completely on each release candidate.
-    These system tests will be carried out on a dedicated QA
-    machine.</li>
-
-    <li>Update system tests whenever requirements change</li>
+  <li>Manual and specialist testing
+   <ul>
+    <li>Run chartered exploratory sessions on each release candidate</li>
+    <li>Run the manual accessibility audit per release</li>
+    <li>Run performance and DAST on staging; schedule the penetration test</li>
+    <li>Record each run in the <a href="test-run-suite.html">test run suite</a></li>
    </ul>
   </li>
 
   <li>QA Management
    <ul>
-    <li>Update this test plan whenever requirements change</li>
+    <li>Update this plan whenever requirements or risks change</li>
 
-    <li>Document test results and communicate them to the entire
-    development team</li>
+    <li>Publish test results on a dashboard visible to the whole team</li>
 
-    <li>Estimate remaining (not yet detected) defects based on current
-    issue tracking data, defect rates, and metrics on code size and
-    the impact of changes.</li>
+    <li>Track escaped defects, change failure rate and failed
+    deployment recovery time, and use them to adjust this plan</li>
 
-    <li>Keep all issues up-to-date in an issue tracking database.  The
-   issue tracker is available to all project members <a
-   href="LINK-TO-ISSUE-TRACKER">here</a>.  The meaning of issue
-   states, priorities, and other attributes are defined in the <a
-   href="sdm.html#issuetracking">SDM</a>.</li>
-   
+    <li>Keep all issues up-to-date in the <a class="def"
+   href="glossary-std.html#issuetracker">issue tracker</a>, available to
+   all project members <a href="LINK-TO-ISSUE-TRACKER">here</a>.  The
+   meaning of issue states, priorities, and other attributes are
+   defined in the <a href="sdm.html#issuetracking">SDM</a>.</li>
    </ul>
   </li>
 
@@ -690,7 +826,7 @@
  <dl>
 
   <dt>Do the selected activities in the QA Strategy provide enough
-  assurance that the project will meet it's quality goals?</dt>
+  assurance that the project will meet its quality goals?</dt>
 
   <dd>Yes, if all activities are carried out as planned, we are
   confident that the quality goals will be satisfied.  We will, of
@@ -712,18 +848,29 @@
 
   
 
-  <dt>Have machine and software resources been allocated as needed for
-  the QA activities?</dt>
+  <dt>Have environments, CI capacity, devices and tools been allocated
+  as needed for the QA activities?</dt>
 
-  <dd>Yes, the QA team will use desktop machines and servers that are
-  already allocated to them.</dd>
+  <dd>Yes, the CI service, staging environment and test devices are
+  already available to the team.</dd>
 
-  <dd>Yes, a QA Lab has been set up.  The needed machine and software
-  resources are listed in the <a href="resource-needs.html">Resource
-  Needs</a> document.</dd>
+  <dd>Yes, the needed environments, device lab or device cloud,
+  assistive technologies and tool licences are listed in the
+  <a href="resource-needs.html">Resource Needs</a> document.</dd>
 
-  <dd>No, needed machine and software resources are listed as pending
+  <dd>No, needed environments and tools are listed as pending
   in the <a href="resource-needs.html">Resource Needs</a> document.</dd>
+
+
+
+  <dt>Are the quality gates automated and enforced?</dt>
+
+  <dd>Yes, branch protection and the release pipeline enforce every
+  gate listed in <a href="#gates">Quality Gates in CI</a>.</dd>
+
+  <dd>No, some gates are still checked by hand: GATES.  This is noted
+  in the <a href="plan.html#risks">Risk Management</a> section of the
+  <a href="plan.html">Project Plan</a>.</dd>
 
   
 

@@ -58,7 +58,20 @@
 
   <dd class="sample3">Management, other developers, or partners</dd>
 
-  <dd class="sample4">End users as part of training</dd>
+  <dd class="sample4">End users as part of training or onboarding</dd>
+
+  <dd class="sample1">Stakeholders at an iteration review (sprint review)</dd>
+
+
+  <dt>What format is this demo?</dt>
+
+  <dd class="sample1">Live, in person</dd>
+
+  <dd class="sample2">Live, remote over a video call, possibly recorded</dd>
+
+  <dd class="sample3">Pre-recorded video, published for people to watch on their own</dd>
+
+  <dd class="sample4">Self-guided: a sandbox or interactive walkthrough the audience drives</dd>
 
 
   <dt>What is your main goal for this demo?</dt>
@@ -70,8 +83,8 @@
   prompt further discussions.  E.g., showing another team where their
   product would have to integrate with yours.</dd>
 
-  <dd class="sample3">To provide evidence of progress.  E.g., showing
-  your boss that you are done with the UI.</dd>
+  <dd class="sample3">To provide evidence of progress and get feedback.
+  E.g., showing stakeholders the increment finished this iteration.</dd>
 
 
   <dt>What main points will you use to achieve your goal?</dt>
@@ -95,7 +108,7 @@
     <li>We have built only 4 of 10 screens, but the remaining screens
     are much easier to build.</li>
 
-    <li>We have build 7 out of 10 features, and it turns out that one
+    <li>We have built 7 out of 10 features, and it turns out that one
     of the remaining features cannot possibly work like the
     others.</li>
    </ul>
@@ -111,17 +124,76 @@
 
   <dt>What equipment and setup is needed to give the demo?</dt>
 
-  <dd class="sample1">One person. Any computer with a web
-  browser.</dd>
+  <dd class="sample1">One person. Any computer with a web browser and
+  access to the demo environment.</dd>
 
-  <dd class="sample2">One person.  Any computer where we can install
-  from CD or the Internet.</dd>
+  <dd class="sample2">Two people: a presenter and a "driver" who
+  operates the product and watches the chat.  A dedicated demo
+  environment, a phone on mobile data as a network fallback.</dd>
 
-  <dd class="sample3">Two people.  Two high-powered laptops with
-  specific software and data pre-installed, a wireless networking base
-  station, and a hand-held with a wireless networking card.</dd>
+  <dd class="sample3">Two people.  Laptops with specific software and
+  data pre-installed, a mobile device mirrored to the screen, and a
+  recorded backup video of every step.</dd>
  </dl>
  </div> <!-- /planning -->
+
+
+
+ <div id="setup">
+ <h3>Environment, Data and Accessibility</h3>
+
+ <div class="todo">
+  TODO: Decide where the demo runs and what it shows.  A demo that
+  fails or leaks real data does more harm than no demo.
+ </div>
+
+ <dl>
+  <dt>Which environment and build will you use?</dt>
+
+  <dd class="sample1">The staging environment, frozen on build X.Y.Z
+  from DATE.  No deployments to it after DATE.</dd>
+
+  <dd class="sample2">A disposable environment created from a script
+  shortly before the demo, so it starts in a known state.</dd>
+
+  <dd class="sample3">Production, with unfinished features shown only
+  to the demo account through feature flags.</dd>
+
+
+  <dt>What demo data will you use?</dt>
+
+  <dd class="sample1">Realistic, synthetic data from the seed script
+  SCRIPT-NAME.  Never real customer or personal data, and no real
+  names, addresses or credentials on screen.</dd>
+
+  <dd class="sample2">The prospect's own sample data, provided in
+  advance and deleted after the demo under our data-handling
+  agreement.</dd>
+
+
+  <dt>How will you prepare the screen for a remote or recorded demo?</dt>
+
+  <dd class="sample1">Share one application window, not the whole
+  desktop.  Turn off notifications, close chat and email, hide
+  bookmarks and browser history, use a clean user profile, and zoom
+  so text is readable on a small screen.</dd>
+
+
+  <dt>How will you make the demo accessible?</dt>
+
+  <dd class="sample1">Describe out loud what you click and what
+  changes on screen, so people listening only can follow.  Use large
+  fonts and good contrast, avoid relying on colour alone, turn on live
+  captions, and share the slides and links in advance.  Recorded demos
+  are published with edited captions and a transcript.</dd>
+
+
+  <dt>What is the fallback if something fails?</dt>
+
+  <dd class="sample1">A recorded video of each key step, ready to play.
+  A second environment.  Screenshots in the slide deck.</dd>
+ </dl>
+ </div> <!-- /setup -->
 
 
 
@@ -130,8 +202,10 @@
 
  <div class="todo">
   TODO: Outline the steps of the demo.  Plan out what you will do and
-  say.  Practice three times to make sure that all system features
-  actually work as needed, and that there is enough time.
+  say.  Practice three times, at least once in the real format (same
+  call software, same environment), to make sure that all system
+  features actually work as needed, and that there is enough time.
+  Tell a story from a user's point of view, not a tour of menus.
  </div>
 
  <div class="tip">
@@ -230,10 +304,15 @@
 
    <dt>When will your product be ready?</dt>
 
-   <dd class="sample1">We have announced a release date of July 17th.</dd>
-   <dd class="sample2">We are planning a release this Winter, but no
-   specific date has been set.</dd>
+   <dd class="sample1">It is available today to everyone.</dd>
+   <dd class="sample2">It is available as a preview; general availability
+   is planned for QUARTER, but no specific date has been set.</dd>
    <dd class="sample3">We have not announced a release date yet.</dd>
+
+   <dt>How is our data protected?</dt>
+
+   <dd class="sample1">Point to the security and privacy pages, and
+   offer a follow-up with the right expert rather than improvising.</dd>
 
  </dl>
  </div> <!-- /questions -->
@@ -283,6 +362,23 @@
    change the demo to make our points without exposing defects.</dd>
 
 
+   <dt>Is the demo safe to show and to record?</dt>
+
+   <dd class="sample1">Yes, only synthetic data and demo accounts are on
+   screen, and nothing confidential appears in tabs, notifications or
+   logs.</dd>
+
+   <dd class="sample2">No, we need to clean the data or the screen first.</dd>
+
+
+   <dt>Can everyone in the audience follow it?</dt>
+
+   <dd class="sample1">Yes, the narration describes every action,
+   captions are on, and text is readable when shared remotely.</dd>
+
+   <dd class="sample2">No, we need to slow down or enlarge the display.</dd>
+
+
    <dt>Does the demo end effectively?</dt>
 
    <dd class="sample1">Yes, viewers will be satisfied and convinced.</dd>
@@ -296,10 +392,10 @@
 
    <dd class="sample1">No, the demo is very complete.</dd>
 
-   <dd class="sample1">Yes, but we anticipate those questions and can
+   <dd class="sample2">Yes, but we anticipate those questions and can
    handle them in the Q&amp;A period.</dd>
 
-   <dd class="sample1">Yes, the goal of this demo is to raise
+   <dd class="sample3">Yes, the goal of this demo is to raise
    questions and issues that we will then work to resolve.</dd>
    
 

@@ -19,35 +19,35 @@
  <div class="todo">
   TODO: Fill in information about this product.  Make sure to use the
   <strong>product</strong> name and <strong>external</strong> release
-  number, not internal information.
+  number, not internal information.  Delete the sections for
+  installation methods you do not offer.
  </div>
 
  <div id="releaseinfo">
  <h3>Product Release Information</h3>
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Product:</th> 
-   <td>PRODUCT-NAME</td> 
+   <th>Product:</th>
+   <td>PRODUCT-NAME</td>
   </tr>
   <tr>
-   <th>Release Number:</th> 
+   <th>Release Number:</th>
    <td>
      X.Y.Z
-   </td> 
+   </td>
   </tr>
   <tr>
-   <th>Release Date:</th> 
+   <th>Release Date:</th>
    <td>
-     YEAR/MONTH/DAY
-   </td> 
+     YYYY-MM-DD
+   </td>
   </tr>
   <tr>
-   <th>Customer Support:</th> 
-   <td class="sample1">For more information or support, please visit our 
-      <a href="http://www.COMPANY.com/products/PRODUCTNAME/">website</a>
-       or email us at
-       <a href="mailto:support&#064;COMPANY.com">support&#064;COMPANY.com</a>
-   </td> 
+   <th>Customer Support:</th>
+   <td class="sample1">For more information or support, please visit our
+      <a href="https://COMPANY.example/products/PRODUCTNAME/">website</a>
+       or open a request on our <a href="https://COMPANY.example/support/">support portal</a>.
+   </td>
   </tr>
  </table>
  </div> <!-- /releaseinfo -->
@@ -57,17 +57,26 @@
  <div id="introduction">
  <h3>Introduction</h3>
 
- <p>This document describes how to install and get started with
- PRODUCT-NAME.</p>
+ <p>This document describes how to install, configure, upgrade, remove
+ and get started with PRODUCT-NAME.</p>
 
  </div> <!-- /introduction -->
 
 
  <div id="systemrequirements">
- <h3>Minimal System Requirements</h3>
+ <h3>Supported Platforms and Requirements</h3>
 
- <p class="sample1">System requirements are described in the <a
+ <p class="sample1">Detailed system requirements are described in the <a
  href="release-notes.html">release notes</a>.</p>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="axial sample2">
+  <tr><th>Operating systems:</th><td>Windows 11, macOS VERSION and later, Linux (x64 and arm64; DISTRIBUTIONS)</td></tr>
+  <tr><th>Container runtime:</th><td>Any OCI-compatible runtime; Kubernetes VERSION and later</td></tr>
+  <tr><th>Browsers:</th><td>Current and previous major version of Chrome, Edge, Firefox and Safari</td></tr>
+  <tr><th>Dependencies:</th><td>RUNTIME VERSION, DATABASE VERSION</td></tr>
+  <tr><th>Resources:</th><td>X CPU cores, X GB memory, X GB disk</td></tr>
+  <tr><th>Support policy:</th><td>Each minor release receives security fixes for X MONTHS</td></tr>
+ </table>
 
  </div> <!-- /systemrequirements -->
 
@@ -78,14 +87,15 @@
 
  <div class="todo">
   TODO: Give detailed installation instructions.  Make sure to test
-  these instructions by doing them yourself on a target machine.
+  these instructions on a clean target machine or container, ideally
+  automatically in CI, so they cannot silently go out of date.
  </div>
 
  <div class="tip">
-  TIP: For development releases, or products that are reusable
-  components rather than end-user applications, you should include
-  information on needed development and bugging tools, e.g., Ant and
-  JUnit.
+  TIP: For developer releases, or products that are reusable
+  components rather than end-user applications, include the needed
+  SDK, package manager and build tool versions, and how to add the
+  component as a dependency.
  </div>
  <dl>
   <dt>What other software must be installed first?</dt>
@@ -93,27 +103,91 @@
   <dd class="sample1">Before you can install this product, you must install the
   following packages:
    <ul>
-    <li><a href="http://java.sun.com/">Java SDK</a></li>
-    <li><a href="http://jakarta.apache.org/">Apache Tomcat</a></li>
-    <li><a href="http://mysql.com/">MySQL database</a></li>
-    <li><a href="http://">OTHER PACKAGES</a></li>
+    <li>RUNTIME VERSION (e.g., a language runtime or SDK)</li>
+    <li>DATABASE VERSION</li>
+    <li>OTHER PACKAGES</li>
    </ul>
   </dd>
+
+  <dd class="sample2">Nothing: the container image and the installer include everything needed.</dd>
+
+
+  <dt>How do I verify that my download is genuine?</dt>
+
+  <dd class="sample1">Compare the SHA-256 checksum with the one published
+  on the release page, and verify the signature with COMMAND.  The
+  software bill of materials (SBOM) is published beside each artifact.</dd>
 
 
   <dt>How do I install PRODUCT-NAME?</dt>
 
   <dd class="sample1">
-   Please follow these steps:
+   With a package manager:
+   <ul>
+    <li>Windows: <code>winget install PUBLISHER.PRODUCTNAME</code></li>
+    <li>macOS: <code>brew install PRODUCTNAME</code></li>
+    <li>Linux: <code>PACKAGE-MANAGER install PRODUCTNAME</code></li>
+    <li>As a library: <code>PACKAGE-MANAGER add PRODUCTNAME@X.Y.Z</code></li>
+   </ul>
+  </dd>
+
+  <dd class="sample2">
+   As a container:
    <ol>
-    <li>STEP</li>
+    <li><code>docker pull REGISTRY/PRODUCTNAME:X.Y.Z</code> (pin a version or digest, never <code>latest</code>, in production)</li>
+    <li><code>docker run -p 8080:8080 --env-file PRODUCTNAME.env REGISTRY/PRODUCTNAME:X.Y.Z</code></li>
+    <li>For Kubernetes, install the chart or manifests from LOCATION</li>
+   </ol>
+  </dd>
+
+  <dd class="sample3">
+   In the cloud:
+   <ol>
+    <li>Apply the infrastructure-as-code module from LOCATION, or use the marketplace listing for CLOUD-PROVIDER</li>
     <li>STEP
      <ul>
       <li>SUB-STEP</li>
      </ul>
     </li>
     <li>STEP</li>
+   </ol>
+  </dd>
+
+  <dd class="sample4">
+   Please follow these steps:
+   <ol>
     <li>STEP</li>
+    <li>STEP</li>
+    <li>STEP</li>
+   </ol>
+  </dd>
+
+
+  <dt id="configuration">How do I configure PRODUCT-NAME?</dt>
+
+  <dd class="sample1">Configuration is read from environment variables,
+  which override the defaults in CONFIG-FILE:
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+    <tr><th>PRODUCTNAME_SETTING:</th><td>DESCRIPTION. Default: VALUE</td></tr>
+    <tr><th>PRODUCTNAME_DATABASE_URL:</th><td>Connection string. Required. Secret.</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample2">Never put secrets (passwords, API keys, certificates)
+  in configuration files or images.  Provide them through your
+  platform's secret store (e.g., Kubernetes secrets, a cloud secret
+  manager or a vault) and rotate them as described in the
+  <a href="implementation-notes.html">implementation notes</a>.</dd>
+
+
+  <dt id="upgrade">How do I upgrade from an earlier version?</dt>
+
+  <dd class="sample1">
+   <ol>
+    <li>Read the breaking changes in the <a href="release-notes.html">release notes</a></li>
+    <li>Back up your data and configuration</li>
+    <li>Install the new version as above; database migrations run automatically on first start</li>
+    <li>To roll back, reinstall the previous version and restore the backup if migrations ran</li>
    </ol>
   </dd>
 
@@ -122,22 +196,22 @@
 
   <dd class="sample1">
    <ol>
-    <li>STEP</li>
+    <li>Uninstall with the same package manager, or remove the container and its volumes</li>
     <li>STEP
      <ul>
       <li>SUB-STEP</li>
      </ul>
     </li>
-    <li>STEP</li>
-    <li>STEP</li>
+    <li>User data in LOCATION is kept; delete it manually to remove everything</li>
    </ol>
   </dd>
 
-  
+
   <dt>What if I encounter problems?</dt>
 
   <dd class="sample1">
-   Please see the troubleshooting section in the <a href="faq.html">FAQ</a>.
+   Please see the troubleshooting section in the <a href="faq.html">FAQ</a>,
+   or run <code>PRODUCTNAME diagnose</code> and attach its output to a support request.
   </dd>
 
  </dl>
@@ -150,27 +224,29 @@
 
  <div class="todo">
   TODO: Briefly describe how the user would accomplish one or two of
-  the main use cases for new users.  For development releases or
-  reusable components, include instructions on running unit tests.
+  the main use cases for new users.  For developer releases or
+  reusable components, include instructions on running the tests and a
+  minimal code sample.
  </div>
 
  <dl>
- 
- <dt>How can I run post-install unit tests?</dt>
+
+ <dt>How can I check that the installation works?</dt>
 
  <dd>
  <ol class="sample1">
-  <li>Compile the source code by typing "ant"</li>
-  <li>Run unit tests by typing "ant test"
+  <li>Run <code>PRODUCTNAME --version</code>; it should print X.Y.Z</li>
+  <li>Open the health endpoint, e.g. <code>https://HOST/healthz</code>; it should report healthy</li>
+  <li>For source builds, run the test suite with <code>BUILD-TOOL test</code>
    <ul>
     <li>A brief report will be shown on the console</li>
-    <li>A detailed test report for any failed tests will be in build/testout.</li>
+    <li>A detailed report for any failed tests will be in OUTPUT-FOLDER</li>
    </ul>
   </li>
  </ol>
  </dd>
 
- 
+
  <dt>How can I quickly get started using PRODUCT-NAME?</dt>
 
  <dd>
@@ -185,11 +261,11 @@
   <li>STEP</li>
  </ol>
  </dd>
- 
+
  </dl>
  </div> <!-- /gettingstarted -->
 
- 
+
 </div>
 
 

@@ -18,32 +18,47 @@
 
  <div class="todo">
   TODO: For each release, copy this file and fill in answers to the questions.  In cases where
-  multiple answers are already written, delete those answers that do not apply.
+  multiple answers are already written, delete those answers that do not apply.  Keep the
+  filled-in copy in version control next to the code it describes, so the checklist is
+  reviewed in the same pull request that prepares the release.
  </div>
 
  <div id="releaseinfo">
  <h3>Release Information</h3>
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Project:</th> 
-   <td><a href="index.html">PROJECTNAME</a></td> 
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
   </tr>
   <tr>
-   <th>Internal Release Number:</th> 
-   <td>X.Y.Z</td> 
+   <th><a class="def" href="glossary-std.html#internalreleasenumber">Internal release number</a>:</th>
+   <td>X.Y.Z (commit or build id BUILD-ID)</td>
   </tr>
   <tr>
-   <th>External release number:</th> 
-   <td>X.Y.Z</td> 
+   <th><a class="def" href="glossary-std.html#externalreleasenumber">External release number</a>:</th>
+   <td>X.Y.Z, following Semantic Versioning 2.0.0</td>
   </tr>
   <tr>
-   <th>Release audience:</th> 
+   <th>Release audience:</th>
    <td>
     <div>General availability release</div>
     <div>Customer-specific release: CUSTOMER(S)</div>
     <div>Developer release (Internal usage only)</div>
-    <div>Early access release (Controlled external access)</div>
-   </td> 
+    <div>Early access / preview release (Controlled external access)</div>
+    <div>Hotfix or security release for X.Y</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Release type:</th>
+   <td>
+    <div class="sample1">Continuous deployment: this checklist is a periodic audit of the pipeline, not a per-deploy gate</div>
+    <div class="sample2">Scheduled release train: DATE</div>
+    <div class="sample3">Versioned product shipped to customers (package, installer, image, app store)</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Release owner:</th>
+   <td>NAME, who can stop or roll back the release</td>
   </tr>
  </table>
  </div> <!-- /releaseinfo -->
@@ -52,51 +67,60 @@
   <strong>Process impact:</strong> The process of
   working through this checklist helps uncover any remaining concerns
   before the release, and reminds internal stakeholders of their
-  upcoming responsibilities.  Once this checklist has been satisfied,
-  this release may be sent to manufacturing and sold to customers with
-  the full support of the organization.
+  upcoming responsibilities.  In an automated delivery pipeline most
+  items should be enforced by the pipeline itself (required checks,
+  protected branches, signed builds); this checklist records the
+  remaining human judgements and confirms that the automation ran.
+  Once this checklist has been satisfied, this release may be made
+  available to its audience with the full support of the organization.
  </div> <!-- /processimpact -->
 
  <p></p>
  <div class="todo">
    TODO: Discuss each item with the relevant stakeholders and update
    its status.  Add comments as needed to record important decisions
-   or link to resulting documents.  Add new items as needed for your
-   particular project or process.  Any uncovered problems or tasks
-   should be tracked in the issue tracker.
+   or link to resulting documents, pipeline runs or dashboards.  Add
+   new items as needed for your particular project or process.  Any
+   uncovered problems or tasks should be tracked in the
+   <a class="def" href="glossary-std.html#issuetracker">issue tracker</a>.
  </div>
 
 
- 
+
  <div id="marketing">
- <h3>Marketing / Product Management</h3>
+ <h3>Product Management</h3>
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
-   <th>Item</th> 
-   <th>Status</th> 
-   <th>Comments</th> 
+   <th>Item</th>
+   <th>Status</th>
+   <th>Comments</th>
   </tr>
 
   <tr>
-   <td>All new requirements for this release have been tracked</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>All new requirements and fixed defects in this release are tracked and linked to the release milestone</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>All prior defects needing resolution in this release have been tracked</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The version number reflects the change: MAJOR for breaking changes, MINOR for compatible features, PATCH for compatible fixes</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>All marketing documents have been updated</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The <a href="release-notes.html">release notes</a> and changelog are written for users, including breaking changes, deprecations and security fixes</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>Marketing / Product Management is satisfied with this release</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Features not ready for everyone are behind <a class="def" href="glossary-std.html#featureflag">feature flags</a>, with an owner and a removal date for each flag</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Product management is satisfied with this release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
  </table>
  </div> <!-- /marketing -->
@@ -107,305 +131,374 @@
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
-   <th>Item</th> 
-   <th>Status</th> 
-   <th>Comments</th> 
+   <th>Item</th>
+   <th>Status</th>
+   <th>Comments</th>
   </tr>
 
   <tr>
-   <td>All needed design work has been completed</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>All changes reached the main branch through reviewed pull requests with passing required checks</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>All needed design work has been reviewed</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Significant design decisions are recorded (e.g., as <a class="def" href="glossary-std.html#adr">architecture decision records</a>)</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>All development work has been completed</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>All defects assigned to this release are fixed, or explicitly moved with a reason</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>All development work has been reviewed</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Database and data migrations are backward compatible with the previous release (expand/contract), or a migration plan with downtime is approved</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>All defects assigned to this release have been fixed</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>A rollback plan exists and has been rehearsed: redeploy the previous artifact, disable the flag, or restore data</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>All development documentation has been updated</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Developer documentation, API reference and configuration reference are updated</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>All unit test code has been updated</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
-  </tr>
-  <tr>
-   <td>The development team is satisfied with this release</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The development team is satisfied with this release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
  </table>
  </div> <!-- /development -->
 
 
- 
+
  <div id="qa">
  <h3>Quality Assurance</h3>
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
-   <th>Item</th> 
-   <th>Status</th> 
-   <th>Comments</th> 
+   <th>Item</th>
+   <th>Status</th>
+   <th>Comments</th>
   </tr>
 
   <tr>
-   <td>The QA plan and test cases have been updated</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The <a href="qa-plan.html">QA plan</a> and automated test suites cover the new and changed behaviour</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>The QA plan has been completely carried out</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Unit, integration and end-to-end tests pass on the exact build being released</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>All discovered defects have been tracked</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Performance and load tests show no regression against the agreed service level objectives</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>All fixed defects have been verified as fixed</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Accessibility has been checked against WCAG 2.2 level AA (automated scan plus manual keyboard and screen-reader check)</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>The QA team is satisfied with this release</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>All discovered defects are tracked, and all fixed defects are verified</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>The QA team is satisfied with this release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
  </table>
  </div> <!-- /qa -->
 
 
- <div id="releng">
- <h3>Release Engineering / Configuration Management</h3>
+ <div id="security">
+ <h3>Security</h3>
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
-   <th>Item</th> 
-   <th>Status</th> 
-   <th>Comments</th> 
+   <th>Item</th>
+   <th>Status</th>
+   <th>Comments</th>
   </tr>
 
   <tr>
-   <td>All components have been properly tagged for release, and the
-   release configuration is clearly defined</td>
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Static analysis, dependency (software composition) scanning and secret scanning report no unaccepted findings</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Known vulnerabilities in dependencies are fixed or have a documented risk acceptance</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>The <a class="def" href="glossary-std.html#threatmodel">threat model</a> and <a href="design-security.html">security design</a> have been reviewed for the changes in this release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Security fixes have advisories (and CVE identifiers where applicable) ready to publish with the release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>The security team has signed off on this release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+ </table>
+ </div> <!-- /security -->
+
+
+ <div id="releng">
+ <h3>Release Engineering / Supply Chain</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Item</th>
+   <th>Status</th>
+   <th>Comments</th>
+  </tr>
+
+  <tr>
+   <td>The release is built by the CI pipeline from a tagged commit, never from a developer machine, and the build is reproducible</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Artifacts (packages, container images, installers) are signed, and their checksums are published</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A software bill of materials (<a class="def" href="glossary-std.html#sbom">SBOM</a>, in CycloneDX or SPDX format) is generated and published with the artifacts</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Build provenance is generated and attested (e.g., to the target SLSA build level)</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>The same artifact that passed testing is promoted to production; nothing is rebuilt between stages</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
    <td>Change-control practices have been followed, meaning that the
-   released product does not contain unapproved changes</td>
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   released product does not contain unreviewed changes</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>The RelEng team is satisfied with this release</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The release engineering team is satisfied with this release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
  </table>
  </div> <!-- /releng -->
 
 
- 
+
  <div id="ue">
- <h3>User Experience</h3>
+ <h3>User Experience and Documentation</h3>
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
-   <th>Item</th> 
-   <th>Status</th> 
-   <th>Comments</th> 
+   <th>Item</th>
+   <th>Status</th>
+   <th>Comments</th>
   </tr>
 
   <tr>
-   <td>Any new or changed functionality is deemed usable</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Any new or changed functionality has been tested with representative users and deemed usable</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>On-line and printed user documentation has been updated</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The <a href="userguide.html">user guide</a>, <a href="install.html">install guide</a>, <a href="faq.html">FAQ</a> and in-product help are updated and published with the release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>The UE team is satisfied with this release</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Localized text and translations are complete for every supported language</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>The UX team is satisfied with this release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
  </table>
  </div> <!-- /ue -->
 
 
- 
+
  <div id="support">
- <div id="ops"> 
- <h3>Technical Support / Operations</h3>
+ <div id="ops">
+ <h3>Operations / Site Reliability / Support</h3>
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
-   <th>Item</th> 
-   <th>Status</th> 
-   <th>Comments</th> 
+   <th>Item</th>
+   <th>Status</th>
+   <th>Comments</th>
   </tr>
 
   <tr>
-   <td>Theory of operations document has been updated</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The <a href="implementation-notes.html">implementation notes</a> and runbooks are updated</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>Tech support / Operations has successfully installed, upgraded,
-   and used this release</td>
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The rollout plan is agreed: deployment rings, canary or percentage rollout, and the metrics that stop or roll back the rollout</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>Any "Early access" or "Beta" program was conducted successfully
+   <td>Dashboards, alerts and service level objectives cover the new functionality, and alerts route to the on-call rotation</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Upgrade, rollback and backup restore have been exercised in a production-like environment</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Any early access or preview program was conducted successfully
    and all resulting issues have been tracked</td>
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>The impact of any changes on operations offerings has been
-   identified and tracked</td>
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>On-call engineers and support staff are briefed on the changes and known issues</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>Troubleshooting guide has been updated</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
-  </tr>
-  <tr>
-   <td>The tech support / operations teams are satisfied with this release</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The operations and support teams are satisfied with this release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
  </table>
  </div> <!-- /ops -->
  </div> <!-- /support -->
 
 
- 
+
  <div id="services">
  <div id="training">
- <h3>Services / Training</h3>
+ <h3>Communication / Training</h3>
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
-   <th>Item</th> 
-   <th>Status</th> 
-   <th>Comments</th> 
+   <th>Item</th>
+   <th>Status</th>
+   <th>Comments</th>
   </tr>
 
   <tr>
-   <td>Services / Training has had access to this release</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Customers affected by breaking changes or deprecations have been notified in advance, with a migration path</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>The impact of any changes on service offerings has been
-   identified and tracked</td>
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The release announcement (blog, status page, in-app notice, mailing list) is drafted and scheduled</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>Training materials have been updated</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Training materials and <a href="demo-script.html">demo scripts</a> have been updated</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>Services / Training is satisfied with this release</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Customer-facing teams are satisfied with this release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
  </table>
  </div> <!-- /training -->
  </div> <!-- /services -->
 
 
- 
+
  <div id="legal">
- <h3>Legal</h3>
+ <h3>Legal and Compliance</h3>
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
-   <th>Item</th> 
-   <th>Status</th> 
-   <th>Comments</th> 
+   <th>Item</th>
+   <th>Status</th>
+   <th>Comments</th>
   </tr>
 
   <tr>
-   <td>Legal risks associated with this release have been identified and tracked</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Licenses of all third-party components (from the SBOM) are compatible with how we distribute, and required notices are included</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>We hold proper licenses for all reused components and intellectual property</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>Privacy impact of new data collection has been assessed (e.g., GDPR), and privacy notices are updated</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>We conform to all relevant laws and regulations (e.g., export, safety)</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>We conform to all relevant laws and regulations (e.g., export control, EU Cyber Resilience Act, European Accessibility Act, sector rules)</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
   <tr>
-   <td>The legal team is satisfied with this release</td> 
-   <td class="sample1">Pending</td> 
-   <td class="sample1"></td> 
+   <td>The legal team is satisfied with this release</td>
+   <td class="sample1">Pending</td>
+   <td class="sample1"></td>
   </tr>
  </table>
  </div> <!-- /legal -->
 
 
- 
+
  <div class="tier2">
  <h4>Possible status values</h4>
  <ul>
   <li>Pending: Work still needs to be done</li>
+  <li>Automated: The pipeline enforces this item; link to the run that passed</li>
   <li>N/A: This item cannot logically apply</li>
-  <li>Waived: This item could apply, but the stakeholders deem it unimportant</li>
+  <li>Waived: This item could apply, but the stakeholders deem it unimportant (record who and why)</li>
   <li>Done: The stakeholders agree that the item has been satisfied</li>
-  <li>Failed: This item has forced us to abandon this release</li>
+  <li>Failed: This item has forced us to stop or roll back this release</li>
  </ul>
  </div>
 
  <div class="tip">
-   TIP: If a stakeholder hits difficulties with this release after it
-   goes out, add those issues to the checklist template so that
-   everyone knows that they will be explicitly managed on the next
-   release.  Conduct a postmortem review
-   to help expose difficulties rather than repeat them.
+   TIP: Every item that can be checked by a machine should become a
+   required pipeline check, so that it is verified on every build
+   instead of once per release.  If a stakeholder hits difficulties
+   with this release after it goes out, add those issues to the
+   checklist template so that they will be explicitly managed on the
+   next release.  Hold a blameless postmortem review to expose
+   difficulties rather than repeat them.
  </div>
 
  <div class="tip">
-   TIP: You might consider some of the following additional
-   stakeholders at your organization: Other engineering groups (i.e.,
-   hardware design), Manufacturing and Shipping, Software Process
-   Improvement, Key customers and partners, External developers, Risk
-   Management, Business Development, and Upper Management.
+   TIP: Track delivery performance over time, for example with the
+   <a class="def" href="glossary-std.html#dorametrics">DORA metrics</a>: deployment frequency, change lead time, change
+   failure rate and failed deployment recovery time.  You might also consider
+   these additional stakeholders: hardware or platform teams, app store
+   review, key customers and partners, external contributors, risk
+   management, and executive sponsors.
  </div>
 
   <div class="todo">

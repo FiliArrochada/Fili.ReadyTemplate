@@ -15,14 +15,282 @@
 <div class="readyset">
  <h2>Software Development Methodology</h2>
 
- <h3>Place Holder</h3>
+ <div id="releaseinfo">
+ <h3>Project Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Last reviewed:</th>
+   <td>YYYY-MM-DD, at the retrospective of ITERATION</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="plan.html">Project plan</a> &gt; <a href="resource-needs.html">Resource needs</a></div>
+    <div><a href="qa-plan.html">QA plan</a></div>
+    <div><a href="release-checklist.html">Release checklist</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
 
- <p>This template is not done yet.  Feel free to contribute your ideas.</p>
+ <div id="processimpact">
+  <strong>Process impact:</strong> This document records how this
+  team builds, reviews, tests, releases and operates software.  A
+  methodology is always specific to a team, so describe what you
+  actually do, not an ideal.  New team members should be able to
+  read it in one sitting.  Revisit it at retrospectives and change it
+  when the team changes how it works.
+ </div> <!-- /processimpact -->
 
- <p>A Software Development Methodology is always specific to a given
- company, but the outline of that document could be reused, as could
- some sections on common practices such as version control
- procedures.</p>
+ <div class="todo">
+  TODO: Answer each question for your team.  Delete sample answers that
+  do not apply.  Where a practice is enforced by tooling, say so and
+  link to the configuration rather than repeating it.
+ </div>
+
+
+
+ <div id="lifecycle">
+ <h3>Life Cycle and Planning</h3>
+
+ <dl>
+  <dt>What overall life cycle do we follow?</dt>
+
+  <dd class="sample1">Iterative and incremental (agile): we deliver a
+  working, tested increment at least every ITERATION-LENGTH and adjust
+  plans based on feedback.</dd>
+
+  <dd class="sample2">Plan-driven phases with defined gates, because
+  of REGULATORY OR CONTRACTUAL REASON; within each phase we still
+  integrate and test continuously.</dd>
+
+
+  <dt>How do we organise the work?</dt>
+
+  <dd class="sample1">Scrum: two-week sprints with sprint planning,
+  daily stand-up, sprint review and retrospective.  A product owner
+  orders the backlog.</dd>
+
+  <dd class="sample2">Kanban: a continuous flow board with explicit
+  work-in-progress limits; we measure cycle time and replenish the
+  "Ready" column weekly.</dd>
+
+  <dd class="sample3">A mix: Kanban flow with a fixed cadence for
+  planning, review and retrospective.</dd>
+
+
+  <dt>How are requirements captured and prioritized?</dt>
+
+  <dd class="sample1">As user stories or <a
+  href="feature-set.html">features</a> in the backlog, each with
+  acceptance criteria, ordered by value, risk and cost of delay.
+  Larger changes start with a <a href="proposal.html">proposal</a>
+  and <a href="srs.html">requirements</a> document.</dd>
+ </dl>
+ </div> <!-- /lifecycle -->
+
+
+
+ <div id="versioncontrol">
+ <h3>Version Control and Branching</h3>
+
+ <dl>
+  <dt>How do we use <a class="def" href="glossary-std.html#vc">version control</a>?</dt>
+
+  <dd class="sample1">Trunk-based development: short-lived branches
+  (one or two days) merged to <code>main</code> through pull requests.
+  <code>main</code> is always releasable; unfinished work is hidden
+  behind feature flags.</dd>
+
+  <dd class="sample2">Release branches are cut from <code>main</code>
+  for versioned products; fixes land on <code>main</code> first and are
+  cherry-picked.</dd>
+
+
+  <dt>What are the rules for commits and pull requests?</dt>
+
+  <dd class="sample1">Small, focused changes with a descriptive <a
+  class="def" href="glossary-std.html#logmessage">log message</a>
+  (e.g., following Conventional Commits).  Every pull request is
+  reviewed by at least one other person and must pass all required
+  checks.  Direct pushes to <code>main</code> are blocked.</dd>
+ </dl>
+ </div> <!-- /versioncontrol -->
+
+
+
+ <div id="issuetracking">
+ <h3>Issue Tracking</h3>
+
+ <dl>
+  <dt>How do we use the <a class="def" href="glossary-std.html#issuetracker">issue tracker</a>?</dt>
+
+  <dd class="sample1">Every change starts from an issue: defect,
+  story, task or spike.  Each issue has a type, priority, owner and
+  target milestone.  Pull requests reference their issue so the
+  history is traceable.</dd>
+
+
+  <dt>How are <a class="def" href="glossary-std.html#defect">defects</a> triaged?</dt>
+
+  <dd class="sample1">New defects are triaged within two working days:
+  severity and priority are set, duplicates closed, and an owner
+  assigned.  Security reports follow the private disclosure process in
+  SECURITY-POLICY.</dd>
+ </dl>
+ </div> <!-- /issuetracking -->
+
+
+
+ <div id="cicd">
+ <h3>Continuous Integration and Delivery</h3>
+
+ <dl>
+  <dt>What happens on every change?</dt>
+
+  <dd class="sample1">The CI pipeline runs an <a class="def"
+  href="glossary-std.html#autobuild">automated build</a>, <a
+  class="def" href="glossary-std.html#unittestauto">unit tests</a>,
+  integration tests, <a class="def"
+  href="glossary-std.html#codeanalysis">static analysis</a>,
+  dependency and secret scanning, and builds the documentation.  A
+  failing <code>main</code> build is fixed or reverted before anything
+  else.</dd>
+
+
+  <dt>How does a change reach users?</dt>
+
+  <dd class="sample1">Continuous deployment: every merge to
+  <code>main</code> is deployed to staging, then to production through
+  a canary stage that rolls back automatically on SLO breach.</dd>
+
+  <dd class="sample2">Continuous delivery: every merge produces a
+  signed, releasable artifact; a release owner promotes it on a
+  regular schedule using the <a href="release-checklist.html">release
+  checklist</a>.</dd>
+
+
+  <dt>How do we version releases?</dt>
+
+  <dd class="sample1">Semantic Versioning.  The changelog follows the
+  Keep a Changelog format and is updated in each pull request; <a
+  href="release-notes.html">release notes</a> are written from it.</dd>
+
+
+  <dt>How do we measure delivery?</dt>
+
+  <dd class="sample1">The DORA metrics (deployment frequency, change
+  lead time, change failure rate, failed deployment recovery time),
+  reviewed monthly as trends, never used to compare individuals.</dd>
+ </dl>
+ </div> <!-- /cicd -->
+
+
+
+ <div id="dod">
+ <h3>Definition of Done</h3>
+
+ <div class="tip">
+  TIP: A shared <a class="def" href="glossary-std.html#definitionofdone">definition of done</a> keeps "done" from meaning "works on
+  my machine".  Keep it short enough to check on every item, and keep
+  it in one place: here or in the <a
+  href="plan.html#definitionofdone">project plan</a>, with the other
+  page linking to it.
+ </div>
+
+ <ul class="sample1">
+  <li>Acceptance criteria are met and demonstrated</li>
+  <li>Code is reviewed and merged to <code>main</code>; all required checks pass</li>
+  <li>Automated tests cover the change; see the <a href="qa-plan.html">QA plan</a></li>
+  <li>Accessibility (WCAG 2.2 AA) and security checks pass for user-facing changes</li>
+  <li>User, developer and operations documentation is updated in the same pull request</li>
+  <li>Telemetry and alerts exist for new behaviour that can fail in production</li>
+  <li>The changelog has an entry</li>
+  <li>Deployed to at least STAGING, behind a flag if not yet released</li>
+ </ul>
+ </div> <!-- /dod -->
+
+
+
+ <div id="quality">
+ <h3>Reviews, Testing and Operations</h3>
+
+ <dl>
+  <dt>Which reviews do we hold?</dt>
+
+  <dd class="sample1">Code review on every pull request; design review
+  for changes recorded as architecture decision records; see <a
+  href="review-meeting-checklists.html">review meeting
+  checklists</a>.</dd>
+
+
+  <dt>Who operates the software in production?</dt>
+
+  <dd class="sample1">The team that builds it ("you build it, you run
+  it"): developers join the on-call rotation, and every incident ends
+  in a blameless postmortem.  See the <a
+  href="implementation-notes.html">implementation notes</a>.</dd>
+ </dl>
+ </div> <!-- /quality -->
+
+
+
+ <div id="communication">
+ <h3>Communication and Tools</h3>
+
+ <dl>
+  <dt>How does the team communicate?</dt>
+
+  <dd class="sample1">Decisions are written down: in issues, pull
+  requests and decision records, not only in chat or meetings.  Chat
+  in CHANNEL for day-to-day questions, a weekly <a
+  href="status-report.html">status report</a> for stakeholders.</dd>
+
+
+  <dt>Which tools do we use?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial sample1">
+    <tr><th>Version control and code review:</th><td>TOOL</td></tr>
+    <tr><th>Issue tracking and backlog:</th><td>TOOL</td></tr>
+    <tr><th>CI/CD:</th><td>TOOL</td></tr>
+    <tr><th>Documentation:</th><td>This set of templates, in the repository</td></tr>
+    <tr><th>Chat and video:</th><td>TOOL</td></tr>
+    <tr><th>Monitoring and paging:</th><td>TOOL</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /communication -->
+
+
+
+ <div id="docsascode">
+ <h3>Documentation as Code</h3>
+
+ <dl>
+  <dt>How do these templates fit our workflow?</dt>
+
+  <dd class="sample1">Project documents (proposal, requirements,
+  design, plans, checklists, release notes) are copied from these
+  templates into the repository, for example under a <code>docs/</code>
+  folder.  They are edited in the same pull requests as the code they
+  describe, reviewed like code, and published by the CI pipeline to
+  the project website.</dd>
+
+  <dd class="sample2">A change that alters behaviour, configuration or
+  operations is not done until the matching document is updated.
+  Reviewers check this as part of the <a href="#dod">definition of
+  done</a>.</dd>
+
+  <dd class="sample3">Stale documents are deleted or marked historical
+  rather than left misleading.  Each document names an owner and a
+  last-reviewed date.</dd>
+ </dl>
+ </div> <!-- /docsascode -->
 
 
  </div>

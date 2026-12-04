@@ -19,21 +19,26 @@
  <h3>Product Release Information</h3>
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Project:</th> 
-   <td><a href="index.html">PROJECTNAME</a></td> 
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
   </tr>
   <tr>
-   <th>Release(s)</th> 
+   <th>Release(s)</th>
    <td>
      X.Y.Z
      <!-- if this document applies to multiple versions, you can list them one-per-line -->
-   </td> 
+   </td>
   </tr>
   <tr>
-   <th>Related Documents:</th> 
+   <th>Service owner / on-call rotation:</th>
+   <td>TEAM-NAME, ROTATION-NAME in PAGING-TOOL</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
    <td>
     <div><a href="srs.html">Software Requirements Specification</a></div>
-    <div><a href="release-notes.html">Release notes</a></div>
+    <div><a href="design-architecture.html">Architecture</a> and <a href="design-security.html">security design</a></div>
+    <div><a href="install.html">Installation guide</a> and <a href="release-notes.html">release notes</a></div>
     <div><a href="faq.html">FAQ</a></div>
     <div><a href="glossary.html">Glossary</a></div>
    </td>
@@ -44,16 +49,17 @@
 
  <div id="processimpact">
   <strong>Process impact:</strong> This document is a brief and fairly
-  technical discussion of how the system works under ideal conditions.
-  It is also known as a "theory of operation" document.  It should
-  describe key algorithms, technology dependencies, and operational
-  issues.  Much of the content of this document can be drawn from
-  design documents.  This document will be used by the QA, technical
-  support, and operations groups.  The goal is to give those groups
-  the information they need to understand, manage, or begin to
-  troubleshoot the system (i.e., recognize certain behavior as normal
-  or abnormal).  If significantly more information is needed, it
-  should be organized into a larger "operations guide".
+  technical discussion of how the system works in production, and what
+  to do when it does not.  It is also known as a "theory of operation"
+  or runbook document.  It should describe key mechanisms, technology
+  dependencies, configuration, observability and operational
+  procedures.  Much of the content can be drawn from design documents.
+  This document will be used by QA, support, site reliability and
+  on-call engineers.  The goal is to give them the information they
+  need to understand, operate and begin to troubleshoot the system
+  (i.e., recognize certain behavior as normal or abnormal) at three in
+  the morning.  Keep it in version control beside the code, and link
+  to it from every alert.
  </div> <!-- /processimpact -->
 
 
@@ -70,53 +76,58 @@
  <div class="axial">
  <table border="1" cellpadding="3" cellspacing="2">
   <tr>
-   <th>Type of system:</th> 
+   <th>Type of system:</th>
    <td>
-    <div class="sample1">Desktop GUI application</div>
-    <div class="sample2">Unix-style command</div>
-    <div class="sample3">Server-side web application</div>
-    <div class="sample4">Web service</div>
-    <div class="sample1">Client-side applet</div>
-    <div class="sample2">Embedded application</div>
-    <div class="sample3">Reusable library</div>
-    <div class="sample4">Reusable class framework</div>
-    <div class="sample1">Browser Plug-in</div>
-   </td> 
+    <div class="sample1">Web application (server-rendered or single-page)</div>
+    <div class="sample2">HTTP or gRPC API / set of services</div>
+    <div class="sample3">Background worker or event consumer</div>
+    <div class="sample4">Desktop or mobile application</div>
+    <div class="sample1">Command-line tool</div>
+    <div class="sample2">Embedded or device software</div>
+    <div class="sample3">Reusable library or framework</div>
+    <div class="sample4">Browser extension or plug-in</div>
+   </td>
   </tr>
   <tr>
-   <th>Programming Language(s):</th> 
+   <th>Programming Language(s):</th>
    <td>
-    <div class="sample1">Java</div>
-    <div class="sample2">Perl, Unix shell scripts</div>
-   </td> 
+    <div class="sample1">LANGUAGE VERSION</div>
+    <div class="sample2">LANGUAGE for services, shell scripts for automation</div>
+   </td>
   </tr>
   <tr>
-   <th>Data Storage:</th> 
+   <th>Hosting:</th>
    <td>
-    <div class="sample1">Flat files using XML</div>
-    <div class="sample2">Flat files using Java properties file format</div>
-    <div class="sample3">Flat files using Java object serialization format</div>
-    <div class="sample4">SQL database: MySQL</div>
-   </td> 
+    <div class="sample1">Containers on a Kubernetes cluster in REGION(S)</div>
+    <div class="sample2">Managed platform / serverless functions on CLOUD-PROVIDER</div>
+    <div class="sample3">Installed by customers on their own infrastructure</div>
+    <div class="sample4">Infrastructure defined as code in REPOSITORY</div>
+   </td>
   </tr>
   <tr>
-   <th>UI Technologies:</th> 
+   <th>Data Storage:</th>
    <td>
-    <div class="sample1">Java Swing</div>
-    <div class="sample2">XHTML, CSS, JavaScript</div>
-   </td> 
+    <div class="sample1">Relational database: DATABASE VERSION (managed)</div>
+    <div class="sample2">Object storage for uploaded files</div>
+    <div class="sample3">Cache / message broker: PRODUCT</div>
+    <div class="sample4">Local files (JSON, SQLite) on the user's device</div>
+   </td>
   </tr>
   <tr>
-   <th>Security Technologies:</th> 
+   <th>UI Technologies:</th>
    <td>
-    <div class="sample1">Authentication: None needed</div>
-    <div class="sample2">Authentication: Local username and password file</div>
-    <div class="sample3">Authentication: LDAP</div>
-    <div class="sample4">Authorization: Operating system file ownership and
-    read-write-execute flags</div> 
-    <div class="sample1">Authorization: Access control lists</div> 
-    <div class="sample2">Encryption: None needed</div> 
-    <div class="sample3">Encryption: SSL</div> 
+    <div class="sample1">HTML, CSS, JavaScript/TypeScript, FRAMEWORK</div>
+    <div class="sample2">Native or cross-platform UI toolkit: TOOLKIT</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Security Technologies:</th>
+   <td>
+    <div class="sample1">Authentication: OpenID Connect single sign-on, with multi-factor authentication</div>
+    <div class="sample2">Authentication between services: workload identity or mutual TLS</div>
+    <div class="sample3">Authorization: Role-based access control</div>
+    <div class="sample4">Encryption: TLS 1.2+ in transit, provider-managed keys at rest</div>
+    <div class="sample1">Secrets: Stored in SECRET-STORE, never in code or images</div>
    </td>
   </tr>
  </table>
@@ -127,7 +138,7 @@
 
 
  <div id="runtime">
- <h3>Runtime Environment</h3>
+ <h3>Runtime Environment and Configuration</h3>
 
  <div class="todo">
   TODO: List and describe runtime objects that make up a running system.
@@ -137,69 +148,57 @@
  <div class="axial">
  <table border="1" cellpadding="3" cellspacing="2">
   <tr>
-   <th>Processes:</th> 
+   <th>Components:</th>
    <td>
-    <div class="sample1">Main application process</div>
-    <div class="sample2">Client and server processes</div>
-    <div class="sample3">Cron tasks</div>
-    <div class="sample4">Operating system services or drivers</div>
-   </td> 
+    <div class="sample1">web: serves the UI and API; stateless, N replicas</div>
+    <div class="sample2">worker: processes the job queue; can be scaled independently</div>
+    <div class="sample3">scheduled job: nightly cleanup at TIME UTC</div>
+    <div class="sample4">External dependencies: identity provider, payment provider, email service</div>
+   </td>
   </tr>
   <tr>
-   <th>Configuration Files:</th> 
+   <th>Configuration:</th>
    <td class="sample1">
 
-    <div>PRODUCTNAME.conf: stores application configuration in Java
-    properties file format.</div>
+    <div>Environment variables, documented in the <a
+    href="install.html#configuration">configuration reference</a>.
+    Defaults are safe for production.</div>
 
-    <div>Section of httpd.conf: configures components of the Apache
-    webserver</div>
+    <div>Feature flags: managed in FLAG-SERVICE; each flag has an owner
+    and removal date.</div>
 
-   </td> 
+    <div>Secrets: SECRET-STORE path PATH; rotated every X days, or
+    immediately after suspected exposure.</div>
+
+   </td>
   </tr>
   <tr>
-   <th>Database Tables:</th> 
+   <th>Database Tables:</th>
    <td class="sample1">
     <div>TABLE_ONE: Each row represents a ...</div>
     <div>TABLE_TWO: Each row represents a ...</div>
-    <div>TABLE_THREE: Each row represents a ...</div>
+    <div>Schema migrations run automatically on deploy and must stay
+    compatible with the previous release.</div>
     <div>See the <a
   href="design-persistence.html">persistence design document</a>.</div>
-   </td> 
-  </tr>
-
-  <tr>
-   <th>Data files:</th> 
-   <td class="sample1">
-    <div>*.ext: Data files saved by the user on their local hard disk.</div>
-
-    <div>/var/PRODUCTNAME/upload-XXXX.dat: Files uploaded to the
-    server.</div>
    </td>
   </tr>
 
   <tr>
-   <th>Temporary files:</th> 
+   <th>Data files:</th>
    <td class="sample1">
-    <div>/tmp/PRODUCTNAME.pid: Process ID of the currently running
-    server process.</div>
-    <div>/tmp/upload-XXXX.dat: Files uploaded to the server before
-    they are processed.</div>
+    <div>Object storage bucket BUCKET: files uploaded by users; lifecycle rule deletes incomplete uploads after one day.</div>
    </td>
   </tr>
 
   <tr>
-   <th>Log files:</th> 
+   <th>Logs:</th>
    <td class="sample1">
-    <div>error.log: Serious errors are put in the normal Apache error
-    log.  Must be writable by Unix user <tt>httpd</tt>.</div>
+    <div>Structured (JSON) logs written to standard output and
+    collected by LOG-PLATFORM.  Retained for X days.</div>
 
-    <div>PRODUCTNAME.log: Messages indicating the progress of normal
-    operations and some errors.  Must be writable by Unix user
-    <tt>httpd</tt>.</div>
-
-    <div>Log files are rotated nightly.  Old logs are archived in
-    ANOTHER LOCATION.</div>
+    <div>Logs never contain secrets, tokens or personal data beyond
+    the user id.  Each entry carries a trace id.</div>
    </td>
   </tr>
 
@@ -217,26 +216,14 @@
   or unexpected algorithms, limiting assumptions, or any other
   implementation detail that will impact the work of other groups.
   E.g., long-running operations that must not be interrupted.   E.g.,
-  start up or shutdown scripts that are automatically run by the
-  operating system.
+  retries, rate limits and timeouts on calls to external services.
  </div>
- 
+
  <ul class="sample1">
   <li><strong>Feature name:</strong> 1-3 SENTENCE DESCRIPTION </li>
 
-  <li><strong>Feature name:</strong> 1-3 SENTENCE DESCRIPTION </li>
-
-  <li><strong>Feature name:</strong> 1-3 SENTENCE DESCRIPTION 
+  <li><strong>Feature name:</strong> 1-3 SENTENCE DESCRIPTION
    <ul>
-    <li>DETAILS</li>
-    <li>DETAILS</li>
-    <li>DETAILS</li>
-   </ul>
-  </li>
-
-  <li><strong>Feature name:</strong> 1-3 SENTENCE DESCRIPTION 
-   <ul>
-    <li>DETAILS</li>
     <li>DETAILS</li>
     <li>DETAILS</li>
    </ul>
@@ -247,66 +234,103 @@
 
 
 
+ <div id="observability">
+ <h3>Observability</h3>
 
- <div id="operationalprocedures">
- <h3>Operational Procedures</h3>
- 
  <div class="todo">
-   TODO: Briefly describe procedures that should be followed by
-   operations engineers when the system is being run in an ASP production
-   environment.
+  TODO: Describe how operators can tell whether the system is healthy,
+  and what each alert means.  Every alert should be actionable and
+  link to a runbook entry below.
  </div>
- 
+
  <div class="axial">
  <table border="1" cellpadding="3" cellspacing="2">
   <tr>
-   <th>Install:</th> 
-   <td class="sample1">See the <a href="install.html">Installation guide</a></td> 
+   <th>Service level objectives:</th>
+   <td class="sample1">99.9% of API requests succeed over 30 days; 95% complete in under 300 ms</td>
   </tr>
   <tr>
-   <th>Upgrade:</th> 
-   <td class="sample1">See the <a href="install.html">Installation guide</a></td> 
+   <th>Health checks:</th>
+   <td class="sample1"><code>/healthz</code> (liveness), <code>/readyz</code> (readiness, checks database and queue)</td>
   </tr>
   <tr>
-   <th>Start Server:</th> 
+   <th>Metrics and traces:</th>
+   <td class="sample1">Exported with OpenTelemetry to METRICS-PLATFORM.  Key metrics: request rate, error rate, latency, queue depth, saturation.</td>
+  </tr>
+  <tr>
+   <th>Dashboards:</th>
+   <td class="sample1"><a href="LINK-TO-DASHBOARD">Service overview</a>, <a href="LINK-TO-DASHBOARD">Dependencies</a></td>
+  </tr>
+  <tr>
+   <th>Alerts:</th>
+   <td class="sample1">
+    <div>Error budget burning fast: page on-call.  Runbook: HIGH-ERROR-RATE.</div>
+    <div>Queue depth above N for 15 minutes: ticket.  Runbook: QUEUE-BACKLOG.</div>
+   </td>
+  </tr>
+ </table>
+ </div>
+ </div> <!-- /observability -->
+
+
+
+
+ <div id="operationalprocedures">
+ <h3>Operational Procedures (Runbook)</h3>
+
+ <div class="todo">
+   TODO: Briefly describe procedures that should be followed by
+   operations or on-call engineers in production.  Prefer automation
+   with one documented command over long manual steps.
+ </div>
+
+ <div class="axial">
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr>
+   <th>Install:</th>
+   <td class="sample1">See the <a href="install.html">Installation guide</a></td>
+  </tr>
+  <tr>
+   <th>Deploy / Upgrade:</th>
+   <td class="sample1">Merging to main deploys through the pipeline with a canary stage; see the <a href="release-checklist.html">release checklist</a></td>
+  </tr>
+  <tr>
+   <th>Roll back:</th>
+   <td class="sample1">
+    <ol>
+     <li>Disable the feature flag, if the change is behind one</li>
+     <li>Otherwise redeploy the previous artifact with COMMAND</li>
+     <li>Database migrations are not rolled back; they are compatible with the previous release</li>
+    </ol>
+   </td>
+  </tr>
+  <tr>
+   <th>Start / Stop / Restart:</th>
    <td class="sample1">
     <ol>
      <li>STEP</li>
      <li>STEP</li>
-     <li>STEP</li>
     </ol>
-   </td> 
+   </td>
   </tr>
   <tr>
-   <th>Stop Server:</th> 
+   <th>Scale:</th>
+   <td class="sample1">Autoscaling between N and M replicas on CPU and queue depth; override with COMMAND</td>
+  </tr>
+  <tr>
+   <th>Reload Configuration / Rotate Secrets:</th>
    <td class="sample1">
     <ol>
      <li>STEP</li>
      <li>STEP</li>
-     <li>STEP</li>
     </ol>
-   </td> 
+   </td>
   </tr>
   <tr>
-   <th>Reload Config Files:</th> 
+   <th>Periodic Cleanup:</th>
    <td class="sample1">
-    <ol>
-     <li>STEP</li>
-     <li>STEP</li>
-     <li>STEP</li>
-    </ol>
-   </td> 
-  </tr>
-  <tr>
-   <th>Monitor Activity:</th> 
-   <td class="sample1">Watch the PRODUCTNAME.log and error.log.</td> 
-  </tr>
-  <tr>
-   <th>Periodic Cleanup:</th> 
-   <td class="sample1">
-    On rare occasion, /tmp/upload-XXXX.dat files can be left behind.
-    Any such files that are more than a day old can safely be
-    removed.
+    Handled by the nightly job.  If it fails, incomplete uploads older
+    than one day can safely be removed manually.
    </td>
   </tr>
  </table>
@@ -315,29 +339,87 @@
 
 
 
+ <div id="backup">
+ <h3>Backup, Restore and Disaster Recovery</h3>
+
+ <div class="todo">
+  TODO: State what is backed up, how often, where, and how long a
+  restore takes.  A backup that has never been restored is not a
+  backup: record when a restore was last tested.
+ </div>
+
+ <div class="axial">
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr><th>What is backed up:</th><td class="sample1">Database (continuous, point-in-time), object storage (versioned), configuration (in version control)</td></tr>
+  <tr><th>Recovery point objective:</th><td class="sample1">At most 15 minutes of data loss</td></tr>
+  <tr><th>Recovery time objective:</th><td class="sample1">Service restored within 4 hours</td></tr>
+  <tr><th>Where:</th><td class="sample1">A separate account and region, immutable for X days</td></tr>
+  <tr><th>Restore procedure:</th><td class="sample1">STEPS OR LINK.  Last tested: YYYY-MM-DD.</td></tr>
+ </table>
+ </div>
+ </div> <!-- /backup -->
+
+
+
+ <div id="incidents">
+ <h3>On-call and Incident Response</h3>
+
+ <div class="todo">
+  TODO: Describe how incidents are detected, escalated, handled and
+  learned from.  Link to the organization's incident process if one
+  exists, and record only what is specific to this system.
+ </div>
+
+ <dl>
+  <dt>Who is on call, and how are they reached?</dt>
+  <dd class="sample1">ROTATION-NAME in PAGING-TOOL, weekly rotation,
+  with a secondary.  Escalate to TEAM-LEAD after 30 minutes.</dd>
+
+  <dt>How are incidents classified?</dt>
+  <dd class="sample1">SEV1: service down or data loss for many users.
+  SEV2: major feature degraded.  SEV3: minor impact, a workaround
+  exists.</dd>
+
+  <dt>What happens during an incident?</dt>
+  <dd class="sample1">Declare it in CHANNEL, name an incident commander
+  and a communications lead, mitigate first (roll back, disable the
+  flag, fail over) and diagnose later.  Update the status page every
+  30 minutes for SEV1 and SEV2.</dd>
+
+  <dt>What happens afterwards?</dt>
+  <dd class="sample1">A blameless postmortem within five working days
+  for every SEV1 and SEV2: timeline, impact, contributing factors and
+  action items tracked in the issue tracker.  Postmortems are stored
+  in LOCATION.</dd>
+ </dl>
+ </div> <!-- /incidents -->
+
+
+
  <div id="security">
  <h3>Security</h3>
 
  <div class="todo">
    TODO: Write notes on security to help operations engineers keep the
-   system secure while it is in operation. 
+   system secure while it is in operation.  Refer to the <a
+   href="design-security.html">security design</a> for the threat model.
  </div>
- 
+
  <p>We take the following precautions to make the system secure:</p>
- 
+
  <ul class="sample1">
-  <li>STEP</li>
-  <li>STEP</li>
-  <li>STEP</li>
+  <li>Least-privilege service accounts; no shared administrator credentials</li>
+  <li>Dependencies and base images patched within X days of a critical advisory</li>
+  <li>Audit log of administrative actions, retained for X days</li>
  </ul>
 
  <p>The security of the system depends on the following external
  factors:</p>
 
  <ul class="sample1">
-  <li>STEP</li>
-  <li>STEP</li>
-  <li>STEP</li>
+  <li>The identity provider enforcing multi-factor authentication</li>
+  <li>The cloud provider's network isolation and key management</li>
+  <li>FACTOR</li>
  </ul>
  </div> <!-- /security -->
 
@@ -348,16 +430,32 @@
  <h3>Performance and Scalability</h3>
 
  <div class="todo">
-   TODO:  Write notes on performance and scalability to help
+   TODO:  Write notes on performance, capacity and cost to help
    operations engineers operate the system efficiently.
  </div>
- 
- <p class="sample1">NOTES ON PERFORMANCE.</p>
 
- <p class="sample1">NOTES ON SCALABILITY.</p>
+ <p class="sample1">NOTES ON PERFORMANCE: expected load, known bottlenecks, caching.</p>
+
+ <p class="sample1">NOTES ON SCALABILITY: what scales horizontally, what does not, capacity limits.</p>
 
  </div> <!-- /scalability -->
  </div> <!-- /performance -->
+
+
+
+ <div id="knownissues">
+ <h3>Known Issues</h3>
+
+ <div class="todo">
+   TODO: List operational quirks that look like failures but are not,
+   and real problems that have a workaround but no fix yet.
+ </div>
+
+ <ul class="sample1">
+  <li>Latency rises for a few minutes after each deploy while caches warm up; this is expected.</li>
+  <li><a href="#">ISSUE-ID</a> DESCRIPTION.  WORKAROUND: STEPS.</li>
+ </ul>
+ </div> <!-- /knownissues -->
 
 
  <div id="checklist">
@@ -366,16 +464,17 @@
  <dl>
 
   <dt>Do these implementation notes provide enough information for
-  operations engineers?</dt>
+  operations and on-call engineers?</dt>
 
-  <dd>Yes, these notes have been reviewed by the operations team and
-  requested changes have been incorporated.</dd>
+  <dd>Yes, these notes have been reviewed by the operations team, used
+  in a game day or incident, and requested changes have been
+  incorporated.</dd>
 
   <dd>No, these notes only summarize parts of a larger <a
-  href="LINK-TO-OPERTIONS-MANUAL">operations manual</a>.</dd>
+  href="LINK-TO-OPERATIONS-MANUAL">operations manual</a>.</dd>
 
-  <dd>No, a member of the development team is available on-call
-  whenever the operations team may need help.  This is listed in the
+  <dd>No, a member of the development team is on call whenever the
+  operations team may need help.  This is listed in the
   <a href="resource-needs.html">Resource Needs</a> document and in the
   <a href="LINK-TO-ON-CALL-SCHEDULE">on-call schedule</a>.</dd>
 
@@ -386,16 +485,16 @@
   <dd>Yes, everyone has had a chance to review them.  Feedback is
   welcome.</dd>
 
-  <dd>Yes, it has been posted to the project website.</dd>
+  <dd>Yes, they are linked from every alert and dashboard.</dd>
 
   <dd>No, some developers or operations engineers are not aware of
   this document.  This is a risk that is noted in the <a
   href="plan.html#risks">Risk Management</a> section of the <a
   href="plan.html">Project Plan</a>.</dd>
-  
+
  </dl>
  </div> <!-- /checklist -->
- 
+
 
  <div class="todo">
   TODO:  Check for <a

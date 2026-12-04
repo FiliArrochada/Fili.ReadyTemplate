@@ -19,17 +19,21 @@
  <h3>Release Information</h3>
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Project:</th> 
-   <td><a href="index.html">PROJECTNAME</a></td> 
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
   </tr>
   <tr>
-   <th>Internal Release Number:</th> 
-   <td>X.Y.Z</td> 
+   <th>Internal Release Number:</th>
+   <td>X.Y.Z</td>
   </tr>
   <tr>
-   <th>Related Documents:</th> 
+   <th>Related Documents:</th>
    <td>
-    <div>LINKS TO RELEVANT STANDARDS</div>
+    <div><a href="design.html">Design</a> &gt;
+         <a href="design-architecture.html#deployment">Architecture: Deployment</a></div>
+    <div><a href="https://opentelemetry.io/">OpenTelemetry</a></div>
+    <div><a href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a></div>
+    <div>LINKS TO DASHBOARDS, ALERT RULES AND RUNBOOKS</div>
     <div>LINKS TO OTHER DOCUMENTS</div>
    </td>
   </tr>
@@ -42,39 +46,114 @@
  <h3>Overview</h3>
 
  <div class="todo">
-  TODO: Briefly describe the approach to scalability.
-  Rank your scalability goals for this design.
+  TODO: Briefly describe the approach to scalability, reliability and
+  observability.  Rank your goals for this design (e.g., predictable
+  latency, availability, elasticity, cost).  Scale only as far as the
+  expected load requires, with a margin: over-engineering for traffic
+  that never comes costs money and complexity.
  </div>
 
  <p>2-4 SENTENCES.</p>
- 
+
  </div> <!-- /overview -->
+
+
+ <div id="slos">
+ <h3>Service Level Objectives</h3>
+
+ <div class="todo">
+  TODO: Choose a few service level indicators (<a class="def" href="glossary-std.html#sli">SLIs</a>) that reflect what
+  users experience, set a target (<a class="def" href="glossary-std.html#slo">SLO</a>) for each over a time window,
+  and agree in advance what happens when the <a class="def" href="glossary-std.html#errorbudget">error budget</a> (the
+  allowed shortfall) is spent.  External <a class="def" href="glossary-std.html#sla">SLAs</a>, if any, should be looser
+  than the internal SLOs.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>SLI (how it is measured)</th>
+   <th>SLO (target)</th>
+   <th>Window</th>
+  </tr>
+  <tr class="sample1">
+   <td>Availability: share of API requests that do not fail with a
+   server error, measured at the load balancer</td>
+   <td>99.9% (error budget: about 43 minutes per 30 days)</td>
+   <td>Rolling 30 days</td>
+  </tr>
+  <tr class="sample2">
+   <td>Latency: share of search requests answered within 500 ms</td>
+   <td>95%</td>
+   <td>Rolling 30 days</td>
+  </tr>
+  <tr class="sample3">
+   <td>Freshness: share of uploaded files processed within 5 minutes</td>
+   <td>99%</td>
+   <td>Rolling 7 days</td>
+  </tr>
+  <tr>
+   <td>SLI</td>
+   <td>TARGET</td>
+   <td>WINDOW</td>
+  </tr>
+ </table>
+
+ <dl>
+  <dt>What is the error budget policy?</dt>
+
+  <dd class="sample1">While budget remains, teams ship freely.  When an
+  SLO's budget is spent, feature releases for that service pause, except
+  for fixes, until it recovers; incidents that burn more than 20% of a
+  budget get a blameless post-incident review.</dd>
+ </dl>
+ </div> <!-- /slos -->
 
 
  <div id="parameters">
  <h3>Relevant parameters</h3>
- 
+
+ <div class="todo">
+  TODO: List the workload and data volume parameters that drive
+  resource use, with today's value and the value the design must
+  handle (e.g., expected in 12-24 months, with headroom).
+ </div>
+
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
    <th>Parameter</th>
    <th>Description</th>
+   <th>Today</th>
+   <th>Design target</th>
   </tr>
   <tr>
    <td>registered_users</td>
-   <td>Number of registered users in the database.</td>
+   <td>Number of registered user accounts.</td>
+   <td>N</td>
+   <td>N</td>
   </tr>
   <tr>
-   <td>concurrent_users</td>
-   <td>Number of users logged into the system at a given time.</td>
+   <td>peak_concurrent_users</td>
+   <td>Users active at the same time at the busiest hour.</td>
+   <td>N</td>
+   <td>N</td>
   </tr>
   <tr>
-   <td>map_size</td>
-   <td>Number of game squares in the playing area.  
-    E.g., a 10 x 25 map would be 250 squares.</td>
+   <td>peak_requests_per_second</td>
+   <td>API requests per second at peak, and its ratio to the average.</td>
+   <td>N</td>
+   <td>N</td>
   </tr>
   <tr>
-   <td>game_pieces</td>
-   <td>Number of game pieces on the playing area at a given time.</td>
+   <td>data_growth_per_month</td>
+   <td>New rows, documents or gigabytes stored per month.</td>
+   <td>N</td>
+   <td>N</td>
+  </tr>
+  <tr>
+   <td>tenants</td>
+   <td>Number of customer organizations, and the size of the largest.</td>
+   <td>N</td>
+   <td>N</td>
   </tr>
  </table>
  </div> <!-- /parameters -->
@@ -83,11 +162,50 @@
  <div id="mechanisms">
  <h3>Scalability Mechanisms</h3>
 
+ <dl>
+  <dt>How does the system scale out?</dt>
 
+  <dd class="sample1">API instances are stateless and run behind a load
+  balancer.  The platform adds instances when CPU use or requests per
+  instance pass a threshold (minimum TWO, maximum TWENTY); workers scale
+  on queue length and can scale to zero.</dd>
+
+  <dd class="sample2">The system runs as one instance on one machine.
+  It scales up (a larger machine) until DATE or LOAD, which covers the
+  design target; this is deliberate and recorded in an ADR.</dd>
+
+
+  <dt>What is cached, where, and how is it kept correct?</dt>
+
+  <dd class="sample1">Static assets are fingerprinted and cached for a
+  year by browsers and the content delivery network.  API responses
+  that are the same for all users carry HTTP cache headers.  A shared
+  key-value cache holds expensive query results for 5 minutes, and
+  entries are removed when the underlying data changes.  Requests for
+  the same missing entry are coalesced so that an expired hot key does
+  not stampede the database.</dd>
+
+
+  <dt>How does the data tier scale?</dt>
+
+  <dd class="sample1">Connection pooling; indexes checked against slow
+  query logs; read-heavy queries served by a read replica (with
+  tolerance for a few seconds of lag); data partitioned by tenant if a
+  single database is no longer enough.</dd>
+
+
+  <dt>What happens under overload?</dt>
+
+  <dd class="sample1">Slow work goes through queues so that bursts are
+  absorbed.  Each client is rate-limited and receives HTTP 429 with a
+  retry delay when over its limit.  If a dependency is slow, the
+  system degrades gracefully (e.g., hides recommendations) instead of
+  failing the whole page, and sheds low-priority load first.</dd>
+ </dl>
  </div> <!-- /mechanisms -->
 
  <div id="estimates">
- <h3>Performance Goals and Estimates</h3>
+ <h3>Performance Goals, Estimates and Load Testing</h3>
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
   <tr>
@@ -98,32 +216,148 @@
   </tr>
   <tr>
    <td>login</td>
-   <td>1 second</td>
-   <td>O(Log(registered_users))</td>
-   <td>Time that it takes to look up a user by their login name in the database.</td>
+   <td>p95 under 300 ms</td>
+   <td>O(log(registered_users))</td>
+   <td>Time to look up a user by login name and verify the
+   credentials, excluding the identity provider's redirect.</td>
   </tr>
   <tr>
-   <td>display_map</td>
-   <td>1/5 second</td>
-   <td>O(map_size + game_pieces)</td>
-   <td>Time that it takes to redraw the game map and all game pieces.</td>
+   <td>search</td>
+   <td>p95 under 500 ms</td>
+   <td>O(log(catalog_size) + page_size)</td>
+   <td>Time to return the first page of search results.</td>
+  </tr>
+  <tr>
+   <td>export_report</td>
+   <td>99% within 2 minutes</td>
+   <td>O(rows_in_report)</td>
+   <td>Runs asynchronously in a worker; the user is notified when the
+   file is ready.</td>
   </tr>
  </table>
+
+ <dl>
+  <dt>How will these goals be verified before and after release?</dt>
+
+  <dd class="sample1">Load tests (e.g., with k6, Gatling, JMeter or
+  Locust) are kept in the repository and run against a production-like
+  environment with realistic data volumes before each major release:
+  a load test at the design target, a stress test to find the
+  breaking point, and a soak test of several hours to reveal leaks.  A
+  short performance smoke test runs in CI to catch regressions.
+  Production metrics are compared with the estimates after
+  release.</dd>
+
+
+  <dt>How much capacity headroom is kept, and how is capacity
+  reviewed?</dt>
+
+  <dd class="sample1">Peak use should stay below 60% of tested capacity.
+  Capacity, growth and cost are reviewed every quarter against the
+  parameters above.</dd>
+ </dl>
  </div> <!-- /estimates -->
 
+
+ <div id="observability">
+ <h3>Observability</h3>
+
+ <div class="todo">
+  TODO: Describe how the team will know what the running system is
+  doing.  Prefer an open, vendor-neutral standard for instrumentation,
+  such as <a href="https://opentelemetry.io/">OpenTelemetry</a>, so
+  that the backend can change without re-instrumenting the code.
+ </div>
+
+ <dl>
+  <dt>Logs: what is logged, in what form, and for how long?</dt>
+
+  <dd class="sample1">Structured (JSON) logs with timestamp, level,
+  service, version and trace id.  No secrets, tokens or unnecessary
+  personal data are logged.  Logs are kept for 30 days, security audit
+  logs for ONE year.</dd>
+
+
+  <dt>Metrics: which are collected?</dt>
+
+  <dd class="sample1">For every service: request rate, errors and
+  duration; for every resource: utilization, saturation and errors
+  (CPU, memory, connection pools, queue length).  Plus the SLIs above
+  and a few business metrics (e.g., orders per minute).</dd>
+
+
+  <dt>Traces: how are requests followed across components?</dt>
+
+  <dd class="sample1">Every service is instrumented with OpenTelemetry
+  and propagates context with W3C Trace Context headers, including
+  through the message broker, so one request can be followed from the
+  browser to the database.  Traces are sampled, keeping all errors and
+  slow requests.</dd>
+
+
+  <dt>Alerting and response: who is told what, and how?</dt>
+
+  <dd class="sample1">Alerts fire on SLO burn rate and on symptoms users
+  would notice, not on every high CPU reading.  Each alert links to a
+  dashboard and a runbook, and pages the on-call person during agreed
+  hours.  Each service exposes liveness and readiness health
+  checks.</dd>
+ </dl>
+ </div> <!-- /observability -->
+
+
+ <div id="cost">
+ <h3>Cost</h3>
+
+ <dl>
+  <dt>What will it cost to run, and how does cost grow with load?</dt>
+
+  <dd class="sample1">About AMOUNT per month at today's load and AMOUNT at
+  the design target; the largest items are the database and outbound
+  data transfer.  The unit cost to watch is cost per 1,000 orders (or
+  per active tenant).</dd>
+
+
+  <dt>How is cost kept under control?</dt>
+
+  <dd class="sample1">Every cloud resource is tagged with service and
+  environment; budgets alert at 80% and 100%.  Preview environments are
+  deleted when their pull request closes, non-production scales to zero
+  outside working hours, and instance sizes are reviewed against
+  actual use every quarter.</dd>
+ </dl>
+ </div> <!-- /cost -->
 
 
  <div id="checklist">
  <h3>System Scalability Checklist</h3>
 
  <dl>
- 
+
   <dt>How well do these mechanisms support the achievement of your
   goals?</dt>
 
   <dd>2-4 SENTENCES</dd>
 
-   
+
+  <dt>Are the SLOs measured from real traffic and visible on a dashboard
+  the whole team uses?</dt>
+
+  <dd>2-4 SENTENCES</dd>
+
+
+  <dt>Has the system been load-tested at the design target, and when
+  was that last done?</dt>
+
+  <dd>2-4 SENTENCES</dd>
+
+
+  <dt>Could someone on call diagnose a slow request using only the
+  logs, metrics and traces described above?</dt>
+
+  <dd>2-4 SENTENCES</dd>
+
+
   <dt>Have these scalability mechanisms been communicated to the
   development team and other stakeholders?</dt>
 
@@ -133,11 +367,11 @@
   <dd class="sample1">No, this is a risk that is noted in the <a
   href="plan.html#risks">Risk Management</a> section.</dd>
 
- </dl>   
+ </dl>
 
  </div> <!-- /checklist -->
 
- 
+
 </div>
 
 

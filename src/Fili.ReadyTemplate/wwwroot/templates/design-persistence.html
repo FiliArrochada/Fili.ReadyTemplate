@@ -19,17 +19,20 @@
  <h3>Release Information</h3>
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Project:</th> 
-   <td><a href="index.html">PROJECTNAME</a></td> 
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
   </tr>
   <tr>
-   <th>Internal Release Number:</th> 
-   <td>X.Y.Z</td> 
+   <th>Internal Release Number:</th>
+   <td>X.Y.Z</td>
   </tr>
   <tr>
-   <th>Related Documents:</th> 
+   <th>Related Documents:</th>
    <td>
-    <div>LINKS TO RELEVANT STANDARDS</div>
+    <div><a href="design.html">Design</a> &gt;
+         <a href="design-security.html">Security Worksheet</a></div>
+    <div>LINK TO DATA PROTECTION / PRIVACY ASSESSMENT</div>
+    <div>LINK TO BACKUP AND DISASTER RECOVERY RUNBOOK</div>
     <div>LINKS TO OTHER DOCUMENTS</div>
    </td>
   </tr>
@@ -53,7 +56,7 @@
 
   <dd>PARAGRAPH OR BULLETS</dd>
 
- 
+
   <dt>What are the ranked goals for persistence in this system?</dt>
 
   <dd>
@@ -73,23 +76,63 @@
     <li><a class="def" href="glossary-std.html#dg_data_interop">Interoperability</a></li>
    </ol>
   </dd>
+
+
+  <dt>Which data stores are used, for what, and which one is the system
+  of record for each kind of data?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%">
+    <tr><th>Store</th><th>Kind</th><th>Data held</th><th>System of record?</th></tr>
+    <tr class="sample1">
+     <td>Main database</td>
+     <td>Relational</td>
+     <td>Customers, orders, payments</td>
+     <td>Yes</td>
+    </tr>
+    <tr class="sample2">
+     <td>Search index</td>
+     <td>Search engine</td>
+     <td>Product catalog, rebuilt from the main database</td>
+     <td>No (derived)</td>
+    </tr>
+    <tr class="sample3">
+     <td>Cache</td>
+     <td>Key-value</td>
+     <td>Sessions, rate-limit counters, cached pages</td>
+     <td>No (can be lost)</td>
+    </tr>
+    <tr class="sample4">
+     <td>Object storage</td>
+     <td>Blob / object</td>
+     <td>Uploaded documents and images</td>
+     <td>Yes</td>
+    </tr>
+    <tr>
+     <td>STORE</td>
+     <td>RELATIONAL / DOCUMENT / KEY-VALUE / SEARCH / TIME-SERIES / OBJECT / ...</td>
+     <td>DATA</td>
+     <td>YES / NO</td>
+    </tr>
+   </table>
+  </dd>
  </dl>
  </div> <!-- /overview -->
 
 
 
  <div id="database">
- <h3>Central Database</h3>
+ <h3>Databases</h3>
 
  <dl>
 
-  <dt>What is the logical database design?</dt>
+  <dt>What is the logical data design?</dt>
 
-  <dd class="sample1">The logical database design is described in this
-  <a href="LINK-TO-MODEL">UML model</a> or this <a
+  <dd class="sample1">The logical data design is described in this
+  <a href="LINK-TO-MODEL">data model</a> or this <a
   href="LINK-TO-DIAGRAM">ER diagram</a>.
 
-   <p>Additional logical constraints on the database are:</p>
+   <p>Additional logical constraints on the data are:</p>
    <ul>
     <li>Students can repeat a course (and thus have two records for
     the same course in their transcript), if and only if they got a
@@ -107,45 +150,73 @@
   </dd>
 
 
-  <dt>What are the physical tables and views?</dt>
+  <dt>What is the physical schema: tables, views, indexes, collections
+  or key patterns?</dt>
 
-  <dd class="sample1">The physical database design is described in
-  this <a href="LINK-TO-MODEL">UML model</a> or this <a
-  href="LINK-TO-DIAGRAM">ER diagram</a>.</dd>
+  <dd class="sample1">The physical schema is defined by the migration
+  scripts in <tt>LINK-TO-MIGRATIONS</tt>; a diagram is generated from
+  the database on each release: <a href="LINK-TO-DIAGRAM">schema
+  diagram</a>.</dd>
 
 
   <dt>How will objects in the application be stored in the database?</dt>
 
-  <dd class="sample1">We will use one database table for each class, and one row in
-  the database for each persistent instance of that class.</dd>
+  <dd class="sample1">Through an object-relational mapper (e.g., Entity
+  Framework Core, Hibernate, SQLAlchemy, Prisma), with hand-written SQL
+  for reporting queries.</dd>
 
-  <dd class="sample2">We will use a <a href="LINK-TO-LIBRARY">library</a> to do our
-  object-relational mapping.  (E.g., torque, castor, JDO, ADO,
-  hibernate)</dd>
+  <dd class="sample2">Through a lightweight query library with SQL kept
+  in the repository and tested against a real database in
+  containers.</dd>
+
+  <dd class="sample3">Each aggregate is stored as one JSON document,
+  with a schema version field so old documents can be read and
+  upgraded.</dd>
+
+
+  <dt>How is the schema changed?</dt>
+
+  <dd class="sample1">Every change is a versioned migration script in
+  the repository, applied automatically by the deployment pipeline,
+  never by hand.  Changes that would break the running version use
+  expand-and-contract: add the new column, deploy code that writes
+  both, backfill, switch reads, then drop the old column in a later
+  release.  Migrations are tested against a recent anonymized copy of
+  production data before release.</dd>
 
 
   <dt>What database access controls will be used?</dt>
 
-  <dd class="sample1">A database user account has been created that has access to the
-  needed application database tables.  The username and password for
-  this account is stored in a configuration file read by the
-  application server.  The database limits login by that user to only
-  the IP-address used by the application server.</dd>
+  <dd class="sample1">The application connects with its own account that
+  can only read and write its own tables; migrations run with a
+  separate, more privileged account.  Credentials are short-lived (a
+  cloud workload identity or a secrets manager), never stored in
+  configuration files or source code.  The database accepts connections
+  only from the application's private network.  Humans get read-only,
+  audited access on request.</dd>
 
-  
-  <dt>Is this application's central database accessible to other
+
+  <dt>How is stored data encrypted?</dt>
+
+  <dd class="sample1">All connections use TLS.  Storage and backups are
+  encrypted at rest with keys held in a key management service and
+  rotated yearly.  Especially sensitive fields (e.g., national ID
+  numbers) are additionally encrypted by the application.  See the
+  <a href="design-security.html">security worksheet</a>.</dd>
+
+
+  <dt>Is this application's database accessible to other
   applications?</dt>
 
-  <dd class="sample1">Yes.  The database is an important point of interoperability for new
-  applications to be added later.  The database itself provides
-  support for access controls and checks validity constraints so that
-  a defective application cannot corrupt the database.</dd>
+  <dd class="sample1">No.  Each service owns its data.  Other
+  applications use the public API or subscribe to published events;
+  analytics read from a replica or a data warehouse fed by change data
+  capture, never from the production database.</dd>
 
-  <dd class="sample2">No. This database should always be accessed through this
-  application.  All relevant pieces of information are available
-  through the application interfaces.  The database itself does not
-  protect against data corruption that could be caused by other
-  applications.</dd>
+  <dd class="sample2">Yes.  The database is a point of integration for
+  reporting tools, through read-only views that form a documented,
+  versioned contract.  Database constraints protect integrity so that
+  a defective client cannot corrupt the data.</dd>
 
  </dl>
  </div> <!-- /database -->
@@ -154,57 +225,58 @@
 
 
  <div id="filestorage">
- <h3>File Storage</h3>
+ <h3>File and Object Storage</h3>
 
  <dl>
-  <dt>What data needs to be stored in files?</dt>
+  <dt>What data needs to be stored in files or objects?</dt>
 
   <dd class="sample1">Nothing is stored in files, everything is in the database.</dd>
 
-  <dd class="sample2">The server stores most data in the database, but mailing list
-  attachments are written to files on the server hard disk.</dd>
+  <dd class="sample2">Uploaded attachments are stored in object storage;
+  the database holds only their metadata and key.</dd>
 
-  <dd class="sample3">All user documents are stored in files on their computer hard
-  disk.</dd>
+  <dd class="sample3">All user documents are stored in files on the
+  user's device and, optionally, synced to their cloud storage.</dd>
 
 
-  <dt>What are the conventions for directory structure and file naming?</dt>
-
-  <dd class="sample1">N/A</dd>
-
-  <dd class="sample2">Files are stored on the server as
-  <tt>/var/data/attachments/msgNNNN-MMM.dat</tt>.</dd>
-
-  <dd class="sample3">Users store files anywhere on their computer, with the filename
-  extension <tt>.TST</tt>.</dd>
-
-  
-  <dt>What file system access controls will be used?</dt>
+  <dt>What are the conventions for paths, keys and file naming?</dt>
 
   <dd class="sample1">N/A</dd>
 
-  <dd class="sample2">Files for message attachments are only readable and writable by
-  the mailing list archiving process that runs as operating system
-  user "archdaemon".</dd>
+  <dd class="sample2">Objects are stored as
+  <tt>tenants/TENANT-ID/attachments/UUID</tt>; the original file name
+  is kept only as metadata, never trusted as a path.</dd>
 
-  <dd class="sample3">Users can use whatever file permissions they like.</dd>
+  <dd class="sample3">Users store files anywhere, with the filename
+  extension <tt>.EXT</tt>.</dd>
 
-  
+
+  <dt>What access controls will be used?</dt>
+
+  <dd class="sample1">N/A</dd>
+
+  <dd class="sample2">The bucket is private.  Only the API's workload
+  identity can write; downloads use pre-signed URLs that expire after
+  FIVE minutes.  Uploads are size-limited and scanned for malware
+  before use.</dd>
+
+  <dd class="sample3">Files inherit the user's own operating system
+  permissions.</dd>
+
+
   <dt>What file format will be used?</dt>
 
   <dd class="sample1">The <a href="LINK-TO-STANDARD">XYZ</a> standard file format.</dd>
 
-  <dd class="sample2">A java .properties file.</dd>
+  <dd class="sample2">JSON validated by a published JSON Schema, with a
+  format version field.</dd>
 
-  <dd class="sample3">A window's .ini file.</dd>
+  <dd class="sample3">SQLite database file, for documents that need
+  queries and safe partial updates.</dd>
 
-  <dd class="sample4">An XML file using <a href="LINK-TO-DTD">this DTD
-   file</a>.</dd>
-   
-  <dd class="sample1">A simple text file with the following format: ...</dd>
-  
-  <dd class="sample2">A custom binary file in the following format: ...</dd>
+  <dd class="sample4">Parquet or CSV for data exports.</dd>
 
+  <dd class="sample1">YAML or TOML for human-edited configuration.</dd>
 
  </dl>
  </div> <!-- /filestorage -->
@@ -212,32 +284,97 @@
 
 
  <div id="distributedstorage">
- <h3>Distributed Storage</h3>
+ <h3>Client-Side and Distributed Storage</h3>
 
  <dl>
-  <dt>What information (if any) will be stored on client machines?
-  For how long?</dt>
+  <dt>What information (if any) will be stored on client devices or at
+  the edge?  For how long?</dt>
 
-  <dd class="sample1">A cookie will be stored on the user machine for the purpose of
-  identifying a user session.  When the user logs out or closes their
-  web browser, the cookie is deleted.  Most browsers will not even
-  write this cookie to the disk.</dd>
+  <dd class="sample1">A session cookie (Secure, HttpOnly, SameSite)
+  identifies the user's session; it expires when the session ends or
+  after EIGHT hours of inactivity.  Non-essential cookies are set only
+  after consent.</dd>
 
-  <dd class="sample2">The a cookie is stored on the user's computer that is equivalent
-  to their password (but it is NOT actually their password).  This
-  cookie is needed for the auto-login feature.  The cookie lasts a
-  maximum of 30 days, and it can only be used from the same IP
-  address.</dd>
+  <dd class="sample2">For "keep me signed in", a refresh token is kept
+  in a Secure, HttpOnly cookie for at most 30 days.  It is rotated on
+  each use and revoked at sign-out or password change.</dd>
 
-  <dd class="sample3">User preferences for color scheme are stored in cookies in their
-  browser.  This information is not at all sensitive, so it is kept
-  indefinitely.</dd>
+  <dd class="sample3">The app keeps an offline copy of the user's data
+  in browser storage (IndexedDB) or a local database on mobile, and
+  syncs changes when online; conflicts are resolved by
+  RULE.  Signing out deletes the local copy.</dd>
 
-  <dd class="sample4">All the user data will be stored on files on their
-  computers.</dd>
+  <dd class="sample4">Public pages and images are cached by a content
+  delivery network for up to ONE hour; nothing personal is cached
+  there.</dd>
 
  </dl>
  </div> <!-- /distributedstorage -->
+
+
+
+ <div id="backup">
+ <h3>Backup, Restore, Retention and Residency</h3>
+
+ <dl>
+  <dt>What are the recovery objectives, and how are backups made?</dt>
+
+  <dd class="sample1">Recovery point objective (RPO): 5 minutes.
+  Recovery time objective (RTO): 4 hours.  The database uses continuous
+  backup with point-in-time recovery for 35 days, plus a daily copy to
+  a separate account and region that cannot be deleted or changed for
+  90 days (protection against ransomware and operator error).  Object
+  storage is versioned and replicated.</dd>
+
+
+  <dt>How and how often is restoring tested?</dt>
+
+  <dd class="sample1">Every quarter we restore the latest backup into an
+  isolated environment, run checks on the restored data, and record
+  the time taken against the RTO.  The restore runbook is updated after
+  each test.</dd>
+
+
+  <dt>How long is each category of data kept, and how is it
+  deleted?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%">
+    <tr><th>Data category</th><th>Retention</th><th>Reason</th><th>Deletion</th></tr>
+    <tr class="sample1">
+     <td>Customer account</td>
+     <td>Until account closure + 30 days</td>
+     <td>Contract</td>
+     <td>Hard delete; ages out of backups within 90 days</td>
+    </tr>
+    <tr class="sample1">
+     <td>Invoices</td>
+     <td>NUMBER years</td>
+     <td>Legal obligation (tax law)</td>
+     <td>Scheduled purge job</td>
+    </tr>
+    <tr>
+     <td>CATEGORY</td>
+     <td>PERIOD</td>
+     <td>LEGAL BASIS OR BUSINESS NEED</td>
+     <td>MECHANISM</td>
+    </tr>
+   </table>
+  </dd>
+
+
+  <dt>Where must data be stored and processed (data residency)?</dt>
+
+  <dd class="sample1">All personal data, including backups, logs and
+  replicas, stays in EU regions, as required by our customer contracts
+  and GDPR transfer rules.  Sub-processors that receive personal data
+  are listed in the privacy documentation.</dd>
+
+  <dd class="sample2">No residency requirements apply; data is stored in
+  REGION.</dd>
+
+ </dl>
+ </div> <!-- /backup -->
 
 
 
@@ -256,17 +393,20 @@
   <dd>2-4 SENTENCES</dd>
 
 
-  <dt>Reliability: To what extent has this been achieved?</dt>
+  <dt>Reliability: To what extent has this been achieved?  When was a
+  restore last tested, and did it meet the RPO and RTO?</dt>
 
   <dd>2-4 SENTENCES</dd>
 
 
-  <dt>Capacity: To what extent has this been achieved?</dt>
+  <dt>Capacity: To what extent has this been achieved?  How fast does
+  the data grow, and when will a limit be reached?</dt>
 
   <dd>2-4 SENTENCES</dd>
 
 
-  <dt>Security: To what extent has this been achieved?</dt>
+  <dt>Security: To what extent has this been achieved?  Is every
+  category of personal data covered by a retention rule?</dt>
 
   <dd>2-4 SENTENCES</dd>
 
@@ -276,7 +416,8 @@
   <dd>2-4 SENTENCES</dd>
 
 
-  <dt>Interoperability: To what extent has this been achieved?</dt>
+  <dt>Interoperability: To what extent has this been achieved?  Can
+  users and customers export their data in an open format?</dt>
 
   <dd>2-4 SENTENCES</dd>
 
@@ -289,8 +430,8 @@
 
   <dd class="sample1">No, this is a risk that is noted in the <a
   href="plan.html#risks">Risk Management</a> section.</dd>
-  
- </dl>  
+
+ </dl>
  </div> <!-- /checklist -->
 
 </div>

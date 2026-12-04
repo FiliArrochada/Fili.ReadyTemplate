@@ -30,7 +30,9 @@
   <tr>
    <th>Related Documents:</th> 
    <td>
-    <div>LINKS TO RELEVANT STANDARDS</div>
+    <div><a href="design-architecture.html#components">Architecture &gt; Containers and Components</a></div>
+    <div><a href="design-architecture.html#deployment">Architecture &gt; Deployment</a></div>
+    <div>LINKS TO API SPECIFICATIONS (OpenAPI, AsyncAPI, ...)</div>
     <div>LINKS TO OTHER DOCUMENTS</div>
    </td>
   </tr>
@@ -39,26 +41,29 @@
 
 
  <div class="todo">
-  TODO: Briefly describe each component in the system.  Focus on
-  architectural issues such as communication mechanisms, environmental
-  concerns that affect deployment options, and concurrency.  Note key
-  aspects of each interface, but avoid duplicating details of
-  interfaces that are specified in the UML class diagrams or other
-  documents.
+  TODO: Briefly describe each container and significant component in
+  the system.  Focus on architectural issues such as responsibilities,
+  ownership, communication mechanisms, environmental concerns that
+  affect deployment options, state and concurrency.  Note key aspects
+  of each interface, but link to the interface specifications (OpenAPI,
+  AsyncAPI, protobuf, JSON Schema) or generated documentation rather
+  than duplicating them.
  </div>
  <div class="tip">
-  Each interface can be an API (application program interface),
-  standard protocol (e.g., HTTP), config files, input data file
-  format, or interactive user interface (e.g., command-line or GUI).
-  One component may have multiple interfaces: e.g., a server may
-  handle requests in a standard protocol, but also have a config file,
-  command-line options, an administrative control panel GUI, and a
-  performance monitoring API.
+  Each interface can be an HTTP API, a gRPC service, events or messages
+  on a broker, a plug-in API, a command-line interface, configuration
+  (files or environment variables), a data file format, or an
+  interactive user interface.  One component may have multiple
+  interfaces: e.g., a service may handle API requests, consume events,
+  read configuration from environment variables, and expose health
+  check and metrics endpoints for the platform that runs it.
  </div>
 
  <div class="tip">
   TIP: Use an HTML anchor for each component so that a direct link can
-  be made from other documents, issues, and email messages.
+  be made from other documents, issues, pull requests and chat
+  messages.  Keep the component ids in step with the names used in
+  the architecture diagrams and in the code.
  </div>
 
 
@@ -67,15 +72,27 @@
    <table border="1" cellpadding="3" cellspacing="2" class="axial">
    <tr>
     <th>Description:</th>
-    <td>DESCRIPTION</td>
+    <td>DESCRIPTION AND RESPONSIBILITIES</td>
    </tr>
    <tr>
-    <th>Environmental Constraints:</th>
-    <td>REQUIRED OPERATING SYSTEM, RAM, ETC. </td>
+    <th>Owner:</th>
+    <td>TEAM OR PERSON</td>
    </tr>
    <tr>
-    <th>Available Interfaces:</th>
-    <td>BRIEFLY DESCRIBE INTERFACES</td>
+    <th>Technology and Environmental Constraints:</th>
+    <td>LANGUAGE/RUNTIME, PACKAGING (E.G., CONTAINER IMAGE), CPU/MEMORY LIMITS, OS/ARCHITECTURE, ETC.</td>
+   </tr>
+   <tr>
+    <th>Provided Interfaces:</th>
+    <td>BRIEFLY DESCRIBE INTERFACES, WITH LINKS TO THEIR SPECIFICATIONS</td>
+   </tr>
+   <tr>
+    <th>Dependencies:</th>
+    <td>COMPONENTS AND EXTERNAL SERVICES THIS ONE CALLS, AND WHAT HAPPENS WHEN EACH IS UNAVAILABLE</td>
+   </tr>
+   <tr>
+    <th>Data, State and Scaling:</th>
+    <td>DATA OWNED; STATELESS OR STATEFUL; CONCURRENCY; HOW IT SCALES</td>
    </tr>
   </table>
  </div>
@@ -86,15 +103,27 @@
    <table border="1" cellpadding="3" cellspacing="2" class="axial">
    <tr>
     <th>Description:</th>
-    <td>DESCRIPTION</td>
+    <td>DESCRIPTION AND RESPONSIBILITIES</td>
    </tr>
    <tr>
-    <th>Environmental Constraints:</th>
-    <td>REQUIRED OPERATING SYSTEM, RAM, ETC. </td>
+    <th>Owner:</th>
+    <td>TEAM OR PERSON</td>
    </tr>
    <tr>
-    <th>Available Interfaces:</th>
-    <td>BRIEFLY DESCRIBE INTERFACES</td>
+    <th>Technology and Environmental Constraints:</th>
+    <td>LANGUAGE/RUNTIME, PACKAGING (E.G., CONTAINER IMAGE), CPU/MEMORY LIMITS, OS/ARCHITECTURE, ETC.</td>
+   </tr>
+   <tr>
+    <th>Provided Interfaces:</th>
+    <td>BRIEFLY DESCRIBE INTERFACES, WITH LINKS TO THEIR SPECIFICATIONS</td>
+   </tr>
+   <tr>
+    <th>Dependencies:</th>
+    <td>COMPONENTS AND EXTERNAL SERVICES THIS ONE CALLS, AND WHAT HAPPENS WHEN EACH IS UNAVAILABLE</td>
+   </tr>
+   <tr>
+    <th>Data, State and Scaling:</th>
+    <td>DATA OWNED; STATELESS OR STATEFUL; CONCURRENCY; HOW IT SCALES</td>
    </tr>
   </table>
  </div>
@@ -105,15 +134,27 @@
    <table border="1" cellpadding="3" cellspacing="2" class="axial">
    <tr>
     <th>Description:</th>
-    <td>DESCRIPTION</td>
+    <td>DESCRIPTION AND RESPONSIBILITIES</td>
    </tr>
    <tr>
-    <th>Environmental Constraints:</th>
-    <td>REQUIRED OPERATING SYSTEM, RAM, ETC. </td>
+    <th>Owner:</th>
+    <td>TEAM OR PERSON</td>
    </tr>
    <tr>
-    <th>Available Interfaces:</th>
-    <td>BRIEFLY DESCRIBE INTERFACES</td>
+    <th>Technology and Environmental Constraints:</th>
+    <td>LANGUAGE/RUNTIME, PACKAGING (E.G., CONTAINER IMAGE), CPU/MEMORY LIMITS, OS/ARCHITECTURE, ETC.</td>
+   </tr>
+   <tr>
+    <th>Provided Interfaces:</th>
+    <td>BRIEFLY DESCRIBE INTERFACES, WITH LINKS TO THEIR SPECIFICATIONS</td>
+   </tr>
+   <tr>
+    <th>Dependencies:</th>
+    <td>COMPONENTS AND EXTERNAL SERVICES THIS ONE CALLS, AND WHAT HAPPENS WHEN EACH IS UNAVAILABLE</td>
+   </tr>
+   <tr>
+    <th>Data, State and Scaling:</th>
+    <td>DATA OWNED; STATELESS OR STATEFUL; CONCURRENCY; HOW IT SCALES</td>
    </tr>
   </table>
  </div>
@@ -124,15 +165,27 @@
    <table border="1" cellpadding="3" cellspacing="2" class="axial">
    <tr>
     <th>Description:</th>
-    <td>DESCRIPTION</td>
+    <td>DESCRIPTION AND RESPONSIBILITIES</td>
    </tr>
    <tr>
-    <th>Environmental Constraints:</th>
-    <td>REQUIRED OPERATING SYSTEM, RAM, ETC. </td>
+    <th>Owner:</th>
+    <td>TEAM OR PERSON</td>
    </tr>
    <tr>
-    <th>Available Interfaces:</th>
-    <td>BRIEFLY DESCRIBE INTERFACES</td>
+    <th>Technology and Environmental Constraints:</th>
+    <td>LANGUAGE/RUNTIME, PACKAGING (E.G., CONTAINER IMAGE), CPU/MEMORY LIMITS, OS/ARCHITECTURE, ETC.</td>
+   </tr>
+   <tr>
+    <th>Provided Interfaces:</th>
+    <td>BRIEFLY DESCRIBE INTERFACES, WITH LINKS TO THEIR SPECIFICATIONS</td>
+   </tr>
+   <tr>
+    <th>Dependencies:</th>
+    <td>COMPONENTS AND EXTERNAL SERVICES THIS ONE CALLS, AND WHAT HAPPENS WHEN EACH IS UNAVAILABLE</td>
+   </tr>
+   <tr>
+    <th>Data, State and Scaling:</th>
+    <td>DATA OWNED; STATELESS OR STATEFUL; CONCURRENCY; HOW IT SCALES</td>
    </tr>
   </table>
  </div>
@@ -143,15 +196,27 @@
    <table border="1" cellpadding="3" cellspacing="2" class="axial">
    <tr>
     <th>Description:</th>
-    <td>DESCRIPTION</td>
+    <td>DESCRIPTION AND RESPONSIBILITIES</td>
    </tr>
    <tr>
-    <th>Environmental Constraints:</th>
-    <td>REQUIRED OPERATING SYSTEM, RAM, ETC. </td>
+    <th>Owner:</th>
+    <td>TEAM OR PERSON</td>
    </tr>
    <tr>
-    <th>Available Interfaces:</th>
-    <td>BRIEFLY DESCRIBE INTERFACES</td>
+    <th>Technology and Environmental Constraints:</th>
+    <td>LANGUAGE/RUNTIME, PACKAGING (E.G., CONTAINER IMAGE), CPU/MEMORY LIMITS, OS/ARCHITECTURE, ETC.</td>
+   </tr>
+   <tr>
+    <th>Provided Interfaces:</th>
+    <td>BRIEFLY DESCRIBE INTERFACES, WITH LINKS TO THEIR SPECIFICATIONS</td>
+   </tr>
+   <tr>
+    <th>Dependencies:</th>
+    <td>COMPONENTS AND EXTERNAL SERVICES THIS ONE CALLS, AND WHAT HAPPENS WHEN EACH IS UNAVAILABLE</td>
+   </tr>
+   <tr>
+    <th>Data, State and Scaling:</th>
+    <td>DATA OWNED; STATELESS OR STATEFUL; CONCURRENCY; HOW IT SCALES</td>
    </tr>
   </table>
  </div>
@@ -162,15 +227,27 @@
    <table border="1" cellpadding="3" cellspacing="2" class="axial">
    <tr>
     <th>Description:</th>
-    <td>DESCRIPTION</td>
+    <td>DESCRIPTION AND RESPONSIBILITIES</td>
    </tr>
    <tr>
-    <th>Environmental Constraints:</th>
-    <td>REQUIRED OPERATING SYSTEM, RAM, ETC. </td>
+    <th>Owner:</th>
+    <td>TEAM OR PERSON</td>
    </tr>
    <tr>
-    <th>Available Interfaces:</th>
-    <td>BRIEFLY DESCRIBE INTERFACES</td>
+    <th>Technology and Environmental Constraints:</th>
+    <td>LANGUAGE/RUNTIME, PACKAGING (E.G., CONTAINER IMAGE), CPU/MEMORY LIMITS, OS/ARCHITECTURE, ETC.</td>
+   </tr>
+   <tr>
+    <th>Provided Interfaces:</th>
+    <td>BRIEFLY DESCRIBE INTERFACES, WITH LINKS TO THEIR SPECIFICATIONS</td>
+   </tr>
+   <tr>
+    <th>Dependencies:</th>
+    <td>COMPONENTS AND EXTERNAL SERVICES THIS ONE CALLS, AND WHAT HAPPENS WHEN EACH IS UNAVAILABLE</td>
+   </tr>
+   <tr>
+    <th>Data, State and Scaling:</th>
+    <td>DATA OWNED; STATELESS OR STATEFUL; CONCURRENCY; HOW IT SCALES</td>
    </tr>
   </table>
  </div>

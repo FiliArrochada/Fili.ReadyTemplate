@@ -19,23 +19,26 @@
  <h3>Release Information</h3>
  <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
-   <th>Project:</th> 
-   <td><a href="index.html">PROJECTNAME</a></td> 
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
   </tr>
   <tr>
-   <th>Internal Release Number:</th> 
-   <td>X.Y.Z</td> 
+   <th>Internal Release Number:</th>
+   <td>X.Y.Z</td>
   </tr>
   <tr>
-   <th>Related Documents:</th> 
+   <th>Related Documents:</th>
    <td>
     <div><a href="srs.html">Software Requirements Specification</a></div>
-<!--    <div><a href="design.html">Design</a> &gt;
-             <a href="design-scalability.html">Scalability Worksheet</a></div> -->
+    <div><a href="design.html">Design</a> &gt;
+         <a href="design-components.html">Components</a></div>
+    <div><a href="design.html">Design</a> &gt;
+         <a href="design-scalability.html">Scalability Worksheet</a></div>
     <div><a href="design.html">Design</a> &gt;
          <a href="design-security.html">Security Worksheet</a></div>
+    <div><a href="design.html#decisions">Architecture decision records</a></div>
     <div><a href="glossary.html">Glossary</a></div>
-    <div>LINKS TO RELEVANT STANDARDS</div>
+    <div>LINKS TO API SPECIFICATIONS (OpenAPI, AsyncAPI, ...)</div>
     <div>LINKS TO OTHER DOCUMENTS</div>
    </td>
   </tr>
@@ -44,7 +47,9 @@
 
  <div class="todo">
   TODO: Answer the questions below to help you define your system
-  architecture.  Some example text is provided.
+  architecture.  Some example text is provided.  Diagrams follow the
+  notation chosen on the <a href="design.html#structuraldesign">design
+  page</a> (e.g., C4 context, container and deployment diagrams).
  </div>
 
 
@@ -60,25 +65,42 @@
   <dd>PARAGRAPH OR BULLETS</dd>
 
 
+  <dt>What is the system context: who uses the system, and which
+  external systems does it depend on or serve?</dt>
+
+  <dd class="sample1">See the <a href="LINK-TO-DIAGRAM">system context
+  diagram</a>.  Customers use the web and mobile apps; staff use the
+  back-office app.  The system depends on an identity provider (OpenID
+  Connect), a payment provider and an email delivery service, and
+  sends daily exports to the finance system.</dd>
+
+
   <dt>What software architecture style is being used?</dt>
 
-  <dd class="sample1">Single-process desktop application (with plug-in extension modules).</dd>
+  <dd class="sample1">Desktop or mobile application with local storage
+  and plug-in extension modules.</dd>
 
-  <dd class="sample2">Client-server with a custom thick-clients and server.</dd>
+  <dd class="sample2">Single-page web app or mobile app calling a backend
+  API, with one relational database.</dd>
 
-  <dd class="sample3">2-tier web application: webserver/app-server, database.</dd>
+  <dd class="sample3">Modular monolith: one deployable unit split into
+  modules with enforced boundaries, so modules can be extracted later
+  if needed.</dd>
 
-  <dd class="sample4">3-tier web application: webserver, app-server, database.</dd>
+  <dd class="sample4">Microservices: independently deployable services,
+  each owning its data, communicating by APIs and events.</dd>
 
-  <dd class="sample1">Single web service: app-server, database.</dd>
+  <dd class="sample1">Event-driven: components react to events published
+  on a message broker or event stream.</dd>
 
-  <dd class="sample2">Network of web services.</dd>
+  <dd class="sample2">Serverless: functions triggered by HTTP requests,
+  queues and schedules, using managed data stores.</dd>
 
-  <dd class="sample3">Peer-to-peer with/without central server.</dd>
+  <dd class="sample3">Local-first / offline-first clients that sync with
+  a server when connected.</dd>
 
-  <dd class="sample4">Pipe-and-filter.</dd>
-
-  <dd class="sample1">Computing grid / distributed servers.</dd>
+  <dd class="sample4">Data pipeline (pipe-and-filter): ingest, transform
+  and publish stages, batch or streaming.</dd>
 
 
   <dt>What are the ranked goals of this architecture?</dt>
@@ -91,6 +113,9 @@
 
     <li><a class="def" href="glossary-std.html#dg_cap_match">Capacity matching</a></li>
 
+    <li>Operability: each part can be deployed, observed and rolled back
+    safely</li>
+
    </ol>
   </dd>
 
@@ -101,30 +126,35 @@
 
 
  <div id="components">
- <h3>Components</h3>
+ <h3>Containers and Components</h3>
 
  <dl>
-  <dt>What are the components of this system?</dt>
+  <dt>What are the containers (separately deployable or runnable units)
+  and components of this system?</dt>
 
-  <dd class="sample1">The components of this system are clearly defined in this <a
-  href="LINK-TO-MODEL">UML Model with Component Diagram</a>.</dd>
+  <dd class="sample1">The containers of this system are defined in this <a
+  href="LINK-TO-MODEL">container diagram</a>, generated from the
+  architecture model in the repository.</dd>
 
   <dd class="sample2">
-   The components of this system are listed below by type:
+   The containers and components of this system are listed below by type:
    <ul>
-    <li>Presentation/UI Components
+    <li>Clients
      <ul>
-      <li><a href="design-components.html#C-00">C-00: COMPONENTNAME</a></li>
+      <li><a href="design-components.html#C-00">C-00: COMPONENTNAME, e.g., web app (single-page application)</a></li>
+      <li><a href="design-components.html#C-01">C-01: COMPONENTNAME, e.g., mobile app</a></li>
      </ul>
     </li>
-    <li>Application Logic Components
+    <li>Application Services
      <ul>
-      <li><a href="design-components.html#C-10">C-10: COMPONENTNAME</a></li>
+      <li><a href="design-components.html#C-10">C-10: COMPONENTNAME, e.g., API</a></li>
+      <li><a href="design-components.html#C-11">C-11: COMPONENTNAME, e.g., background worker</a></li>
+      <li><a href="design-components.html#C-12">C-12: PLUG-IN COMPONENTNAME</a></li>
      </ul>
     </li>
-    <li>Data Storage Components
+    <li>Data Stores and Messaging
      <ul>
-      <li><a href="design-components.html#C-20">C-20: COMPONENTNAME</a></li>
+      <li><a href="design-components.html#C-20">C-20: COMPONENTNAME, e.g., relational database</a></li>
      </ul>
     </li>
    </ul>
@@ -138,99 +168,114 @@
  <h3>Deployment</h3>
 
  <dl>
-  <dt>How will the components be deployed to processes and machines?</dt>
+  <dt>How will the containers be deployed to infrastructure?</dt>
 
-  <dd class="sample1">The deployment of components to processes and machines is clearly defined in
-  this <a href="LINK-TO-MODEL">UML Model with Deployment
-  Diagram</a>.</dd>
+  <dd class="sample1">The deployment is defined in this <a
+  href="LINK-TO-MODEL">deployment diagram</a> and, authoritatively, by
+  the infrastructure-as-code in <tt>deploy/</tt>.</dd>
 
   <dd class="sample2">
-   The deployment of components to processes and machines is clearly defined below:
+   Single host (small internal tool):
    <ul>
-
-    <li>All-in-one server
+    <li>One virtual machine running containers with a compose file
      <ul>
-      <li>Tomcat process
-       <ul>
-        <li><a href="design-components.html#C-00">C-00: Tomcat web server</a></li>
-        <li><a href="design-components.html#C-10">C-10: PROJECTNAME application</a></li>
-       </ul>
-      </li>
-      <li>Database process
-       <ul>
-        <li><a href="design-components.html#C-20">C-20: COMPONENTNAME</a></li>
-       </ul>
-      </li>
+      <li>Reverse proxy terminating TLS</li>
+      <li><a href="design-components.html#C-10">C-10: PROJECTNAME API</a>, also serving
+      <a href="design-components.html#C-00">C-00: web app</a> as static files</li>
+      <li><a href="design-components.html#C-20">C-20: database</a> with a volume backed up nightly</li>
      </ul>
     </li>
    </ul>
   </dd>
 
   <dd class="sample3">
-   The deployment of components to processes and machines is clearly defined below:
+   Managed cloud platform:
    <ul>
-
-    <li>Load-balanced front-end servers
+    <li>Content delivery network
      <ul>
-      <li><a href="design-components.html#C-00">C-01: COMPONENTNAME</a></li>
+      <li><a href="design-components.html#C-00">C-00: web app</a> static assets</li>
      </ul>
     </li>
-    <li>Back-end server
+    <li>Container platform (e.g., Kubernetes or a managed container service), two availability zones
      <ul>
-      <li>JVM process
-       <ul>
-        <li><a href="design-components.html#C-00">C-00: COMPONENTNAME</a></li>
-        <li><a href="design-components.html#C-10">C-10: COMPONENTNAME</a></li>
-        <li><a href="design-components.html#C-11">C-11: PLUG-IN COMPONENTNAME</a></li>
-        <li><a href="design-components.html#C-12">C-12: PLUG-IN COMPONENTNAME</a></li>
-       </ul>
-      </li>
-      <li>Database process
-       <ul>
-        <li><a href="design-components.html#C-20">C-20: COMPONENTNAME</a></li>
-       </ul>
-      </li>
+      <li><a href="design-components.html#C-10">C-10: API</a>, 3-12 replicas behind a load balancer, autoscaled</li>
+      <li><a href="design-components.html#C-11">C-11: worker</a>, scaled on queue depth</li>
+      <li><a href="design-components.html#C-12">C-12: plug-in</a>, loaded inside C-10</li>
      </ul>
     </li>
-
+    <li>Managed services
+     <ul>
+      <li><a href="design-components.html#C-20">C-20: managed database</a>, primary with a standby in a second zone</li>
+      <li>Managed message queue</li>
+     </ul>
+    </li>
    </ul>
   </dd>
+
+  <dd class="sample4">Serverless and edge: static assets and request
+  routing at the edge; API endpoints as functions; a managed serverless
+  database; scheduled functions for batch jobs.</dd>
+
+
+  <dt>How is infrastructure defined, and which environments exist?</dt>
+
+  <dd class="sample1">All infrastructure is declared as code (e.g.,
+  Terraform/OpenTofu, Bicep, Pulumi) and applied by the CI/CD pipeline;
+  nobody changes production by hand.  Environments: local (containers),
+  a short-lived preview per pull request, staging and production, all
+  built from the same images and differing only in configuration.</dd>
+
+
+  <dt>How are new versions rolled out and rolled back?</dt>
+
+  <dd class="sample1">Rolling update with health checks; a failed
+  readiness check stops the rollout.  Rollback redeploys the previous
+  image.  Database migrations are backward compatible so that the old
+  and new versions can run side by side.</dd>
+
+  <dd class="sample2">Canary release: 5% of traffic goes to the new
+  version for 30 minutes, promoted automatically if error rate and
+  latency stay within the SLOs.  Risky features ship dark behind
+  feature flags.</dd>
 
 
   <dt>What aspects/resources of their environment are shared?</dt>
 
-  <dd class="sample1">Everything is on one server so all machine resources are shared
-  by all components.</dd>
+  <dd class="sample1">Everything runs on one host, so all machine
+  resources are shared by all containers.  Each container has CPU and
+  memory limits.</dd>
 
-  <dd class="sample2">All machines share the same bandwidth to the Internet.  All
-  machines access the same file server.  So, if one component uses the
-  resources heavily, other components may have to wait.</dd>
+  <dd class="sample2">The cluster, network egress and the managed
+  database are shared with other teams' services.  A noisy neighbor
+  can slow us down, so we set resource requests and limits, connection
+  pool sizes and cloud quotas, and alert when we approach them.</dd>
 
 
   <dt>How are requests allocated to redundant or load-balanced
-  servers?</dt>
+  instances?</dt>
 
   <dd class="sample1">We are not doing any load-balancing or redundancy for
-  fail-over.</dd>
+  fail-over.  An outage of the host is an outage of the service, which
+  is acceptable for this internal tool.</dd>
 
-  <dd class="sample2">Load-balancing among front-end servers is handled by a load
-  balancing device that we can make very few assumptions about.
-  However, once a user session is established, the same front-end
-  server will be used for all requests during that session.</dd>
+  <dd class="sample2">API instances are stateless; session and cache
+  state live in a shared store, so a load balancer can send any request
+  to any healthy instance without sticky sessions.  Instances that fail
+  health checks are removed and replaced automatically.</dd>
 
 
   <dt>What alternative deployment configurations are possible?</dt>
 
-  <dd class="sample1">This is the only possible deployment.</dd>
+  <dd class="sample1">This is the only supported deployment.</dd>
 
-  <dd class="sample2">The database could be moved to a different machine with a fairly
-  simple change to a configuration file.  Otherwise, nothing can be
-  changed about the deployment.</dd>
+  <dd class="sample2">The same images can run on a single host for
+  development or small customers, or on a container platform for
+  production.  Customers may host it themselves (on-premises) with
+  their own database.</dd>
 
-  <dd class="sample3">We have the ability to move the database process to a separate
-  machine.  We have the ability to add more front-end servers.  The
-  application logic running on the application server cannot be split
-  or load-balanced.</dd>
+  <dd class="sample3">The worker can be split into its own deployment and
+  scaled independently.  The API cannot yet be split; module boundaries
+  are being tightened so that it can be.</dd>
 
  </dl>
  </div> <!-- /deployment -->
@@ -239,38 +284,61 @@
 
 
  <div id="integration">
- <h3>Integration</h3>
+ <h3>Integration and APIs</h3>
 
  <dl>
 
   <dt>How will components be integrated?  Specifically, how will they
   communicate?</dt>
 
-  <dd class="sample1">All of our code uses direct procedure calls.  The database is
-  accessed through a driver.</dd>
+  <dd class="sample1">All of our code runs in one process; modules call
+  each other only through their public interfaces.  The database is
+  accessed through a driver or ORM.</dd>
 
-  <dd class="sample2">Components within the same process use direct procedure call or
-  standard Java events.  Plug-ins are also accessed through a API of
-  direct procedure calls and standard events.  Communication with the
-  database uses a JDBC driver.  Communication between the front
-  end-and back-end servers uses XML-RPC.</dd>
+  <dd class="sample2">Clients call the API over HTTPS with JSON,
+  described by an OpenAPI document that is the source of truth for
+  client code and documentation.  Services publish domain events to a
+  message broker, described by an AsyncAPI document.  Internal
+  service-to-service calls use gRPC.  Plug-ins implement a documented,
+  versioned in-process interface.</dd>
+
+
+  <dt>How are APIs and message formats versioned, and what counts as a
+  breaking change?</dt>
+
+  <dd class="sample1">Additive changes (new optional fields, new
+  endpoints) are allowed at any time, and consumers must ignore unknown
+  fields.  A breaking change gets a new major version (<tt>/v2/</tt> or
+  a new event type) and the old one is supported for SIX months after a
+  deprecation notice.  Contract tests run in CI to catch accidental
+  breaks.</dd>
+
+
+  <dt>How do callers cope with failures, retries and duplicates?</dt>
+
+  <dd class="sample1">Every remote call has a timeout and retries with
+  exponential backoff and jitter only when the operation is safe to
+  repeat.  Requests that create or change things accept an
+  idempotency key, so a retried payment is not charged twice.  Message
+  delivery is at-least-once, so consumers are idempotent.  Events are
+  written in the same transaction as the data change (transactional
+  outbox) so that none are lost.  A circuit breaker stops calls to a
+  dependency that keeps failing.</dd>
 
 
   <dt>What architectural mechanisms are being used to ease future
   extensions or modifications?</dt>
 
-  <dd class="sample1">We could change the database by switching drivers.  Otherwise,
-  extensions and modifications can only be done at the design
-  level.</dd>
+  <dd class="sample1">Data access sits behind a repository layer, so the
+  database could be changed with limited effort.  Otherwise, extensions
+  and modifications can only be done at the design level and require a
+  new release.</dd>
 
-  <dd class="sample2">New front-end components could be added so long as they access
-  the back-end the same way.  New plug-in components can be
-  dynamically loaded, so long as they satisfy the plug-in API.
-  Otherwise, there is no ability to add or exchange components,
-  because this architecture uses direct dependencies between its
-  components rather than implicit invocation.  Extensions and
-  modifications can be made at the design-level, but deploying those
-  changes requires recompilation and down-time.</dd>
+  <dd class="sample2">New clients can be added as long as they use the
+  public API.  New consumers can subscribe to existing events without
+  changing the publisher.  New plug-ins can be loaded at run time if
+  they satisfy the plug-in interface.  Feature flags let us deploy new
+  behavior switched off and enable it gradually.</dd>
  </dl>
  </div> <!-- /integration -->
 
@@ -280,20 +348,21 @@
  <h3>Architectural Scenarios</h3>
 
  <div class="todo">
-  TODO: Provide architecture scenarios that show how objects will
-  communicate across components, processes, and machines.  Focus on
-  scenarios where the architecture itself is changing, e.g., system
-  startup, shutdown, adding or upgrading components, load balancing or
-  fail-over.
+  TODO: Provide architecture scenarios that show how parts will
+  communicate across containers, processes, and machines.  Focus on
+  scenarios where the running system itself is changing or under
+  stress: startup (including database migrations), shutdown and
+  draining, rolling out or rolling back a version, scaling out, losing
+  an instance, a zone or a dependency, and restoring from backup.
  </div>
 
- <p>The following sequence diagrams give step-by-step descriptions of
- how components communicate during some important usage
- scenarios:</p>
+ <p>The following diagrams give step-by-step descriptions of how
+ parts of the system behave during some important scenarios:</p>
 
  <ul>
-  <li><a href="LINK-TO-DIAGRAM">System startup</a></li>
-  <li><a href="LINK-TO-DIAGRAM">System shutdown</a></li>
+  <li><a href="LINK-TO-DIAGRAM">System startup and graceful shutdown</a></li>
+  <li><a href="LINK-TO-DIAGRAM">Rolling deployment and rollback</a></li>
+  <li><a href="LINK-TO-DIAGRAM">Failure of a dependency or availability zone</a></li>
   <li><a href="LINK-TO-DIAGRAM">SCENARIO NAME</a></li>
  </ul>
  </div> <!-- /scenarios -->
@@ -311,9 +380,9 @@
   <dt>Ease of integration: Have mechanisms been provided for all
   needed types of integration?</dt>
 
-  <dd class="sample1">Yes. In this system, all of the new components are designed to
-  work together.  And, the reused components are integrated via fairly
-  simple interfaces.</dd>
+  <dd class="sample1">Yes.  New components share one API style guide, and
+  external systems are integrated through documented, versioned APIs
+  and events with contract tests.</dd>
 
 
   <dt>Extensibility: What types of components can be added later and
@@ -322,17 +391,22 @@
   <dd>See above.</dd>
 
 
-  <dt>Capacity matching: How has this architecture 
-  matched component resource needs to machines?</dt>
+  <dt>Capacity matching: How has this architecture
+  matched component resource needs to infrastructure?</dt>
 
-  <dd class="sample1">The database can be on a machine with RAID disks and a
-  hot-swappable power supply, while the web front-end components can be
-  on cheaper machines that could fail individually without causing
-  system downtime.  The front-end web servers and application server
-  are both CPU-intensive, so they are deployed to different CPUs.  The
-  database is disk-intensive, so it can be deployed to the same
-  machine as the CPU-intensive application server, with only moderate
-  competition for resources.</dd>
+  <dd class="sample1">The stateless API and workers run on small, cheap
+  instances that can fail individually and scale out with load.  The
+  database, which is the only stateful and I/O-intensive part, runs on
+  a managed service with provisioned storage performance and a standby
+  replica.  CPU-heavy report generation runs in the worker so that it
+  cannot slow down interactive requests.</dd>
+
+
+  <dt>Operability: Can each container be deployed, observed and rolled
+  back independently, and has failure of each dependency been
+  considered?</dt>
+
+  <dd>2-4 SENTENCES</dd>
 
 
   <dt>Has the architecture been communicated to the development
@@ -343,7 +417,7 @@
 
   <dd class="sample1">No, this is a risk that is noted in the <a
   href="plan.html#risks">Risk Management</a> section.</dd>
-   
+
  </dl>
  </div> <!-- /checklist -->
 

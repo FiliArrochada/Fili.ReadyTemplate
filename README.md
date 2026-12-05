@@ -92,6 +92,9 @@ the `<nav class="sitenav">` line at the top of a copied template; it is the site
 
 ## Release history
 
+- **0.4.2** (2026-12-05): new changelog and pull request templates, a Markdown download of every
+  template, and European Portuguese copies of every template except the licence. See
+  [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-4-2.html).
 - **0.4.1** (2026-12-05): a new operations runbook and on-call template, links to the runbook,
   privacy notice and traceability matrix from the pages that mention them, and European
   Portuguese copies of 34 templates. See

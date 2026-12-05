@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../templates/css/inst.css" />
+ <link rel="stylesheet" href="../templates/css/print.css" media="print" />
+ <title>Fili.ReadyTemplate 0.4.2: Release Notes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.2</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Fili.ReadyTemplate 0.4.2: Release Notes</h2>
+
+<div class="app">
+<div class="readyset">
+
+ <div id="releaseinfo">
+ <h3>Product Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="../index.html">Fili.ReadyTemplate</a>, a continuation of ReadySET</td>
+  </tr>
+  <tr>
+   <th>Release Number:</th>
+   <td>0.4.2</td>
+  </tr>
+  <tr>
+   <th>Release Date:</th>
+   <td>2026/12/05</td>
+  </tr>
+  <tr>
+   <th>Previous Release:</th>
+   <td><a href="release-notes-0-4-1.html">0.4.1</a></td>
+  </tr>
+  <tr>
+   <th>Customer Support:</th>
+   <td>Questions and problem reports go to the
+       <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">issue tracker</a>.</td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="introduction">
+ <h3>Introduction</h3>
+
+ <p>This release adds two templates, a <strong>changelog</strong> and a <strong>pull request
+ template</strong>, completes the <strong>Portuguese content</strong> (every template except the
+ licence now has a European Portuguese copy) and offers every template as a
+ <strong>Markdown download</strong>.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="whatsnew">
+ <h3>What's New?</h3>
+
+ <ul>
+  <li><strong>New template: changelog.</strong> The <a href="../templates/changelog.html">changelog</a>
+  asks who reads it, what counts as a notable change, who writes the entries and how releases are
+  numbered, withdrawn and patched for security, then gives a sample in the Keep a Changelog format.
+  Its Markdown copy is ready to start a <code>CHANGELOG.md</code>. The release notes, the release
+  checklist and the development methodology link to it.</li>
+
+  <li><strong>New template: pull request.</strong> The
+  <a href="../templates/pull-request.html">pull request template</a> records the team's review
+  conventions (size, approvals, drafts, response time, comment prefixes) and holds the file itself:
+  summary, related issue, testing, screenshots, rollout and rollback, and the author's half of the
+  review checklist as tick boxes. Its Markdown copy is ready for
+  <code>.github/pull_request_template.md</code>.</li>
+
+  <li><strong>Markdown downloads.</strong> Each template page has a "Download this template as
+  Markdown" link. The Markdown is generated when the site is published, keeps the template's
+  questions, tables, samples and TODO boxes, and turns links into full addresses so a downloaded
+  file still works.</li>
+
+  <li><strong>Portuguese copies.</strong> The last 20 templates are now in European Portuguese,
+  among them the features, interview, test run, review meeting, installation, user guide and demo
+  pages and the all-in-one summary. The Portuguese browse page lists the templates in Portuguese
+  alphabetical order. The licence page stays in English and now says why.</li>
+
+  <li><strong>Content.</strong> Three enrolment test cases (ENROLL-1 to ENROLL-3) follow the
+  enrolment use case; the standard glossary gains the quality characteristics under their ISO/IEC
+  25010:2023 names, and the QA plan and requirements link to them; the legal, security policy,
+  privacy and accessibility pages gain a "regulation reviewed as of" date; the definition of done
+  is kept only in the development methodology, which the plan links to, and adds "user-facing text
+  is ready for translation".</li>
+
+  <li><strong>Link check.</strong> A weekly job checks every external link in the templates. Three
+  words-of-wisdom links pointed at pages the Internet Archive never captured; they now point at the
+  archive index.</li>
+ </ul>
+
+ </div> <!-- /whatsnew -->
+
+
+ <div id="installation">
+ <h3>Installation and Upgrade Notes</h3>
+
+ <dl>
+
+ <dt>Installation</dt>
+
+ <dd>Unchanged: download the
+ <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">archive</a>
+ or clone the repository and copy <code>src/Fili.ReadyTemplate/wwwroot/templates</code> into
+ your project. For Portuguese, copy the <code>templates/pt</code> folder as well. To work in
+ Markdown instead, download each page's Markdown copy from the site.</dd>
+
+
+ <dt>Upgrading from 0.4.1</dt>
+
+ <dd>Copy <code>changelog.html</code>, <code>pull-request.html</code> and
+ <code>css/readyset.css</code> (which styles the changelog's category headings) into your
+ project, and <code>templates/pt</code> if you want the Portuguese copies. If your project plan
+ holds its own definition of done, keep it there or move it into the development methodology; the
+ <a href="HOWTO-upgrade.html">upgrade guide</a> describes merging new template versions with a
+ vendor branch in git.</dd>
+
+
+ <dt>Version Compatibility</dt>
+
+ <dd>No element ids or anchors were removed or renamed. The plan keeps its
+ <code>definitionofdone</code> section, now holding a link to the methodology.</dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="recentchanges">
+ <h3>Recent Changes</h3>
+
+ <table>
+  <tr class="a"><th>Type</th><th>Summary</th></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: changelog</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: pull request</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Every template offered as a Markdown download</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>European Portuguese copies of the remaining templates, all but the licence</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Enrolment test cases, ISO/IEC 25010:2023 glossary entries and "regulation reviewed as of" dates</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Definition of done kept in one place, with a translation item</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Weekly check of external links</td></tr>
+  <tr class="a"><td>DEFECT</td><td>The Portuguese test cases page showed garbled accented letters</td></tr>
+  <tr class="a"><td>DEFECT</td><td>Three words-of-wisdom links led to pages the Internet Archive does not have</td></tr>
+  <tr class="a"><td>DEFECT</td><td>The alphabetical lists on the browse pages were out of order</td></tr>
+  <tr class="a"><td>DEFECT</td><td>The licence page said it was "not yet" translated, though it is never translated</td></tr>
+ </table>
+
+ </div> <!-- /recentchanges -->
+
+
+ <div id="knownproblems">
+ <h3>Known Problems and Workarounds</h3>
+
+ <ul>
+  <li>The regulatory sections reflect the law as of December 2026 and are not legal advice. Two EU
+  amendments that would change GDPR record keeping and cookie consent were still under
+  negotiation.</li>
+  <li>The Portuguese copies have not yet been read by a native speaker; report wording problems on
+  the issue tracker.</li>
+  <li>A Portuguese copy is a translation of the English page as of this release; a later change to
+  the English page reaches the copy only when the copy is updated.</li>
+  <li>The Markdown copies exist only on the published site, not in the repository.</li>
+ </ul>
+
+ </div> <!-- /knownproblems -->
+
+
+</div>
+</div>
+</body>
+</html>

@@ -32,6 +32,14 @@ public class ContentPathsTests
         Assert.Equal([translated, path], ContentPaths.Candidates(path, "pt"));
     }
 
+    [Fact]
+    public void The_licence_is_never_looked_for_in_a_culture_folder()
+    {
+        Assert.True(ContentPaths.StaysEnglish("templates/readyset-license.html"));
+        Assert.False(ContentPaths.StaysEnglish("templates/proposal.html"));
+        Assert.Equal(["templates/readyset-license.html"], ContentPaths.Candidates("templates/readyset-license.html", "pt"));
+    }
+
     [Theory]
     [InlineData(null, "en")]
     [InlineData("", "en")]

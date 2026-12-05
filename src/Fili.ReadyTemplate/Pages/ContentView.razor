@@ -23,6 +23,10 @@ else
     {
         <div class="tip">@L["Content_NotTranslated", L["Lang_" + _page.RequestedCulture]]</div>
     }
+    else if (_page.RequestedCulture != CultureService.Default && ContentPaths.StaysEnglish(_path))
+    {
+        <div class="tip">@L["Content_EnglishOnly"]</div>
+    }
     @if (_page.MarkdownPath is { } md)
     {
         <p class="download"><a href="@md" download>@L["Content_DownloadMarkdown"]</a></p>

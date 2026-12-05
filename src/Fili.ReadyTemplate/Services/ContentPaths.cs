@@ -17,10 +17,16 @@ public static class ContentPaths
         return Uri.UnescapeDataString(path.TrimStart('/'));
     }
 
+    /// <summary>
+    /// True for content that is never translated: the ReadySET licence must ship exactly as
+    /// written, so every culture shows the English original and says why.
+    /// </summary>
+    public static bool StaysEnglish(string path) => path == "templates/readyset-license.html";
+
     /// <summary>The paths to try, most specific first: the culture's copy, then the original.</summary>
     public static IReadOnlyList<string> Candidates(string path, string culture)
     {
-        if (culture == CultureService.Default)
+        if (culture == CultureService.Default || StaysEnglish(path))
         {
             return [path];
         }

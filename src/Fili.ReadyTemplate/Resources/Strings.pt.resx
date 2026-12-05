@@ -65,6 +65,7 @@
   <data name="Group_Planning" xml:space="preserve"><value>Planeamento do projeto</value></data>
   <data name="Group_Requirements" xml:space="preserve"><value>Requisitos e especificação</value></data>
   <data name="Group_Design" xml:space="preserve"><value>Arquitetura e desenho</value></data>
+  <data name="Group_Compliance" xml:space="preserve"><value>Segurança e conformidade</value></data>
   <data name="Group_Implementation" xml:space="preserve"><value>Implementação e testes</value></data>
   <data name="Group_Deployment" xml:space="preserve"><value>Implantação e instalação</value></data>
   <data name="Group_Operations" xml:space="preserve"><value>Operações e suporte</value></data>
@@ -121,6 +122,8 @@
   <data name="Tpl_Faq" xml:space="preserve"><value>FAQ / guia de resolução de problemas</value></data>
   <data name="Tpl_SecurityPolicy" xml:space="preserve"><value>Política de segurança</value></data>
   <data name="Tpl_Accessibility" xml:space="preserve"><value>Declaração de acessibilidade</value></data>
+  <data name="Tpl_Privacy" xml:space="preserve"><value>Aviso de privacidade e registo das atividades de tratamento</value></data>
+  <data name="Tpl_Traceability" xml:space="preserve"><value>Matriz de rastreabilidade</value></data>
   <data name="Tpl_Postmortem" xml:space="preserve"><value>Revisão de incidentes e retrospetiva</value></data>
   <data name="Tpl_ImplementationNotes" xml:space="preserve"><value>Notas de implementação</value></data>
   <data name="Tpl_Glossary" xml:space="preserve"><value>Glossário</value></data>

@@ -67,6 +67,8 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo Faq = new("faq.html", "Tpl_Faq");
     public static readonly TemplateInfo SecurityPolicy = new("security-policy.html", "Tpl_SecurityPolicy");
     public static readonly TemplateInfo Accessibility = new("accessibility.html", "Tpl_Accessibility");
+    public static readonly TemplateInfo Privacy = new("privacy.html", "Tpl_Privacy");
+    public static readonly TemplateInfo Traceability = new("traceability.html", "Tpl_Traceability");
     public static readonly TemplateInfo ImplementationNotes = new("implementation-notes.html", "Tpl_ImplementationNotes");
     public static readonly TemplateInfo Glossary = new("glossary.html", "Tpl_Glossary");
     public static readonly TemplateInfo GlossaryStd = new("glossary-std.html", "Tpl_GlossaryStd");
@@ -85,7 +87,7 @@ public sealed class TemplateCatalog
         FeatureSet, Features, FeatureFormat, Design, DesignArchitecture, DesignComponents, DesignSrcOrg,
         DesignUi, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes,
-        DemoScript, Faq, SecurityPolicy, Accessibility, ImplementationNotes, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
+        DemoScript, Faq, SecurityPolicy, Accessibility, Privacy, Traceability, ImplementationNotes, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
         ReviewMeetingChecklists, Postmortem, Sdm, License,
     ];
 
@@ -96,7 +98,6 @@ public sealed class TemplateCatalog
             new(Overview),
             new(Proposal, new TemplateNode(TargetAndBenefits)),
             new(Plan, new TemplateNode(ResourceNeeds), new TemplateNode(Risks)),
-            new(Legal),
             new(QaPlan),
         ]),
         new("Group_Requirements",
@@ -104,14 +105,19 @@ public sealed class TemplateCatalog
             new(UserNeeds, new TemplateNode(InterviewNotes), new TemplateNode(InterviewChecklist)),
             new(Srs,
                 new TemplateNode(UseCaseSuite), new TemplateNode(UseCases), new TemplateNode(UseCaseFormat),
-                new TemplateNode(FeatureSet), new TemplateNode(Features), new TemplateNode(FeatureFormat)),
+                new TemplateNode(FeatureSet), new TemplateNode(Features), new TemplateNode(FeatureFormat),
+                new TemplateNode(Traceability)),
         ]),
         new("Group_Design",
         [
             new(Design,
                 new TemplateNode(DesignArchitecture), new TemplateNode(DesignComponents), new TemplateNode(DesignSrcOrg),
                 new TemplateNode(DesignUi), new TemplateNode(DesignPersistence), new TemplateNode(DesignScalability),
-                new TemplateNode(DesignSecurity), new TemplateNode(ThreatModel), new TemplateNode(Adr)),
+                new TemplateNode(DesignSecurity), new TemplateNode(Adr)),
+        ]),
+        new("Group_Compliance",
+        [
+            new(Legal), new(ThreatModel), new(SecurityPolicy), new(Privacy), new(Accessibility),
         ]),
         new("Group_Implementation",
         [
@@ -126,7 +132,7 @@ public sealed class TemplateCatalog
         ]),
         new("Group_Operations",
         [
-            new(Faq), new(SecurityPolicy), new(Accessibility), new(ImplementationNotes),
+            new(Faq), new(ImplementationNotes),
         ]),
         new("Group_Continuous",
         [
@@ -151,7 +157,7 @@ public sealed class TemplateCatalog
         new(2,
         [
             new(UserNeeds, new TemplateNode(InterviewNotes)),
-            new(Srs, new TemplateNode(UseCaseSuite), new TemplateNode(FeatureSet)),
+            new(Srs, new TemplateNode(UseCaseSuite), new TemplateNode(FeatureSet), new TemplateNode(Traceability)),
         ]),
         new(3,
         [
@@ -170,7 +176,7 @@ public sealed class TemplateCatalog
         new(7,
         [
             new(Install), new(ReleaseNotes), new(UserGuide), new(DemoScript), new(Faq), new(SecurityPolicy),
-            new(Accessibility), new(ImplementationNotes),
+            new(Privacy), new(Accessibility), new(ImplementationNotes),
         ]),
         new(null, [new(StatusReport), new(Postmortem)]),
     ];

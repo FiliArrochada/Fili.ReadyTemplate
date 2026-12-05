@@ -51,7 +51,10 @@ WebAssembly build needs `dotnet workload install wasm-tools` once.
 - Translated **content** lives in a culture folder beside the original (`templates/pt/x.html`,
   `docs/pt/x.html`, `docs/readyset/pt/x.html`). `ContentPaths.Candidates` encodes that rule;
   `ContentLoader` tries the culture copy, then the English original, and flags the fallback so
-  the viewer can say so. A translated template links its stylesheets with `../css/`.
+  the viewer can say so. A translated template is written for its own folder, so it works when
+  copied out and passes the link tests: stylesheets as `../css/`, other pages as `../plan.html`.
+  `ContentLoader` therefore rebases relative links against the file it actually loaded
+  (`sourcePath`) but keeps `#fragment` links on the English path the site navigates by.
 
 ## Traps already fallen into
 

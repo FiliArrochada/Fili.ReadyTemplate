@@ -16,7 +16,8 @@ public sealed class ContentLoader(HttpClient http, CultureService culture)
             var html = await TryGetAsync(candidate);
             if (html is not null)
             {
-                return ContentParser.Parse(html, culture.Current, fellBackToDefault: candidate != candidates[0], contentPath: linkBase ?? path);
+                return ContentParser.Parse(html, culture.Current, fellBackToDefault: candidate != candidates[0],
+                    contentPath: linkBase ?? path, sourcePath: linkBase ?? candidate);
             }
         }
 

@@ -103,6 +103,18 @@ public class ContentParserTests
         Assert.Equal($"<a href=\"{expected}\">x</a>", body);
     }
 
+    [Theory]
+    [InlineData("../glossary-std.html#wcag", "templates/glossary-std.html#wcag")]
+    [InlineData("../../docs/faq.html", "docs/faq.html")]
+    [InlineData("../css/readyset.css", "templates/css/readyset.css")]
+    [InlineData("#statement", "templates/accessibility.html#statement")]
+    public void Links_inside_a_translation_resolve_from_its_culture_folder_but_fragments_keep_the_original_path(string original, string expected)
+    {
+        var body = ContentParser.RebaseLinks($"<a href=\"{original}\">x</a>", "templates/accessibility.html", "templates/pt/accessibility.html");
+
+        Assert.Equal($"<a href=\"{expected}\">x</a>", body);
+    }
+
     [Fact]
     public void A_root_fragment_keeps_root_relative_links_and_rebases_fragments_to_the_root()
     {

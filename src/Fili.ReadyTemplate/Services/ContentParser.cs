@@ -26,13 +26,18 @@ public static partial class ContentParser
     /// The base-relative path the content was written for, such as <c>templates/proposal.html</c>.
     /// Links inside it are rebased against this path's folder; an empty string means the site root.
     /// </param>
-    public static ContentPage Parse(string html, string requestedCulture, bool fellBackToDefault, string contentPath = "")
+    /// <param name="sourcePath">
+    /// The path the file was actually read from, when that differs from <paramref name="contentPath"/>:
+    /// a translation in <c>templates/pt/</c> writes <c>../plan.html</c> so that it also works as a
+    /// standalone file. Defaults to <paramref name="contentPath"/>.
+    /// </param>
+    public static ContentPage Parse(string html, string requestedCulture, bool fellBackToDefault, string contentPath = "", string? sourcePath = null)
     {
         var title = TitlePattern().Match(html) is { Success: true } t ? System.Net.WebUtility.HtmlDecode(t.Groups[1].Value.Trim()) : null;
 
         var body = BodyPattern().Match(html) is { Success: true } b ? b.Groups[1].Value : html;
         body = SiteNavPattern().Replace(body, "", 1).Trim();
-        body = RebaseLinks(body, contentPath);
+        body = RebaseLinks(body, contentPath, sourcePath);
 
         return new ContentPage(title, body, requestedCulture, fellBackToDefault);
     }
@@ -44,12 +49,15 @@ public static partial class ContentParser
     /// <c>../docs/faq.html</c>, so those links are rewritten here to base-relative form:
     /// <c>templates/plan.html</c>, <c>docs/faq.html</c>. Fragment-only links become the content's
     /// own path plus the fragment, and root-relative links lose their leading slash. Links with a
-    /// scheme (http, https, mailto, javascript, data) are left alone.
+    /// scheme (http, https, mailto, javascript, data) are left alone. Relative paths resolve against
+    /// <paramref name="sourcePath"/>'s folder (the file's real location); fragments keep
+    /// <paramref name="contentPath"/>, the path the site navigates by.
     /// </summary>
-    public static string RebaseLinks(string body, string contentPath)
+    public static string RebaseLinks(string body, string contentPath, string? sourcePath = null)
     {
-        var slash = contentPath.LastIndexOf('/');
-        var directory = slash < 0 ? "" : contentPath[..(slash + 1)];
+        var source = sourcePath ?? contentPath;
+        var slash = source.LastIndexOf('/');
+        var directory = slash < 0 ? "" : source[..(slash + 1)];
         var root = new Uri("http://content.invalid/" + directory);
 
         return LinkPattern().Replace(body, m =>

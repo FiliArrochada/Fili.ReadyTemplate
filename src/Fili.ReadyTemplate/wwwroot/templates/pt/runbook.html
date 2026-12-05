@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Runbook de operações e piquete</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Runbook de operações e piquete</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>ANO/MES/DIA por NOME-DA-PESSOA</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../implementation-notes.html">Notas de implementação</a> (como o sistema funciona; alertas e painéis)</div>
+    <div><a href="../design-scalability.html#slos">Objetivos de nível de serviço</a>,
+         <a href="../design-persistence.html#backup">Objetivos de cópia de segurança e recuperação</a></div>
+    <div><a href="../postmortem.html">Revisão de incidentes e retrospetiva</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>Referências:</th>
+   <td>
+    <div><a href="https://sre.google/sre-book/being-on-call/">Site Reliability Engineering, capítulo 11: Being On-Call</a></div>
+    <div><a href="https://sre.google/sre-book/managing-incidents/">Site Reliability Engineering, capítulo 14: Managing Incidents</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este <a class="def"
+  href="../glossary-std.html#runbook">runbook</a> (manual de operações) diz à pessoa de <a
+  class="def" href="../glossary-std.html#oncall">piquete</a> o que fazer:
+  a quem ligar, o que significa cada alerta e como responder, como
+  executar as operações de rotina e como conduzir um incidente.  As <a
+  href="../implementation-notes.html">notas de implementação</a> explicam como
+  o sistema funciona; esta página é a lista de verificação usada às três da
+  manhã.  Cada alerta tem uma ligação para a sua entrada aqui.  Mantenham-no curto,
+  mantenham-no no controlo de versões ao lado do código e corrijam-no sempre que
+  estiver errado ou for lento de usar.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Preencham primeiro a escala de piquete e o caminho de escalamento, depois uma
+  entrada por cada alerta que possa chamar alguém.  Escrevam cada passo como um comando
+  ou uma ligação, não como uma descrição.  Se um passo for sempre igual,
+  automatizem-no e deixem aqui apenas o comando.  Apaguem o que não
+  se aplicar; por exemplo, um produto de desktop sem serviço alojado pode precisar apenas
+  da parte de <a href="#incidents">incidentes</a>.
+ </div>
+
+
+ <div id="oncall">
+ <h3>Piquete</h3>
+
+ <dl>
+  <dt>Quem está de piquete, quando, e como se faz a passagem de turno?</dt>
+
+  <dd class="sample1">NOME-DA-ESCALA em FERRAMENTA-DE-CHAMADA: uma pessoa principal e uma
+  secundária, turnos semanais que começam à SEGUNDA-FEIRA às 10:00 HORA-LOCAL.  Horário
+  de chamadas: 24/7 para SEV1, HORARIO-DE-EXPEDIENTE para tudo o resto.  Na
+  passagem de turno, quem sai escreve uma nota curta em CANAL: incidentes
+  em aberto, alertas ruidosos, alterações arriscadas previstas para a semana.  Escala:
+  <a href="LIGACAO-PARA-ESCALA-DE-PIQUETE">escala de piquete</a>.</dd>
+
+  <dd class="sample2">Sem escala: uma equipa pequena partilha o suporte em
+  horário de expediente; fora desse horário o serviço é prestado na medida do possível, e os utilizadores
+  são informados disso.</dd>
+
+  <dt>Como é compensado ou equilibrado o tempo de piquete, e quem
+  decide?  (se houver uma escala fora de horas)</dt>
+
+  <dd>Acordem isto antes do primeiro turno, com as pessoas que vão estar de
+  piquete e com quem é responsável pelas condições de trabalho; a lei local
+  ou os contratos podem fixar regras sobre tempo de descanso e remuneração.  Registem a resposta ou
+  uma ligação para ela aqui: POLITICA-DE-COMPENSACAO.</dd>
+
+  <dt>Quem é chamado a seguir, e quando?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Nível</th><th>Quem</th><th>Quando</th></tr>
+    <tr><td>1</td><td>Piquete principal</td><td>Chamado pelo alerta; confirma no prazo de 15 minutos</td></tr>
+    <tr><td>2</td><td>Piquete secundário</td><td>O principal não confirmou, ou pede ajuda</td></tr>
+    <tr><td>3</td><td>LIDER-DA-EQUIPA</td><td>Não mitigado ao fim de 30 minutos, ou SEV1 declarado</td></tr>
+    <tr><td>4</td><td>RESPONSAVEL-PELA-DEPENDENCIA (por exemplo, base de dados, rede, suporte do fornecedor)</td><td>A causa está fora do nosso serviço; contacto: LIGACAO-DE-CONTACTO</td></tr>
+   </table>
+  </dd>
+
+  <dt>O que chama alguém, e o que apenas abre um pedido?</dt>
+
+  <dd class="sample1">Uma chamada é para algo que os utilizadores notam agora, ou vão
+  notar antes do próximo dia útil, e sobre o qual uma pessoa pode agir: um
+  consumo rápido do <a class="def"
+  href="../glossary-std.html#errorbudget">orçamento de erro</a> (error budget), o serviço
+  em baixo, dados em risco.  Tudo o resto abre um pedido no <a
+  class="def" href="../glossary-std.html#issuetracker">issue tracker</a> (sistema de gestão de pedidos)
+  para o horário de trabalho.  Um alerta que chama alguém e não exige nenhuma ação é corrigido
+  ou removido no prazo de uma iteração.</dd>
+ </dl>
+ </div> <!-- /oncall -->
+
+
+ <div id="alerts">
+ <h3>Alertas</h3>
+
+ <div class="todo">
+  A FAZER: Uma entrada por alerta, pela ordem da tabela de alertas nas <a
+  href="../implementation-notes.html#observability">notas de
+  implementação</a>.  Deem um id a cada entrada e liguem a notificação do alerta
+  a ela.  Mitiguem primeiro, diagnostiquem depois.
+ </div>
+
+ <h4 id="higherrorrate">HIGH-ERROR-RATE</h4>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>O que significa:</th><td class="sample1">O orçamento de erro do NOME-DO-SLO está a ser consumido depressa: mais de N% dos pedidos à API falharam na última hora.  Os utilizadores veem erros agora.  Chama alguém.</td></tr>
+  <tr><th>Primeiras verificações:</th><td class="sample1">
+   <ol>
+    <li><a href="LIGACAO-PARA-PAINEL">Visão geral do serviço</a>: que endpoints, regiões, versões?</li>
+    <li>Histórico de implantações: uma versão ou alteração de configuração começou menos de uma hora antes do alerta?</li>
+    <li>Registos em PLATAFORMA-DE-REGISTOS filtrados por erro e trace id; o painel de dependências.</li>
+   </ol></td></tr>
+  <tr><th>Causas prováveis:</th><td class="sample1">Uma versão ou alteração de configuração com defeito; uma dependência a falhar (base de dados, fornecedor de identidade); sobrecarga.</td></tr>
+  <tr><th>Mitigação:</th><td class="sample1">
+   <ol>
+    <li>Alteração recente: <a href="#procedures">reverter</a> ou desativar a sua feature flag.</li>
+    <li>Sobrecarga: <a href="#procedures">escalar horizontalmente</a>; considerar descartar tráfego não crítico.</li>
+    <li>Dependência em baixo: acompanhar a sua página de estado; ativar o modo degradado com COMANDO, se existir.</li>
+   </ol></td></tr>
+  <tr><th>Escalar quando:</th><td class="sample1">Não mitigado em 30 minutos, dados possivelmente perdidos ou expostos, ou a causa está fora da equipa (ver <a href="#oncall">escalamento</a>).</td></tr>
+  <tr><th>Incidente e revisão:</th><td class="sample1">Declarar um <a href="#incidents">incidente</a> se os utilizadores foram afetados durante mais de N minutos; revê-lo como em <a href="../postmortem.html#incident">Revisão de incidente</a>.</td></tr>
+ </table>
+
+ <h4 id="queuebacklog">QUEUE-BACKLOG</h4>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>O que significa:</th><td>O QUE O ALERTA MEDE E O QUE OS UTILIZADORES NOTAM.  CHAMA ALGUEM OU ABRE PEDIDO.</td></tr>
+  <tr><th>Primeiras verificações:</th><td>PAINEIS, CONSULTAS DE REGISTOS, COMANDOS</td></tr>
+  <tr><th>Causas prováveis:</th><td>CAUSAS JA OBSERVADAS, DA MAIS PROVAVEL PARA A MENOS PROVAVEL</td></tr>
+  <tr><th>Mitigação:</th><td>PASSOS, CADA UM UM COMANDO OU UMA LIGACAO PARA UM <a href="#procedures">PROCEDIMENTO</a></td></tr>
+  <tr><th>Escalar quando:</th><td>CONDICAO E QUEM</td></tr>
+  <tr><th>Incidente e revisão:</th><td>QUANDO DECLARAR UM INCIDENTE E ESCREVER UMA REVISAO</td></tr>
+ </table>
+
+ <div class="tip">
+  DICA: Depois de cada chamada, perguntem se esta entrada ajudou.  Se faltava um
+  passo ou estava errado, corrijam a entrada no mesmo dia; se o alerta não exigiu nenhuma
+  ação, alterem o alerta.
+ </div>
+ </div> <!-- /alerts -->
+
+
+ <div id="procedures">
+ <h3>Procedimentos de rotina</h3>
+
+ <div class="todo">
+  A FAZER: Reduzam cada procedimento a uma lista de verificação curta que alguém que não
+  a escreveu consiga seguir.  Prefiram um único comando automatizado e documentado
+  a muitos passos manuais, e indiquem como verificar que resultou.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>Instalar:</th><td class="sample1">Ver o <a href="../install.html">Guia de instalação</a></td></tr>
+  <tr><th>Implantar / atualizar:</th><td class="sample1">Integrar na main implanta através do pipeline com uma fase canary; ver a <a href="../release-checklist.html">lista de verificação de lançamento</a></td></tr>
+  <tr><th>Reverter:</th><td class="sample1">
+   <ol>
+    <li>Desativar a feature flag, se a alteração estiver por trás de uma</li>
+    <li>Caso contrário, voltar a implantar o artefacto anterior com COMANDO</li>
+    <li>As migrações de base de dados não são revertidas; são compatíveis com a versão anterior</li>
+    <li>Verificar: taxa de erros e latência de volta ao normal na <a href="LIGACAO-PARA-PAINEL">visão geral do serviço</a></li>
+   </ol></td></tr>
+  <tr><th>Iniciar / parar / reiniciar:</th><td class="sample1"><ol><li>PASSO</li><li>PASSO</li></ol></td></tr>
+  <tr><th>Escalar horizontalmente:</th><td class="sample1">Escalamento automático entre N e M réplicas com base no CPU e na profundidade da fila; sobrepor com COMANDO.  Limites conhecidos: ver o <a href="../design-scalability.html">desenho de escalabilidade</a>.</td></tr>
+  <tr><th>Recarregar configuração / rodar segredos:</th><td class="sample1">
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>Após suspeita de exposição: rodar primeiro e depois seguir a <a href="../security-policy.html">política de segurança</a></li>
+   </ol></td></tr>
+  <tr><th>Restaurar a partir de cópia de segurança:</th><td class="sample1">
+   <ol>
+    <li>Declarar um <a href="#incidents">incidente</a>; acordar o ponto de restauro com o <a class="def" href="../glossary-std.html#incidentcommander">coordenador do incidente</a></li>
+    <li>PASSOS OU LIGACAO</li>
+    <li>Verificar os dados restaurados antes de reabrir o tráfego</li>
+   </ol>
+   Objetivos de recuperação: <a href="../design-persistence.html#backup">desenho de persistência</a> e <a href="../implementation-notes.html#backup">notas de implementação</a>.  Último teste: AAAA-MM-DD.</td></tr>
+  <tr><th>Limpeza periódica:</th><td class="sample1">Tratada pela tarefa noturna.  Se falhar, os carregamentos incompletos com mais de um dia podem ser removidos manualmente em segurança.</td></tr>
+ </table>
+ </div> <!-- /procedures -->
+
+
+ <div id="incidents">
+ <h3>Incidentes</h3>
+
+ <div class="todo">
+  A FAZER: Liguem para o processo de incidentes da organização, se existir, e
+  registem apenas o que é diferente para este sistema.
+ </div>
+
+ <dl>
+  <dt>Como se classificam os incidentes?</dt>
+
+  <dd class="sample1">SEV1: serviço em baixo ou perda de dados para muitos utilizadores.
+  SEV2: funcionalidade importante degradada.  SEV3: impacto menor, existe uma
+  alternativa provisória.</dd>
+
+  <dt>Como se declara e conduz um incidente?</dt>
+
+  <dd class="sample1">Qualquer pessoa pode declarar um em CANAL; em caso de dúvida,
+  declarem.  Nomeiem um coordenador do incidente, que coordena e decide,
+  e um responsável pela comunicação, que mantém informados os utilizadores e as partes interessadas; numa
+  equipa pequena, uma só pessoa pode acumular as duas funções até chegar ajuda.
+  Mitiguem primeiro (reverter, desativar a flag, fazer failover) e diagnostiquem
+  depois.  Mantenham uma cronologia no canal.</dd>
+
+  <dt>Como são informados os utilizadores e as partes interessadas?  (se pessoas fora da
+  equipa dependerem do serviço)</dt>
+
+  <dd class="sample1">O responsável pela comunicação atualiza a <a
+  href="LIGACAO-PARA-PAGINA-DE-ESTADO">página de estado</a> a cada 30 minutos para SEV1
+  e SEV2, e quando o incidente termina.  Os clientes com contrato são
+  informados conforme este exigir: TERMOS-DO-CONTRATO.</dd>
+
+  <dt>É preciso notificar alguém fora da equipa?  (se
+  aplicável)</dt>
+
+  <dd>Se dados pessoais puderem ter sido perdidos ou expostos, envolvam de imediato
+  RESPONSAVEL-PELA-PRIVACIDADE: uma violação de dados pessoais pode implicar prazos
+  legais curtos (ver o <a href="../privacy.html">aviso de privacidade e
+  registo das atividades de tratamento</a>).  Para incidentes de segurança e vulnerabilidades
+  ativamente exploradas, ver <a href="../security-policy.html#regulatory">Notificação
+  regulamentar</a>.  Quem decide é a pessoa indicada no <a
+  href="../security-policy.html#roles">Tratamento interno</a> da política de segurança; as
+  funções indicadas em Notificação regulamentar enviam a notificação.</dd>
+
+  <dt>O que acontece depois?</dt>
+
+  <dd class="sample1">Uma <a
+  href="../postmortem.html#incident">revisão de incidente</a> (postmortem) sem atribuição de culpa (blameless)
+  no prazo de cinco dias úteis sempre que os seus <a
+  href="../postmortem.html#required">critérios</a> sejam cumpridos, pelo menos para
+  todos os SEV1 e SEV2.  As revisões são guardadas em LOCAL.</dd>
+ </dl>
+ </div> <!-- /incidents -->
+
+
+ <div id="roles">
+ <h3>Responsabilidade e revisão</h3>
+
+ <dl>
+  <dt>Quem é o responsável por este runbook, e quando é revisto?</dt>
+
+  <dd class="sample1">NOME-DA-PESSOA (responsável pelo serviço) mantém-no atualizado.  É
+  verificado após cada incidente e cada chamada em que faltou um
+  passo, em cada versão que altere as operações (um novo alerta,
+  componente ou procedimento) e, pelo menos, a cada N MESES, seguindo um
+  procedimento do princípio ao fim.</dd>
+ </dl>
+ </div> <!-- /roles -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

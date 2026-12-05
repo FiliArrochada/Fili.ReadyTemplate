@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Glossário: termos do projeto</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Glossário</h2>
+
+ <div class="tabs">
+ <table border="0" cellspacing="0" cellpadding="0"><tr>
+  <th>Termos do projeto</th>
+  <td><a href="../glossary-std.html">Termos padrão</a></td>
+ </tr></table>
+ </div>
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este ficheiro é um
+  dicionário dos termos tal como são usados ao longo do projeto.
+  Escrever aqui as definições de termos e siglas ajuda a manter os
+  outros documentos mais concisos e precisos.  Um glossário partilhado
+  evita mal-entendidos, mantém coerentes os nomes usados nos requisitos,
+  no código, na interface e no suporte, e ajuda novos membros da
+  equipa e tradutores a serem produtivos mais depressa.  Qualquer pessoa da equipa pode acrescentar um termo; uma pessoa é responsável pelo
+  ficheiro e resolve as divergências.
+ </div> <!-- /processimpact -->
+
+ <div>Ir para: <a href="#A">A</a> | <a href="#B">B</a> | <a
+ href="#C">C</a> | <a href="#D">D</a> | <a href="#E">E</a> | <a
+ href="#F">F</a> | <a href="#G">G</a> | <a href="#H">H</a> | <a
+ href="#I">I</a> | <a href="#J">J</a> | <a href="#K">K</a> | <a
+ href="#L">L</a> | <a href="#M">M</a> | <a href="#N">N</a> | <a
+ href="#O">O</a> | <a href="#P">P</a> | <a href="#Q">Q</a> | <a
+ href="#R">R</a> | <a href="#S">S</a> | <a href="#T">T</a> | <a
+ href="#U">U</a> | <a href="#V">V</a> | <a href="#W">W</a> | <a
+ href="#X">X</a> | <a href="#Y">Y</a> | <a href="#Z">Z</a> | <a
+ href="#Other">Outros</a> </div>
+
+
+
+
+ <h3>Termos específicos do projeto</h3>
+
+ <div class="tip">
+  DICAS:
+  <ul>
+   <li>Deem a cada termo um id="NOME-DO-TERMO" estável, para que outros documentos
+   o possam referir com class="def", por exemplo, <code>&lt;a class="def"
+   href="glossary.html#student"&gt;estudante&lt;/a&gt;</code>.  Nunca
+   mudem o id de um termo depois de outros documentos o referirem.</li>
+
+   <li>Se houver alguma dúvida sobre o significado de um termo, registem-na
+   aqui.  Se alguém (por exemplo, o cliente, um regulamento ou uma norma)
+   vos deu uma definição a usar, citem-na e indiquem a fonte.</li>
+
+   <li>Se um termo foi usado no passado mas deixou de o ser,
+   mantenham-no na lista, marquem-no como "obsoleto" e liguem-no ao
+   termo ou termos que o substituem.  Por exemplo, <a href="#roster">lista de turma</a>,
+   ou o termo padrão informal <a
+   href="../glossary-std.html#bug">bug</a>.</li>
+
+   <li>Definam apenas termos específicos do projeto, ou que um novo membro
+   da equipa não conheceria.  Para termos gerais de engenharia de software
+   (por exemplo, <a href="../glossary-std.html#slo">SLO</a>, <a
+   href="../glossary-std.html#sbom">SBOM</a>), liguem antes aos <a
+   href="../glossary-std.html">termos padrão</a>.</li>
+
+   <li>Este glossário pode servir de modelo de domínio simples ou de
+   dicionário de dados.  Usem os mesmos nomes nos requisitos, no código, na base de dados,
+   na interface e nos materiais de suporte, para que cada palavra signifique sempre
+   uma só coisa.  Definam os objetos de dados importantes pelo seu significado e pelos
+   atributos principais, e assinalem os que contêm <a
+   href="../glossary-std.html#personaldata">dados pessoais</a>. Por
+   exemplo, vejam <a href="#student">estudante</a> e <a
+   href="#gpa">GPA</a>.</li>
+
+   <li>Se o produto for traduzido, indiquem os termos que não devem ser
+   traduzidos (nomes do produto e de funcionalidades) e deem aos tradutores a
+   tradução aprovada dos termos principais.</li>
+
+  </ul>
+ </div>
+
+
+ <dl>
+
+<a name="A"></a>
+
+<a name="B"></a>
+
+
+<a name="C"></a>
+
+  <dt id="class-standing">Ano curricular</dt>
+
+  <dd>Atributo calculado do <a href="#student">estudante</a> com base no
+  número de unidades de crédito concluídas.  Usado para determinar a prioridade na
+  inscrição em unidades curriculares.</dd>
+
+  <dd>Significado real dos valores:
+  <table>
+   <tr><th>1.º ano</th><td>Menos de 90 unidades</td></tr>
+   <tr><th>2.º ano</th><td>Entre 90 e 180 unidades</td></tr>
+   <tr><th>3.º ano</th><td>Entre 180 e 270 unidades</td></tr>
+   <tr><th>4.º ano (finalista)</th><td>Mais de 270 unidades concluídas</td></tr>
+  </table></dd>
+
+<a name="D"></a>
+
+
+<a name="E"></a>
+
+  <dt id="enrollment">Inscrição</dt>
+
+  <dd class="sample1"><i>n.</i> O registo de que um <a
+  href="#student">estudante</a> está inscrito numa turma de uma unidade curricular
+  num período letivo.  Atributos principais: estudante, turma, estado (em lista de espera,
+  inscrito, desistente) e data de cada mudança de estado.  Não confundir
+  com a admissão na escola.</dd>
+
+<a name="F"></a>
+
+
+<a name="G"></a>
+
+  <dt id="gef">GEF</dt>
+
+  <dd class="sample1"><i>n.</i> Graph Editing Framework, a
+  biblioteca open source de terceiros que o planeador de unidades curriculares usa para desenhar
+  diagramas de precedências (caixas e setas).  A versão e a licença estão
+  registadas no SBOM.</dd>
+
+  <dt id="gpa">GPA</dt>
+
+  <dd class="sample1"><i>n.</i> Grade Point Average (média ponderada). O GPA é um número decimal
+  entre 0,00 e 4,00, com 2 casas decimais.  Calculado a partir da
+  média das classificações das unidades curriculares concluídas no histórico escolar, ponderada pelas
+  unidades de crédito.  Usado para ordenar os estudantes e para ativar o quadro de
+  mérito (Dean's List) e o regime de aproveitamento insuficiente.</dd>
+
+
+<a name="H"></a>
+
+<a name="I"></a>
+
+  <dt id="ics">ICS</dt>
+
+  <dd class="sample1"><i>n.</i> Sigla da School of Information
+  and Computer Sciences, o primeiro departamento a usar o sistema.
+  Escrevam o nome por extenso na primeira ocorrência em texto destinado aos utilizadores.</dd>
+
+<a name="J"></a>
+
+<a name="K"></a>
+
+<a name="L"></a>
+
+<a name="M"></a>
+
+<a name="N"></a>
+
+<a name="O"></a>
+
+<a name="P"></a>
+
+<a name="Q"></a>
+
+<a name="R"></a>
+
+  <dt id="roster">Lista de turma</dt>
+
+  <dd class="sample1"><i>n.</i> <b>Obsoleto.</b> Usado nas primeiras
+  versões tanto para a lista de estudantes de uma turma como para a lista de
+  docentes.  Digam antes lista de <a href="#enrollment">inscrições</a> ou
+  distribuição de serviço docente.</dd>
+
+<a name="S"></a>
+
+  <dt id="sis">SIS</dt>
+
+  <dd class="sample1"><i>n.</i> Student Information System, o
+  sistema de registo da universidade, já existente, para os dados dos <a
+  href="#student">estudantes</a>.  Este projeto lê dele
+  através da sua API e nunca escreve nele.</dd>
+
+  <dt id="student">Estudante</dt>
+
+  <dd class="sample1"><i>n.</i> Pessoa que frequenta uma escola para obter
+  um grau académico.  Os atributos persistentes incluem: student_id_number (chave primária), GPA,
+  curso e years_at_school.  Contém <a
+  href="../glossary-std.html#personaldata">dados pessoais</a>: mostrados apenas
+  ao próprio estudante e a funcionários autorizados, e apagados PRAZO-DE-CONSERVACAO
+  após a conclusão do curso.</dd>
+
+  <dt id="senior">Finalista</dt>
+
+  <dd class="sample1"><i>n.</i> Um finalista é um tipo especial de <a
+  href="#undergraduate">estudante de licenciatura</a> que tem um determinado número de
+  créditos no seu histórico escolar. O years_at_school não
+  determina o estatuto de finalista.  A FAZER: quantos créditos são necessários?</dd>
+
+<a name="T"></a>
+
+  <dt id="term1">TERMO1</dt>
+
+  <dd>DEFINICAO1</dd>
+
+  <dt id="term2">TERMO2</dt>
+
+  <dd>DEFINICAO2A (primeiro significado)</dd>
+
+  <dd>DEFINICAO2B (segundo significado; indiquem que documentos o usam)</dd>
+
+
+  <dt id="term3">TERMO3</dt>
+
+  <dd>DEFINICAO3</dd>
+
+  <dt id="term4">TERMO4</dt>
+
+  <dd>DEFINICAO4</dd>
+
+  <dt id="term5">TERMO5</dt>
+
+  <dd>DEFINICAO5</dd>
+
+  <dt id="term6">TERMO6</dt>
+
+  <dd>DEFINICAO6</dd>
+
+<a name="U"></a>
+
+
+  <dt id="undergraduate">Estudante de licenciatura</dt>
+
+  <dd class="sample1">Um tipo de <a href="#student">estudante</a>. A FAZER:
+  acrescentar mais detalhe.</dd>
+
+<a name="V"></a>
+
+<a name="W"></a>
+
+<a name="X"></a>
+
+<a name="Y"></a>
+
+<a name="Z"></a>
+
+<a name="Other"></a>
+
+
+
+
+
+ </dl>
+
+
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/glossary.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

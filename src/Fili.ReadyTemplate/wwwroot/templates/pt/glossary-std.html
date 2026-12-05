@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Glossário: termos padrão</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Glossário</h2>
+
+ <div class="tabs">
+ <table border="0" cellspacing="0" cellpadding="0"><tr>
+  <td><a href="../glossary.html">Termos do projeto</a></td>
+  <th>Termos padrão</th>
+ </tr></table>
+ </div>
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este ficheiro é um
+  dicionário de termos padrão, definidos tal como são usados de
+  projeto para projeto.  Cada projeto não deverá precisar de editar este
+  ficheiro; coloquem os termos específicos do projeto no <a href="../glossary.html">glossário
+  do projeto</a>.  Outros modelos têm ligações para aqui, por isso mantenham
+  estável o id de cada termo.  Escrever aqui as definições de termos e siglas
+  ajuda a manter os outros documentos mais concisos e fáceis de editar.  Consultem o <a
+  href="https://filiarrochada.github.io/Fili.ReadyTemplate/templates/glossary-std.html">glossário
+  do ReadySET</a> para ver se há atualizações.
+ </div> <!-- /processimpact -->
+
+ <div>Ir para:
+  <a href="#general_section">Geral</a> |
+  <a href="#cs_section">Informática e tecnologia</a> |
+  <a href="#process_section">Processo</a> |
+  <a href="#tools_section">Ferramentas de desenvolvimento de software</a> |
+  <a href="#requirements_section">Requisitos</a> |
+  <a href="#design_section">Desenho</a> |
+  <a href="#designgoals_section">Objetivos de desenho</a> |
+  <a href="#qa_section">Termos de garantia da qualidade</a> |
+  <a href="#qagoals_section">Objetivos de garantia da qualidade</a> |
+  <a href="#additional_section">Termos adicionais</a>
+ </div>
+
+ <div id="general_section">
+
+ <h3>Termos gerais</h3>
+
+ <dl>
+
+  <dt id="chipaway">Desbastar (chipping away)</dt>
+
+  <dd>O processo de retirar dos modelos o texto de exemplo que não se
+  aplica ao projeto em curso.  Muitas vezes, parte do texto de exemplo
+  é mantida ou revista para se ajustar ao projeto.  Mesmo quando o
+  texto de exemplo não se ajusta ao projeto, oferece um exemplo
+  reutilizável de como redigir esse tipo de descrição.  A expressão
+  vem de uma velha anedota: quando perguntam a um escultor como esculpiu
+  a estátua de mármore de um cavalo, ele responde: "Foi fácil, comecei
+  com um grande bloco de mármore e desbastei tudo o que não parecia um
+  cavalo."</dd>
+
+
+  <dt id="attachedworksheet">Folha de trabalho anexa (attached worksheet)</dt>
+
+  <dd>A ideia é semelhante a preencher a declaração de IRS e usar
+  anexos para calcular subtotais ou tomar decisões específicas.  Ou
+  seja, os modelos têm uma hierarquia: há os modelos principais e,
+  depois, folhas de trabalho para temas específicos.  Dividimos a
+  informação por vários ficheiros para que cada ficheiro trate de um
+  só tema e possa ser trabalhado por uma pessoa num tempo
+  razoável.</dd>
+
+  <dt id="processimpactterm">Impacto no processo (process impact)</dt>
+
+  <dd>A caixa de impacto no processo de cada modelo explica onde o
+  modelo se encaixa no processo de desenvolvimento de software.
+  Normalmente inclui um breve comentário sobre quem deve criar o
+  documento e quem se espera que o use.  Podem alterar a caixa de
+  impacto no processo, mas não deverá ser preciso.</dd>
+
+
+  <dt id="checklist">Lista de verificação (checklist)</dt>
+
+  <dd>Há dois tipos de listas de verificação:
+   <ul>
+    <li>Muitos dos modelos têm uma secção com perguntas que vos ajudam
+    a verificar o trabalho feito nesse modelo.  Muitas vezes, as
+    respostas de exemplo às perguntas levam-vos a tomar alguma medida
+    corretiva.</li>
+
+    <li>Para as reuniões de revisão de desenho e de código, há ligações
+    para diretrizes e listas de verificação que ajudam a identificar
+    erros comuns nesses artefactos.</li>
+   </ul>
+  </dd>
+
+
+  <dt id="stickynote">Nota adesiva (sticky note)</dt>
+
+  <dd>A ideia é semelhante a um post-it colado num documento a
+  indicar "assine aqui" ou a pedir que se preencha uma certa parte.
+  Há dois tipos de notas adesivas:
+  <ul>
+   <li>A FAZER: explica como preencher o modelo.  É o mínimo que
+   precisam de fazer.  Um dos principais objetivos do ReadySET é ajudar
+   a equipa a realizar <i>depressa</i> as atividades básicas de
+   engenharia de software.  As notas A FAZER facilitam-no, tornando os
+   modelos mais autoexplicativos.</li>
+
+   <li>DICA: ajuda a encontrar melhores formas de preencher o modelo.
+   Outro dos principais objetivos do ReadySET é ajudar a equipa a tomar
+   melhores decisões, que podem tornar todo o projeto mais bem-sucedido.
+   As notas DICA ajudam nisso.</li>
+  </ul>
+
+  Depois de fazerem o que a nota adesiva indica, podem apagar a
+  nota.  No ficheiro HTML, estão marcadas com class="todo" ou
+  class="tip".
+  </dd>
+
+
+ </dl>
+ </div> <!-- /general_section -->
+
+
+ <div id="cs_section">
+
+ <h3>Termos de informática e tecnologia</h3>
+
+ <dl>
+
+  <dt id="api">API (interface de programação de aplicações, Application Program Interface)</dt>
+
+  <dd>Uma API é o conjunto de operações, formatos de dados e regras que
+  um componente de software disponibiliza aos outros.  Outros programas
+  usam-na através de chamadas diretas a funções (a API de uma
+  biblioteca) ou através da rede, por exemplo, APIs HTTP/JSON ("REST"),
+  gRPC, GraphQL, filas de mensagens ou fluxos de eventos, ou os antigos
+  serviços web <a href="#soap" class="def">SOAP</a>.  Uma API publicada
+  é um contrato: alterá-la pode estragar quem a consome, por isso é
+  versionada e descrita num formato legível por máquina, como um
+  documento OpenAPI.</dd>
+
+
+  <dt id="soap">SOAP (Simple Object Access Protocol)</dt>
+
+  <dd>Um protocolo de mensagens baseado em XML, normalizado pelo W3C,
+  para invocar operações num servidor.  Ainda aparece em muitas
+  integrações empresariais e da administração pública; a maioria das
+  novas APIs web usa antes HTTP com JSON.</dd>
+
+  <dt id="accessibility">Acessibilidade (accessibility, a11y)</dt>
+  <dd>O grau em que pessoas com deficiência, incluindo quem usa
+  tecnologias de apoio como leitores de ecrã, ampliadores, controlo por
+  voz ou apenas o teclado, conseguem usar o produto.  Normalmente
+  especifica-se pela conformidade com as <a href="#wcag" class="def">WCAG</a>.</dd>
+
+  <dt id="wcag">WCAG (Diretrizes de Acessibilidade para o Conteúdo da Web, Web Content Accessibility Guidelines)</dt>
+  <dd>A norma do W3C para conteúdo web acessível, organizada em
+  critérios de sucesso testáveis nos níveis A, AA e AAA.  A versão
+  atual é a <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>;
+  o nível AA é o objetivo habitual.  As leis de acessibilidade e as
+  regras de contratação pública, por exemplo, o Ato Europeu da
+  Acessibilidade, remetem para o nível AA das WCAG diretamente ou
+  através de normas como a <a href="#en301549" class="def">EN 301 549</a>.</dd>
+
+  <dt id="en301549">EN 301 549</dt>
+  <dd>A norma europeia de acessibilidade de produtos e serviços de TIC,
+  publicada pelo ETSI, pelo CEN e pelo CENELEC.  Para conteúdo web
+  adota o nível AA das WCAG e acrescenta requisitos para software,
+  documentos, hardware e serviços de apoio.</dd>
+
+  <dt id="accessibilitystatement">Declaração de acessibilidade (accessibility statement)</dt>
+  <dd>Uma página pública que indica o grau de acessibilidade de um
+  produto, que conteúdos não são acessíveis e porquê, e como os
+  utilizadores podem comunicar uma barreira.  O direito da UE exige-a
+  aos sítios web e aplicações do setor público; vejam o <a
+  href="../accessibility.html">modelo de declaração de acessibilidade</a>.</dd>
+
+  <dt id="acr">ACR (relatório de conformidade de acessibilidade, Accessibility Conformance Report)</dt>
+  <dd>Um relatório de como um produto cumpre cada critério de uma norma
+  de acessibilidade, normalmente redigido no modelo VPAT (Voluntary
+  Product Accessibility Template) do ITI e pedido na contratação
+  pública.  Descreve o produto; não é uma certificação.</dd>
+
+  <dt id="i18n">Internacionalização (internationalisation, i18n)</dt>
+  <dd>Conceber e construir o produto de modo a poder ser adaptado a
+  outras línguas e regiões sem alterar o código: textos externalizados,
+  texto Unicode, datas, números e moedas de acordo com a região,
+  esquemas da direita para a esquerda e espaço para traduções mais
+  longas.</dd>
+
+  <dt id="l10n">Localização (localisation, l10n)</dt>
+  <dd>Adaptar um produto internacionalizado a uma região específica:
+  traduzir o texto e ajustar formatos, conteúdos, imagens e textos
+  legais às expectativas locais.</dd>
+
+ </dl>
+ </div> <!-- /cs_section -->
+
+
+
+ <div id="process_section">
+
+ <h3>Termos de processo</h3>
+
+ <dl>
+
+  <dt id="ccb">Comité de controlo de alterações (Change Control Board, CCB)</dt>
+  <dd>Um grupo de pessoas que analisa as alterações propostas aos
+  requisitos e/ou ao código-fonte do projeto para aceitar ou rejeitar
+  alterações em cada versão.  As alterações propostas são normalmente
+  rejeitadas se introduzirem demasiado risco ou se gerarem esforço
+  adicional (por exemplo, a necessidade de repetir muitos testes sobre
+  código novo).  Um CCB é normalmente composto por gestores e por
+  representantes de outras partes interessadas, como o grupo de QA e
+  clientes-chave.  As equipas que lançam versões em contínuo substituem
+  muitas vezes um CCB formal pela triagem do backlog feita por um
+  product owner, pela revisão de pull requests e por uma checklist de versão.</dd>
+
+  <dt id="featurecomplete">Funcionalidades completas (Feature Complete)</dt> <dd>Diz-se
+  que uma versão tem as "funcionalidades completas" quando a equipa de
+  desenvolvimento concorda que não serão acrescentadas novas
+  funcionalidades a esta versão.  Podem ainda ser sugeridas novas
+  funcionalidades para versões posteriores.  Ainda é preciso trabalho de
+  desenvolvimento para implementar todas as funcionalidades e corrigir
+  defeitos.  Com <a href="#featureflag" class="def">feature
+  flags</a>, funcionalidades inacabadas podem ser integradas mas ficar
+  desligadas.</dd>
+
+  <dt id="codecomplete">Código completo (Code Complete)</dt>
+  <dd>Diz-se que uma versão tem o "código completo" quando a equipa de
+  desenvolvimento concorda que não será acrescentado código-fonte
+  totalmente novo a esta versão.  Pode ainda haver alterações ao
+  código-fonte para corrigir defeitos, bem como alterações à
+  documentação, aos ficheiros de dados e ao código de casos de teste ou
+  utilitários.  Pode ser acrescentado código novo numa versão
+  futura.</dd>
+
+  <dt id="internalreleasenumber">Número de versão interno</dt>
+  <dd>O número de versão interno é o número que a equipa de
+  desenvolvimento atribui a cada versão.  Os números de versão internos
+  avançam normalmente de forma lógica, ou seja, não saltam números.
+  Podem ter várias partes: por exemplo, major, minor, nível de patch,
+  etiqueta de pré-versão (-rc.1) e metadados de compilação, como o
+  número de compilação de CI ou o hash do commit.</dd>
+
+  <dt id="externalreleasenumber">Número de versão externo</dt>
+  <dd>Os números de versão externos são os números que os utilizadores
+  veem.  Muitas vezes coincidem com o número de versão interno,
+  sobretudo em bibliotecas e APIs, que normalmente seguem o
+  versionamento semântico (MAJOR.MINOR.PATCH, em que um novo número
+  major assinala uma alteração incompatível).  Os produtos podem, em
+  vez disso, usar versões de calendário (por exemplo, 2026.11) ou nomes
+  comerciais que não avançam de forma lógica.</dd>
+
+  <dt id="releasenumber">Número de versão</dt>
+  <dd>O termo "número de versão", por si só, refere-se a um <a
+  href="#externalreleasenumber" class="def">número de versão
+  externo</a>.  Normalmente, os utilizadores não sabem que existem
+  números de versão internos.</dd>
+
+  <dt id="cicd">CI/CD (integração contínua / entrega contínua)</dt>
+  <dd>Integração contínua: cada alteração é integrada com frequência,
+  pelo menos diariamente, na linha principal partilhada, e é compilada
+  e testada automaticamente.  Entrega contínua: cada alteração que passa
+  no pipeline pode ser lançada a qualquer momento.  A implantação
+  contínua vai um passo mais longe e implanta-a automaticamente em
+  produção.</dd>
+
+  <dt id="trunkbased">Desenvolvimento baseado no tronco (trunk-based development)</dt>
+  <dd>Um modelo de ramificação em que os programadores integram
+  pequenas alterações num único ramo principal ("tronco") pelo menos
+  diariamente, com ramos de curta duração ou sem eles, em vez de manter
+  ramos de funcionalidade de longa duração.</dd>
+
+  <dt id="featureflag">Feature flag (feature toggle)</dt>
+  <dd>Um interruptor de configuração que liga ou desliga uma
+  funcionalidade em tempo de execução sem nova implantação.  Serve para
+  separar a implantação do lançamento da versão, para disponibilizações
+  graduais e experiências, e como interruptor de emergência.  Cada flag
+  deve ter um responsável e ser removida quando deixa de ser
+  necessária.</dd>
+
+  <dt id="definitionofdone">Definição de concluído (definition of done)</dt>
+  <dd>A checklist, acordada por toda a equipa, que cada item de trabalho
+  tem de cumprir para contar como terminado, por exemplo: código
+  revisto, testes escritos e a passar em CI, documentação atualizada,
+  verificações de acessibilidade e de segurança aprovadas.  Aplica-se a
+  todos os itens; os <a href="#acceptancecriteria" class="def">critérios
+  de aceitação</a> são específicos de um item.</dd>
+
+  <dt id="technicaldebt">Dívida técnica (technical debt)</dt>
+  <dd>O custo futuro de retrabalho causado por escolher agora uma
+  solução expedita em vez de uma melhor.  Tal como a dívida financeira,
+  pode ser uma troca sensata se for registada e amortizada; se não for
+  registada, os seus "juros" atrasam cada alteração posterior.</dd>
+
+  <dt id="supplychain">Cadeia de fornecimento de software (software supply chain)</dt>
+  <dd>Tudo o que entra na compilação e na entrega do software para além
+  do código da própria equipa: dependências de terceiros e de código
+  aberto, ferramentas de compilação, sistemas de CI/CD, imagens base de
+  contentores e registos de pacotes.  A segurança da cadeia de
+  fornecimento protege cada um destes elos, por exemplo com um <a
+  href="#sbom" class="def">SBOM</a>, dependências fixadas e verificadas
+  e proveniência de compilação assinada (ver SLSA e o NIST Secure
+  Software Development Framework, SP 800-218).</dd>
+
+  <dt id="cvd">Divulgação coordenada de vulnerabilidades (coordinated vulnerability disclosure, CVD)</dt>
+  <dd>Quem reporta uma vulnerabilidade e o fornecedor mantêm-na privada
+  até haver uma correção ou mitigação, ou até passar uma data acordada,
+  e depois publicam um <a href="#advisory" class="def">aviso de
+  segurança</a>.  Ver o <a href="../security-policy.html">modelo de
+  política de segurança</a>.</dd>
+
+  <dt id="advisory">Aviso de segurança (security advisory)</dt>
+  <dd>Um aviso público sobre uma vulnerabilidade corrigida: as versões
+  afetadas e corrigidas, a gravidade, eventuais soluções alternativas, o
+  crédito a quem a reportou e um id CVE.  Um id CVE é o identificador
+  público de uma vulnerabilidade, atribuído por uma CVE Numbering
+  Authority (CNA) cujo âmbito abrange o produto.</dd>
+
+  <dt id="sli">SLI (Service Level Indicator, indicador de nível de serviço)</dt>
+  <dd>Uma grandeza medida do comportamento do serviço que importa aos
+  utilizadores, por exemplo, a proporção de pedidos respondidos com
+  sucesso em menos de 300 ms.</dd>
+
+  <dt id="slo">SLO (Service Level Objective, objetivo de nível de serviço)</dt>
+  <dd>Um valor-alvo para um <a href="#sli" class="def">SLI</a> durante
+  um período, por exemplo, 99,9% dos pedidos com sucesso em 30 dias.  Um
+  SLO é um objetivo interno; um SLA (Service Level Agreement, acordo de
+  nível de serviço) é uma promessa contratual aos clientes, normalmente
+  menos exigente do que o SLO.</dd>
+
+  <dt id="errorbudget">Orçamento de erro (error budget)</dt>
+  <dd>A quantidade de falta de fiabilidade que um <a href="#slo"
+  class="def">SLO</a> permite, por exemplo, 0,1% dos pedidos em 30 dias.
+  Enquanto resta orçamento, a equipa entrega alterações; quando se
+  esgota, a equipa dá prioridade ao trabalho de fiabilidade sobre as
+  novas funcionalidades.</dd>
+
+  <dt id="sla">SLA (Service Level Agreement, acordo de nível de serviço)</dt>
+  <dd>Uma promessa contratual aos clientes sobre níveis de serviço, por
+  exemplo, a disponibilidade mensal, com compensações definidas, como
+  créditos de serviço, se não for cumprida.  É normalmente menos
+  exigente do que o <a href="#slo" class="def">SLO</a> interno.</dd>
+
+  <dt id="rporto">RPO e RTO</dt>
+  <dd>Recovery Point Objective (objetivo de ponto de recuperação): a
+  quantidade máxima de dados, medida em tempo, que se pode perder num
+  desastre (por exemplo, 15 minutos).  Recovery Time Objective (objetivo
+  de tempo de recuperação): o tempo máximo permitido para repor o
+  serviço.</dd>
+
+  <dt id="incidentcommander">Coordenador do incidente (incident commander)</dt>
+  <dd>A pessoa que coordena a resposta a um incidente e toma as decisões
+  até ao seu fim, deixando a correção propriamente dita a outros.  Ver a
+  <a href="../runbook.html#incidents">secção de incidentes do
+  runbook</a>.</dd>
+
+  <dt id="oncall">Piquete (on-call)</dt>
+  <dd>Organização em que pessoas designadas se revezam, segundo uma
+  escala publicada, para responder a alertas e chamadas de um serviço,
+  com um caminho de escalamento definido.  Ver a <a
+  href="../runbook.html#oncall">secção de piquete do runbook</a>.</dd>
+
+  <dt id="runbook">Runbook (manual de operações)</dt>
+  <dd>Um guia curto, passo a passo, para operar um sistema: o que
+  significa cada alerta e como responder, e listas de verificação para
+  tarefas de rotina, como implantar, reverter e restaurar a partir de
+  cópias de segurança.  Ver o <a href="../runbook.html#procedures">modelo
+  de runbook de operações</a>.</dd>
+
+  <dt id="dorametrics">Métricas DORA</dt>
+  <dd>Medidas do desempenho da entrega de software do programa de
+  investigação DORA: tempo de execução das alterações (change lead
+  time), frequência de implantação, tempo de recuperação de implantações
+  falhadas, taxa de falha das alterações e taxa de retrabalho de
+  implantações (fontes mais antigas indicam quatro e dizem "change
+  failure rate").  Usam-se como tendências ao nível da equipa, não para
+  comparar pessoas.</dd>
+
+  <dt id="incidentreview">Revisão de incidente (postmortem sem atribuição de culpa, blameless)</dt>
+  <dd>Uma revisão escrita após um incidente ou quase-incidente que
+  regista o impacto, a cronologia, os fatores contribuintes e as ações
+  de seguimento, sem culpar pessoas.  Também se chama postmortem ou
+  revisão pós-incidente.</dd>
+
+  <dt id="retrospective">Retrospetiva (retrospective)</dt>
+  <dd>Uma reunião de equipa curta e regular, normalmente no fim de cada
+  iteração, para discutir o que correu bem, o que deve mudar e que
+  poucas ações tomar a seguir.</dd>
+
+  <dt id="semver">Versionamento semântico (Semantic Versioning, SemVer)</dt>
+  <dd>Um esquema de numeração de versões MAJOR.MINOR.PATCH em que MAJOR
+  assinala alterações incompatíveis, MINOR acrescenta funcionalidades
+  compatíveis e PATCH corrige erros.  Ver <a href="https://semver.org/">semver.org</a>.</dd>
+
+  <dt id="okr">OKR (Objectives and Key Results, objetivos e resultados-chave)</dt>
+  <dd>Um formato de definição de metas: um objetivo qualitativo mais dois
+  a cinco resultados-chave mensuráveis que mostram se foi alcançado,
+  normalmente definidos por trimestre.</dd>
+
+ </dl>
+ </div> <!-- /process_section -->
+
+
+
+ <div id="tools_section">
+
+ <h3>Termos de ferramentas de desenvolvimento de software</h3>
+
+ <dl>
+
+  <dt id="vc">Sistema de controlo de versões (version control system)</dt>
+  <dd>Uma ferramenta que regista cada alteração a um conjunto de
+  ficheiros, quem a fez e porquê, e permite à equipa criar ramos,
+  integrar, comparar e restaurar versões.  A maioria das equipas usa um
+  sistema distribuído como o Git, alojado numa plataforma que acrescenta
+  pull (merge) requests e revisão de código.</dd>
+
+  <dt id="logmessage">Mensagem de commit (commit log message)</dt>
+  <dd>A descrição associada a cada alteração no <a href="#vc"
+  class="def">sistema de controlo de versões</a>: uma linha curta de
+  resumo, depois o motivo da alteração, com uma referência ao pedido
+  (issue) relacionado.  Algumas equipas usam uma convenção estruturada
+  (por exemplo, "fix:", "feat:") para que as notas de versão possam ser
+  geradas.</dd>
+
+  <dt id="issuetracker">Issue tracker (sistema de gestão de pedidos)</dt>
+  <dd>Um sistema partilhado para registar, priorizar e acompanhar
+  defeitos, pedidos de funcionalidades e tarefas ao longo de um fluxo de
+  trabalho definido, para que cada trabalho tenha um responsável, um
+  estado e um histórico.</dd>
+
+  <dt id="unittestauto">Automação de testes unitários</dt>
+  <dd>Uma framework e um executor de testes que correm automaticamente
+  testes pequenos, rápidos e isolados de funções ou classes
+  individuais, em cada compilação e em <a href="#cicd" class="def">CI</a>,
+  e indicam que testes falharam e porquê.</dd>
+
+  <dt id="autobuild">Sistema de compilação automatizada</dt>
+  <dd>Scripts e ferramentas que compilam, empacotam e testam o produto a
+  partir de um checkout limpo com um único comando, da mesma forma em
+  todas as máquinas dos programadores e no pipeline de <a href="#cicd"
+  class="def">CI/CD</a>.  As compilações reproduzíveis dão o mesmo
+  resultado para a mesma entrada.</dd>
+
+  <dt id="codeanalysis">Ferramenta de análise de código-fonte</dt>
+  <dd>Uma ferramenta que examina o código-fonte sem o executar (análise
+  estática) para encontrar prováveis defeitos, vulnerabilidades de
+  segurança (SAST), dependências vulneráveis ou sem licença (análise de
+  composição de software) ou segredos expostos.</dd>
+
+  <dt id="stylechecker">Verificador de estilo (style checker)</dt>
+  <dd>Uma ferramenta ("linter") que assinala código que viola as
+  convenções de código da equipa ou regras contra armadilhas comuns,
+  normalmente executada no editor e como verificação de CI.</dd>
+
+  <dt id="prettyprinter">Formatador de código-fonte (pretty printer)</dt>
+  <dd>Uma ferramenta que reescreve automaticamente o código-fonte com
+  uma disposição consistente, para que as revisões se concentrem no
+  conteúdo e não nos espaços em branco.  Normalmente executada ao gravar
+  ou como hook de pre-commit.</dd>
+
+  <dt id="systestauto">Automação de testes de sistema</dt>
+  <dd>Ferramentas que conduzem o sistema completo e implantado como o
+  faria um utilizador ou cliente (por exemplo, automação de browser,
+  conjuntos de testes de API, geradores de carga) e verificam os
+  resultados automaticamente.</dd>
+
+  <dt id="sbom">SBOM (Software Bill of Materials, lista de materiais de software)</dt>
+  <dd>Um inventário legível por máquina de todos os componentes de um
+  software, com versões, fornecedores e licenças, normalmente gerado
+  pela compilação em formato CycloneDX ou SPDX.  Permite responder à
+  pergunta "somos afetados?" quando é publicada uma vulnerabilidade, e é
+  cada vez mais exigido pelos clientes e pela regulamentação, como o
+  Regulamento (UE) 2024/2847 (Regulamento de Ciber-Resiliência).</dd>
+
+  <dt id="iac">Infraestrutura como código (infrastructure as code, IaC)</dt>
+  <dd>Definir servidores, redes, recursos de cloud e a sua configuração
+  em ficheiros sob controlo de versões que as ferramentas aplicam
+  automaticamente, em vez de os configurar à mão.  Os ambientes tornam-se
+  reproduzíveis, revisíveis e fáceis de recriar.</dd>
+
+ </dl>
+ </div> <!-- /tools_section -->
+
+
+
+ <div id="requirements_section">
+ <h3>Termos de requisitos</h3>
+
+ <dl>
+
+  <dt id="featurespec">Especificação de funcionalidade (feature specification)</dt>
+
+  <dd>Uma especificação de funcionalidade foca-se numa funcionalidade de
+  um produto de software e descreve por completo como essa
+  funcionalidade pode ser usada.  Inclui uma breve descrição do
+  propósito da funcionalidade, as entradas e saídas e quaisquer
+  restrições.  Cada ponto da lista dá detalhes precisos sobre todos os
+  aspetos da funcionalidade.  Uma funcionalidade pode ser usada de
+  muitas formas diferentes, em muitos casos de utilização diferentes.</dd>
+
+  <dt id="usecase">Caso de utilização (use case)</dt>
+  <dd>A parte principal de um caso de utilização é um conjunto de passos
+  que exemplificam como um <a href="#actor" class="def">ator</a> pode
+  usar o produto para atingir um objetivo.  Estes passos chamam-se
+  "cenário principal de sucesso" e incluem tanto as intenções do
+  utilizador como as respostas do sistema.  Um caso de utilização pode
+  mostrar como o ator usa várias funcionalidades para atingir um
+  objetivo.</dd>
+
+  <dt id="actor">Ator (actor)</dt>
+  <dd>Um utilizador ou um sistema externo que usa o sistema em construção.</dd>
+
+  <dt id="userstory">História de utilizador (user story)</dt>
+  <dd>Uma frase curta que exprime uma necessidade do ponto de vista de
+  um utilizador, muitas vezes na forma "Como FUNCAO, quero OBJETIVO,
+  para que BENEFICIO".  Uma história é um marcador para uma conversa;
+  está pronta a construir quando tiver <a href="#acceptancecriteria"
+  class="def">critérios de aceitação</a>.</dd>
+
+  <dt id="acceptancecriteria">Critérios de aceitação (acceptance criteria)</dt>
+  <dd>As condições específicas e testáveis que um requisito ou uma
+  história de utilizador tem de cumprir para ser aceite, por exemplo
+  escritas como "Dado CONTEXTO, quando ACAO, então RESULTADO".  Cada
+  critério deve ser verificável por um teste ou uma demonstração.</dd>
+
+  <dt id="personaldata">Dados pessoais (personal data)</dt>
+  <dd>Qualquer informação relativa a uma pessoa viva identificada ou
+  identificável, por exemplo, nome, endereço de email, localização,
+  identificadores de dispositivo ou endereço IP (a definição do
+  Regulamento Geral sobre a Proteção de Dados, RGPD; outras leis usam
+  "personal information" ou "PII").  Recolhê-los ou tratá-los exige um
+  fundamento jurídico, uma finalidade declarada e um prazo de
+  conservação.  Algumas categorias, como dados de saúde ou biométricos,
+  são "categorias especiais" e precisam de proteção adicional.</dd>
+
+  <dt id="controller">Responsável pelo tratamento (controller)</dt>
+  <dd>A organização que determina as finalidades e os meios do
+  tratamento de dados pessoais, sozinha ou em conjunto com outras
+  (artigo 4.º, ponto 7, do RGPD).  É responsável pelo aviso de
+  privacidade, pelo fundamento jurídico e por responder aos pedidos das
+  pessoas.</dd>
+
+  <dt id="processor">Subcontratante (processor)</dt>
+  <dd>Um prestador de serviços que trata dados pessoais por conta de um
+  responsável pelo tratamento e apenas segundo as suas instruções, por
+  exemplo, um fornecedor de alojamento ou de email (artigo 4.º, ponto 8,
+  do RGPD).  Um contrato escrito de subcontratação define o que pode
+  fazer.</dd>
+
+  <dt id="dpia">AIPD (avaliação de impacto sobre a proteção de dados; em inglês DPIA)</dt>
+  <dd>Uma avaliação, feita antes de o tratamento começar, dos riscos que
+  uma operação de tratamento representa para as pessoas e das medidas
+  que os reduzem.  O RGPD (artigo 35.º) exige-a quando o tratamento for
+  suscetível de implicar um elevado risco.</dd>
+
+  <dt id="ropa">Registo das atividades de tratamento (record of processing activities)</dt>
+  <dd>A lista interna e escrita do responsável pelo tratamento com os
+  dados pessoais que trata, porquê, para quem e durante quanto tempo
+  (artigo 30.º do RGPD), apresentada à autoridade de controlo a pedido;
+  ver o <a href="../privacy.html#records">modelo de aviso de privacidade
+  e registo</a>.</dd>
+
+  <dt id="persona">Persona</dt>
+  <dd>Uma descrição curta, baseada em investigação, de um utilizador
+  típico (objetivos, contexto, competências, frustrações), usada para
+  manter as decisões de desenho e de requisitos centradas em pessoas
+  reais.</dd>
+
+  <dt id="nfr">Requisito não funcional (non-functional requirement, NFR)</dt>
+  <dd>Um requisito sobre quão bem o sistema faz algo e não sobre o que
+  faz, por exemplo, desempenho, segurança, acessibilidade ou
+  fiabilidade; muitas vezes agrupado pelas características de qualidade
+  da ISO/IEC 25010.  Deve ser mensurável.</dd>
+
+  <dt id="moscow">Priorização MoSCoW</dt>
+  <dd>Classificar os requisitos como Must have (tem de ter), Should have
+  (deve ter), Could have (pode ter) e Won't have (não terá, desta vez),
+  para que o âmbito possa ser cortado de forma previsível quando o tempo
+  escasseia.</dd>
+
+  <dt id="traceability">Rastreabilidade (traceability)</dt>
+  <dd>A capacidade de seguir cada requisito para a frente, até ao
+  desenho, ao código e aos testes que o concretizam, e para trás, até à
+  necessidade ou fonte de onde veio, para que as lacunas e o impacto das
+  alterações fiquem visíveis.  As ligações são mantidas numa <a
+  href="../traceability.html">matriz de rastreabilidade</a>.</dd>
+
+  <dt id="abusecase">Caso de abuso (abuse case, misuse case)</dt>
+  <dd>Um caso de utilização escrito do ponto de vista de um atacante ou
+  de um utilizador descuidado, que descreve como o sistema pode ser
+  prejudicado ou mal utilizado, para que dele se possam derivar
+  requisitos e testes de segurança.</dd>
+
+ </dl>
+ </div> <!-- /requirements_section -->
+
+
+ <div id="design_section">
+ <h3>Termos de desenho</h3>
+
+ <dl>
+
+  <dt id="adr">ADR (Architecture Decision Record, registo de decisão de arquitetura)</dt>
+  <dd>Um documento curto que regista uma decisão de desenho
+  significativa: o seu contexto, as opções consideradas, a decisão e as
+  suas consequências.  Os ADR são numerados, guardados com o código e
+  substituídos em vez de editados.  Ver o <a href="../adr.html">modelo de ADR</a> e
+  <a href="https://adr.github.io/">adr.github.io</a>.</dd>
+
+  <dt id="c4model">Modelo C4 (C4 model)</dt>
+  <dd>Uma forma de fazer diagramas da arquitetura de software em quatro
+  níveis de detalhe: contexto do sistema, contentores (unidades
+  implantáveis ou executáveis), componentes e código.  Ver <a
+  href="https://c4model.com/">c4model.com</a>.</dd>
+
+  <dt id="threatmodel">Modelo de ameaças (threat model)</dt>
+  <dd>Uma análise estruturada do que pode correr mal na segurança de um
+  sistema: o que está a ser construído, o que pode correr mal (por
+  exemplo, com STRIDE: spoofing, tampering, repudiation, information
+  disclosure, denial of service, elevation of privilege, ou seja,
+  falsificação de identidade, adulteração, repúdio, divulgação de
+  informação, negação de serviço e elevação de privilégios), o que será
+  feito quanto a isso e se foi suficiente.  É atualizado quando o desenho
+  muda.  Ver a <a href="../threat-model.html">folha de trabalho do modelo de ameaças</a>.</dd>
+
+  <dt id="trustboundary">Fronteira de confiança (trust boundary)</dt>
+  <dd>Um ponto em que dados ou controlo passam entre partes de um sistema
+  com níveis de confiança diferentes, como a Internet e uma rede
+  privada.  Os fluxos que a atravessam são pontos de ataque comuns.</dd>
+
+  <dt id="privacybydesign">Privacidade desde a conceção (privacy by design)</dt>
+  <dd>Incorporar a proteção de dados no desenho desde o início em vez de
+  a acrescentar depois: recolher apenas os <a href="#personaldata"
+  class="def">dados pessoais</a> necessários (minimização dos dados),
+  predefinições que protegem a privacidade, conservação limitada e
+  transparência para os utilizadores.  Exigida pelo artigo 25.º do RGPD
+  como "proteção de dados desde a conceção e por defeito".</dd>
+
+  <dt id="observability">Observabilidade (observability)</dt>
+  <dd>A capacidade de compreender o estado interno de um sistema em
+  execução a partir das suas saídas, sobretudo logs, métricas e traces,
+  para que a equipa possa detetar e diagnosticar problemas em produção,
+  incluindo os que não previu.  O OpenTelemetry é um padrão comum,
+  neutro em relação a fornecedores, para recolher estes dados.</dd>
+
+  <dt id="leastprivilege">Privilégio mínimo (least privilege)</dt>
+  <dd>O princípio de que cada utilizador, serviço e processo recebe
+  apenas as permissões de que precisa para a sua tarefa, e só durante o
+  tempo necessário, para que um erro ou um comprometimento cause danos
+  limitados.</dd>
+
+  <dt id="passkey">Passkey (chave de acesso)</dt>
+  <dd>Uma credencial de início de sessão resistente a phishing, baseada
+  nas normas FIDO2 / WebAuthn: um par de chaves guardado no dispositivo
+  ou no gestor de palavras-passe do utilizador, desbloqueado com
+  biometria ou PIN, que substitui uma palavra-passe.</dd>
+
+ </dl>
+ </div> <!-- /design_section -->
+
+
+
+ <div id="designgoals_section">
+ <h3>Objetivos de desenho</h3>
+
+ <dl>
+
+  <dt id="dg_correctness">Correção (correctness)</dt>
+  <dd>Este desenho corresponde corretamente aos requisitos dados.</dd>
+
+  <dt id="dg_feasibility">Viabilidade (feasibility)</dt>
+  <dd>Este desenho pode ser implementado e testado com o tempo e o
+  esforço planeados.</dd>
+
+  <dt id="dg_understandability">Compreensibilidade (understandability)</dt>
+  <dd>Os programadores conseguem compreender este desenho e
+  implementá-lo corretamente. </dd>
+
+  <dt id="dg_guidance">Orientação para a fase de implementação</dt>
+  <dd>Este desenho divide a implementação em componentes ou
+  aspetos que podem corresponder a tarefas de implementação razoáveis.</dd>
+
+  <dt id="dg_modularity">Modularidade</dt>
+  <dd>As responsabilidades estão claramente separadas, de modo que o
+  impacto da maioria das alterações ao desenho fique limitado a um ou a
+  poucos módulos.</dd>
+
+  <dt id="dg_extensibility">Extensibilidade</dt>
+  <dd>Podem acrescentar-se facilmente, mais tarde, novas funcionalidades
+  ou componentes.</dd>
+
+  <dt id="dg_testability">Testabilidade</dt>
+  <dd> É fácil testar os componentes deste desenho de forma independente,
+  e há informação disponível para ajudar a diagnosticar defeitos.</dd>
+
+  <dt id="dg_efficiency">Eficiência</dt>
+  <dd>O desenho permite que o sistema execute as suas funções com uma
+  quantidade aceitável de tempo, espaço de armazenamento, largura de
+  banda e outros recursos.</dd>
+
+  <dt id="dg_easy_integration">Facilidade de integração</dt>
+  <dd>Os componentes funcionarão em conjunto.</dd>
+
+  <dt id="dg_cap_match">Adequação da capacidade (capacity matching)</dt>
+  <dd>A arquitetura implanta os componentes em máquinas que fornecem os
+  recursos necessários com um custo total razoável.</dd>
+
+  <dt id="dg_expressiveness">Expressividade</dt>
+  <dd>Permite armazenar todos os valores e relações
+    válidos</dd>
+
+  <dt id="dg_easy_access">Facilidade de acesso</dt>
+  <dd>O código da aplicação que acede aos dados armazenados é simples</dd>
+
+  <dt id="dg_data_reliability">Fiabilidade (reliability)</dt>
+  <dd>Os dados armazenados não podem ser facilmente corrompidos por
+    código defeituoso, acesso concorrente ou terminação inesperada de
+    processos</dd>
+
+  <dt id="dg_data_capacity">Capacidade de dados</dt>
+  <dd>O sistema consegue armazenar a quantidade de dados necessária.</dd>
+
+  <dt id="dg_data_security">Segurança dos dados</dt>
+  <dd>Proteção dos dados sensíveis dos utilizadores e da empresa contra
+    acesso ou alteração não autorizados</dd>
+
+  <dt id="dg_data_performance">Desempenho (performance)</dt>
+  <dd>Os dados podem ser acedidos rapidamente</dd>
+
+  <dt id="dg_data_interop">Interoperabilidade</dt>
+  <dd>A base de dados ou os ficheiros de dados podem ser acedidos e
+    atualizados por outras aplicações</dd>
+
+  <dt id="dg_no_intrusion">Prevenção de intrusões</dt>
+  <dd>Impedir, por exemplo, que atacantes abram uma shell de comandos no
+  nosso servidor.</dd>
+
+  <dt id="dg_no_abuse">Prevenção de abusos</dt>
+  <dd>Prevenção de abusos (por exemplo, usar o nosso sistema para enviar
+  spam).</dd>
+
+  <dt id="dg_auditability">Auditabilidade</dt>
+  <dd>Todas as alterações podem ser justificadas e rastreadas mais tarde.</dd>
+
+  <dt id="dg_use_understand">Compreensibilidade e facilidade de aprendizagem (understandability and learnability)</dt>
+  <dd>É razoável esperar que os
+    utilizadores compreendam a interface à primeira vista.  Os
+    utilizadores conseguirão descobrir funcionalidades adicionais sem
+    ajuda de outros utilizadores nem de documentação, e conseguirão
+    lembrar-se do que aprenderam.</dd>
+
+  <dt id="dg_use_efficiency">Suporte às tarefas e eficiência</dt>
+  <dd>A interface está bem adaptada às
+    tarefas dos utilizadores e pode ser usada com um número razoável de
+    cliques e teclas premidas.</dd>
+
+  <dt id="dg_use_safety">Segurança de utilização (safety)</dt>
+  <dd>É pouco provável que os utilizadores produzam acidentalmente um
+    resultado indesejado (por exemplo, apagar dados ou enviar um
+    email inacabado).</dd>
+
+  <dt id="dg_use_consistency">Consistência e familiaridade</dt>
+  <dd>Os utilizadores podem aplicar a este sistema o que já sabem
+    de interfaces semelhantes ou de normas de interface.</dd>
+
+  <dt id="dg_use_accessibility">Acessibilidade</dt>
+  <dd>As pessoas com deficiência conseguem usar todas as funções, por
+    exemplo, com teclado e leitor de ecrã, cumprindo as <a href="#wcag"
+    class="def">WCAG</a> 2.2, nível AA.</dd>
+
+  <dt id="dg_data_privacy">Privacidade dos dados</dt>
+  <dd>Só se recolhem os dados pessoais necessários, só são usados para a
+    finalidade declarada e são apagados quando deixam de ser necessários (<a
+    href="#privacybydesign" class="def">proteção de dados desde a conceção</a>).</dd>
+
+  <dt id="dg_observability">Observabilidade</dt>
+  <dd>Os operadores conseguem saber, a partir de logs, métricas e traces,
+    se o sistema está saudável e, se não estiver, porquê.</dd>
+ </dl>
+ </div> <!-- /designgoals_section -->
+
+
+
+ <div id="qa_section">
+ <h3>Termos de garantia da qualidade</h3>
+
+ <dl>
+
+  <dt id="bug">Bug</dt>
+
+  <dd><i>n.</i> <b>Informal.</b> Aceitável numa conversa, mas demasiado
+  vago para documentos: digam <a href="#defect">defeito</a>, <a
+  href="#fault">anomalia</a> ou <a href="#failure">falha</a>.</dd>
+
+
+  <dt id="error">Erro (error)</dt>
+
+  <dd><i>n.</i> Um pensamento equivocado na mente do programador.
+  Muitas vezes é causado por falhas de comunicação ou por pressupostos
+  errados.  Os erros podem criar <a
+  href="#defect">defeitos</a>.  Por exemplo, um programador pode pensar,
+  erradamente, que a raiz quadrada de -4 é -2.</dd>
+
+
+  <dt id="defect">Defeito (defect)</dt>
+
+  <dd><i>n.</i> O resultado do <a
+  href="#error">erro</a> do programador, materializado no código-fonte,
+  nos dados iniciais ou nos documentos do produto.  Por exemplo, uma
+  função de raiz quadrada que aceita números negativos como argumentos
+  é defeituosa.  Os defeitos podem ser eliminados alterando o
+  código-fonte, os dados iniciais ou o documento.</dd>
+
+
+  <dt id="fault">Anomalia (fault)</dt>
+
+  <dd><i>n.</i> A execução de código defeituoso.  Por exemplo, se um
+  determinado input for fornecido a código defeituoso, pode provocar
+  uma exceção, entrar num ciclo infinito ou guardar um valor incorreto
+  numa variável interna.  Normalmente, uma anomalia não é visível para
+  os utilizadores; só a <a
+  href="#failure">falha</a> é visível.</dd>
+
+
+  <dt id="failure">Falha (failure)</dt>
+
+  <dd><i>n.</i> O resultado, visível para o utilizador, de uma <a
+  href="#fault">anomalia</a>. Por exemplo, uma mensagem de erro ou um
+  resultado incorreto.  É uma evidência que pode ser comunicada num
+  relatório de defeito.  Os programadores usam as evidências de falhas
+  durante a depuração para, por fim, encontrar e eliminar <a
+  href="#defect">defeitos</a>.</dd>
+
+  <dt id="regressiontest">Teste de regressão</dt>
+  <dd><i>n.</i> Um teste que verifica que um comportamento que
+  funcionava continua a funcionar depois de uma alteração.  Cada defeito
+  corrigido deve ganhar um teste de regressão que falhe sem a correção.
+  As suites de regressão automatizadas correm em <a href="#cicd"
+  class="def">CI</a> a cada alteração.</dd>
+
+  <dt id="contracttest">Teste de contrato</dt>
+  <dd><i>n.</i> Um teste que verifica que dois componentes, tipicamente
+  um fornecedor de API e o seu consumidor, continuam de acordo quanto
+  aos pedidos e respostas que trocam, sem os executar em conjunto de
+  ponta a ponta.</dd>
+
+  <dt id="flakytest">Teste instável (flaky test)</dt>
+  <dd><i>n.</i> Um teste que, com o mesmo código, umas vezes passa e
+  outras falha, por exemplo, por causa de temporização, ordem dos
+  testes, estado partilhado ou da rede.  Os testes instáveis habituam a
+  equipa a ignorar builds a vermelho, por isso devem ser postos de
+  quarentena e corrigidos depressa, e não repetidos até ficarem a
+  verde.</dd>
+
+  <dt id="exploratorytest">Testes exploratórios</dt>
+  <dd><i>n.</i> Aprendizagem, desenho e execução de testes em simultâneo
+  por um testador experiente, orientados por uma carta curta (charter:
+  alvo, recursos, informação procurada) e organizados em sessões de
+  duração limitada, em vez de seguirem passos guionizados.</dd>
+
+  <dt id="qualitygate">Critério de qualidade (quality gate)</dt>
+  <dd><i>n.</i> Um conjunto de critérios de aprovação/reprovação que uma
+  alteração ou versão tem de cumprir antes de passar à fase seguinte,
+  por exemplo, todos os testes a verde, cobertura não reduzida, nenhuma
+  nova descoberta de gravidade elevada.  Normalmente é aplicado
+  automaticamente em <a href="#cicd" class="def">CI/CD</a>.</dd>
+
+  <dt id="sast">SAST (testes estáticos de segurança de aplicações, Static Application Security Testing)</dt>
+  <dd><i>n.</i> Análise do código-fonte ou dos binários, sem os executar,
+  para encontrar fragilidades de segurança, como falhas de injeção.</dd>
+
+  <dt id="dast">DAST (testes dinâmicos de segurança de aplicações, Dynamic Application Security Testing)</dt>
+  <dd><i>n.</i> Testar uma aplicação em execução a partir do exterior,
+  como faria um atacante, enviando pedidos forjados e observando as
+  respostas.</dd>
+
+  <dt id="sca">SCA (análise da composição do software, Software Composition Analysis)</dt>
+  <dd><i>n.</i> Identificar os componentes de terceiros e de código
+  aberto de um produto, normalmente a partir da sua <a href="#sbom"
+  class="def">SBOM</a> ou dos ficheiros de lock, e assinalar as
+  vulnerabilidades conhecidas e os problemas de licença que contêm.</dd>
+
+ </dl>
+ </div> <!-- /qa_section -->
+
+
+ <div id="qagoals_section">
+ <h3>Objetivos de garantia da qualidade</h3>
+
+ <dl>
+
+   <dt id="qg_Func_Correctness">Funcionalidade &gt; Correção (correctness)</dt>
+
+   <dd>A correção é o objetivo de qualidade mais básico.  Significa que,
+   quando são dados inputs válidos e o sistema está num estado válido e
+   sob uma carga razoável, o comportamento e os resultados do sistema
+   serão corretos.</dd>
+
+   <dt id="qg_Func_Robustness">Funcionalidade &gt; Robustez</dt>
+
+   <dd>A robustez é a capacidade do sistema de lidar de forma controlada
+   com inputs inválidos.  Nunca deve ser possível que um input do
+   utilizador faça o sistema ir abaixo ou corrompa dados, mesmo que esse
+   input seja anormal, inesperado ou malicioso.</dd>
+
+   <dt id="qg_Func_Accuracy">Funcionalidade &gt; Exatidão (accuracy)</dt>
+
+   <dd>A exatidão refere-se à precisão matemática dos cálculos feitos
+   pelo sistema.  Qualquer sistema que faça cálculos numéricos tem de
+   ter em conta a exatidão, por exemplo, aplicações financeiras ou
+   científicas.</dd>
+
+   <dt id="qg_Func_Compatibility">Funcionalidade &gt; Compatibilidade</dt>
+
+   <dd>Os sistemas que afirmam seguir normas ou ser compatíveis com
+   sistemas existentes têm de respeitar os formatos de ficheiro,
+   protocolos e APIs relevantes.  As normas relevantes estão indicadas
+   no início deste documento.</dd>
+
+   <dt id="qg_Func_Factual">Funcionalidade &gt; Correção factual</dt>
+
+   <dd>Os dados do sistema são uma representação fiel do mundo real?
+   Qualquer sistema que contenha dados iniciais ou recolha dados sobre o
+   mundo real deve garantir que esses dados estão factualmente corretos.
+   Por exemplo, um programa de preparação de declarações de impostos
+   deve incorporar factos corretos e atualizados sobre a legislação
+   fiscal.</dd>
+
+   <dt id="qg_Use_Understand">Usabilidade &gt; Compreensibilidade e legibilidade</dt>
+
+   <dd>Os utilizadores precisam de compreender o sistema para o usar.  A
+   metáfora de base deve ser compreensível e adequada às tarefas dos
+   utilizadores.  Alguns defeitos de compreensibilidade são metáforas
+   pouco claras, rótulos fracos ou difíceis de ver, falta de feedback que
+   confirme os efeitos das ações do utilizador e ajuda online em falta
+   ou inadequada.</dd>
+
+   <dt id="qg_Use_Learnability">Usabilidade &gt; Facilidade de aprendizagem e de memorização</dt>
+
+   <dd>Todas as interfaces de utilizador contêm alguns pormenores que os
+   utilizadores terão de aprender e memorizar.  Por exemplo, Alt-F para
+   abrir o menu "Ficheiro".  Pistas e regras na interface podem tornar
+   estes pormenores mais fáceis de aprender e memorizar.  Por exemplo, o
+   "F" está sublinhado e, regra geral, a primeira letra costuma ser a
+   tecla de atalho.</dd>
+
+   <dt id="qg_Use_Task">Usabilidade &gt; Suporte às tarefas</dt>
+
+   <dd>É a qualidade da correspondência entre as tarefas dos utilizadores
+   e a interface do sistema.  Os defeitos de suporte às tarefas são casos
+   em que o sistema obriga o utilizador a dar passos pouco naturais para
+   concluir uma tarefa, ou em que o utilizador não tem qualquer apoio num
+   passo difícil de uma tarefa.  Por exemplo, o utilizador tem de
+   inventar um nome de ficheiro de 8 caracteres para a sua "lista de
+   postais de Natal"? Por exemplo, os utilizadores têm de somar eles
+   próprios as suas deduções fiscais?</dd>
+
+   <dt id="qg_Use_Efficiency">Usabilidade &gt; Eficiência</dt>
+
+   <dd>Os utilizadores devem conseguir realizar as tarefas comuns com um
+   esforço razoável.  As tarefas comuns devem ser possíveis em apenas um
+   ou dois passos.  Deve também ter-se em conta a dificuldade de cada
+   passo.  Por exemplo, o utilizador tem de se lembrar de um código
+   numérico longo ou de clicar num botão muito pequeno?</dd>
+
+   <dt id="qg_Use_Safety">Usabilidade &gt; Segurança de utilização (safety)</dt>
+
+   <dd>Os seres humanos são propensos a erros, mas os efeitos negativos
+   dos erros comuns devem ser limitados.  Por exemplo, os utilizadores
+   devem perceber que um determinado comando vai apagar dados, e ser-lhes
+   pedido que confirmem a intenção ou dada a opção de anular.</dd>
+
+   <dt id="qg_Use_Consistency">Usabilidade &gt; Consistência e familiaridade</dt>
+
+   <dd>Os utilizadores devem conseguir aplicar a experiência
+   que já têm de outros sistemas semelhantes.  Isto significa
+   que devem ser seguidas as normas de interface de utilizador e,
+   sempre que possível, usadas as convenções comuns.  Além disso, os
+   elementos que aparecem em várias partes da interface devem ser
+   usados de forma consistente, a menos que outra qualidade da interface
+   tenha prioridade.  Por exemplo, se a maioria dos campos de introdução
+   de valores monetários não exige o símbolo do euro, um campo que o
+   exija é um defeito de consistência, a menos que haja uma possibilidade
+   real de o utilizador estar a lidar com outra moeda nesse passo da sua
+   tarefa.
+   </dd>
+
+   <dt id="qg_Use_Subjective">Usabilidade &gt; Satisfação subjetiva</dt>
+
+   <dd>Os utilizadores devem sentir-se, de um modo geral, satisfeitos com
+   a interface.  É uma qualidade subjetiva que resume as outras
+   qualidades da interface de utilizador, bem como a estética.</dd>
+
+   <dt id="qg_Security">Segurança (security)</dt>
+
+   <dd>O sistema deve permitir a utilização apenas a utilizadores
+   autorizados e restringi-la com base em permissões.  O sistema
+   não deve permitir que os utilizadores contornem as regras de
+   segurança nem explorem falhas de segurança.  Por exemplo, todos os
+   inputs dos utilizadores devem ser validados e qualquer input malicioso
+   deve ser rejeitado; as dependências devem estar livres de
+   vulnerabilidades conhecidas.  Os requisitos de segurança podem ser
+   retirados de uma norma como a OWASP Application Security Verification
+   Standard (ASVS).</dd>
+
+   <dt id="qg_Privacy">Privacidade</dt>
+
+   <dd>O sistema deve recolher, usar, conservar e partilhar <a
+   href="#personaldata" class="def">dados pessoais</a> apenas como
+   declarado e como a lei permite, e deixar as pessoas exercer os seus
+   direitos, por exemplo, de ver, exportar ou apagar os seus dados.</dd>
+
+   <dt id="qg_Use_Accessibility">Usabilidade &gt; Acessibilidade</dt>
+
+   <dd>As pessoas com deficiência devem conseguir usar o sistema, por
+   exemplo, só com teclado, com um leitor de ecrã, com texto ampliado ou
+   sem perceber as cores.  Normalmente verifica-se em relação às <a
+   href="#wcag" class="def">WCAG</a> 2.2, nível AA, com verificadores
+   automáticos e ainda testes manuais e com tecnologias de apoio.</dd>
+
+   <dt id="qg_Rely_ConsistLoad">Fiabilidade &gt; Consistência sob carga</dt>
+
+   <dd>Todos os sistemas têm alguns limites de capacidade.  O que
+   acontece quando esses limites são ultrapassados? O sistema nunca deve
+   perder nem corromper dados.</dd>
+
+   <dt id="qg_Rely_ConsistConcur">Fiabilidade &gt; Consistência sob concorrência</dt>
+
+   <dd>Os sistemas que permitem o acesso concorrente de vários
+   utilizadores, ou que usam concorrência internamente, devem estar
+   livres de condições de corrida (race conditions) e de bloqueios
+   mútuos (deadlocks).</dd>
+
+   <dt id="qg_Rely_AvailLoad">Fiabilidade &gt; Disponibilidade sob carga</dt>
+
+   <dd>Todos os sistemas têm alguns limites de capacidade.  O que
+   acontece quando esses limites são ultrapassados? O sistema deve
+   continuar a servir os pedidos que é capaz de tratar.  Não deve ir
+   abaixo nem deixar de processar todos os pedidos.</dd>
+
+   <dt id="qg_Rely_Longevity">Fiabilidade &gt; Longevidade</dt>
+
+   <dd>O sistema deve continuar a funcionar enquanto for necessário.
+   Não deve esgotar gradualmente um recurso limitado.  Exemplos de
+   defeitos de longevidade são as fugas de memória ou encher o disco com
+   ficheiros de log.</dd>
+
+   <dt id="qg_Efficiency">Eficiência</dt>
+
+   <dd>As operações do sistema devem executar rapidamente, com uma
+   utilização razoável dos recursos da máquina e da rede.  Por exemplo,
+   se um utilizador fizer uma operação, esta deve executar de forma
+   eficiente.</dd>
+
+   <dt id="qg_Scalability">Escalabilidade</dt>
+
+   <dd>A escalabilidade é uma qualidade geral que se verifica quando o
+   sistema continua a satisfazer os seus requisitos à medida que vários
+   parâmetros de utilização aumentam.  Por exemplo, um servidor de
+   ficheiros pode ser escalável para um número elevado de utilizadores,
+   ou para ficheiros muito grandes ou discos de capacidade muito
+   elevada.  Indicam-se abaixo vários objetivos específicos de
+   escalabilidade.</dd>
+
+   <dt id="qg_Scalability_PerformLoad">Escalabilidade &gt; Desempenho sob carga</dt>
+
+   <dd>É um tipo específico de objetivo de escalabilidade que trata do
+   desempenho do sistema nos momentos em que está a servir muitos
+   pedidos de muitos utilizadores.</dd>
+
+
+   <dt id="qg_Scalability_Volume">Escalabilidade &gt; Grande volume de dados</dt>
+
+   <dd>É um tipo específico de objetivo de escalabilidade que trata da
+   capacidade do sistema de lidar com grandes conjuntos de dados.  As
+   operações devem continuar corretas e eficientes à medida que o
+   tamanho dos conjuntos de dados aumenta.  Além disso, a interface de
+   utilizador deve continuar utilizável à medida que aumenta a extensão
+   dos dados apresentados aos utilizadores.</dd>
+
+   <dt id="qg_Operability">Operacionalidade (operability)</dt>
+
+   <dd>As necessidades de longo prazo dos administradores de sistemas
+   devem ser suportadas de forma fiável.  Por exemplo, o sistema é fácil
+   de instalar? O administrador consegue recuperar de uma falha grave?
+   Há output de log suficiente para diagnosticar problemas em produção?
+   Os dados do sistema podem ter cópia de segurança sem tempo de
+   indisponibilidade? O sistema pode ser atualizado de forma prática?</dd>
+
+   <dt id="qg_Maintainability_Understand">Manutenibilidade &gt; Compreensibilidade</dt>
+
+   <dd>Será fácil para os programadores (futuros) compreenderem como o
+   sistema funciona?</dd>
+
+   <dt id="qg_Maintainability_Evolvability">Manutenibilidade &gt; Evolutividade (evolvability)</dt>
+
+   <dd>O sistema pode ser facilmente modificado e alargado ao longo do
+   tempo?</dd>
+
+   <dt id="qg_Maintainability_Testability">Manutenibilidade &gt; Testabilidade</dt>
+
+   <dd>O sistema pode ser facilmente testado?  Os requisitos especificam
+   com precisão os inputs possíveis e os resultados pretendidos?  O
+   sistema pode ser testado por partes?  Quando se observam falhas,
+   é possível rastreá-las até defeitos em componentes específicos (ou
+   seja, depuração)?  Os testes são viáveis com as ferramentas de teste
+   disponíveis?</dd>
+
+ </dl>
+ </div> <!-- /qagoals_section -->
+
+
+ <div id="additional_section">
+ <h3>Termos adicionais</h3>
+
+ <p>Para mais termos padrão, consultem as seguintes referências:</p>
+ <ul>
+  <li>ISO/IEC/IEEE 24765, <i>Systems and software engineering &mdash;
+  Vocabulary</i> (também pesquisável online como SEVOCAB)</li>
+  <li>Glossário de termos de teste de software do ISTQB (ISTQB Glossary)</li>
+  <li><a href="https://csrc.nist.gov/glossary">Glossário do NIST Computer Security Resource Center</a></li>
+  <li><a href="https://www.w3.org/WAI/">W3C Web Accessibility Initiative</a>, para termos de acessibilidade</li>
+  <li><a href="https://foldoc.org/">Free On-line Dictionary of Computing (FOLDOC)</a></li>
+ </ul>
+ </div> <!-- /addtional_section -->
+
+
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

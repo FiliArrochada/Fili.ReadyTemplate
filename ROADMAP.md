@@ -21,7 +21,9 @@ matrix (`traceability.html`, under the SRS), the incident review and retrospecti
 browse page holding the legal page, the threat model, the security policy, the privacy notice and
 records of processing (`privacy.html`) and the accessibility statement (`accessibility.html`).
 The operations runbook and on-call page (`runbook.html`, under Operations) now holds the
-procedures that used to sit in the implementation notes. The rest is ranked by risk and urgency
+procedures that used to sit in the implementation notes, and the changelog (`changelog.html`,
+under the release notes) gives the Keep a Changelog file its conventions and a sample whose
+Markdown copy can start a `CHANGELOG.md`. The rest is ranked by risk and urgency
 first, then by how many reviews asked.
 
 1. **Split the incident review and the retrospective** [1], if either part grows past the page
@@ -29,8 +31,7 @@ first, then by how many reviews asked.
 2. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
    reporting platform and the Annex I duties would then move out of the security policy's
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
-3. Smaller worksheets, one request each: changelog (Keep a Changelog), lean
-   canvas or opportunity assessment (discovery before the proposal), context diagram, interview
+3. Smaller worksheets, one request each: lean canvas or opportunity assessment (discovery before the proposal), context diagram, interview
    consent form, research synthesis (affinity mapping), usability test plan and findings, design
    system or component inventory, content and UI-copy style guide, OKR tracking page, an optional
    privacy threat worksheet (LINDDUN) for data-heavy systems, and a pull-request template derived
@@ -52,10 +53,6 @@ a Markdown copy (`build/export-markdown.cs`, run by the Pages workflow), and a w
    plural imperative to the team, milestone is "marco", SRS is "ERS", use case is "caso de uso",
    maintainability is "manutenibilidade", worksheet is "folha de trabalho", on-call is
    "piquete", ticket is "pedido", course is "curso").
-2. **Words-of-wisdom links**: the weekly link check found three archive.org links to ReadySET's
-   words-of-wisdom pages (review meeting checklists, test case suites, use case format) answering
-   404 while the Internet Archive was partly offline (December 2026). If they still fail once it
-   is back, point them at a snapshot that exists or at the archive index.
 
 ## Content follow-ups
 
@@ -71,7 +68,8 @@ a Markdown copy (`build/export-markdown.cs`, run by the Pages workflow), and a w
   editions; the security policy names them without a year until then.
 
 Every template newer than ReadySET points its words-of-wisdom box at the archive index, since the
-archive has no page for it.
+archive has no page for it; so do the review meeting checklists, test case format and use case
+format, whose words-of-wisdom pages the Internet Archive never captured.
 
 ## Process
 

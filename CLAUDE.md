@@ -103,7 +103,8 @@ template (`templates/pt/` included; not `browse.html` or `index.html`), with rel
 absolute against the site URL so a downloaded file still works. The conversion lives in
 `tst/.../Content/MarkdownExport.cs`, which the unit tests compile too, and is written for the
 templates' own vocabulary (dl question lists, key-value header tables, TODO/TIP boxes), not for HTML
-in general. `ContentParser.MarkdownPathFor` decides where the viewer's download link points. The
+in general. A link to `#` is a placeholder the team fills in (an issue number) and exports as its
+text alone. `ContentParser.MarkdownPathFor` decides where the viewer's download link points. The
 `.md` files exist only in the published site, so the link is a 404 under `dotnet run`.
 
 `.github/workflows/links.yml` runs `build/check-external-links.cs` weekly and on demand. Dead links

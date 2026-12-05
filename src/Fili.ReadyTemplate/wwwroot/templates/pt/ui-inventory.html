@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Desenho: inventário de componentes de IU</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.4</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; <a href="../design-ui.html">Interface de utilizador</a> &gt; Inventário de componentes de IU</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação do inventário</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Produto:</th>
+   <td><a href="../index.html">NOME-DO-PRODUTO</a></td>
+  </tr>
+  <tr>
+   <th>Responsável:</th>
+   <td>NOME OU FUNÇÃO, que aprova componentes novos e alterados</td>
+  </tr>
+  <tr>
+   <th>Última auditoria:</th>
+   <td>AAAA-MM-DD</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design-ui.html#designsystem">Desenho &gt; Interface de utilizador &gt; Sistema de desenho e tokens</a></div>
+    <div><a href="../content-style.html">Guia de estilo de conteúdos e textos da interface</a></div>
+    <div><a href="../accessibility.html">Declaração de acessibilidade</a></div>
+    <div>LIGAÇÃO PARA A BIBLIOTECA DE COMPONENTES E OS SEUS EXEMPLOS AO VIVO</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este inventário enumera as
+  partes reutilizáveis da interface de utilizador, o estado de cada uma
+  e quem é o seu responsável.  Designers e programadores consultam-no
+  antes de fazerem algo novo, para que o produto não acabe com três
+  seletores de data; quem revê usa-o para ver que componentes ainda
+  precisam de uma verificação de acessibilidade; e o responsável usa-o
+  para planear o que fundir ou retirar.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Comecem com uma auditoria: tirem uma captura de ecrã de cada
+  ecrã, recortem cada elemento distinto (botões, campos, mensagens,
+  tabelas, caixas de diálogo) e agrupem os recortes pelo que fazem.
+  Cada grupo torna-se uma linha abaixo, e cada grupo com vários
+  aspetos torna-se uma linha em "Duplicados".  Repitam a auditoria antes
+  de um redesenho e pelo menos uma vez por ano; entre auditorias,
+  atualizem a linha na mesma alteração que muda o componente.
+ </div>
+
+
+
+ <div id="components">
+ <h3>Componentes</h3>
+
+ <div class="tip">
+  DICA: Os componentes <strong>estáveis</strong> podem ser usados em
+  qualquer lado; os <strong>beta</strong> ainda podem mudar; os
+  <strong>descontinuados</strong> não podem ser usados em trabalho novo
+  e indicam o seu substituto.  Um componente só é estável depois de
+  verificado com o teclado e com um leitor de ecrã, em todos os temas,
+  e de o seu texto seguir o <a href="../content-style.html">guia de
+  estilo</a>.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+  <tr><th>Componente</th><th>Variantes</th><th>Estado</th><th>Acessibilidade verificada</th><th>Responsável</th></tr>
+  <tr><td>Botão</td><td>Principal, secundário, perigo; pequeno, médio</td><td>Estável</td><td>2026-10, teclado, leitor de ecrã, contraste</td><td>Equipa do sistema de desenho</td></tr>
+  <tr><td>Campo de texto</td><td>Uma linha, várias linhas, com dica, com erro</td><td>Estável</td><td>2026-10</td><td>Equipa do sistema de desenho</td></tr>
+  <tr><td>Seletor de data</td><td>Data única, intervalo</td><td>Beta</td><td>Só teclado; falta a verificação com leitor de ecrã</td><td>Equipa de reservas</td></tr>
+  <tr><td>Tabela de dados</td><td>Ordenável, linhas selecionáveis</td><td>Estável</td><td>2026-09</td><td>Equipa do sistema de desenho</td></tr>
+  <tr><td>Snackbar</td><td>Uma</td><td>Descontinuado: usar Toast</td><td>Não</td><td>Equipa do sistema de desenho</td></tr>
+ </table>
+ </div> <!-- /components -->
+
+
+
+ <div id="duplicates">
+ <h3>Duplicados e incoerências</h3>
+
+ <dl>
+  <dt>Que elementos fazem o mesmo trabalho de maneiras diferentes, e o que vamos fazer quanto a cada um?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Elemento</th><th>Encontrado</th><th>Decisão</th></tr>
+    <tr><td>Introdução de datas</td><td>3 desenhos: o seletor de data, um campo de texto simples em Relatórios, um widget de um fornecedor em Definições</td><td>Substituir os dois pelo seletor de data até à VERSÃO</td></tr>
+    <tr><td>Notificações</td><td>Snackbar e Toast</td><td>Manter o Toast; retirar o Snackbar até à VERSÃO</td></tr>
+    <tr><td>Cinzentos</td><td>14 cinzentos diferentes no código, para 6 tokens</td><td>Fazer corresponder cada um ao token mais próximo; acrescentar uma regra de lint contra valores de cor diretos</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /duplicates -->
+
+
+
+ <div id="governance">
+ <h3>Acrescentar, alterar e retirar componentes</h3>
+
+ <dl>
+  <dt>Como entra um novo componente no sistema?</dt>
+
+  <dd class="sample1">Quem precisa dele abre um pedido com o caso de uso
+  e capturas de ecrã, depois de consultar esta página.  Se o
+  responsável concordar que duas ou mais equipas precisam dele, é
+  construído como beta, revisto por um designer, um programador e uma
+  verificação de acessibilidade, e passa a estável depois de uma versão
+  em uso.  Uma necessidade pontual fica na equipa que a tem.</dd>
+
+
+  <dt>Como são anunciadas as alterações e remoções?</dt>
+
+  <dd class="sample1">A biblioteca de componentes tem versões, e o seu
+  <a href="../changelog.html">registo de alterações</a> enumera cada
+  alteração.  Um componente fica descontinuado durante pelo menos duas
+  versões, com o substituto indicado, antes de ser removido.</dd>
+ </dl>
+ </div> <!-- /governance -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Design: UI Component Inventory</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.4</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="design.html">Design</a> &gt; <a href="design-ui.html">User Interface</a> &gt; UI Component Inventory</h2>
+
+ <div id="releaseinfo">
+ <h3>Inventory Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="index.html">PRODUCTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Owner:</th>
+   <td>NAME OR ROLE, who approves new and changed components</td>
+  </tr>
+  <tr>
+   <th>Last audited:</th>
+   <td>YYYY-MM-DD</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="design-ui.html#designsystem">Design &gt; User interface &gt; Design system and tokens</a></div>
+    <div><a href="content-style.html">Content and UI copy style guide</a></div>
+    <div><a href="accessibility.html">Accessibility statement</a></div>
+    <div>LINK TO THE COMPONENT LIBRARY AND ITS LIVE EXAMPLES</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> This inventory lists the reusable
+  parts of the user interface, what state each is in and who owns it.
+  Designers and developers check it before making something new, so
+  that the product does not grow three date pickers; reviewers use it
+  to see which components still need an accessibility check; and the
+  owner uses it to plan what to merge or retire.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Start with an audit: take a screenshot of every screen, cut out
+  each distinct element (buttons, fields, messages, tables, dialogs),
+  and group the cut-outs by what they do.  Each group becomes a row
+  below, and each group with several looks becomes a row under
+  "Duplicates".  Repeat the audit before a redesign and at least once a
+  year; between audits, update a row in the same change that alters the
+  component.
+ </div>
+
+
+
+ <div id="components">
+ <h3>Components</h3>
+
+ <div class="tip">
+  TIP: <strong>Stable</strong> components may be used anywhere;
+  <strong>beta</strong> ones may still change; <strong>deprecated</strong>
+  ones must not be used in new work and name their replacement.  A
+  component is not stable until it has been checked with the keyboard
+  and a screen reader, in every theme, and its text follows the <a
+  href="content-style.html">style guide</a>.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+  <tr><th>Component</th><th>Variants</th><th>Status</th><th>Accessibility checked</th><th>Owner</th></tr>
+  <tr><td>Button</td><td>Primary, secondary, danger; small, medium</td><td>Stable</td><td>2026-10, keyboard, screen reader, contrast</td><td>Design system team</td></tr>
+  <tr><td>Text field</td><td>Single line, multi-line, with hint, with error</td><td>Stable</td><td>2026-10</td><td>Design system team</td></tr>
+  <tr><td>Date picker</td><td>Single date, range</td><td>Beta</td><td>Keyboard only; screen reader check due</td><td>Bookings team</td></tr>
+  <tr><td>Data table</td><td>Sortable, selectable rows</td><td>Stable</td><td>2026-09</td><td>Design system team</td></tr>
+  <tr><td>Snackbar</td><td>One</td><td>Deprecated: use Toast</td><td>No</td><td>Design system team</td></tr>
+ </table>
+ </div> <!-- /components -->
+
+
+
+ <div id="duplicates">
+ <h3>Duplicates and Inconsistencies</h3>
+
+ <dl>
+  <dt>Which elements do the same job in different ways, and what will we do about each?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Element</th><th>Found</th><th>Decision</th></tr>
+    <tr><td>Date entry</td><td>3 designs: the date picker, a plain text field on Reports, a vendor widget on Settings</td><td>Replace both with the date picker by RELEASE</td></tr>
+    <tr><td>Notifications</td><td>Snackbar and Toast</td><td>Keep Toast; remove Snackbar by RELEASE</td></tr>
+    <tr><td>Greys</td><td>14 different greys in the code, against 6 tokens</td><td>Map each to the nearest token; add a lint rule against raw colour values</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /duplicates -->
+
+
+
+ <div id="governance">
+ <h3>Adding, Changing and Retiring Components</h3>
+
+ <dl>
+  <dt>How does a new component get into the system?</dt>
+
+  <dd class="sample1">Someone who needs it opens a request with the use
+  case and screenshots, after checking this page.  If the owner agrees
+  that two or more teams need it, it is built as beta, reviewed by a
+  designer, a developer and an accessibility check, and becomes stable
+  after one release in use.  A one-off need stays in the team that has
+  it.</dd>
+
+
+  <dt>How are changes and removals announced?</dt>
+
+  <dd class="sample1">The component library is versioned, and its <a
+  href="changelog.html">changelog</a> lists every change.  A component
+  is deprecated for at least two releases, with its replacement named,
+  before it is removed.</dd>
+ </dl>
+ </div> <!-- /governance -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

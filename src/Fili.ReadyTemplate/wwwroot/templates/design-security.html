@@ -32,7 +32,8 @@
     <div>LINKS TO RELEVANT STANDARDS</div>
     <div><a href="design-architecture.html">Architecture</a>,
          <a href="legal.html">Legal issues</a>,
-         <a href="plan.html#risks">Risk management</a></div>
+         <a href="plan.html#risks">Risk management</a>,
+         <a href="security-policy.html">Security policy</a></div>
     <div>LINKS TO OTHER DOCUMENTS</div>
    </td>
   </tr>
@@ -362,14 +363,21 @@
 
   <dt>How are vulnerabilities reported, triaged and fixed?</dt>
 
+  <dd>The reporting channel, response targets, disclosure rules,
+  security.txt and any regulatory reporting are written in the
+  <a href="security-policy.html">security policy</a>; summarise them
+  here.</dd>
+
   <dd class="sample1">A <code>/.well-known/security.txt</code> (RFC 9116)
   and a SECURITY file describe a private reporting channel and our
-  coordinated disclosure policy. Reports are acknowledged within N days;
+  <a class="def" href="glossary-std.html#cvd">coordinated
+  disclosure</a> policy. Reports are acknowledged within N days;
   fix targets depend on severity (CVSS 4.0) and known exploitation.
   Fixes ship with security advisories and CVE ids. Where the EU Cyber
   Resilience Act applies, actively exploited vulnerabilities and severe
   incidents are reported within its deadlines (early warning within 24
-  hours).</dd>
+  hours; see <a href="security-policy.html#regulatory">regulatory
+  reporting</a>).</dd>
 
 
   <dt>What security testing is done?</dt>
@@ -414,7 +422,7 @@
 
 
   <dt>Supply chain: Are SBOM, signing, provenance and the disclosure
-  process in place?</dt>
+  process (<a href="security-policy.html">security policy</a>) in place?</dt>
 
   <dd>2-4 SENTENCES</dd>
 

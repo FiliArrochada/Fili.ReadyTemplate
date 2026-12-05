@@ -65,6 +65,7 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo ReleaseNotes = new("release-notes.html", "Tpl_ReleaseNotes");
     public static readonly TemplateInfo DemoScript = new("demo-script.html", "Tpl_DemoScript");
     public static readonly TemplateInfo Faq = new("faq.html", "Tpl_Faq");
+    public static readonly TemplateInfo SecurityPolicy = new("security-policy.html", "Tpl_SecurityPolicy");
     public static readonly TemplateInfo ImplementationNotes = new("implementation-notes.html", "Tpl_ImplementationNotes");
     public static readonly TemplateInfo Glossary = new("glossary.html", "Tpl_Glossary");
     public static readonly TemplateInfo GlossaryStd = new("glossary-std.html", "Tpl_GlossaryStd");
@@ -82,7 +83,7 @@ public sealed class TemplateCatalog
         FeatureSet, Features, FeatureFormat, Design, DesignArchitecture, DesignComponents, DesignSrcOrg,
         DesignUi, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes,
-        DemoScript, Faq, ImplementationNotes, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
+        DemoScript, Faq, SecurityPolicy, ImplementationNotes, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
         ReviewMeetingChecklists, Sdm, License,
     ];
 
@@ -123,7 +124,7 @@ public sealed class TemplateCatalog
         ]),
         new("Group_Operations",
         [
-            new(Faq), new(ImplementationNotes),
+            new(Faq), new(SecurityPolicy), new(ImplementationNotes),
         ]),
         new("Group_Continuous",
         [
@@ -165,7 +166,8 @@ public sealed class TemplateCatalog
         new(6, [new(ReleaseChecklist)]),
         new(7,
         [
-            new(Install), new(ReleaseNotes), new(UserGuide), new(DemoScript), new(Faq), new(ImplementationNotes),
+            new(Install), new(ReleaseNotes), new(UserGuide), new(DemoScript), new(Faq), new(SecurityPolicy),
+            new(ImplementationNotes),
         ]),
         new(null, [new(StatusReport)]),
     ];

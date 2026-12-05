@@ -7,7 +7,11 @@ namespace Fili.ReadyTemplate.Services;
 /// <param name="BodyHtml">The body's inner HTML with the page's own navigation bar removed and its links rebased.</param>
 /// <param name="RequestedCulture">The culture the visitor asked for.</param>
 /// <param name="FellBackToDefault">True when no translation existed and the English original is shown.</param>
-public sealed record ContentPage(string? Title, string BodyHtml, string RequestedCulture, bool FellBackToDefault);
+/// <param name="MarkdownPath">
+/// The base-relative path of the page's Markdown copy, which the Pages workflow writes beside every
+/// template it publishes, or null for pages that have none (docs, navigation pages, fragments).
+/// </param>
+public sealed record ContentPage(string? Title, string BodyHtml, string RequestedCulture, bool FellBackToDefault, string? MarkdownPath = null);
 
 public static partial class ContentParser
 {
@@ -39,7 +43,23 @@ public static partial class ContentParser
         body = SiteNavPattern().Replace(body, "", 1).Trim();
         body = RebaseLinks(body, contentPath, sourcePath);
 
-        return new ContentPage(title, body, requestedCulture, fellBackToDefault);
+        return new ContentPage(title, body, requestedCulture, fellBackToDefault, MarkdownPathFor(sourcePath ?? contentPath));
+    }
+
+    /// <summary>
+    /// The Markdown copy of a template, beside the file actually shown (a translation's copy is in
+    /// its culture folder). Navigation pages and everything outside <c>templates/</c> have none,
+    /// matching what build/export-markdown.cs writes.
+    /// </summary>
+    public static string? MarkdownPathFor(string source)
+    {
+        if (!source.StartsWith("templates/", StringComparison.Ordinal) || !source.EndsWith(".html", StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        var name = source[(source.LastIndexOf('/') + 1)..];
+        return name is "browse.html" or "index.html" ? null : source[..^".html".Length] + ".md";
     }
 
     /// <summary>

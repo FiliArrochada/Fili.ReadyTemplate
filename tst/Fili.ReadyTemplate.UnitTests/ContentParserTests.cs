@@ -104,6 +104,18 @@ public class ContentParserTests
     }
 
     [Theory]
+    [InlineData("templates/plan.html", "templates/plan.md")]
+    [InlineData("templates/pt/plan.html", "templates/pt/plan.md")]
+    [InlineData("templates/browse.html", null)]
+    [InlineData("templates/index.html", null)]
+    [InlineData("docs/faq.html", null)]
+    public void A_template_offers_the_Markdown_copy_beside_the_file_shown(string source, string? expected)
+    {
+        Assert.Equal(expected, ContentParser.MarkdownPathFor(source));
+        Assert.Equal(expected, ContentParser.Parse("<body>x</body>", "pt", false, "templates/plan.html", source).MarkdownPath);
+    }
+
+    [Theory]
     [InlineData("../glossary-std.html#wcag", "templates/glossary-std.html#wcag")]
     [InlineData("../../docs/faq.html", "docs/faq.html")]
     [InlineData("../css/readyset.css", "templates/css/readyset.css")]

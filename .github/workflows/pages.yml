@@ -41,6 +41,14 @@ jobs:
       - name: Publish the site
         run: dotnet publish src/Fili.ReadyTemplate/Fili.ReadyTemplate.csproj -c Release -o publish
 
+      - name: Export the templates as Markdown
+        # Writes templates/**/x.md beside each published template; the viewer's download link
+        # points at it. Links become absolute against the site URL so a downloaded file works.
+        run: |
+          dotnet run build/export-markdown.cs -- publish/wwwroot https://filiarrochada.github.io/Fili.ReadyTemplate/
+          test -f publish/wwwroot/templates/plan.md
+          test -f publish/wwwroot/templates/pt/plan.md
+
       - name: Prepare for a project-site sub-path
         # The app is built with <base href="/"> so it also runs locally; Pages serves it under
         # /Fili.ReadyTemplate/. Deep links to Blazor routes hit files that do not exist, and Pages

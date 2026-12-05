@@ -11,6 +11,8 @@
   </ItemGroup>
 
   <ItemGroup Label="Tests">
+    <!-- HTML parser for the Markdown export (tst/.../Content/MarkdownExport.cs, build/export-markdown.cs). -->
+    <PackageVersion Include="AngleSharp" Version="1.11.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.1" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.0" />
   </ItemGroup>

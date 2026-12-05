@@ -23,6 +23,10 @@ else
     {
         <div class="tip">@L["Content_NotTranslated", L["Lang_" + _page.RequestedCulture]]</div>
     }
+    @if (_page.MarkdownPath is { } md)
+    {
+        <p class="download"><a href="@md" download>@L["Content_DownloadMarkdown"]</a></p>
+    }
     <article class="content">@((MarkupString)_page.BodyHtml)</article>
 }
 

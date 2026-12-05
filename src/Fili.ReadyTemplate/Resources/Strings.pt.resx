@@ -76,6 +76,7 @@
   <!-- páginas de conteúdo -->
   <data name="Content_Loading" xml:space="preserve"><value>A carregar…</value></data>
   <data name="Content_NotTranslated" xml:space="preserve"><value>Esta página ainda não está disponível em {0}; é apresentado o original em inglês.</value></data>
+  <data name="Content_EnglishOnly" xml:space="preserve"><value>A licença ReadySET tem de ser distribuída tal como foi escrita, por isso só existe no original em inglês.</value></data>
   <data name="Content_DownloadMarkdown" xml:space="preserve"><value>Descarregar este modelo em Markdown</value></data>
   <data name="Content_NotFound_Title" xml:space="preserve"><value>Página não encontrada</value></data>
   <data name="Content_NotFound_Body" xml:space="preserve"><value>Não existe nenhuma página neste endereço. Pode ser uma ligação de substituição dentro de um modelo, como LINK-TO-DIAGRAM, destinada a ser preenchida quando o modelo é completado.</value></data>
@@ -134,6 +135,7 @@
   <data name="Tpl_StatusReport" xml:space="preserve"><value>Relatório de estado</value></data>
   <data name="Tpl_ReviewMeetingNotes" xml:space="preserve"><value>Notas de reunião de revisão</value></data>
   <data name="Tpl_ReviewMeetingChecklists" xml:space="preserve"><value>Listas de verificação de reunião de revisão</value></data>
+  <data name="Tpl_PullRequest" xml:space="preserve"><value>Modelo de pull request</value></data>
   <data name="Tpl_Sdm" xml:space="preserve"><value>Metodologia de desenvolvimento de software</value></data>
   <data name="Tpl_License" xml:space="preserve"><value>Licença ReadySET</value></data>
 </root>

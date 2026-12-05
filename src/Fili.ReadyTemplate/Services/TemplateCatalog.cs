@@ -77,6 +77,7 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo StatusReport = new("status-report.html", "Tpl_StatusReport");
     public static readonly TemplateInfo ReviewMeetingNotes = new("review-meeting-notes.html", "Tpl_ReviewMeetingNotes");
     public static readonly TemplateInfo ReviewMeetingChecklists = new("review-meeting-checklists.html", "Tpl_ReviewMeetingChecklists");
+    public static readonly TemplateInfo PullRequest = new("pull-request.html", "Tpl_PullRequest");
     public static readonly TemplateInfo Postmortem = new("postmortem.html", "Tpl_Postmortem");
     public static readonly TemplateInfo Sdm = new("sdm.html", "Tpl_Sdm");
     public static readonly TemplateInfo License = new("readyset-license.html", "Tpl_License");
@@ -90,7 +91,7 @@ public sealed class TemplateCatalog
         DesignUi, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes, Changelog,
         DemoScript, Faq, SecurityPolicy, Accessibility, Privacy, Traceability, ImplementationNotes, Runbook, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
-        ReviewMeetingChecklists, Postmortem, Sdm, License,
+        ReviewMeetingChecklists, PullRequest, Postmortem, Sdm, License,
     ];
 
     public IReadOnlyList<ActivityGroup> ByActivity { get; } =
@@ -124,6 +125,7 @@ public sealed class TemplateCatalog
         new("Group_Implementation",
         [
             new(UserGuide),
+            new(PullRequest),
             new(TestSuite,
                 new TemplateNode(TestCaseFormat), new TemplateNode(TestCases),
                 new TemplateNode(TestRunSuite), new TemplateNode(TestRuns)),
@@ -173,7 +175,7 @@ public sealed class TemplateCatalog
             new(QaPlan),
             new(TestSuite, new TemplateNode(TestCaseFormat), new TemplateNode(TestCases)),
         ]),
-        new(5, [new(ReviewMeetingNotes)]),
+        new(5, [new(PullRequest), new(ReviewMeetingNotes)]),
         new(6, [new(ReleaseChecklist)]),
         new(7,
         [

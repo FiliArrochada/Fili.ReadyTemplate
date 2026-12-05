@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Pull Request Template</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.2</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Pull Request Template</h2>
+
+ <div id="releaseinfo">
+ <h3>Template Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Kept in:</th>
+   <td>
+    <div class="sample1"><code>.github/pull_request_template.md</code> (GitHub)</div>
+    <div class="sample2"><code>.gitlab/merge_request_templates/Default.md</code> (GitLab)</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="review-meeting-checklists.html#pullrequest">Review checklists &gt; Pull request</a>, which reviewers use</div>
+    <div><a href="sdm.html#dod">Software development methodology &gt; Definition of done</a></div>
+    <div><a href="changelog.html">Changelog</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> The pull request template is what an
+  author sees when opening a pull request.  It asks for the context a
+  reviewer needs (what changed, why, and how it was tested) and carries
+  the author's half of the <a
+  href="review-meeting-checklists.html#pullrequest">review checklist</a>,
+  so the obvious is checked before anyone else spends time on it.  Keep
+  it short: a template that takes longer to fill in than the change took
+  to write gets deleted unread.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Answer the questions below for your team.  Then copy the
+  "Template" section into the file named above: this site offers every
+  template as Markdown, and the Markdown copy of this page has the
+  section ready to paste.  Remove checklist items that a CI check
+  already enforces.
+ </div>
+
+
+
+ <div id="conventions">
+ <h3>Conventions</h3>
+
+ <dl>
+  <dt>How big should a pull request be?</dt>
+
+  <dd class="sample1">Small enough to review in under an hour, about
+  400 changed lines at most, not counting generated files.  Larger work
+  is split into a series of pull requests, each one safe to merge, or
+  hidden behind a <a class="def" href="glossary-std.html#featureflag">feature
+  flag</a>.</dd>
+
+
+  <dt>Who reviews, and how many approvals are needed?</dt>
+
+  <dd class="sample1">One approval from someone other than the author;
+  two for changes to security-sensitive code, database migrations or
+  the release pipeline.  A CODEOWNERS file in the repository names who
+  must review each area.</dd>
+
+
+  <dt>What does a draft pull request mean?</dt>
+
+  <dd class="sample1">Work in progress, open for early comments but not
+  for approval.  The author marks it ready once the checklist is
+  done.</dd>
+
+
+  <dt>How quickly do reviews happen?</dt>
+
+  <dd class="sample1">A first response within one working day.  If a
+  review is blocked, the reviewer says what would unblock it.</dd>
+
+
+  <dt>How are review comments marked?</dt>
+
+  <dd class="sample1">With their weight as a prefix: "blocking:" must
+  change before merging, "suggestion:" is the author's call, "nit:" is
+  cosmetic.  A question is not a request to change the code.</dd>
+ </dl>
+ </div> <!-- /conventions -->
+
+
+
+ <div id="template">
+ <h3>Template</h3>
+
+ <div class="tip">
+  TIP: Everything below this tip is the file.  Authors replace the
+  capitalised prompts and tick the boxes; a box that does not apply is
+  ticked and marked "n/a" rather than deleted, so a reviewer can see it
+  was considered.
+ </div>
+
+ <h4>Summary</h4>
+ <p>WHAT THIS CHANGES AND WHY, IN ONE TO THREE SENTENCES.</p>
+
+ <h4>Related issue</h4>
+ <p>Closes #ISSUE-NUMBER</p>
+
+ <h4>How it was tested</h4>
+ <p>THE TESTS ADDED OR RUN, AND HOW A REVIEWER CAN TRY THE CHANGE.</p>
+
+ <h4>Screenshots</h4>
+ <p>FOR USER INTERFACE CHANGES: BEFORE AND AFTER.  OTHERWISE DELETE THIS SECTION.</p>
+
+ <h4>Rollout and rollback</h4>
+ <p>FEATURE FLAG, DATABASE MIGRATION OR CONFIGURATION CHANGE, AND HOW TO UNDO IT; OR "NONE".</p>
+
+ <h4>Checklist</h4>
+ <ul>
+  <li>[ ] The change does one thing, and the summary says why</li>
+  <li>[ ] Tests cover the change and fail without it; a bug fix includes a test that reproduces the bug</li>
+  <li>[ ] No secrets, keys or personal data in code, logs, tests or error messages</li>
+  <li>[ ] Untrusted input is validated, and output is encoded for where it goes</li>
+  <li>[ ] User interface changes work with the keyboard and a screen reader (WCAG 2.2 AA)</li>
+  <li>[ ] A failure of this change shows in logs or metrics, and the change can be rolled back</li>
+  <li>[ ] I can explain every line, including any generated by a tool or an AI assistant</li>
+  <li>[ ] Documentation and the changelog entry are updated in this pull request</li>
+ </ul>
+
+ <h4>Notes for reviewers</h4>
+ <p>ANYTHING YOU WANT A SECOND OPINION ON, OR "NONE".</p>
+ </div> <!-- /template -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

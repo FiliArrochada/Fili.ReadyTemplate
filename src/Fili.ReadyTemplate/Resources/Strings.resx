@@ -79,6 +79,7 @@
   <!-- content pages -->
   <data name="Content_Loading" xml:space="preserve"><value>Loading…</value></data>
   <data name="Content_NotTranslated" xml:space="preserve"><value>This page is not yet available in {0}; the English original is shown.</value></data>
+  <data name="Content_EnglishOnly" xml:space="preserve"><value>The ReadySET license must be distributed exactly as written, so it exists only in the English original.</value></data>
   <data name="Content_DownloadMarkdown" xml:space="preserve"><value>Download this template as Markdown</value></data>
   <data name="Content_NotFound_Title" xml:space="preserve"><value>Page not found</value></data>
   <data name="Content_NotFound_Body" xml:space="preserve"><value>There is no page at this address. It may be a placeholder link inside a template, such as LINK-TO-DIAGRAM, which is meant to be replaced when the template is filled in.</value></data>
@@ -137,6 +138,7 @@
   <data name="Tpl_StatusReport" xml:space="preserve"><value>Status report</value></data>
   <data name="Tpl_ReviewMeetingNotes" xml:space="preserve"><value>Review meeting notes</value></data>
   <data name="Tpl_ReviewMeetingChecklists" xml:space="preserve"><value>Review meeting checklists</value></data>
+  <data name="Tpl_PullRequest" xml:space="preserve"><value>Pull request template</value></data>
   <data name="Tpl_Sdm" xml:space="preserve"><value>Software development methodology</value></data>
   <data name="Tpl_License" xml:space="preserve"><value>ReadySET license</value></data>
 </root>

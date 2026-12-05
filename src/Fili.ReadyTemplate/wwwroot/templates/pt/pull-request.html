@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Modelo de pull request</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.2</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Modelo de pull request</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação do modelo</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Guardado em:</th>
+   <td>
+    <div class="sample1"><code>.github/pull_request_template.md</code> (GitHub)</div>
+    <div class="sample2"><code>.gitlab/merge_request_templates/Default.md</code> (GitLab)</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../review-meeting-checklists.html#pullrequest">Listas de verificação de revisão &gt; Pull request</a>, usadas por quem revê</div>
+    <div><a href="../sdm.html#dod">Metodologia de desenvolvimento de software &gt; Definição de "done"</a></div>
+    <div><a href="../changelog.html">Registo de alterações</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> O modelo de pull request é o que
+  quem escreve a alteração vê ao abrir um pull request.  Pede o contexto
+  de que quem revê precisa (o que mudou, porquê e como foi testado) e
+  traz a metade da <a
+  href="../review-meeting-checklists.html#pullrequest">lista de
+  verificação de revisão</a> que cabe ao autor, para que o óbvio fique
+  verificado antes de mais alguém gastar tempo com ele.  Mantenham-no
+  curto: um modelo que demora mais a preencher do que a alteração a
+  escrever acaba apagado sem ser lido.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Respondam às perguntas abaixo para a vossa equipa.  Depois
+  copiem a secção "Modelo" para o ficheiro indicado acima: este site
+  oferece todos os modelos em Markdown, e a cópia em Markdown desta
+  página tem a secção pronta a colar.  Retirem os pontos da lista que
+  uma verificação de CI já garante.
+ </div>
+
+
+
+ <div id="conventions">
+ <h3>Convenções</h3>
+
+ <dl>
+  <dt>Que tamanho deve ter um pull request?</dt>
+
+  <dd class="sample1">O suficiente para ser revisto em menos de uma
+  hora: cerca de 400 linhas alteradas no máximo, sem contar ficheiros
+  gerados.  O trabalho maior divide-se numa série de pull requests, cada
+  um seguro para integrar, ou fica escondido atrás de uma <a class="def"
+  href="../glossary-std.html#featureflag">feature flag</a>.</dd>
+
+
+  <dt>Quem revê, e quantas aprovações são precisas?</dt>
+
+  <dd class="sample1">Uma aprovação de alguém que não seja o autor; duas
+  para alterações a código sensível para a segurança, migrações de base
+  de dados ou ao pipeline de lançamento.  Um ficheiro CODEOWNERS no
+  repositório diz quem tem de rever cada área.</dd>
+
+
+  <dt>O que significa um pull request em rascunho?</dt>
+
+  <dd class="sample1">Trabalho em curso, aberto a comentários cedo mas
+  não a aprovação.  O autor marca-o como pronto quando a lista de
+  verificação estiver feita.</dd>
+
+
+  <dt>Em quanto tempo se fazem as revisões?</dt>
+
+  <dd class="sample1">Uma primeira resposta num dia útil.  Se uma
+  revisão bloqueia, quem revê diz o que a desbloquearia.</dd>
+
+
+  <dt>Como se marcam os comentários de revisão?</dt>
+
+  <dd class="sample1">Com o seu peso como prefixo: "blocking:" tem de
+  mudar antes de integrar, "suggestion:" fica ao critério do autor,
+  "nit:" é cosmético.  Uma pergunta não é um pedido para alterar o
+  código.</dd>
+ </dl>
+ </div> <!-- /conventions -->
+
+
+
+ <div id="template">
+ <h3>Modelo</h3>
+
+ <div class="tip">
+  DICA: Tudo o que está abaixo desta dica é o ficheiro.  Quem abre o pull
+  request substitui as indicações em maiúsculas e assinala as caixas;
+  uma caixa que não se aplica é assinalada e marcada "n/a" em vez de
+  apagada, para que quem revê veja que foi considerada.
+ </div>
+
+ <h4>Resumo</h4>
+ <p>O QUE ESTA ALTERAÇÃO MUDA E PORQUÊ, EM UMA A TRÊS FRASES.</p>
+
+ <h4>Issue relacionado</h4>
+ <p>Closes #NUMERO-DO-ISSUE</p>
+
+ <h4>Como foi testado</h4>
+ <p>OS TESTES ACRESCENTADOS OU EXECUTADOS, E COMO QUEM REVÊ PODE EXPERIMENTAR A ALTERAÇÃO.</p>
+
+ <h4>Capturas de ecrã</h4>
+ <p>PARA ALTERAÇÕES À INTERFACE: ANTES E DEPOIS.  CASO CONTRÁRIO, APAGUEM ESTA SECÇÃO.</p>
+
+ <h4>Implementação e reversão</h4>
+ <p>FEATURE FLAG, MIGRAÇÃO DE BASE DE DADOS OU ALTERAÇÃO DE CONFIGURAÇÃO, E COMO DESFAZÊ-LA; OU "NENHUMA".</p>
+
+ <h4>Lista de verificação</h4>
+ <ul>
+  <li>[ ] A alteração faz uma só coisa, e o resumo diz porquê</li>
+  <li>[ ] Há testes que cobrem a alteração e falham sem ela; uma correção inclui um teste que reproduz o defeito</li>
+  <li>[ ] Não há segredos, chaves nem dados pessoais no código, nos registos, nos testes ou nas mensagens de erro</li>
+  <li>[ ] Os dados não confiáveis são validados, e a saída é codificada para o sítio para onde vai</li>
+  <li>[ ] As alterações à interface funcionam com o teclado e com um leitor de ecrã (WCAG 2.2 AA)</li>
+  <li>[ ] Uma falha desta alteração aparece nos registos ou nas métricas, e a alteração pode ser revertida</li>
+  <li>[ ] Consigo explicar cada linha, incluindo as geradas por uma ferramenta ou um assistente de IA</li>
+  <li>[ ] A documentação e a entrada no registo de alterações estão atualizadas neste pull request</li>
+ </ul>
+
+ <h4>Notas para quem revê</h4>
+ <p>O QUE QUISEREM QUE ALGUÉM VEJA COM ATENÇÃO, OU "NADA".</p>
+ </div> <!-- /template -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

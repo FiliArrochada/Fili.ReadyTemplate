@@ -47,13 +47,12 @@ gate every deploy.
    template as a downloadable `.md`, generated at build time from the HTML so there is one source.
 3. **"Reviewed against regulation as of DATE"** [1]: a visible field on the legal and security
    templates, because the regulation they cite changes yearly.
-4. **Portuguese content** [1]: the templates newer than ReadySET, both glossaries, the
-   proposal, the SRS, the plan, the design, the use-case format, the QA plan and the release
-   checklist, the use cases, the use-case suite, the test suite and the test cases have
-   Portuguese copies in `templates/pt/` (they link with `../`, which the shell resolves from the
-   culture folder); the rest falls back to English. Next: the design worksheets
-   (`design-*.html`), then the remaining project-management pages. A new
-   or changed English page leaves its Portuguese copy stale, so a release that changes a
+4. **Portuguese content** [1]: 28 templates have Portuguese copies in `templates/pt/` (they
+   link with `../`, which the shell resolves from the culture folder): those newer than
+   ReadySET, both glossaries, the proposal, SRS, plan, design and its seven worksheets, the
+   use-case pages, the QA plan, the test pages and the release checklist. The rest falls back to
+   English. Next: the remaining project-management pages (status report, resource needs, risks,
+   legal, FAQ, implementation notes). A new or changed English page leaves its Portuguese copy stale, so a release that changes a
    translated page should update the copy or list it as a known problem. Keep the term list of
    the first copies (TODO is "A FAZER", TIP is "DICA", plural imperative to the team, milestone
    is "marco", SRS is "ERS", use case is "caso de uso", maintainability is "manutenibilidade",

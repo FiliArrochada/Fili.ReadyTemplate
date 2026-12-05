@@ -27,7 +27,9 @@ Markdown copy can start a `CHANGELOG.md`; the pull request template (`pull-reque
 Implementation) does the same for the repository's pull request template, carrying the author's
 half of the review checklist. The content and UI copy style guide (`content-style.html`, under
 Design) sets voice, words, messages, accessible writing and the checks behind the definition of
-done's "ready for translation". The rest is ranked by risk and urgency
+done's "ready for translation", and the usability test plan and findings (`usability-test.html`,
+under Design) plans a test round and records what it found, with a severity scale. The rest is
+ranked by risk and urgency
 first, then by how many reviews asked.
 
 1. **Split the incident review and the retrospective** [1], if either part grows past the page
@@ -36,7 +38,7 @@ first, then by how many reviews asked.
    reporting platform and the Annex I duties would then move out of the security policy's
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
 3. Smaller worksheets, one request each: lean canvas or opportunity assessment (discovery before the proposal), context diagram, interview
-   consent form, research synthesis (affinity mapping), usability test plan and findings, design
+   consent form, research synthesis (affinity mapping), design
    system or component inventory, OKR tracking page, and an
    optional privacy threat worksheet (LINDDUN) for data-heavy systems.
 

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Plano e resultados de testes de usabilidade</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.3</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Plano e resultados de testes de usabilidade</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da ronda de testes</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Produto:</th>
+   <td><a href="../index.html">NOME-DO-PRODUTO</a></td>
+  </tr>
+  <tr>
+   <th>Ronda:</th>
+   <td>N, de AAAA-MM-DD a AAAA-MM-DD</td>
+  </tr>
+  <tr>
+   <th>O que é testado:</th>
+   <td>PROTÓTIPO, BUILD OU VERSÃO, com uma ligação</td>
+  </tr>
+  <tr>
+   <th>Moderador e observadores:</th>
+   <td>NOMES OU FUNÇÕES</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design-ui.html#usabilitytesting">Desenho &gt; Interface de utilizador &gt; Testes de usabilidade</a></div>
+    <div><a href="../use-cases.html">Casos de uso</a>, de onde vêm as tarefas</div>
+    <div><a href="../privacy.html">Aviso de privacidade e registo das atividades de tratamento</a></div>
+    <div><a href="../accessibility.html">Declaração de acessibilidade</a></div>
+    <div>LIGAÇÃO PARA A RONDA ANTERIOR</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Um teste de usabilidade observa
+  utilizadores reais ou representativos a tentar tarefas reais com o
+  produto, para encontrar onde têm dificuldades antes que o custo de o
+  mudar cresça.  Esta página tem duas metades: o plano, acordado antes
+  da primeira sessão, e os resultados, escritos poucos dias depois da
+  última.  Cada ronda tem a sua própria cópia, para que a ronda seguinte
+  possa confirmar se as alterações resultaram.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Preencham o plano, façam uma sessão-piloto com um colega e
+  depois testem.  Rondas pequenas (cerca de cinco participantes por
+  grupo de utilizadores), repetidas depois de cada alteração, encontram
+  mais problemas do que uma única ronda grande.  Substituam os exemplos,
+  que descrevem um teste da cobrança de quotas numa aplicação de gestão
+  de clubes desportivos.
+ </div>
+
+
+
+ <div id="goals">
+ <h3>Objetivos</h3>
+
+ <dl>
+  <dt>O que queremos aprender, e que decisão depende disso?</dt>
+
+  <dd class="sample1">Se os organizadores de clubes conseguem, sem
+  ajuda, criar uma quota para um jogo e ver quem já pagou.  A resposta
+  decide se a funcionalidade de quotas chega a todos os clubes na
+  próxima versão ou se passa primeiro por mais uma ronda de desenho.</dd>
+
+
+  <dt>O que fica fora do âmbito?</dt>
+
+  <dd class="sample1">O estilo visual, os preços e a aplicação móvel dos
+  sócios.  Os comentários sobre eles são registados, mas não
+  analisados.</dd>
+ </dl>
+ </div> <!-- /goals -->
+
+
+
+ <div id="method">
+ <h3>Método</h3>
+
+ <dl>
+  <dt>Como decorrem as sessões?</dt>
+
+  <dd class="sample1">Moderadas, remotas, com 45 minutos cada, por
+  videochamada com partilha de ecrã.  Os participantes pensam em voz
+  alta; o moderador não ajuda, a não ser que um participante fique
+  bloqueado durante três minutos, e nesse caso regista a tarefa como
+  falhada.  Um observador toma notas; a sessão só é gravada com
+  consentimento.</dd>
+
+
+  <dt>Quem participa, e como é recrutado?</dt>
+
+  <dd class="sample1">Seis organizadores de clubes amadores que hoje
+  cobram quotas e ainda não viram o novo desenho, recrutados na lista
+  da versão beta, com pelo menos dois que usam um leitor de ecrã ou uma
+  lupa de ecrã.  Nem colaboradores, nem amigos, nem familiares.  Cada
+  um recebe um vale de 30 EUR, quer termine ou não.</dd>
+
+
+  <dt>Com que concordam os participantes, e o que acontece às gravações?</dt>
+
+  <dd class="sample1">Um formulário de consentimento, lido e assinado
+  antes de a gravação começar, diz o que é gravado, quem o vai ver, que
+  podem parar a qualquer momento sem perder o vale, e quando as
+  gravações são apagadas (90 dias depois da ronda).  As notas usam
+  números de participante (P1, P2), nunca nomes.  O tratamento consta
+  do <a href="../privacy.html">registo das atividades de
+  tratamento</a>.</dd>
+ </dl>
+ </div> <!-- /method -->
+
+
+
+ <div id="tasks">
+ <h3>Tarefas</h3>
+
+ <div class="tip">
+  DICA: Escrevam cada tarefa como um objetivo nas palavras do
+  utilizador, tirado de um <a href="../use-cases.html">caso de uso</a>,
+  sem as etiquetas do ecrã: "Descubra quem ainda deve o jogo de sábado",
+  e não "Abra o separador Pagamentos".  Decidam antes o que conta como
+  sucesso.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+  <tr><th>#</th><th>Cenário dado ao participante</th><th>Sucesso significa</th><th>Tempo limite</th></tr>
+  <tr><td>T1</td><td>O seu clube joga no sábado. Peça 5 EUR a cada jogador para o campo.</td><td>Há uma quota de 5 EUR associada ao jogo de sábado e os jogadores foram notificados</td><td>5 min</td></tr>
+  <tr><td>T2</td><td>É sexta-feira. Descubra quem ainda não pagou e lembre-os.</td><td>É enviado um lembrete só aos jogadores que não pagaram</td><td>3 min</td></tr>
+  <tr><td>T3</td><td>Um jogador pagou-lhe em dinheiro. Registe-o.</td><td>A quota do jogador aparece como paga, marcada como dinheiro</td><td>3 min</td></tr>
+ </table>
+ </div> <!-- /tasks -->
+
+
+
+ <div id="measures">
+ <h3>Medidas</h3>
+
+ <dl>
+  <dt>O que é medido, e que resultado é suficiente?</dt>
+
+  <dd class="sample1">Para cada tarefa: concluída sem ajuda (sim ou
+  não), tempo na tarefa e a avaliação da dificuldade pelo participante,
+  de 1 a 7 (a Single Ease Question).  Depois de todas as tarefas: a
+  System Usability Scale (SUS).  A versão avança se cada tarefa tiver
+  sucesso com pelo menos cinco dos seis participantes e não houver
+  nenhum resultado crítico em aberto.</dd>
+ </dl>
+
+ <div class="tip">
+  DICA: Com cinco ou seis participantes, os números mostram uma
+  direção, não uma prova: escrevam "4 de 6", e não "67%", e deixem que
+  sejam os problemas observados a sustentar o argumento.
+ </div>
+ </div> <!-- /measures -->
+
+
+
+ <div id="findings">
+ <h3>Resultados</h3>
+
+ <dl>
+  <dt>Qual é a gravidade de cada resultado?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Gravidade</th><th>Significado</th></tr>
+    <tr><td>Crítica</td><td>Impede um participante de concluir uma tarefa, ou causa um resultado errado de que ele não se apercebe (dinheiro, dados pessoais)</td></tr>
+    <tr><td>Grave</td><td>Causa um atraso longo, uma nova tentativa ou frustração visível, mas a tarefa é concluída</td></tr>
+    <tr><td>Menor</td><td>Notado e ultrapassado rapidamente</td></tr>
+    <tr><td>Positiva</td><td>Algo que funcionou bem e tem de ser mantido</td></tr>
+   </table>
+  </dd>
+
+
+  <dt>O que encontrámos?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>ID</th><th>Resultado</th><th>Visto em</th><th>Gravidade</th><th>Recomendação</th><th>Pedido</th></tr>
+    <tr><td>R1</td><td>Os participantes procuraram as quotas em "Sócios", e não no jogo; três desistiram.</td><td>T1: P1, P3, P4, P6</td><td>Crítica</td><td>Acrescentar "Pedir uma quota" à página do jogo</td><td><a href="#">#NNN</a></td></tr>
+    <tr><td>R2</td><td>O leitor de ecrã anunciava os ícones de pago/não pago como "imagem"; os dois utilizadores de leitor de ecrã tiveram de abrir cada jogador.</td><td>T2: P2, P5</td><td>Grave</td><td>Dar ao estado uma alternativa em texto ("Pago", "Não pago")</td><td><a href="#">#NNN</a></td></tr>
+    <tr><td>R3</td><td>"Liquidar" foi lido como "fechar o jogo"; os participantes hesitaram antes de o carregar.</td><td>T3: P1, P2, P4</td><td>Menor</td><td>Mudar para "Marcar como pago", segundo o <a href="../content-style.html#words">guia de estilo</a></td><td><a href="#">#NNN</a></td></tr>
+    <tr><td>R4</td><td>Todos os participantes encontraram e compreenderam a pré-visualização do lembrete.</td><td>T2: todos</td><td>Positiva</td><td>Manter como está</td><td></td></tr>
+   </table>
+  </dd>
+
+
+  <dt>Quais são os resultados face às medidas?</dt>
+
+  <dd class="sample1">T1: 2 de 6 com sucesso, mediana 4:40.  T2: 6 de 6,
+  mediana 1:10.  T3: 5 de 6, mediana 0:50.  SUS mediano 68.  O critério
+  para a versão não é cumprido por causa de R1.</dd>
+ </dl>
+ </div> <!-- /findings -->
+
+
+
+ <div id="decisions">
+ <h3>Decisões e seguimento</h3>
+
+ <dl>
+  <dt>O que decidiu a equipa, e quando é a próxima ronda?</dt>
+
+  <dd class="sample1">R1 e R2 são corrigidos antes da versão; R3 entra
+  na mesma alteração.  A ronda N+1, com T1 e T2 e quatro participantes
+  novos, está planeada para AAAA-MM-DD.  Os resultados que alteram um
+  requisito são copiados para a <a href="../srs.html">ERS</a>; os que
+  tocam na acessibilidade são confrontados com a <a
+  href="../accessibility.html">declaração de acessibilidade</a>.</dd>
+ </dl>
+ </div> <!-- /decisions -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

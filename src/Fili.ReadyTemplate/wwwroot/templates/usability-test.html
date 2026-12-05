@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Usability Test Plan and Findings</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.3</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Usability Test Plan and Findings</h2>
+
+ <div id="releaseinfo">
+ <h3>Test Round Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="index.html">PRODUCTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Round:</th>
+   <td>N, from YYYY-MM-DD to YYYY-MM-DD</td>
+  </tr>
+  <tr>
+   <th>What is tested:</th>
+   <td>PROTOTYPE, BUILD OR RELEASE, with a link</td>
+  </tr>
+  <tr>
+   <th>Facilitator and observers:</th>
+   <td>NAMES OR ROLES</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="design-ui.html#usabilitytesting">Design &gt; User interface &gt; Usability testing</a></div>
+    <div><a href="use-cases.html">Use cases</a>, where the tasks come from</div>
+    <div><a href="privacy.html">Privacy notice and records of processing</a></div>
+    <div><a href="accessibility.html">Accessibility statement</a></div>
+    <div>LINK TO THE PREVIOUS ROUND</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> A usability test watches real or
+  representative users try real tasks with the product, to find where
+  they struggle before the cost of changing it grows.  This page is
+  written in two halves: the plan, agreed before the first session, and
+  the findings, written within a few days of the last.  Each round gets
+  its own copy, so that the next round can check whether the changes
+  worked.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Fill in the plan, run a pilot session with a colleague, then
+  test.  Small rounds (about five participants per user group) repeated
+  after each change find more problems than one large round.  Replace
+  the samples, which describe a test of fee collection in a sports-club
+  management app.
+ </div>
+
+
+
+ <div id="goals">
+ <h3>Goals</h3>
+
+ <dl>
+  <dt>What do we want to learn, and which decision depends on it?</dt>
+
+  <dd class="sample1">Whether club organisers can set up a fee for a
+  fixture and see who has paid without help.  The answer decides
+  whether the fee feature goes to all clubs in the next release or
+  gets another design round first.</dd>
+
+
+  <dt>What is out of scope?</dt>
+
+  <dd class="sample1">Visual style, pricing and the members' mobile
+  app.  Comments on them are noted but not analysed.</dd>
+ </dl>
+ </div> <!-- /goals -->
+
+
+
+ <div id="method">
+ <h3>Method</h3>
+
+ <dl>
+  <dt>How are the sessions run?</dt>
+
+  <dd class="sample1">Moderated, remote, 45 minutes each, by video call
+  with screen sharing.  Participants think aloud; the facilitator does
+  not help unless a participant is stuck for three minutes, and records
+  that as a failed task.  One observer takes notes; the session is
+  recorded only with consent.</dd>
+
+
+  <dt>Who takes part, and how are they recruited?</dt>
+
+  <dd class="sample1">Six organisers of amateur clubs who collect fees
+  today and have not seen the new design, recruited from the beta list,
+  with at least two who use a screen reader or screen magnifier.  No
+  staff, friends or family.  Each receives a voucher worth EUR 30,
+  whether or not they finish.</dd>
+
+
+  <dt>What do participants agree to, and what happens to the recordings?</dt>
+
+  <dd class="sample1">A consent form, read and signed before recording
+  starts, says what is recorded, who will see it, that they can stop at
+  any time without losing the voucher, and when the recordings are
+  deleted (90 days after the round).  Notes use participant numbers
+  (P1, P2), never names.  The processing is listed in the <a
+  href="privacy.html">records of processing</a>.</dd>
+ </dl>
+ </div> <!-- /method -->
+
+
+
+ <div id="tasks">
+ <h3>Tasks</h3>
+
+ <div class="tip">
+  TIP: Write each task as a goal in the user's words, taken from a <a
+  href="use-cases.html">use case</a>, without the labels on the screen:
+  "Find out who still owes for Saturday's game", not "Open the Payments
+  tab".  Decide beforehand what counts as success.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+  <tr><th>#</th><th>Scenario given to the participant</th><th>Success means</th><th>Time limit</th></tr>
+  <tr><td>T1</td><td>Your club plays on Saturday. Ask each player for EUR 5 for the pitch.</td><td>A EUR 5 fee is attached to Saturday's fixture and players are notified</td><td>5 min</td></tr>
+  <tr><td>T2</td><td>It is Friday. Find out who has not paid yet and remind them.</td><td>A reminder is sent to the unpaid players only</td><td>3 min</td></tr>
+  <tr><td>T3</td><td>A player paid you in cash. Record it.</td><td>The player's fee shows as paid, marked as cash</td><td>3 min</td></tr>
+ </table>
+ </div> <!-- /tasks -->
+
+
+
+ <div id="measures">
+ <h3>Measures</h3>
+
+ <dl>
+  <dt>What is measured, and what result is good enough?</dt>
+
+  <dd class="sample1">For each task: completed without help (yes or
+  no), time on task, and the participant's rating of its difficulty
+  from 1 to 7 (the Single Ease Question).  After all tasks: the System
+  Usability Scale (SUS).  The release goes ahead if every task succeeds
+  for at least five of six participants and no critical finding is
+  open.</dd>
+ </dl>
+
+ <div class="tip">
+  TIP: With five or six participants the numbers show direction, not
+  proof: report "4 of 6", not "67%", and let the observed problems
+  carry the argument.
+ </div>
+ </div> <!-- /measures -->
+
+
+
+ <div id="findings">
+ <h3>Findings</h3>
+
+ <dl>
+  <dt>How severe is each finding?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Severity</th><th>Meaning</th></tr>
+    <tr><td>Critical</td><td>Stops a participant from completing a task, or causes a wrong result they do not notice (money, personal data)</td></tr>
+    <tr><td>Serious</td><td>Causes a long delay, a retry or visible frustration, but the task is completed</td></tr>
+    <tr><td>Minor</td><td>Noticed and recovered from quickly</td></tr>
+    <tr><td>Positive</td><td>Something that worked well and must be kept</td></tr>
+   </table>
+  </dd>
+
+
+  <dt>What did we find?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>ID</th><th>Finding</th><th>Seen in</th><th>Severity</th><th>Recommendation</th><th>Issue</th></tr>
+    <tr><td>F1</td><td>Participants looked for fees under "Members", not under the fixture; three gave up.</td><td>T1: P1, P3, P4, P6</td><td>Critical</td><td>Add "Ask for a fee" to the fixture page</td><td><a href="#">#NNN</a></td></tr>
+    <tr><td>F2</td><td>The screen reader announced the paid/unpaid icons as "image"; both screen reader users had to open each player.</td><td>T2: P2, P5</td><td>Serious</td><td>Give the status a text alternative ("Paid", "Not paid")</td><td><a href="#">#NNN</a></td></tr>
+    <tr><td>F3</td><td>"Settle" was read as "close the fixture"; participants hesitated before pressing it.</td><td>T3: P1, P2, P4</td><td>Minor</td><td>Rename to "Mark as paid", per the <a href="content-style.html#words">style guide</a></td><td><a href="#">#NNN</a></td></tr>
+    <tr><td>F4</td><td>Every participant found and understood the reminder preview.</td><td>T2: all</td><td>Positive</td><td>Keep as is</td><td></td></tr>
+   </table>
+  </dd>
+
+
+  <dt>What are the results against the measures?</dt>
+
+  <dd class="sample1">T1: 2 of 6 succeeded, median 4:40.  T2: 6 of 6,
+  median 1:10.  T3: 5 of 6, median 0:50.  Median SUS 68.  The release
+  criterion is not met because of F1.</dd>
+ </dl>
+ </div> <!-- /findings -->
+
+
+
+ <div id="decisions">
+ <h3>Decisions and Follow-up</h3>
+
+ <dl>
+  <dt>What did the team decide, and when is the next round?</dt>
+
+  <dd class="sample1">F1 and F2 are fixed before release; F3 goes into
+  the same change.  Round N+1, with T1 and T2 and four new
+  participants, is planned for YYYY-MM-DD.  Findings that change a
+  requirement are copied to the <a href="srs.html">SRS</a>; those that
+  touch accessibility are checked against the <a
+  href="accessibility.html">accessibility statement</a>.</dd>
+ </dl>
+ </div> <!-- /decisions -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

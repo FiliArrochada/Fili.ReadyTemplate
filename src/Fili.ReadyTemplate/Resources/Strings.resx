@@ -109,6 +109,7 @@
   <data name="Tpl_DesignComponents" xml:space="preserve"><value>Design: components</value></data>
   <data name="Tpl_DesignSrcOrg" xml:space="preserve"><value>Design: source and build</value></data>
   <data name="Tpl_DesignUi" xml:space="preserve"><value>Design: user interface</value></data>
+  <data name="Tpl_ContentStyle" xml:space="preserve"><value>Content and UI copy style guide</value></data>
   <data name="Tpl_DesignPersistence" xml:space="preserve"><value>Design: persistence</value></data>
   <data name="Tpl_DesignScalability" xml:space="preserve"><value>Design: scalability</value></data>
   <data name="Tpl_DesignSecurity" xml:space="preserve"><value>Design: security</value></data>

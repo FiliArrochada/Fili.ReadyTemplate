@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Guia de estilo de conteúdos e textos da interface</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.2</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Guia de estilo de conteúdos e textos da interface</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação do guia de estilo</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Produto:</th>
+   <td><a href="../index.html">NOME-DO-PRODUTO</a></td>
+  </tr>
+  <tr>
+   <th>Responsável:</th>
+   <td>NOME OU FUNÇÃO, que decide quando há desacordo sobre a redação</td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>AAAA-MM-DD</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design-ui.html">Desenho &gt; Interface de utilizador</a></div>
+    <div><a href="../glossary.html">Glossário</a>, para os nomes das coisas no produto</div>
+    <div><a href="../accessibility.html">Declaração de acessibilidade</a></div>
+    <div><a href="../sdm.html#dod">Metodologia de desenvolvimento de software &gt; Definição de "done"</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este guia define como se leem as
+  palavras do produto: etiquetas, botões, mensagens, textos de ajuda e
+  documentação.  Palavras consistentes tornam um produto mais fácil de
+  aprender, mais barato de traduzir e mais fácil de usar com tecnologias
+  de apoio.  Redatores, designers e programadores escrevem todos textos
+  da interface, por isso todos usam este guia, e quem revê confirma os
+  textos novos com ele.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Respondam a cada pergunta para o vosso produto e substituam
+  os exemplos.  Mantenham o guia curto o suficiente para ler em dez
+  minutos; para o que ele não cobre, indiquem o guia de estilo publicado
+  que seguem (por exemplo, as orientações de escrita da própria
+  plataforma).
+ </div>
+
+
+
+ <div id="voice">
+ <h3>Voz e tom</h3>
+
+ <dl>
+  <dt>Como soa o produto?</dt>
+
+  <dd class="sample1">Simples, calmo e direto.  Escrevemos como um colega
+  prestável: frases curtas, palavras do dia a dia, tratamento consistente
+  do utilizador e "nós" para a empresa.  Sem piadas nos erros, sem
+  pontos de exclamação nos avisos.</dd>
+
+
+  <dt>Como muda o tom consoante a situação?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Situação</th><th>Tom</th><th>Exemplo</th></tr>
+    <tr><td>Sucesso</td><td>Breve, e depois sai do caminho</td><td>Fatura enviada a Ana Silva.</td></tr>
+    <tr><td>Erro que o utilizador pode corrigir</td><td>Específico e sem culpas</td><td>Indique uma data posterior à data de início.</td></tr>
+    <tr><td>Erro que o utilizador não pode corrigir</td><td>Honesto, com um próximo passo</td><td>Não foi possível guardar as alterações. Tente novamente daqui a alguns minutos; o rascunho fica guardado.</td></tr>
+    <tr><td>Ação destrutiva</td><td>Sério, diz o que se perde</td><td>Eliminar 3 projetos? Os ficheiros e o histórico também são eliminados. Esta ação não pode ser anulada.</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /voice -->
+
+
+
+ <div id="words">
+ <h3>Palavras</h3>
+
+ <dl>
+  <dt>Que palavras usamos, e quais evitamos?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Usar</th><th>Não usar</th><th>Porquê</th></tr>
+    <tr><td>iniciar sessão, terminar sessão</td><td>login, logout, entrar, sair</td><td>Um só termo em todo o lado</td></tr>
+    <tr><td>selecionar</td><td>clicar, tocar</td><td>Funciona com rato, ecrã tátil, teclado e voz</td></tr>
+    <tr><td>eliminar</td><td>apagar, remover, destruir</td><td>"Remover" fica para tirar algo de uma lista sem o eliminar</td></tr>
+    <tr><td>TERMO DO PRODUTO</td><td>SINÓNIMOS QUE OS UTILIZADORES NÃO DEVEM VER</td><td>Definido no <a href="../glossary.html">glossário</a></td></tr>
+   </table>
+  </dd>
+
+
+  <dt>Como escrevemos maiúsculas, números, datas e horas?</dt>
+
+  <dd class="sample1">Maiúscula só no início em títulos, botões e
+  etiquetas ("Criar projeto", não "Criar Projeto").  Algarismos para
+  todos os números na interface.  Datas, horas, números e moedas são
+  formatados segundo a região do utilizador, nunca escritos no texto;
+  onde for preciso um formato fixo (registos, exportações), as datas
+  escrevem-se AAAA-MM-DD e as horas no formato de 24 horas, com o fuso
+  horário.</dd>
+
+
+  <dt>Como nomeamos as coisas no ecrã?</dt>
+
+  <dd class="sample1">A etiqueta visível de um controlo é o seu nome
+  acessível, e o resto do texto refere-se a ele por essa mesma etiqueta.
+  Os botões começam por um verbo e dizem o que acontece ("Enviar
+  fatura", não "OK" nem "Submeter").</dd>
+ </dl>
+ </div> <!-- /words -->
+
+
+
+ <div id="messages">
+ <h3>Mensagens</h3>
+
+ <dl>
+  <dt>O que diz uma mensagem de erro?</dt>
+
+  <dd class="sample1">O que aconteceu, nos termos do utilizador; porquê,
+  se ajudar; e o que fazer a seguir.  Aparece junto ao campo ou à ação a
+  que se refere, mantém o que o utilizador escreveu e nunca mostra só um
+  código.  Um código de erro, se existir, vai no fim, para o
+  suporte.</dd>
+
+
+  <dt>O que diz um ecrã vazio?</dt>
+
+  <dd class="sample1">O que vai aparecer ali e como acrescentar o
+  primeiro elemento, com a ação num botão: "Ainda não há faturas.  Crie
+  uma fatura para faturar um cliente."</dd>
+
+
+  <dt>Quando pedimos confirmação?</dt>
+
+  <dd class="sample1">Só para ações que não podem ser anuladas.  A
+  pergunta diz a ação e o objeto, e os botões repetem a ação ("Eliminar
+  projeto", "Manter projeto"), não "Sim" e "Não".  Quando uma ação pode
+  ser anulada, executamo-la e oferecemos "Anular" em vez de
+  perguntar.</dd>
+ </dl>
+ </div> <!-- /messages -->
+
+
+
+ <div id="accessibility">
+ <h3>Escrita acessível e inclusiva</h3>
+
+ <ul class="sample1">
+  <li>O texto de uma ligação diz para onde ela leva; nunca "clique aqui" ou "saber mais" sozinhos (<a href="https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context">WCAG 2.4.4</a>).</li>
+  <li>As instruções nunca dependem só da cor, da forma ou da posição ("o botão vermelho", "à direita").</li>
+  <li>As imagens com significado têm texto alternativo que dá esse significado; as decorativas não têm.</li>
+  <li>As mensagens de erro dizem qual é o campo e como corrigi-lo (<a href="https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion">WCAG 3.3.3</a>).</li>
+  <li>Linguagem simples: apontem para um texto que um leitor de 12 a 14 anos perceba; expliquem um termo técnico necessário na primeira vez que aparece.</li>
+  <li>Redação neutra quanto ao género ("a pessoa utilizadora", "quem usa"); sem expressões idiomáticas, metáforas ou exemplos culturais que um leitor de outro país não perceba.</li>
+ </ul>
+ </div> <!-- /accessibility -->
+
+
+
+ <div id="translation">
+ <h3>Escrever para tradução</h3>
+
+ <div class="tip">
+  DICA: A <a href="../sdm.html#dod">definição de "done"</a> pede que os
+  textos visíveis para o utilizador estejam prontos para tradução.
+  Estas são as verificações que o garantem; a maior parte pode ser
+  automatizada com uma compilação de pseudolocalização, que substitui
+  cada texto por uma versão acentuada e mais comprida, para que os
+  textos fixos no código e os textos cortados se destaquem.
+ </div>
+
+ <ul class="sample1">
+  <li>Todos os textos visíveis para o utilizador estão nos ficheiros de recursos, com um identificador e um comentário que diz onde aparecem; nada fica fixo no código ou nos modelos.</li>
+  <li>Uma frase é um só texto.  Nunca construam frases a partir de pedaços, porque a ordem das palavras muda de língua para língua.</li>
+  <li>Os marcadores têm nome (<code>{customerName}</code>, não <code>{0}</code>) e são descritos no comentário.</li>
+  <li>Os plurais usam as regras de plural de cada língua (por exemplo, ICU MessageFormat), e não "1 elemento / N elementos" no código.</li>
+  <li>Os esquemas de página deixam o texto crescer pelo menos 40%, e preveem línguas da direita para a esquerda se o produto as vier a suportar.</li>
+  <li>Sem texto dentro de imagens; nenhum texto serve ao mesmo tempo de etiqueta e de chave.</li>
+  <li>O mesmo texto em inglês em dois sítios, com significados diferentes, tem dois identificadores, para que cada um possa ser traduzido por si.</li>
+ </ul>
+ </div> <!-- /translation -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

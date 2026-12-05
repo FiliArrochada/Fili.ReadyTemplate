@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../templates/css/inst.css" />
+ <link rel="stylesheet" href="../templates/css/print.css" media="print" />
+ <title>Fili.ReadyTemplate 0.3.3: Release Notes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.3.3</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Fili.ReadyTemplate 0.3.3: Release Notes</h2>
+
+<div class="app">
+<div class="readyset">
+
+ <div id="releaseinfo">
+ <h3>Product Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="../index.html">Fili.ReadyTemplate</a>, a continuation of ReadySET</td>
+  </tr>
+  <tr>
+   <th>Release Number:</th>
+   <td>0.3.3</td>
+  </tr>
+  <tr>
+   <th>Release Date:</th>
+   <td>2026/12/05</td>
+  </tr>
+  <tr>
+   <th>Previous Release:</th>
+   <td><a href="release-notes-0-3-2.html">0.3.2</a></td>
+  </tr>
+  <tr>
+   <th>Customer Support:</th>
+   <td>Questions and problem reports go to the
+       <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">issue tracker</a>.</td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="introduction">
+ <h3>Introduction</h3>
+
+ <p>This release adds one template, an <strong>accessibility statement and conformance
+ report</strong>, links the newer templates (decision records, threat model, security policy,
+ incident review) from the rest of the set, and aligns a few terms across pages. Documents made
+ from 0.3.2 need no update unless your product publishes an accessibility statement or you want
+ the new links.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="whatsnew">
+ <h3>What's New?</h3>
+
+ <ul>
+  <li><strong>New template.</strong> The <a href="../templates/accessibility.html">accessibility
+  statement and conformance report</a> has two parts. Part 1 is the public statement, in the
+  shape of the EU model statement: conformance status, content that is not accessible and why,
+  how the statement was prepared, feedback and contact, and the enforcement procedure. Part 2 is
+  the conformance report kept as evidence: scope, test methods and a criterion-by-criterion table
+  in the style of an Accessibility Conformance Report. A short section lists the laws that ask
+  for a statement (Web Accessibility Directive, European Accessibility Act, EN 301 549, Section
+  508) as of December 2026.</li>
+
+  <li><strong>Links to the newer templates.</strong> The release checklist, release notes,
+  implementation notes, QA plan and legal pages link to the security policy; the release
+  checklist, scalability design and risks pages link to the incident review; the plan and status
+  report link their retrospective rows to the retrospective; the architecture and source
+  organisation pages link to the decision records; the release checklist, review checklists and
+  risks pages link to the threat model. The UI design and legal pages link to the accessibility
+  statement.</li>
+
+  <li><strong>Terms.</strong> The status report, QA plan and release checklist use the current
+  DORA metric names ("change fail rate", five metrics). Decision records gain a "Rejected"
+  status, and the decision log's first column is called "Title" everywhere.</li>
+
+  <li><strong>Glossary.</strong> Three new standard terms: EN 301 549, accessibility statement
+  and Accessibility Conformance Report.</li>
+
+  <li><strong>Browse page.</strong> The accessibility statement is listed under Operations and
+  support, and in step 7 of the suggested sequence.</li>
+ </ul>
+
+ </div> <!-- /whatsnew -->
+
+
+ <div id="installation">
+ <h3>Installation and Upgrade Notes</h3>
+
+ <dl>
+
+ <dt>Installation</dt>
+
+ <dd>Unchanged: download the
+ <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">archive</a>
+ or clone the repository and copy <code>src/Fili.ReadyTemplate/wwwroot/templates</code> into
+ your project.</dd>
+
+
+ <dt>Upgrading from 0.3.2</dt>
+
+ <dd>Copy <code>accessibility.html</code> into your project. The link and term changes are
+ small edits to existing pages; the <a href="HOWTO-upgrade.html">upgrade guide</a> describes
+ merging new template versions with a vendor branch in git.</dd>
+
+
+ <dt>Version Compatibility</dt>
+
+ <dd>No element ids or anchors were removed or renamed.</dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="recentchanges">
+ <h3>Recent Changes</h3>
+
+ <table>
+  <tr class="a"><th>Type</th><th>Summary</th></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: accessibility statement and conformance report</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Existing templates link to the decision records, threat model, security policy, incident review and accessibility statement</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Glossary terms for EN 301 549, accessibility statement and Accessibility Conformance Report</td></tr>
+  <tr class="a"><td>DEFECT</td><td>DORA metric names and decision record terms are the same on every page</td></tr>
+ </table>
+
+ </div> <!-- /recentchanges -->
+
+
+ <div id="knownproblems">
+ <h3>Known Problems and Workarounds</h3>
+
+ <ul>
+  <li>The regulatory section of the accessibility statement reflects the law as of December 2026
+  and is not legal advice. EN 301 549 V4.1.1 (September 2026) was not yet cited in the EU
+  Official Journal when this release was made; check which version the law that applies to you
+  cites.</li>
+  <li>The accessibility statement is in English only. Reading the site in Portuguese shows the
+  English page with a note.</li>
+  <li>The release checklist has no row for reviewing the accessibility statement yet, and the
+  plan, proposal and resource needs pages mention the statement without linking to it.</li>
+ </ul>
+
+ </div> <!-- /knownproblems -->
+
+
+</div>
+</div>
+</body>
+</html>

@@ -92,6 +92,9 @@ the `<nav class="sitenav">` line at the top of a copied template; it is the site
 
 ## Release history
 
+- **0.3.1** (2026-12-05): a new security policy and vulnerability disclosure template, linked
+  from the security design, FAQ, methodology and summary pages, with two glossary terms.
+  See [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-3-1.html).
 - **0.3.0** (2026-12-05): the template content revised to current practice and standards
   (ISO/IEC/IEEE 29148, ISO/IEC 25010:2023, C4 and ADRs, OWASP ASVS 5.0, supply-chain security,
   WCAG 2.2, current EU regulation), new architecture decision record and threat model templates,

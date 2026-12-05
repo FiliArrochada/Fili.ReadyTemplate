@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../templates/css/inst.css" />
+ <link rel="stylesheet" href="../templates/css/print.css" media="print" />
+ <title>Fili.ReadyTemplate 0.3.1: Release Notes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.3.1</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Fili.ReadyTemplate 0.3.1: Release Notes</h2>
+
+<div class="app">
+<div class="readyset">
+
+ <div id="releaseinfo">
+ <h3>Product Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="../index.html">Fili.ReadyTemplate</a>, a continuation of ReadySET</td>
+  </tr>
+  <tr>
+   <th>Release Number:</th>
+   <td>0.3.1</td>
+  </tr>
+  <tr>
+   <th>Release Date:</th>
+   <td>2026/12/05</td>
+  </tr>
+  <tr>
+   <th>Previous Release:</th>
+   <td><a href="release-notes-0-3-0.html">0.3.0</a></td>
+  </tr>
+  <tr>
+   <th>Customer Support:</th>
+   <td>Questions and problem reports go to the
+       <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">issue tracker</a>.</td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="introduction">
+ <h3>Introduction</h3>
+
+ <p>This release adds one template, a <strong>security policy</strong>, and links the existing
+ templates to it. Nothing else in the templates changes, so documents made from 0.3.0 need no
+ update unless your project publishes a security policy.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="whatsnew">
+ <h3>What's New?</h3>
+
+ <ul>
+  <li><strong>New template.</strong> The <a href="../templates/security-policy.html">security
+  policy</a> is the page a project publishes so that people outside the team can report a
+  vulnerability privately. It covers supported versions, the reporting channel, response target
+  times, coordinated disclosure, safe harbour and credit, security advisories and CVE ids, a
+  <code>security.txt</code> file (RFC 9116), and who handles reports. A section that applies only
+  to products on the EU market lists the reporting deadlines of the Cyber Resilience Act, whose
+  reporting obligations apply since 11 September 2026.</li>
+
+  <li><strong>Links.</strong> The security design page now summarises vulnerability handling and
+  links to the policy; the FAQ, the software development methodology and the all-in-one summary
+  link to it where they had a placeholder for it.</li>
+
+  <li><strong>Glossary.</strong> Two new standard terms: coordinated vulnerability disclosure and
+  security advisory (which also explains CVE ids and CVE Numbering Authorities).</li>
+
+  <li><strong>Browse page.</strong> The security policy is listed under Operations and support,
+  and in step 7 of the suggested sequence.</li>
+ </ul>
+
+ </div> <!-- /whatsnew -->
+
+
+ <div id="installation">
+ <h3>Installation and Upgrade Notes</h3>
+
+ <dl>
+
+ <dt>Installation</dt>
+
+ <dd>Unchanged: download the
+ <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">archive</a>
+ or clone the repository and copy <code>src/Fili.ReadyTemplate/wwwroot/templates</code> into
+ your project.</dd>
+
+
+ <dt>Upgrading from 0.3.0</dt>
+
+ <dd>Copy <code>security-policy.html</code> into your project. If you already copied the FAQ,
+ the methodology or the all-in-one summary, you can replace their security policy placeholder
+ with a link to it; the <a href="HOWTO-upgrade.html">upgrade guide</a> describes merging new
+ template versions with a vendor branch in git.</dd>
+
+
+ <dt>Version Compatibility</dt>
+
+ <dd>No element ids or anchors were removed or renamed.</dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="recentchanges">
+ <h3>Recent Changes</h3>
+
+ <table>
+  <tr class="a"><th>Type</th><th>Summary</th></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: security policy and vulnerability disclosure</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Security design, FAQ, methodology and summary pages link to the security policy</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Glossary terms for coordinated vulnerability disclosure and security advisory</td></tr>
+ </table>
+
+ </div> <!-- /recentchanges -->
+
+
+ <div id="knownproblems">
+ <h3>Known Problems and Workarounds</h3>
+
+ <ul>
+  <li>The regulatory section reflects the Cyber Resilience Act as of December 2026 and is not
+  legal advice. Check it with a legal adviser before relying on it.</li>
+  <li>The security policy is in English only. Reading the site in Portuguese shows the English
+  page with a note.</li>
+  <li>The release checklist, release notes and QA plan templates mention security advisories but
+  do not yet link to the security policy.</li>
+ </ul>
+
+ </div> <!-- /knownproblems -->
+
+
+</div>
+</div>
+</body>
+</html>

@@ -187,7 +187,16 @@ Create a run manifest in the session scratchpad or another workspace-approved te
 
 Also write the union of all agents' allowlists, as repository-relative paths, one per line, to
 `<scratchpad>/revise-allow.txt`. The checker's `--allow` option uses it to report `OUT-OF-SCOPE`
-writes.
+writes. For each explicitly authorised new template, it also lists the new page and, for the
+coordinator's integration step in section 11, `src/Fili.ReadyTemplate/Services/TemplateCatalog.cs`
+and both `src/Fili.ReadyTemplate/Resources/Strings*.resx` files.
+
+Write `<scratchpad>/revise-expect.txt` too: one exact line per intended checker finding, which
+in practice means `ADDED templates/<name>.html` for each authorised new template and nothing else.
+Leave the file empty when no new template is authorised. Never list `CHANGED-*`, `LOST-IDS`,
+`DELETED` or `LICENCE` lines unless the user explicitly authorised that exact change in this run,
+and never use wildcards: the checker refuses them. A listed line prints as `EXPECTED` and does not
+count; a listed line that does not occur prints as `UNMET-EXPECT` and counts as a problem.
 
 The manifest is authoritative for all subsequent phases.
 
@@ -508,9 +517,10 @@ After every Phase 1 editor has finished, the coordinator must:
 - Confirm that no existing IDs were removed or renamed.
 - Review incomplete or failed agent reports.
 - Run the content checks:
-  `dotnet run .claude/scripts/check-content.cs -- --baseline <snapshot> --allow <scratchpad>/revise-allow.txt --budget 15`.
+  `dotnet run .claude/scripts/check-content.cs -- --baseline <snapshot> --allow <scratchpad>/revise-allow.txt --expect <scratchpad>/revise-expect.txt --budget 15`.
   This one command covers the ownership, excluded-file, protected-block and ID checks above
-  (`OUT-OF-SCOPE`, `CHANGED-*`, `LOST-IDS`, `GIT-STATE`).
+  (`OUT-OF-SCOPE`, `CHANGED-*`, `LOST-IDS`, `GIT-STATE`). An `UNMET-EXPECT` line here means an
+  authorised new template was not created in Phase 1.
 - Review length-budget exceptions.
 
 Do not proceed until material issues have been resolved or explicitly classified as blockers.
@@ -697,6 +707,12 @@ The coordinator must establish:
 
 Apply the same editorial, usability, factual and structural reviews as for existing templates.
 
+The owning specialist creates the page in Phase 1, at its authorised path; section 4.5 puts that
+path in `revise-allow.txt` and its `ADDED` line in `revise-expect.txt`. A new template carries the
+standard `<head>`, the `sitenav` line with the current version label, and the ReadySET copyright
+footnote, like every other template: the unit tests in `tst/Fili.ReadyTemplate.UnitTests/Content/`
+fail without them.
+
 After Phase 3, the coordinator may update `TemplateCatalog` and the required string tables only for explicitly authorised new templates.
 
 These integration changes are subject to final validation.
@@ -747,7 +763,7 @@ If a criterion cannot be checked, mark it as NOT VERIFIED rather than assuming i
 
 Run, from the repository root:
 
-`dotnet run .claude/scripts/check-content.cs -- --baseline <snapshot> --allow <scratchpad>/revise-allow.txt --budget 15`
+`dotnet run .claude/scripts/check-content.cs -- --baseline <snapshot> --allow <scratchpad>/revise-allow.txt --expect <scratchpad>/revise-expect.txt --budget 15`
 
 and, for the historical comparison only:
 
@@ -757,7 +773,8 @@ Run the tests with the same command as in section 4.4 (the workspace wrapper fro
 root, or the disclosed `dotnet test` fallback).
 
 Check the actual exit status and output. The content checks pass when the execution-baseline run
-exits 0 (no new problems). Exit 2 means the check could not be executed.
+exits 0 (no new problems; `EXPECTED` lines are not problems, `UNMET-EXPECT` lines are). Exit 2 means
+the check could not be executed.
 
 Distinguish:
 
@@ -828,7 +845,8 @@ The revision may be classified as COMPLETE only when:
 - No newly broken internal links or anchors exist.
 - New external references have been verified.
 - No unresolved new high-risk factual claims remain.
-- The content checker reports no new problems against the execution baseline (exit 0), and the
+- The content checker reports no new problems against the execution baseline (exit 0, with
+  `--expect <scratchpad>/revise-expect.txt` listing exactly the authorised new templates), and the
   tests pass.
 - No length-budget exception remains. Documented, justified exceptions make the outcome
   COMPLETE WITH EXCEPTIONS instead.

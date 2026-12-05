@@ -23,6 +23,7 @@
 //   OUT-OF-SCOPE       (with --allow) a file changed, created or deleted outside the allowlist
 //   GIT-STATE          (with --baseline) HEAD, staged files or stash list differ from the snapshot
 //   BUDGET             (warning, with --budget) a page grew more than N% in lines against the baseline
+//   UNMET-EXPECT       (with --expect) a line the expectations file lists did not occur
 // ALL-CAPS hrefs such as LINK-TO-ADR are fill-in placeholders and are ignored.
 //
 // Usage, from the repository root (or pass --root); a .NET 10 file-based app, no project needed:
@@ -33,7 +34,10 @@
 //   dotnet run .claude/scripts/check-content.cs -- --print-licence-hash src/ReadySET-0-9-3.zip
 // Options: --files P...  report only on these pages (paths relative to wwwroot or the repo);
 //          --allow FILE  text file of repo-relative paths that may change, one per line, # comments;
-//          --budget N    warn on pages that grew more than N% in lines; --all  also list baseline problems.
+//          --budget N    warn on pages that grew more than N% in lines; --all  also list baseline problems;
+//          --expect FILE intended changes, one exact output line each ("ADDED templates/adr.html"),
+//                        # comments, no wildcards: listed lines print as EXPECTED and are not counted,
+//                        a listed line that does not occur is reported as UNMET-EXPECT and counted.
 // Exit: 0 no new problems, 1 new problems, 2 usage or environment error. BUDGET lines are warnings.
 //
 // No NuGet packages on purpose: the repo uses Central Package Management, and a small tag tokenizer
@@ -75,6 +79,25 @@ static class Checker
     }
 
     static string Tag16(string category) => category.Length < 16 ? category.PadRight(16) : category + " ";
+
+    static string Collapse(string line) => string.Join(' ', line.Split([' ', '\t'], StringSplitOptions.RemoveEmptyEntries));
+
+    static HashSet<string> ReadExpectations(string path)
+    {
+        if (!File.Exists(path)) throw new UsageException($"--expect file not found: {path}");
+        var set = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var raw in File.ReadAllLines(path))
+        {
+            var line = Collapse(raw);
+            if (line.Length == 0 || line.StartsWith('#')) continue;
+            if (line.IndexOfAny(['*', '?']) >= 0)
+                throw new UsageException($"--expect takes exact lines, no wildcards: {line}");
+            if (!line.Contains(' '))
+                throw new UsageException($"--expect line needs a category and a path, one per line: {line}");
+            set.Add(line);
+        }
+        return set;
+    }
 
     // ------------------------------------------------------------ git and baselines
     static (int Code, byte[] Out, string Err) Git(string root, params string[] args)
@@ -192,7 +215,7 @@ static class Checker
     // ------------------------------------------------------------ main
     static int Execute(string[] args)
     {
-        string? root = null, gitRef = null, baseline = null, snapshot = null, licenceHash = null, allow = null;
+        string? root = null, gitRef = null, baseline = null, snapshot = null, licenceHash = null, allow = null, expect = null;
         double? budget = null;
         bool all = false;
         List<string>? files = null;
@@ -207,6 +230,7 @@ static class Checker
                 case "--snapshot": snapshot = Next(); break;
                 case "--print-licence-hash": licenceHash = Next(); break;
                 case "--allow": allow = Next(); break;
+                case "--expect": expect = Next(); break;
                 case "--budget":
                     budget = double.TryParse(Next(), System.Globalization.CultureInfo.InvariantCulture, out var b) ? b : throw new UsageException("--budget needs a number");
                     break;
@@ -336,9 +360,30 @@ static class Checker
             changedNote = $", {changed.Count} files changed since the snapshot";
         }
 
+        // --expect: exact lines (whitespace runs collapsed) that this run is meant to produce, such as
+        // "ADDED templates/adr.html". A listed line is reported but not counted; a listed line that
+        // does not occur is itself a problem, so an expectation can never hide more than it names.
+        var expectedLines = new List<string>();
+        if (expect is not null)
+        {
+            var wanted = ReadExpectations(expect);
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            for (int k = lines.Count - 1; k >= 0; k--)
+            {
+                var key = Collapse(lines[k]);
+                if (!wanted.Contains(key)) continue;
+                seen.Add(key);
+                expectedLines.Insert(0, "EXPECTED " + lines[k]);
+                lines.RemoveAt(k);
+            }
+            foreach (var w in wanted.Where(w => !seen.Contains(w)).Order(StringComparer.Ordinal))
+                lines.Add(Tag16("UNMET-EXPECT") + w);
+        }
+
         var errors = lines.Count(l => !l.StartsWith("BUDGET", StringComparison.Ordinal));
-        foreach (var l in lines.Concat(oldLines)) Console.WriteLine(l);
-        Console.WriteLine($"{cur.Pages.Count} pages vs {label}: {errors} new problems, {lines.Count - errors} budget warnings{changedNote}");
+        foreach (var l in lines.Concat(expectedLines).Concat(oldLines)) Console.WriteLine(l);
+        var expectedNote = expect is null ? "" : $", {expectedLines.Count} expected";
+        Console.WriteLine($"{cur.Pages.Count} pages vs {label}: {errors} new problems{expectedNote}, {lines.Count - errors} budget warnings{changedNote}");
         Console.WriteLine($"NOT COVERED (check by hand): {NotCovered}");
         return errors > 0 ? 1 : 0;
     }

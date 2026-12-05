@@ -169,7 +169,7 @@
   for us by the European Accessibility Act),
   <a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP
   ASVS</a> level 2, GDPR for test data, and the EU Cyber Resilience Act
-  for vulnerability handling.  The test process loosely follows
+  for <a href="security-policy.html">vulnerability handling</a>.  The test process loosely follows
   ISO/IEC/IEEE 29119.</dd>
  </dl>
  </div> <!-- /introduction -->
@@ -292,7 +292,8 @@
    </td>
    <td>Public entry points validate their arguments and reject invalid
    input with clear errors; assertions and the type system document
-   internal assumptions.  Validation at trust boundaries (HTTP
+   internal assumptions.  Validation at <a class="def"
+   href="glossary-std.html#trustboundary">trust boundaries</a> (HTTP
    requests, files, messages) is a security control, not just a
    convenience.</td>
   </tr>
@@ -805,7 +806,7 @@
 
     <li>Publish test results on a dashboard visible to the whole team</li>
 
-    <li>Track escaped defects, change failure rate and failed
+    <li>Track escaped defects, change fail rate and failed
     deployment recovery time, and use them to adjust this plan</li>
 
     <li>Keep all issues up-to-date in the <a class="def"

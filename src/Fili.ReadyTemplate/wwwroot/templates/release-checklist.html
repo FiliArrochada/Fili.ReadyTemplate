@@ -241,12 +241,12 @@
    <td class="sample1"></td>
   </tr>
   <tr>
-   <td>The <a class="def" href="glossary-std.html#threatmodel">threat model</a> and <a href="design-security.html">security design</a> have been reviewed for the changes in this release</td>
+   <td>The <a class="def" href="glossary-std.html#threatmodel">threat model</a> (<a href="threat-model.html">worksheet</a>) and <a href="design-security.html">security design</a> have been reviewed for the changes in this release</td>
    <td class="sample1">Pending</td>
    <td class="sample1"></td>
   </tr>
   <tr>
-   <td>Security fixes have advisories (and CVE identifiers where applicable) ready to publish with the release</td>
+   <td>Security fixes have <a href="security-policy.html#advisories">advisories</a> (and CVE identifiers where applicable) ready to publish with the release</td>
    <td class="sample1">Pending</td>
    <td class="sample1"></td>
   </tr>
@@ -488,14 +488,14 @@
    instead of once per release.  If a stakeholder hits difficulties
    with this release after it goes out, add those issues to the
    checklist template so that they will be explicitly managed on the
-   next release.  Hold a blameless postmortem review to expose
-   difficulties rather than repeat them.
+   next release.  Hold a blameless <a href="postmortem.html#incident">incident
+   review</a> to expose difficulties rather than repeat them.
  </div>
 
  <div class="tip">
    TIP: Track delivery performance over time, for example with the
    <a class="def" href="glossary-std.html#dorametrics">DORA metrics</a>: deployment frequency, change lead time, change
-   failure rate and failed deployment recovery time.  You might also consider
+   fail rate, failed deployment recovery time and deployment rework rate.  You might also consider
    these additional stakeholders: hardware or platform teams, app store
    review, key customers and partners, external contributors, risk
    management, and executive sponsors.

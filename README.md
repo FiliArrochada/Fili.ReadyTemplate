@@ -94,8 +94,9 @@ the `<nav class="sitenav">` line at the top of a copied template; it is the site
 
 - **0.3.0** (2026-12-05): the template content revised to current practice and standards
   (ISO/IEC/IEEE 29148, ISO/IEC 25010:2023, C4 and ADRs, OWASP ASVS 5.0, supply-chain security,
-  WCAG 2.2, current EU regulation), the methodology page written out, more than thirty glossary
-  terms, anchors broken since 2004 repaired.
+  WCAG 2.2, current EU regulation), new architecture decision record and threat model templates,
+  the methodology page written out, more than thirty glossary terms, anchors broken since 2004
+  repaired.
   See [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-3-0.html).
 - **0.2.0** (2026-09-16): the Blazor WebAssembly shell, English and Portuguese, per-culture
   content folders with fallback, `src/` + `tst/` layout, unit tests, GitHub Actions deployment.

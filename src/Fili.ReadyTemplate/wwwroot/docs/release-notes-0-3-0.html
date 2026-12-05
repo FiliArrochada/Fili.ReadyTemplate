@@ -49,7 +49,7 @@
 
  <p>This release changes the <strong>content of the templates</strong>, not only the site around
  them. Earlier releases kept the ReadySET 2004 text as it was; this one revises the templates
- to current practice and standards. Only the browse page and the license page are unchanged. The questions, structure and conventions are the same: TODO
+ to current practice and standards, and adds two new templates. Only the license page is unchanged. The questions, structure and conventions are the same: TODO
  and TIP boxes, ALL-CAPS placeholders, coloured sample text and the copyright footnote. What
  changed is what the questions ask about. If your team copied templates from 0.2.0 or earlier,
  read <a href="#whatsnew">What's New?</a> and compare the pages you use before copying them
@@ -80,6 +80,13 @@
   <li><strong>Design.</strong> C4 views, architecture decision records, version control and
   dependency policy, backup and recovery objectives, service level objectives, observability and
   cost. The scalability page, which was mostly empty, is written out.</li>
+
+  <li><strong>New templates.</strong> An <a href="../templates/adr.html">architecture decision
+  records</a> log with one record per decision: context, options considered, the decision, its
+  consequences and its status. A <a href="../templates/threat-model.html">threat model</a> that
+  names what is protected, draws the data flows and trust boundaries, lists STRIDE threats with
+  their mitigations and owners, and records assumptions and accepted risks. Both are linked from the design pages and the
+  browse page, and the glossary defines trust boundary.</li>
 
   <li><strong>Security and legal.</strong> The security design follows OWASP ASVS 5.0 and covers
   threat modelling, authentication including passkeys, sessions, authorisation, secrets,
@@ -167,6 +174,7 @@
  <table>
   <tr class="a"><th>Type</th><th>Summary</th></tr>
   <tr class="a"><td>ENHANCEMENT</td><td>Templates revised to current practice and standards (ISO/IEC/IEEE 29148, ISO/IEC 25010:2023, C4, OWASP ASVS 5.0, NIST SSDF, SLSA, WCAG 2.2, current EU regulation)</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New templates: architecture decision record and threat model</td></tr>
   <tr class="a"><td>ENHANCEMENT</td><td>Software development methodology page written out as a full template</td></tr>
   <tr class="a"><td>ENHANCEMENT</td><td>More than thirty new terms in the standard glossary</td></tr>
   <tr class="a"><td>ENHANCEMENT</td><td>FAQ, recommended tools and upgrade guide refreshed</td></tr>

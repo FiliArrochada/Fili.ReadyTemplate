@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>ERS</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Especificação de requisitos de software</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Estado do documento:</th>
+   <td>Rascunho | Em revisão | Linha de base aprovada em DATA por APROVADORES</td>
+  </tr>
+  <tr>
+   <th>Folhas de trabalho anexas:</th>
+   <td>
+    <div>ERS &gt; <a href="../use-case-suite.html">Conjunto de casos de uso</a></div>
+    <div>ERS &gt; <a href="../feature-set.html">Conjunto de funcionalidades</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../proposal.html">Proposta de projeto</a> &gt;
+         <a href="../user-needs.html">Necessidades dos utilizadores</a></div>
+    <div>LIGACOES PARA NORMAS, LEIS E CONTRATOS RELEVANTES</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+    <div><a href="../glossary.html">Glossário</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> A ERS
+  define com precisão o produto de software que vai ser construído.  As
+  decisões tomadas ao escrever a ERS baseiam-se na informação da <a
+  href="../proposal.html">proposta de projeto</a> e da declaração de <a
+  href="../user-needs.html">necessidades dos utilizadores</a>.  A ERS estabelece
+  requisitos que o <a
+  href="../design.html">desenho do sistema</a> tem de satisfazer.  A ERS é verificada e
+  validada pelas atividades descritas no <a href="../qa-plan.html">plano de
+  QA</a>.  A sua estrutura segue os conceitos da ISO/IEC/IEEE
+  29148:2018 (engenharia de requisitos), e os seus requisitos <a class="def" href="../glossary-std.html#nfr">não funcionais</a>
+  estão organizados pelas características de qualidade do produto da
+  ISO/IEC 25010:2023.  Num projeto iterativo, a ERS é um documento
+  vivo: estabeleçam uma linha de base por versão e alterem-na através do
+  processo de alteração acordado.
+ </div> <!-- /processimpact -->
+
+ <div id="introduction">
+ <h3>Introdução</h3>
+
+ <div class="todo">
+  A FAZER: Apresentem uma visão geral breve desta versão do produto: o
+  seu propósito, o âmbito e o que fica explicitamente fora do âmbito.
+  Podem copiar texto da proposta de projeto, colá-lo aqui e resumi-lo.
+  Listem os pressupostos e as restrições de que os requisitos dependem.
+ </div>
+
+ <p>PARAGRAFO</p>
+
+ <dl>
+  <dt>O que está no âmbito desta versão?</dt>
+  <dd>LISTA</dd>
+
+  <dt>O que está fora do âmbito?</dt>
+  <dd>LISTA</dd>
+
+  <dt>Que pressupostos, dependências e restrições se aplicam?</dt>
+  <dd class="sample1">Os jogadores iniciam sessão com uma conta já
+  existente numa plataforma de jogos; dependemos da disponibilidade do
+  serviço de identidade dessa plataforma.  O site tem de cumprir o
+  Regulamento Geral sobre a Proteção de Dados (RGPD).  O orçamento permite uma única região de alojamento.</dd>
+ </dl>
+
+ <p>Para mais informação, consultem a <a
+ href="../proposal.html">proposta</a> de projeto.</p>
+ </div> <!-- /introduction -->
+
+
+ <div id="conventions">
+ <h3>Convenções dos requisitos</h3>
+
+ <div class="todo">
+  A FAZER: Combinem a forma de escrever e identificar os requisitos e
+  mantenham-na.  Adaptem o exemplo abaixo ao vosso projeto.
+ </div>
+
+ <ul class="sample1">
+  <li>Cada requisito tem um id único e permanente: <tt>FR-NN</tt>
+  (funcional, normalmente uma <a href="../features.html">funcionalidade</a>
+  <tt>F-NN</tt>), <tt>NFR-AREA-NN</tt> (não funcional, por exemplo,
+  <tt>NFR-SEC-03</tt>), <tt>ENV-NN</tt> (de ambiente).  Os ids nunca são
+  reutilizados; um requisito abandonado é marcado como Rejeitado ou Eliminado.</li>
+
+  <li>"Deve" marca um requisito obrigatório, "deveria" um objetivo,
+  "pode" uma opção.  Cada enunciado diz uma só coisa (singular), em
+  termos testáveis, sem indicar uma solução de desenho, a menos que esta
+  seja uma restrição real.</li>
+
+  <li>Cada requisito regista: enunciado, justificação, origem (necessidade,
+  tarefa, parte interessada ou regulamento), prioridade (Must | Should | Could |
+  Won't nesta versão), método de verificação (inspeção | análise |
+  demonstração | teste) e estado (Proposto | Aprovado | Implementado
+  | Verificado | Adiado | Rejeitado).</li>
+
+  <li>Antes de estabelecerem a linha de base, revejam cada requisito face
+  às características da ISO/IEC/IEEE 29148: necessário, adequado,
+  inequívoco, completo, singular, exequível, verificável, correto e
+  conforme.</li>
+ </ul>
+ </div> <!-- /conventions -->
+
+
+ <div id="usecases">
+ <h3>Casos de uso</h3>
+
+ <p>VISAO GERAL NUM PARAGRAFO</p>
+
+ <p>Detalhes:</p>
+ <ul>
+  <li>Os atores, as <a class="def" href="../glossary-std.html#persona">personas</a> e as suas tarefas estão descritos na declaração de <a
+  href="../user-needs.html">necessidades dos utilizadores</a>.</li>
+
+  <li>O <a href="../use-case-suite.html">conjunto de casos de uso</a> lista todos
+  os casos de uso de forma organizada.</li>
+
+ </ul>
+ </div> <!-- /usecases -->
+
+
+
+ <div id="functional">
+ <h3>Requisitos funcionais</h3>
+
+ <p>VISAO GERAL NUM PARAGRAFO</p>
+
+ <p>Detalhes:</p>
+ <ul>
+  <li>O <a href="../feature-set.html">conjunto de funcionalidades</a> lista todas
+   as funcionalidades de forma organizada, por versão, prioridade e risco.</li>
+  <li>Cada <a href="../features.html">funcionalidade</a> é descrita como uma user
+   story (história de utilizador) com critérios de aceitação; os critérios de
+   aceitação são os requisitos funcionais verificáveis.</li>
+ </ul>
+ </div> <!-- /functional -->
+
+ <div id="nonfunctional">
+ <h3>Requisitos não funcionais</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam os requisitos não funcionais (de qualidade) desta
+  versão, agrupados pelas características de qualidade do produto da
+  ISO/IEC 25010:2023 indicadas abaixo.  Apaguem um grupo só depois de
+  decidirem que não importa para este produto.  Tornem cada requisito
+  mensurável: indiquem a métrica, o objetivo, as condições e a forma de
+  verificação.  "Rápido", "seguro" e "fácil de usar" são objetivos, não
+  requisitos.
+ </div>
+
+ <div class="tip">
+  DICA: Um padrão útil é <i>ID: SISTEMA deve QUALIDADE, medida como
+  METRICA, pelo menos | no máximo OBJETIVO, em CONDICOES.  Verificado por
+  METODO.</i>  Quando uma parte interessada não consegue dar um número,
+  registem um intervalo (pior aceitável, previsto, melhor) e refinem-no mais tarde.
+ </div>
+
+ <dl>
+
+  <dt>Quais são os requisitos de capacidade de interação (usabilidade) e
+  de acessibilidade?</dt>
+
+  <dd class="sample1">
+   <p>Abrange a reconhecibilidade da adequação, a facilidade de aprendizagem,
+   a operabilidade, a proteção contra erros do utilizador, o envolvimento do
+   utilizador, a inclusividade, a assistência ao utilizador e a autodescrição.
+   O nosso critério principal é a dificuldade de realizar cada caso de uso
+   frequente: o número de passos, o conhecimento e as decisões necessários
+   em cada passo, e a mecânica de cada passo (por exemplo, escrever um título
+   exatamente é difícil, escolhê-lo de uma lista é fácil).</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>NFR-USE-01: 90% dos jogadores que usam o site pela primeira vez devem
+    encontrar a hora e o servidor do seu próximo jogo em 60 segundos, sem
+    ajuda, medido em testes de usabilidade moderados com pelo menos 8
+    participantes.</li>
+
+    <li>NFR-USE-02: O site deve estar em conformidade com as <a
+    href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> nível AA,
+    verificado por verificações automáticas na compilação e por uma auditoria
+    manual com leitor de ecrã e teclado antes de cada versão principal.  (Origem:
+    Lei Europeia da Acessibilidade; os clientes do setor público podem também
+    invocar a EN 301 549 ou a Section 508.)</li>
+
+    <li>NFR-USE-03: Cada ação destrutiva (sair do clã, apagar uma publicação)
+    deve poder ser anulada durante 10 segundos ou exigir confirmação.</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quais são os requisitos de fiabilidade e disponibilidade?</dt>
+
+  <dd class="sample1">
+   <p>Abrange a ausência de falhas, a disponibilidade, a tolerância a falhas e
+   a recuperabilidade.</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>NFR-REL-01: O site público deve estar disponível pelo menos 99,9%
+    de cada mês civil (cerca de 43 minutos de indisponibilidade), excluindo
+    a manutenção anunciada, medido por sondas externas a cada
+    minuto.</li>
+
+    <li>NFR-REL-02: Após uma falha regional, o serviço deve ser reposto
+    em 4 horas (RTO) com no máximo 15 minutos de dados perdidos (RPO),
+    verificado por um exercício de reposição em cada trimestre.</li>
+
+    <li>DETALHE</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quais são os requisitos de segurança física (safety)?</dt>
+
+  <dd class="sample1">
+   <p>Abrange as restrições operacionais, a identificação de riscos, a falha
+   segura, o aviso de perigo e a integração segura.  Respondam a isto mesmo para
+   software que pareça inofensivo: pode uma falha ou uma utilização indevida
+   causar danos a pessoas, bens ou ao ambiente?</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>NFR-SAF-01: PERIGO deve ser evitado ou detetado em TEMPO,
+    após o que o sistema deve entrar em ESTADO SEGURO.</li>
+    <li>DETALHE</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quais são os requisitos de segurança e privacidade?</dt>
+
+  <dd class="sample1">
+   <p>Abrange a confidencialidade, a integridade, o não repúdio, a
+   responsabilização, a autenticidade e a resistência.  Usem uma norma de
+   verificação reconhecida, por exemplo, a <a
+   href="https://owasp.org/www-project-application-security-verification-standard/">OWASP
+   ASVS</a>, escolham um nível e listem aqui apenas os acréscimos próprios
+   do projeto.  Os requisitos de privacidade vêm das <a
+   href="../user-needs.html#privacy">necessidades de privacidade</a> e da lei aplicável
+   (por exemplo, o RGPD).</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>NFR-SEC-01: O site deve cumprir o nível 2 da OWASP ASVS, verificado
+    por uma revisão de segurança antes de cada versão principal.</li>
+    <li>NFR-SEC-02: Todo o tráfego deve usar TLS 1.2 ou posterior; as palavras-passe,
+    se existirem, devem ter pelo menos 12 caracteres, ser verificadas contra
+    palavras-passe conhecidas como divulgadas e ser guardadas com um hash lento e com salt.
+    O início de sessão multifator deve ser oferecido a todos os utilizadores.</li>
+    <li>NFR-SEC-03: Só os administradores devem aceder às funções
+    administrativas, e cada ação administrativa deve ser registada com
+    quem, o quê e quando, e guardada durante 12 meses.</li>
+    <li>NFR-PRV-01: Um jogador deve poder exportar e apagar os seus
+    dados pessoais nas definições da sua conta; a eliminação fica concluída
+    em 30 dias.</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quais são os requisitos de eficiência de desempenho?</dt>
+
+  <dd class="sample1">
+   <p>Abrange o comportamento temporal, a utilização de recursos e a capacidade.
+   Baseiem os objetivos nas <a href="../user-needs.html#capacity">necessidades de
+   capacidade</a> e indiquem a carga com que cada um se deve manter.</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>NFR-PERF-01: Com 1000 utilizadores em simultâneo, 95% dos pedidos de página
+    devem ficar concluídos no servidor em 300 ms, medido por testes de
+    carga antes da versão e por monitorização em produção.</li>
+    <li>NFR-PERF-02: A página do jogo deve atingir o Largest Contentful
+    Paint em 2,5 s no percentil 75 das visitas reais em
+    dispositivos móveis.</li>
+    <li>DETALHE</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quais são os requisitos de compatibilidade?</dt>
+
+  <dd class="sample1">
+   <p>Abrange a coexistência e a interoperabilidade com outros sistemas.</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>NFR-COMP-01: O site deve funcionar na versão principal atual e na
+    anterior dos navegadores evergreen mais comuns em computador, Android
+    e iOS.</li>
+    <li>DETALHE</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quais são os requisitos de manutibilidade e flexibilidade?</dt>
+
+  <dd class="sample1">
+   <p>A manutibilidade (modularidade, reutilização, analisabilidade,
+   modificabilidade, testabilidade) é a nossa capacidade de alterar o produto
+   ao longo do tempo.  A flexibilidade (adaptabilidade, escalabilidade, instalabilidade,
+   substituibilidade) é a nossa capacidade de o levar para novos ambientes e
+   cargas e de implantar novas versões com o mínimo de perturbação.  Vamos
+   usar formatos de dados com metadados suficientes para transformar com
+   fiabilidade os dados existentes dos clientes durante uma atualização.</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>NFR-MNT-01: Uma nova versão deve poder ser implantada sem indisponibilidade,
+    e a reversão para a versão anterior deve demorar menos de 15
+    minutos.</li>
+    <li>NFR-MNT-02: Os testes automáticos devem correr em cada alteração e cobrir
+    todos os critérios de aceitação marcados como Must.</li>
+    <li>NFR-FLX-01: O sistema deve escalar até 5000 utilizadores em simultâneo
+    acrescentando capacidade, sem alterações ao código.</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quais são os requisitos de suporte e de operacionalidade?</dt>
+
+  <dd class="sample1">
+
+   <p>A facilidade de suporte é a nossa capacidade de prestar suporte técnico
+   com uma boa relação custo-eficácia.  O nosso objetivo é limitar os custos
+   de suporte a 5% da receita anual.  O guia do utilizador e o site do produto
+   vão incluir um guia de resolução de problemas e uma lista de verificação da
+   informação a ter à mão antes de contactar o suporte.</p>
+
+   <p>A operacionalidade é a nossa capacidade de manter o serviço a funcionar:
+   implantação, monitorização, alertas, cópias de segurança e resposta a incidentes.</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>NFR-OPS-01: Cada serviço deve emitir registos estruturados, métricas
+    e traces; um alerta deve chegar à pessoa de piquete em 5
+    minutos a partir do momento em que um objetivo de disponibilidade ou de taxa
+    de erros fique em risco.</li>
+    <li>NFR-OPS-02: As cópias de segurança devem ser feitas pelo menos de hora a hora
+    e repostas num ambiente de teste pelo menos uma vez por mês.</li>
+    <li>DETALHE</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quais são os requisitos do ciclo de vida comercial?</dt>
+
+  <dd class="sample1">
+
+   <p>O ciclo de vida comercial de um produto inclui tudo o que
+   acontece a esse produto ao longo de vários anos, desde a
+   decisão inicial de compra, passando por casos de uso importantes mas pouco
+   frequentes, até à retirada do produto.  Os principais requisitos do ciclo
+   de vida estão listados abaixo.</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>Os clientes devem poder gerir as suas subscrições e tomar
+    decisões informadas para comprar mais lugares quando necessário</li>
+
+    <li>O produto deve suportar as operações diárias e a nossa auditoria
+    de fim de ano</li>
+
+    <li>Os dados pessoais não devem ser guardados por mais tempo do que o prazo
+    de conservação indicado no aviso de privacidade, sendo depois apagados automaticamente</li>
+
+    <li>Os dados dos clientes devem poder ser exportados num formato aberto e
+    documentado, que continue utilizável depois de a aplicação ter sido
+    retirada</li>
+   </ul>
+  </dd>
+
+ </dl>
+ </div> <!-- /nonfunctional -->
+
+
+ <div id="environmental">
+ <h3>Requisitos de ambiente</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam os requisitos de ambiente desta versão.
+  Os requisitos de ambiente descrevem o sistema mais amplo de hardware,
+  software, serviços e dados no qual este produto tem de funcionar.
+  Seguem-se alguns exemplos.
+ </div>
+
+ <dl>
+
+  <dt>Quais são os requisitos de alojamento e de hardware?</dt>
+
+  <dd class="sample1">
+   <p>PARAGRAFO</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>ENV-01: O serviço deve correr em PLATAFORMA DE CONTENTORES | FORNECEDOR
+    DE CLOUD | SERVIDORES LOCAIS em REGIAO (residência dos dados).</li>
+    <li>ENV-02: Dispositivos cliente: DISPOSITIVO MINIMO, TAMANHO DE ECRA E
+    VELOCIDADE DE LIGACAO.</li>
+    <li>DETALHE</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quais são os requisitos de software de sistema e de serviços de
+  terceiros?</dt>
+
+  <dd class="sample1">
+   <p>PARAGRAFO</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>Sistemas operativos, runtimes, bases de dados e as respetivas versões
+    suportadas</li>
+    <li>Serviços externos de que dependemos (identidade, pagamentos, email,
+    mapas) e o que acontece quando cada um está indisponível</li>
+    <li>Licenças permitidas para componentes de terceiros</li>
+   </ul>
+  </dd>
+
+
+  <dt>Que interfaces de programação de aplicações (<a
+  href="../glossary-std.html#api" class="def">APIs</a>) têm de ser disponibilizadas?</dt>
+
+  <dd class="sample1">
+   <p>PARAGRAFO</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>Temos de implementar esta <a href="LIGACAO-PARA-NORMA">API normalizada</a>.</li>
+    <li>A nossa API pública deve ser descrita num contrato legível por
+    máquina (por exemplo, OpenAPI), ter versões e ser descontinuada com pelo menos
+    NN meses de aviso prévio.</li>
+    <li>DETALHE</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quais são os requisitos de importação e exportação de dados?</dt>
+
+  <dd class="sample1">
+   <p>PARAGRAFO</p>
+
+   <p>Detalhes:</p>
+
+   <ul>
+    <li>O sistema vai guardar todos os dados numa base de dados relacional
+    padrão, onde possam ser acedidos por ferramentas de relatórios.</li>
+
+    <li>O sistema vai importar e exportar dados em CSV e JSON, usando
+    um <a href="LIGACAO-PARA-NORMA">esquema documentado</a>.</li>
+
+    <li>O sistema vai ler e escrever ficheiros .XYZ válidos usados por OUTRA APLICACAO</li>
+
+    <li>DETALHE</li>
+   </ul>
+  </dd>
+
+ </dl>
+
+ </div> <!-- /environmental -->
+
+
+ <div id="traceability">
+ <h3>Rastreabilidade</h3>
+
+ <div class="todo">
+  A FAZER: Mostrem de onde vem cada requisito e como vai ser
+  verificado, para que nenhuma necessidade seja esquecida e nenhum requisito
+  fique sem explicação.  Mantenham esta tabela aqui, ou gerem-na a partir do
+  issue tracker (sistema de gestão de pedidos) e coloquem aqui uma ligação.
+  Cada requisito Must precisa de pelo menos uma origem e uma verificação.
+  Mantenham a matriz completa, com testes, versões e lacunas de cobertura, na
+  <a href="../traceability.html">matriz de
+  rastreabilidade</a>.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr>
+   <th>Requisito</th>
+   <th>Origem (necessidade, tarefa, lei)</th>
+   <th>Funcionalidade / caso de uso</th>
+   <th>Verificado por</th>
+   <th>Estado</th>
+  </tr>
+  <tr class="sample1">
+   <td><a href="../features.html#F-01">F-01</a> Registo de utilizadores</td>
+   <td><a href="../user-needs.html#J-02">J-02</a></td>
+   <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+   <td><a href="../test-suite.html">CONJUNTO OU CASO DE TESTE</a></td>
+   <td>Aprovado</td>
+  </tr>
+  <tr class="sample1">
+   <td>NFR-USE-02 WCAG 2.2 AA</td>
+   <td><a href="../user-needs.html#accessibility">Necessidades de acessibilidade</a>;
+   Lei Europeia da Acessibilidade</td>
+   <td>Todas</td>
+   <td>Auditoria de acessibilidade</td>
+   <td>Proposto</td>
+  </tr>
+  <tr>
+   <td>ID-DO-REQUISITO</td>
+   <td>ORIGEM</td>
+   <td>FUNCIONALIDADE OU CASO DE USO</td>
+   <td>TESTE OU REVISAO</td>
+   <td>ESTADO</td>
+  </tr>
+ </table>
+ </div> <!-- /traceability -->
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/srs.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

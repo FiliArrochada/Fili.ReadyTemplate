@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Plano de projeto</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Plano de projeto</h2>
+
+ <div id="projectinfo">
+ <h3>Informação do projeto</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Calendário do projeto:</th>
+   <td>DATA-DE-INICIO - DATA-DE-FIM</td>
+  </tr>
+  <tr>
+   <th>Abordagem de entrega:</th>
+   <td>
+    <div class="sample1">Iterativa: sprints de N semanas, com cada incremento lançado em produção</div>
+    <div class="sample2">Orientada por planos: por fases, com revisões de passagem de fase (stage-gate) em cada marco</div>
+    <div class="sample3">Híbrida: marcos e orçamento fixos, com entrega iterativa dentro de cada marco</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Fichas de trabalho anexas:</th>
+   <td>
+    <div>Plano &gt; <a href="../resource-needs.html">Necessidades de recursos</a></div>
+    <div>Plano &gt; <a href="../risks.html">Lista de riscos</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../proposal.html">Proposta de projeto</a> &gt;
+         <a href="../target-and-benefits.html">Mercado-alvo e benefícios</a></div>
+    <div><a href="../sdm.html">Metodologia de desenvolvimento de software</a></div>
+    <div><a href="../glossary.html">Glossário</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /projectinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este plano será usado para
+  avaliar e gerir o projeto.  Os pressupostos-chave que afetam o plano
+  devem ser documentados aqui.  O plano de projeto é um documento vivo:
+  deve ser revisto em cada marco ou ciclo de planeamento, e sempre que
+  um pressuposto se revelar errado.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Preencham a informação acima e abaixo.  Acrescentem ou
+  removam linhas conforme necessário.  Usem as fichas de trabalho para
+  ajudar a identificar e dimensionar as necessidades de recursos e os
+  riscos.  As equipas iterativas podem manter as secções detalhadas
+  curtas e remeter para o backlog; as equipas orientadas por planos devem
+  preenchê-las por completo.
+ </div>
+
+
+ <div id="summary">
+ <h3>Resumo do projeto</h3>
+
+ <div class="sample1">
+ <p>UMA OU DUAS FRASES AQUI, INCLUINDO O RESULTADO E A MÉTRICA ESTRELA POLAR.
+ Para mais informação, consultem a <a href="../proposal.html">Proposta de projeto</a>.</p>
+
+ <p>SE PLANEIAM ORGANIZAR O TRABALHO SEGUNDO UMA DIVISÃO APROXIMADA
+ DAS CAPACIDADES DO PRODUTO OU DOS COMPONENTES DE SOFTWARE, DESCREVAM-NOS
+ AQUI BREVEMENTE.  QUATRO A DEZ PONTOS.</p>
+ </div>
+ </div> <!-- /summary -->
+
+
+ <div id="roadmap">
+ <h3>Roadmap e marcos</h3>
+ <div class="todo">
+  A FAZER: Descrevam os marcos como incrementos de valor que os
+  utilizadores podem experimentar, cada um com os seus critérios de
+  saída.  Usem horizontes de roadmap: comprometam-se com o "Agora",
+  planeiem o "A seguir" e mantenham o "Mais tarde" como uma intenção que
+  pode mudar.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1" width="100%">
+  <tr>
+   <th>Horizonte</th>
+   <th>Marco / incremento</th>
+   <th>Resultado para os utilizadores</th>
+   <th>Critérios de saída</th>
+   <th>Data prevista</th>
+  </tr>
+  <tr>
+   <td>Agora</td>
+   <td>M1: Beta privada</td>
+   <td>Os utilizadores-piloto podem FAZER-ALGO</td>
+   <td>20 utilizadores-piloto ativos por semana; nenhum defeito crítico em aberto</td>
+   <td>DATA</td>
+  </tr>
+  <tr>
+   <td>A seguir</td>
+   <td>M2: Beta pública</td>
+   <td>Qualquer pessoa pode FAZER-ALGO-MAIS</td>
+   <td>Resultado-chave KR1 a 50% da meta; auditoria de acessibilidade aprovada</td>
+   <td>TRIMESTRE</td>
+  </tr>
+  <tr>
+   <td>Mais tarde</td>
+   <td>M3: Disponibilidade geral</td>
+   <td>RESULTADO</td>
+   <td>Métricas de sucesso no bom caminho; suporte e piquete em funcionamento</td>
+   <td>SEMESTRE</td>
+  </tr>
+ </table>
+ </div> <!-- /roadmap -->
+
+
+ <div id="methodology">
+ <h3>Resumo da metodologia</h3>
+ <dl>
+  <dt>Que abordagem geral de desenvolvimento será usada?</dt>
+
+  <dd class="sample1">TRÊS A CINCO FRASES OU PONTOS AQUI.  ABORDEM A
+  ABORDAGEM GERAL, OS PRESSUPOSTOS IMPORTANTES, AS PRÁTICAS-CHAVE E OS
+  CONTROLOS DE COORDENAÇÃO DO PROJETO.  Para mais informação, consultem a <a
+  href="../sdm.html">Metodologia de desenvolvimento de software</a>.</dd>
+
+
+  <dt>Como será organizada a equipa do projeto?</dt>
+
+  <dd class="sample1">Uma equipa multidisciplinar: um product owner
+  responsável pelo backlog, um responsável pela entrega, N programadores,
+  um designer e um engenheiro de qualidade, com especialistas de
+  segurança e de operações partilhados com outras equipas.</dd>
+
+  <dd class="sample2">O comité de controlo de alterações será composto por ...</dd>
+
+  <dt>Que ferramentas de desenvolvimento e colaboração serão usadas?</dt>
+
+  <dd>Planeamos usar extensivamente as seguintes ferramentas
+ ao longo de todo o projeto:
+   <ul>
+    <li>Controlo de versões com revisão de código em cada alteração (pull requests ou merge requests)</li>
+    <li>Issue tracker (sistema de gestão de pedidos) com o backlog e o roadmap</li>
+    <li>Pipeline de <a class="def" href="../glossary-std.html#cicd">CI/CD</a> que compila, testa, analisa e implanta cada alteração</li>
+    <li>Análise de dependências e de segurança, com uma lista de materiais de software (<a class="def" href="../glossary-std.html#sbom">SBOM</a>) por versão</li>
+    <li>Chat da equipa e um espaço de documentação partilhado, ou documentação mantida no repositório</li>
+    <li>Monitorização, registos (logs) e alertas para cada ambiente implantado</li>
+   </ul>
+  </dd>
+
+
+  <dt>Como serão controladas as alterações?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>Todo o trabalho, incluindo as alterações aos requisitos, é
+    acompanhado como itens no issue tracker.  O product owner ordena o
+    backlog; a equipa compromete-se apenas com a iteração atual.</li>
+
+    <li>O ramo principal está protegido: cada alteração precisa de um
+    pipeline sem falhas e de pelo menos uma revisão com aprovação.</li>
+
+    <li>As funcionalidades por terminar são integradas atrás de feature
+    flags, em vez de ficarem em ramos de longa duração.</li>
+
+    <li>Todas as mensagens de commit ou pull requests referem um
+    ID de issue específico.</li>
+   </ul>
+  </dd>
+
+  <dd class="sample2">
+   <ul>
+    <li>O comité de controlo de alterações (<a class="def"
+    href="../glossary-std.html#ccb">CCB</a>) vai analisar as alterações
+    pedidas e autorizar o trabalho sobre elas conforme apropriado.</li>
+
+    <li>Depois do marco de <a class="def"
+    href="../glossary-std.html#featurecomplete">funcionalidades completas</a>,
+    não serão acrescentadas novas funcionalidades a esta versão.</li>
+
+    <li>Depois do marco de <a class="def"
+    href="../glossary-std.html#codecomplete">código completo</a>,
+    não será acrescentado código-fonte do produto totalmente novo a esta
+    versão.</li>
+   </ul>
+  </dd>
+
+
+  <dt id="definitionofdone">Qual é a definição de concluído de um item do backlog?</dt>
+
+  <dd class="sample1">Critérios de aceitação cumpridos e demonstrados ao
+  product owner; código revisto e integrado; testes automáticos
+  acrescentados e a passar; nenhuma nova falha de acessibilidade ou de
+  segurança acima de LOW; textos visíveis para o utilizador prontos para
+  tradução; documentação e notas de versão atualizadas; implantado num
+  ambiente semelhante ao de produção.</dd>
+
+
+  <dt id="releasecadence">Com que frequência será lançada uma versão do produto?</dt>
+
+  <dd class="sample1">Continuamente: cada alteração integrada é implantada
+  em produção, com feature flags a controlar a exposição.</dd>
+
+  <dd class="sample2">No fim de cada sprint de N semanas, depois de uma
+  revisão com as partes interessadas.</dd>
+
+  <dd class="sample3">Em cada marco, depois dos testes de aceitação e da
+  <a href="../release-checklist.html">lista de verificação de lançamento</a>.  As
+  correções de segurança são lançadas assim que estiverem prontas.</dd>
+
+
+  <dt>Como será atualizado este plano?</dt>
+
+  <dd>Este plano de projeto é mantido no controlo de versões junto do
+  código e alterado pelo mesmo processo de revisão.  É revisto em cada
+  marco ou sessão de planeamento trimestral, e as instruções para o
+  encontrar estão na <a href="../index.html">visão geral do projeto</a>.</dd>
+ </dl>
+ </div> <!-- /methodology -->
+
+
+
+ <div id="wbs">
+ <h3>Estrutura de decomposição do trabalho e estimativas</h3>
+
+ <div class="todo">
+  A FAZER: Listem o trabalho necessário para este projeto.  Continuem a
+  dividi-lo até terem detalhe suficiente para expor os riscos e fazer
+  estimativas razoáveis.  As equipas iterativas podem parar ao nível do
+  marco ou do épico e manter o detalhe no backlog.
+ </div>
+
+ <div class="tip">
+  DICA: Identifiquem cada passo de forma única para mostrar a sua posição
+  na estrutura de decomposição do trabalho (WBS), p. ex., Passo 1.1.4.A.
+  Usem números para os passos que tencionam fazer em sequência, e letras
+  para os passos que tencionam fazer em paralelo.  P. ex., o Passo 1.1
+  vem antes dos Passos 1.2.A e 1.2.B, mas esses dois passos podem ser
+  feitos em paralelo, e o Passo 1.3 será feito depois de todos os passos
+  1.2.* estarem concluídos.  Estimem em horas, dias ideais ou story
+  points, mas usem uma única unidade em todo o documento, e indiquem um
+  intervalo quando a incerteza for elevada.
+ </div>
+
+ <div class="sample1">
+ <table border="1" cellpadding="3" cellspacing="2">
+ <tr><th>Passo</th><th>Descrição</th><th>Estimativa</th></tr>
+
+ <tr><th>1.</th><td>Descoberta e preparação</td><td></td></tr>
+
+ <tr><th>1.1.</th><td class="level2">Investigação com utilizadores e validação do problema</td><td>30h</td></tr>
+
+ <tr><th>1.2.</th><td class="level2">Integração e formação da equipa</td><td>20h</td></tr>
+
+ <tr><th>1.3.</th><td class="level2">Repositório, pipeline de CI/CD e ambientes</td><td>15h</td></tr>
+
+
+ <tr><th>2.</th><td>Conceção</td><td></td></tr>
+
+ <tr><th>2.1.</th><td class="level2">Mapeamento de histórias e backlog inicial</td><td>20h</td></tr>
+
+ <tr><th>2.2.</th><td class="level2">Especificação de requisitos (funcionalidades-chave e atributos de qualidade)</td><td>20h</td></tr>
+
+ <tr><th>2.3.</th><td class="level2">Validação dos requisitos com os utilizadores (testes de protótipos)</td><td>10h</td></tr>
+
+
+ <tr><th>3.</th><td>Elaboração</td><td></td></tr>
+
+ <tr><th>3.1.</th><td class="level2">Arquitetura e registos das decisões-chave</td><td>10h</td></tr>
+
+ <tr><th>3.2.</th><td class="level3">Desenho detalhado (dividido por componente)</td><td></td></tr>
+
+ <tr><th>3.2.A.</th><td class="level4">Desenho de componentes e de APIs</td><td>10h</td></tr>
+
+ <tr><th>3.2.B.</th><td class="level4">Desenho de UX e de uma interface de utilizador acessível</td><td>15h</td></tr>
+
+ <tr><th id="TASK-3.2.C">3.2.C.</th><td class="level4">Desenho do modelo de dados e da proteção de dados</td><td>5h</td></tr>
+
+ <tr><th>3.3.</th><td class="level3">Modelo de ameaças e revisão do desenho</td><td>8h</td></tr>
+
+
+ <tr><th>4.</th><td>Construção (em incrementos)</td><td></td></tr>
+
+ <tr><th>4.1.A.</th><td class="level2">Entrega de incrementos</td><td></td></tr>
+
+ <tr><th>4.1.A.1.</th><td class="level3">Incremento 1: FUNCIONALIDADE-OU-COMPONENTE</td><td>40h</td></tr>
+
+ <tr><th>4.1.A.2.</th><td class="level3">Incremento 2: FUNCIONALIDADE-OU-COMPONENTE</td><td>40h</td></tr>
+
+ <tr><th>4.1.A.3.</th><td class="level3">Incremento 3: FUNCIONALIDADE-OU-COMPONENTE</td><td>40h</td></tr>
+
+ <tr><th>4.1.B.</th><td class="level2">Documentação técnica e registos de decisões</td><td>10h</td></tr>
+
+ <tr><th>4.1.C.</th><td class="level2">Documentação de utilizador e ajuda no produto</td><td>10h</td></tr>
+
+ <tr><th>4.1.D.</th><td class="level2">Testes</td><td></td></tr>
+
+ <tr><th>4.1.D.1.</th><td class="level3">Estratégia e planeamento de testes</td><td>8h</td></tr>
+
+ <tr><th>4.1.D.2.</th><td class="level3">Testes automáticos (escritos com cada funcionalidade)</td><td>40h</td></tr>
+
+ <tr><th>4.1.D.3.</th><td class="level3">Testes exploratórios, de acessibilidade e de desempenho</td><td>15h</td></tr>
+
+ <tr><th>4.2.</th><td class="level2">Revisão de segurança e de dependências (análises, SBOM, licenças)</td><td>8h</td></tr>
+
+
+ <tr><th>5.</th><td>Transição</td><td></td></tr>
+
+ <tr><th>5.A.</th><td class="level2">Automatização e empacotamento das versões</td><td>5h</td></tr>
+
+ <tr><th>5.B.</th><td class="level2">Monitorização, <a href="../runbook.html">runbook</a> e passagem ao piquete</td><td>8h</td></tr>
+
+ <tr><th>5.C.</th><td class="level2">Documentação e formação para outros grupos</td><td>3h</td></tr>
+
+
+ <tr><th>6.</th><td>Reflexão</td><td></td></tr>
+
+ <tr><th>6.1. </th><td class="level2"><a href="../postmortem.html#retrospective">Retrospetivas</a> e revisão dos resultados face às métricas de sucesso</td><td>12h</td></tr>
+
+
+ <tr><th></th><th>Total</th><th>402 horas</th></tr>
+ </table>
+ </div>
+ </div> <!-- /wbs -->
+
+
+ <div id="deliverables">
+ <h3>Entregáveis desta versão</h3>
+ <div class="todo">
+  A FAZER: Listem em detalhe os entregáveis do projeto, com o marco a que
+  pertencem, como vão saber que cada um está concluído, e as datas de
+  entrega.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+ <tr>
+  <th>Nome do entregável</th>
+  <th>Descrição</th>
+  <th>Marco</th>
+  <th>Concluído quando</th>
+  <th>Data de entrega</th>
+ </tr>
+ <tr>
+  <td>Nome do entregável</td>
+  <td>Descrição</td>
+  <td>M1</td>
+  <td>CRITERIOS-DE-ACEITACAO</td>
+  <td>Data de entrega</td>
+ </tr>
+ <tr>
+  <td>Nome do entregável</td>
+  <td>Descrição</td>
+  <td>M2</td>
+  <td>CRITERIOS-DE-ACEITACAO</td>
+  <td>Data de entrega</td>
+ </tr>
+ <tr>
+  <td><a href="../accessibility.html">Declaração de acessibilidade</a></td>
+  <td>Declaração pública de conformidade com as WCAG 2.2 de nível AA e das exceções conhecidas</td>
+  <td>M2</td>
+  <td>Auditoria concluída e declaração publicada</td>
+  <td>Data de entrega</td>
+ </tr>
+ <tr>
+  <td>Lista de materiais de software</td>
+  <td>SBOM (p. ex., CycloneDX ou SPDX) gerada pelo pipeline para cada versão</td>
+  <td>Todas as versões</td>
+  <td>Anexada à versão e verificada quanto a vulnerabilidades conhecidas</td>
+  <td>Data de entrega</td>
+ </tr>
+
+ </table>
+ </div> <!-- /deliverables -->
+
+
+ <div id="schedule">
+ <h3>Calendário desta versão</h3>
+ <div class="todo">
+  A FAZER: Façam corresponder as linhas desta tabela aos passos da
+  vossa WBS acima.  Se tiverem um grande número de passos detalhados,
+  podem omitir os mais detalhados.  As colunas da tabela representam
+  sprints (ou semanas, para equipas orientadas por planos) de tempo de
+  calendário.  Em cada célula da tabela, indiquem o esforço que a equipa
+  vai dedicar a esse passo nesse período.  Somem o esforço por linha e
+  por coluna.
+ </div>
+ <div class="tip">
+  DICA: Estes totais devem coincidir com os totais do vosso documento de <a
+  href="../resource-needs.html">necessidades de recursos</a>.  Não planeiem
+  mais de 70-80% da capacidade da equipa; o resto vai para suporte,
+  reuniões, piquete e imprevistos.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Passo \ Sprint</th>
+   <th>S-01</th>
+   <th>S-02</th>
+   <th>S-03</th>
+   <th rowspan="100"> </th>
+   <th>S-04</th>
+   <th>S-05</th>
+   <th>S-06</th>
+   <th>Total do passo </th>
+  </tr>
+
+  <tr>
+   <th>1.</th>
+   <td>00</td>  <!-- Sprint 01 -->
+   <td>00</td>  <!-- Sprint 02 -->
+   <td>00</td>  <!-- Sprint 03 -->
+   <td>00</td>  <!-- Sprint 04 -->
+   <td>00</td>  <!-- Sprint 05 -->
+   <td>00</td>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do passo -->
+  </tr>
+
+  <tr>
+   <th>2.</th>
+   <td>00</td>  <!-- Sprint 01 -->
+   <td>00</td>  <!-- Sprint 02 -->
+   <td>00</td>  <!-- Sprint 03 -->
+   <td>00</td>  <!-- Sprint 04 -->
+   <td>00</td>  <!-- Sprint 05 -->
+   <td>00</td>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do passo -->
+  </tr>
+
+  <tr>
+   <th>3.</th>
+   <td>00</td>  <!-- Sprint 01 -->
+   <td>00</td>  <!-- Sprint 02 -->
+   <td>00</td>  <!-- Sprint 03 -->
+   <td>00</td>  <!-- Sprint 04 -->
+   <td>00</td>  <!-- Sprint 05 -->
+   <td>00</td>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do passo -->
+  </tr>
+
+  <tr>
+   <th>4.1.A.</th>
+   <td>00</td>  <!-- Sprint 01 -->
+   <td>00</td>  <!-- Sprint 02 -->
+   <td>00</td>  <!-- Sprint 03 -->
+   <td>00</td>  <!-- Sprint 04 -->
+   <td>00</td>  <!-- Sprint 05 -->
+   <td>00</td>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do passo -->
+  </tr>
+
+  <tr>
+   <th>4.1.B.</th>
+   <td>00</td>  <!-- Sprint 01 -->
+   <td>00</td>  <!-- Sprint 02 -->
+   <td>00</td>  <!-- Sprint 03 -->
+   <td>00</td>  <!-- Sprint 04 -->
+   <td>00</td>  <!-- Sprint 05 -->
+   <td>00</td>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do passo -->
+  </tr>
+
+  <tr>
+   <th>4.1.C.</th>
+   <td>00</td>  <!-- Sprint 01 -->
+   <td>00</td>  <!-- Sprint 02 -->
+   <td>00</td>  <!-- Sprint 03 -->
+   <td>00</td>  <!-- Sprint 04 -->
+   <td>00</td>  <!-- Sprint 05 -->
+   <td>00</td>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do passo -->
+  </tr>
+
+  <tr>
+   <th>4.1.D.</th>
+   <td>00</td>  <!-- Sprint 01 -->
+   <td>00</td>  <!-- Sprint 02 -->
+   <td>00</td>  <!-- Sprint 03 -->
+   <td>00</td>  <!-- Sprint 04 -->
+   <td>00</td>  <!-- Sprint 05 -->
+   <td>00</td>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do passo -->
+  </tr>
+
+  <tr>
+   <th>4.2.</th>
+   <td>00</td>  <!-- Sprint 01 -->
+   <td>00</td>  <!-- Sprint 02 -->
+   <td>00</td>  <!-- Sprint 03 -->
+   <td>00</td>  <!-- Sprint 04 -->
+   <td>00</td>  <!-- Sprint 05 -->
+   <td>00</td>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do passo -->
+  </tr>
+
+  <tr>
+   <th>5.</th>
+   <td>00</td>  <!-- Sprint 01 -->
+   <td>00</td>  <!-- Sprint 02 -->
+   <td>00</td>  <!-- Sprint 03 -->
+   <td>00</td>  <!-- Sprint 04 -->
+   <td>00</td>  <!-- Sprint 05 -->
+   <td>00</td>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do passo -->
+  </tr>
+
+  <tr>
+   <th>6.</th>
+   <td>00</td>  <!-- Sprint 01 -->
+   <td>00</td>  <!-- Sprint 02 -->
+   <td>00</td>  <!-- Sprint 03 -->
+   <td>00</td>  <!-- Sprint 04 -->
+   <td>00</td>  <!-- Sprint 05 -->
+   <td>00</td>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do passo -->
+  </tr>
+
+  <tr>
+   <th>Totais por sprint</th>
+   <th>00</th>  <!-- Sprint 01 -->
+   <th>00</th>  <!-- Sprint 02 -->
+   <th>00</th>  <!-- Sprint 03 -->
+   <th>00</th>  <!-- Sprint 04 -->
+   <th>00</th>  <!-- Sprint 05 -->
+   <th>00</th>  <!-- Sprint 06 -->
+   <th>00</th>  <!-- Total do projeto -->
+  </tr>
+
+ </table>
+ </div> <!-- /schedule -->
+
+
+ <div id="risks">
+ <h3>Gestão de riscos</h3>
+ <div class="todo">
+  A FAZER: Listem e ordenem os principais riscos deste projeto, e o que
+  planeiam fazer para mitigar cada um.  Se não planeiam fazer nada para
+  mitigar um risco, indiquem-no.  Usem a lista de riscos abaixo, ou a <a
+  href="../risks.html">ficha de trabalho de riscos</a>, que acrescenta a
+  probabilidade, o impacto e um responsável para cada risco.
+ </div>
+
+ <p>Consultem a <a href="../risks.html">ficha de trabalho de riscos</a>.</p>
+
+ <p>Os principais riscos deste projeto são:</p>
+ <ol class="sample1">
+  <li>Os utilizadores podem não dar valor suficiente ao produto para
+  mudarem os seus hábitos atuais ou pagarem por ele.  Vamos testar os
+  pressupostos mais arriscados com um protótipo e um piloto pago antes de
+  construir o conjunto completo de funcionalidades.</li>
+
+  <li>Só um membro da equipa tem experiência em produção com a
+  plataforma cloud escolhida.  Vamos trabalhar em par em todo o trabalho
+  de infraestrutura, registar as decisões e manter o runbook atualizado,
+  para que o conhecimento seja partilhado.</li>
+
+  <li>O calendário deste projeto é curto.  Vamos entregar um primeiro
+  incremento de âmbito conservador e uma série de melhorias que podem,
+  cada uma, passar para uma versão posterior se for necessário.</li>
+
+  <li>O desempenho e a privacidade do sistema serão significativamente
+  afetados pelas decisões tomadas durante a <a href="#TASK-3.2.C">tarefa de
+  desenho do modelo de dados</a>.  Nenhum dos atuais membros da equipa tem
+  experiência com avaliações de impacto sobre a proteção de dados.  Para
+  resolver isto, vamos rever o desenho com o nosso encarregado da
+  proteção de dados antes do início da construção.</li>
+
+  <li>Uma vulnerabilidade numa dependência de terceiros ou um
+  comprometimento do pipeline de compilação pode chegar aos nossos
+  utilizadores.  COMO-EVITAR-OU-MITIGAR?</li>
+
+  <li>Podemos não cumprir uma obrigação legal que se nos aplique
+  (regulamentação de privacidade, acessibilidade, IA ou segurança de
+  produtos).  COMO-EVITAR-OU-MITIGAR?</li>
+
+  <li>Podemos ficar dependentes de um fornecedor ou serviço cloud cujos
+  preços ou condições mudem.  COMO-EVITAR-OU-MITIGAR?</li>
+
+  <li>O código ou conteúdo produzido com assistentes de IA pode estar
+  errado, ser inseguro ou trazer obrigações de licença.
+  COMO-EVITAR-OU-MITIGAR?</li>
+
+  <li>Podemos estar a subestimar o trabalho conhecido, o trabalho
+  desconhecido ou as dependências entre eles.  COMO-EVITAR-OU-MITIGAR?</li>
+
+  <li>Podemos ter compreendido mal as necessidades do cliente, ou as
+  necessidades podem mudar.  COMO-EVITAR-OU-MITIGAR?</li>
+
+  <li>Podemos avaliar mal o nosso progresso até ser tarde demais para
+  reagir.  COMO-EVITAR-OU-MITIGAR?</li>
+
+  <li>Podemos perder pessoas-chave, ou o seu tempo para outros projetos
+  e para o piquete.  COMO-EVITAR-OU-MITIGAR?</li>
+
+  <li>Pode haver um desalinhamento dos objetivos ou das expectativas das
+  partes interessadas.  COMO-EVITAR-OU-MITIGAR?</li>
+
+ </ol>
+ </div> <!-- /risks -->
+
+
+
+ <div id="dependencies">
+ <h3>Dependências do planeamento do projeto</h3>
+
+ <dl>
+
+  <dt>Este projeto entra em conflito ou compete por recursos com algum
+  outro projeto?</dt>
+
+  <dd class="sample1">Não, este é o único projeto em que estamos a
+  trabalhar.</dd>
+
+  <dd class="sample2">Sim, e determinámos quantas horas cada pessoa pode
+  realmente dedicar a este projeto.</dd>
+
+
+  <dt>As mesmas pessoas ou sistemas são também responsáveis por manter
+  e operar versões anteriores, ou pelo suporte de piquete, durante o
+  período desta versão?</dt>
+
+  <dd class="sample1">Não, esta é a primeira versão e ainda não há nada
+  em produção.</dd>
+
+  <dd class="sample2">Sim, prevemos que os membros da equipa dediquem em
+  média 20% do seu tempo ao suporte, ao piquete e à manutenção do produto
+  em produção durante o período desta versão.  Algumas semanas podem
+  exigir mais, se for necessário responder a um incidente ou a uma
+  correção de segurança urgente.</dd>
+
+
+
+  <dt>Este projeto depende do sucesso de algum outro projeto ou
+  equipa?</dt>
+
+  <dd class="sample1">Não, este projeto é autónomo.</dd>
+
+  <dd class="sample2">Sim, a equipa de plataforma tem de fornecer o
+  ambiente E até DATA, a equipa T tem de disponibilizar a API A, e....</dd>
+
+
+  <dt>Algum outro projeto depende deste projeto?</dt>
+
+  <dd class="sample1">Não, o projeto não produz componentes que venham a
+  ser usados noutros projetos em curso.</dd>
+
+  <dd class="sample2">Sim, temos de publicar a biblioteca ou API L e dar
+  suporte aos seus utilizadores nos projetos P1 e P2.</dd>
+
+
+  <dt>Este projeto depende de fornecedores, serviços externos ou
+  projetos open source?</dt>
+
+  <dd class="sample1">Sim: alojamento na cloud, um prestador de serviços
+  de pagamento, um serviço de envio de email e LISTA-DE-COMPONENTES-OPEN-SOURCE-PRINCIPAIS.
+  Os contratos, os níveis de serviço e as opções de saída estão registados nas <a
+  href="../resource-needs.html">necessidades de recursos</a>.</dd>
+
+
+  <dt>Há outras dependências importantes que vão afetar este projeto?</dt>
+
+  <dd class="sample1">Não, está tudo coberto acima.</dd>
+
+  <dd class="sample2">Sim.  DETALHES....</dd>
+
+
+ </dl>
+ </div> <!-- /depenencies -->
+
+
+</div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/plan.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

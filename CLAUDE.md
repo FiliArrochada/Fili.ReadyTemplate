@@ -86,9 +86,29 @@ endorsed by the ReadySET author. Keep both.
 `tst/Fili.ReadyTemplate.UnitTests/Content/ContentGuardTests.cs` enforces these rules on every build
 and deploy: links and anchors resolve (with exact case, as on GitHub Pages), every page has one
 `sitenav`, every template except the licence page has the copyright footnote, the licence body
-matches the 2004 hash, and pages are LF UTF-8. The rules live once, in `Content/ContentRules.cs`;
-`.claude/scripts/check-content.cs` compiles the same file with `#:include`, so change a rule there
-and both follow.
+matches the 2004 hash, and pages are LF UTF-8 without double-encoded text (MOJIBAKE: "InÃ­cio"
+for "Início" is valid UTF-8, so only this rule catches it). The rules live once, in
+`Content/ContentRules.cs`; `.claude/scripts/check-content.cs` compiles the same file with
+`#:include`, so change a rule there and both follow.
+
+**Accented text and the shell.** On this machine Git Bash mangles non-ASCII characters passed on a
+`sed`/`perl` command line, which is how a Portuguese page was once committed double-encoded. Edit
+Portuguese pages with an editor or a C# script, never with a shell substitution that contains
+accented characters.
+
+## Markdown export and the link check
+
+The Pages workflow runs `build/export-markdown.cs` after publishing: it writes `x.md` beside every
+template (`templates/pt/` included; not `browse.html` or `index.html`), with relative links made
+absolute against the site URL so a downloaded file still works. The conversion lives in
+`tst/.../Content/MarkdownExport.cs`, which the unit tests compile too, and is written for the
+templates' own vocabulary (dl question lists, key-value header tables, TODO/TIP boxes), not for HTML
+in general. `ContentParser.MarkdownPathFor` decides where the viewer's download link points. The
+`.md` files exist only in the published site, so the link is a 404 under `dotnet run`.
+
+`.github/workflows/links.yml` runs `build/check-external-links.cs` weekly and on demand. Dead links
+(404, 410, 5xx, unreachable) fail it; 401/403/429 are reported as blocked. It skips the ReadySET
+archive, the licence page and placeholder hosts written in capitals (`https://COMPANY.example/`).
 
 ## Release notes and versions
 

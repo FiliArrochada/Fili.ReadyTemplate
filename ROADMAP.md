@@ -29,7 +29,7 @@ first, then by how many reviews asked.
 2. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
    reporting platform and the Annex I duties would then move out of the security policy's
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
-3. Smaller worksheets, one request each: changelog (Keep a Changelog), definition of done, lean
+3. Smaller worksheets, one request each: changelog (Keep a Changelog), lean
    canvas or opportunity assessment (discovery before the proposal), context diagram, interview
    consent form, research synthesis (affinity mapping), usability test plan and findings, design
    system or component inventory, content and UI-copy style guide, OKR tracking page, an optional
@@ -38,40 +38,27 @@ first, then by how many reviews asked.
 
 ## Site and tooling
 
-The link-and-anchor and protected-block tests [5] exist (`tst/.../Content/ContentGuardTests.cs`) and
-gate every deploy.
+The link-and-anchor, protected-block and encoding tests [5] exist
+(`tst/.../Content/ContentGuardTests.cs`) and gate every deploy. Every published template also has
+a Markdown copy (`build/export-markdown.cs`, run by the Pages workflow), and a weekly workflow
+(`.github/workflows/links.yml`) reports dead external links.
 
-1. **External link check in CI** [1]: a scheduled workflow (not on every push) that reports dead
-   external URLs, since link rot is what dated these pages in the first place.
-2. **Markdown export** [2]: most teams keep documents next to code in Markdown. Offer each
-   template as a downloadable `.md`, generated at build time from the HTML so there is one source.
-3. **"Reviewed against regulation as of DATE"** [1]: a visible field on the legal and security
-   templates, because the regulation they cite changes yearly.
-4. **Portuguese content** [1]: 34 templates have Portuguese copies in `templates/pt/` (they
-   link with `../`, which the shell resolves from the culture folder): those newer than
-   ReadySET, both glossaries, the proposal, SRS, plan, design and its seven worksheets, the
-   use-case pages, the QA plan, the test pages, the release checklist and the
-   project-management pages. The rest falls back to English. Next: the requirements and
-   feature pages (user needs, target and benefits, interview checklist and notes, features,
-   feature set and format), then the test-run, review, release-notes, install, user guide,
-   demo script, SDM, index, browse and all-in-one pages. The licence page stays English only.
-   A new or changed English page leaves its Portuguese copy stale, so a release that changes a
-   translated page should update the copy or list it as a known problem. Keep the term list of
-   the first copies (TODO is "A FAZER", TIP is "DICA", plural imperative to the team, milestone
-   is "marco", SRS is "ERS", use case is "caso de uso", maintainability is "manutenibilidade",
-   worksheet is "folha de trabalho").
-5. Remove the unused `.sticky` rules from the stylesheets.
+1. **Keep the Portuguese copies current** [1]: every template except the licence page (which
+   stays English only) has a Portuguese copy in `templates/pt/` (they link with `../`, which the
+   shell resolves from the culture folder). A new or changed English page leaves its copy stale,
+   so a change to a translated page should update the copy in the same change or list it as a
+   known problem. Have a native speaker read the copies; the translators listed their less
+   certain term choices in their reports. Keep the term list (TODO is "A FAZER", TIP is "DICA",
+   plural imperative to the team, milestone is "marco", SRS is "ERS", use case is "caso de uso",
+   maintainability is "manutenibilidade", worksheet is "folha de trabalho", on-call is
+   "piquete", ticket is "pedido", course is "curso").
+2. **Words-of-wisdom links**: the weekly link check found three archive.org links to ReadySET's
+   words-of-wisdom pages (review meeting checklists, test case suites, use case format) answering
+   404 while the Internet Archive was partly offline (December 2026). If they still fail once it
+   is back, point them at a snapshot that exists or at the archive index.
 
 ## Content follow-ups
 
-- **Sample test cases for enrolment** [2]: `test-cases.html` has full samples only for `login-1`
-  and `login-2`, so `test-suite.html` and the use-case slice table link to the page without a
-  fragment. Adding ENROLL-1 to ENROLL-3 samples would let them point at real anchors again.
-- **Glossary quality goals under ISO/IEC 25010:2023 names** [2]: the `qg_*` entries keep their
-  2004 names (Longevity, Operability...), so the QA plan's mapping to the 2023 model is
-  approximate. Add 2023-named entries and keep the old ids as aliases so no link breaks.
-- **One home for the definition of done**: it is described in both `plan.html` and `sdm.html`;
-  a dedicated worksheet (see above) would let both link to it.
 - **Re-verify the GDPR record-keeping exemption** once the "Omnibus IV" amendment (2025/0130(COD))
   is in the Official Journal: it would widen Art. 30(5); the privacy page calls it a proposal.
   Likewise the cookie-consent changes of the Digital Omnibus (2025/0360(COD)).

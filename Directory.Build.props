@@ -24,7 +24,7 @@
 
   <!-- Release identity. The version is shown in the site's navigation bar (AppInfo.Version). -->
   <PropertyGroup>
-    <Version>0.3.1</Version>
+    <Version>0.3.2</Version>
     <Product>Fili.ReadyTemplate</Product>
     <Company>FiliArrochada</Company>
     <Authors>FiliArrochada</Authors>

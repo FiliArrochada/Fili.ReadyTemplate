@@ -92,6 +92,9 @@ the `<nav class="sitenav">` line at the top of a copied template; it is the site
 
 ## Release history
 
+- **0.3.2** (2026-12-05): a new incident review and retrospective template, linked from the
+  implementation notes and the methodology, two glossary terms, and the DORA metrics updated to
+  the current five. See [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-3-2.html).
 - **0.3.1** (2026-12-05): a new security policy and vulnerability disclosure template, linked
   from the security design, FAQ, methodology and summary pages, with two glossary terms.
   See [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-3-1.html).

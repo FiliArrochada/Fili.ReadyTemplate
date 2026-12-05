@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../templates/css/inst.css" />
+ <link rel="stylesheet" href="../templates/css/print.css" media="print" />
+ <title>Fili.ReadyTemplate 0.3.2: Release Notes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.3.2</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Fili.ReadyTemplate 0.3.2: Release Notes</h2>
+
+<div class="app">
+<div class="readyset">
+
+ <div id="releaseinfo">
+ <h3>Product Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="../index.html">Fili.ReadyTemplate</a>, a continuation of ReadySET</td>
+  </tr>
+  <tr>
+   <th>Release Number:</th>
+   <td>0.3.2</td>
+  </tr>
+  <tr>
+   <th>Release Date:</th>
+   <td>2026/12/05</td>
+  </tr>
+  <tr>
+   <th>Previous Release:</th>
+   <td><a href="release-notes-0-3-1.html">0.3.1</a></td>
+  </tr>
+  <tr>
+   <th>Customer Support:</th>
+   <td>Questions and problem reports go to the
+       <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">issue tracker</a>.</td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="introduction">
+ <h3>Introduction</h3>
+
+ <p>This release adds one template, an <strong>incident review and retrospective</strong>, links
+ the existing templates to it, and corrects the list of DORA metrics in the glossary and the
+ methodology. Documents made from 0.3.1 need no update unless your team runs incident reviews or
+ retrospectives, or quotes the DORA metrics.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="whatsnew">
+ <h3>What's New?</h3>
+
+ <ul>
+  <li><strong>New template.</strong> The <a href="../templates/postmortem.html">incident review
+  and retrospective</a> has two parts that share one action-item table. Part 1 is a blameless
+  review of one incident: summary, impact, timeline with time to detect and to mitigate,
+  contributing factors, what went well and what was lucky, actions, and the follow-up of security
+  incidents that may need to be reported. Part 2 is the iteration or release retrospective:
+  cadence, a check of the previous actions, the format, outcomes against the plan, and new
+  actions. Teams delete the part they do not use on each copy.</li>
+
+  <li><strong>Links.</strong> The incidents section of the implementation notes now asks where
+  reviews are stored and links to the template; the software development methodology links to
+  both parts.</li>
+
+  <li><strong>Glossary.</strong> Two new standard terms, incident review and retrospective. The
+  DORA metrics entry now lists the five metrics that dora.dev publishes: change lead time,
+  deployment frequency, failed deployment recovery time, change fail rate and deployment rework
+  rate. The methodology uses the same names.</li>
+
+  <li><strong>Browse page.</strong> The template is listed under "Continuous or final" and under
+  "Every week" in the suggested sequence.</li>
+ </ul>
+
+ </div> <!-- /whatsnew -->
+
+
+ <div id="installation">
+ <h3>Installation and Upgrade Notes</h3>
+
+ <dl>
+
+ <dt>Installation</dt>
+
+ <dd>Unchanged: download the
+ <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">archive</a>
+ or clone the repository and copy <code>src/Fili.ReadyTemplate/wwwroot/templates</code> into
+ your project.</dd>
+
+
+ <dt>Upgrading from 0.3.1</dt>
+
+ <dd>Copy <code>postmortem.html</code> into your project. If you already copied the
+ implementation notes or the methodology, you can link their incident and retrospective
+ sections to it, and update any list of DORA metrics to the five current names; the
+ <a href="HOWTO-upgrade.html">upgrade guide</a> describes merging new template versions with a
+ vendor branch in git.</dd>
+
+
+ <dt>Version Compatibility</dt>
+
+ <dd>No element ids or anchors were removed or renamed.</dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="recentchanges">
+ <h3>Recent Changes</h3>
+
+ <table>
+  <tr class="a"><th>Type</th><th>Summary</th></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: incident review and retrospective</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Implementation notes and methodology link to the incident review and retrospective</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Glossary terms for incident review and retrospective</td></tr>
+  <tr class="a"><td>DEFECT</td><td>DORA metrics in the glossary and methodology follow the current five-metric list</td></tr>
+ </table>
+
+ </div> <!-- /recentchanges -->
+
+
+ <div id="knownproblems">
+ <h3>Known Problems and Workarounds</h3>
+
+ <ul>
+  <li>The incident review and retrospective is in English only. Reading the site in Portuguese
+  shows the English page with a note.</li>
+  <li>The status report, QA plan and release checklist templates still use the older four DORA
+  metrics or the name "change failure rate".</li>
+  <li>The release checklist, the scalability design page and the retrospective rows of the plan
+  and status report do not yet link to the new template.</li>
+ </ul>
+
+ </div> <!-- /knownproblems -->
+
+
+</div>
+</div>
+</body>
+</html>

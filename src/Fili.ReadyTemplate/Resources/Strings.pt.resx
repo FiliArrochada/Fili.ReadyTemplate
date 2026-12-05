@@ -95,6 +95,7 @@
   <data name="Tpl_UserNeeds" xml:space="preserve"><value>Declaração de necessidades dos utilizadores</value></data>
   <data name="Tpl_InterviewNotes" xml:space="preserve"><value>Notas de entrevista</value></data>
   <data name="Tpl_InterviewConsent" xml:space="preserve"><value>Formulário de consentimento para entrevistas</value></data>
+  <data name="Tpl_ResearchSynthesis" xml:space="preserve"><value>Síntese da investigação</value></data>
   <data name="Tpl_InterviewChecklist" xml:space="preserve"><value>Lista de verificação de entrevista</value></data>
   <data name="Tpl_Srs" xml:space="preserve"><value>Especificação de requisitos de software</value></data>
   <data name="Tpl_UseCaseSuite" xml:space="preserve"><value>Conjunto de casos de uso</value></data>

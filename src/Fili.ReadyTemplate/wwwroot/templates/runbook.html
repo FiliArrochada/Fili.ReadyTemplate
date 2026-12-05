@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Operations Runbook and On-call</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Operations Runbook and On-call</h2>
+
+ <div id="releaseinfo">
+ <h3>Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Last Reviewed:</th>
+   <td>YEAR/MONTH/DAY by PERSONNAME</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="implementation-notes.html">Implementation Notes</a> (how the system works; alerts and dashboards)</div>
+    <div><a href="design-scalability.html#slos">Service level objectives</a>,
+         <a href="design-persistence.html#backup">Backup and recovery objectives</a></div>
+    <div><a href="postmortem.html">Incident Review and Retrospective</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>References:</th>
+   <td>
+    <div><a href="https://sre.google/sre-book/being-on-call/">Site Reliability Engineering, chapter 11: Being On-Call</a></div>
+    <div><a href="https://sre.google/sre-book/managing-incidents/">Site Reliability Engineering, chapter 14: Managing Incidents</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> This <a class="def"
+  href="glossary-std.html#runbook">runbook</a> tells the person <a
+  class="def" href="glossary-std.html#oncall">on call</a> what to do:
+  who to call, what each alert means and how to respond, how to carry
+  out routine operations, and how to run an incident.  The <a
+  href="implementation-notes.html">implementation notes</a> explain how
+  the system works; this page is the checklist used at three in the
+  morning.  Every alert links to its entry here.  Keep it short, keep
+  it in version control beside the code, and correct it whenever it
+  was wrong or slow to use.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Fill in the on-call rota and escalation path first, then one
+  entry per alert that can page someone.  Write each step as a command
+  or a link, not a description.  If a step is the same every time,
+  automate it and leave the one command here.  Delete what does not
+  apply, e.g., a desktop product without a hosted service may only need
+  the <a href="#incidents">incident</a> part.
+ </div>
+
+
+ <div id="oncall">
+ <h3>On-call</h3>
+
+ <dl>
+  <dt>Who is on call, when, and how is the shift handed over?</dt>
+
+  <dd class="sample1">ROTATION-NAME in PAGING-TOOL: one primary and one
+  secondary, weekly shifts starting MONDAY 10:00 LOCAL-TIME.  Paging
+  hours: 24/7 for SEV1, BUSINESS-HOURS for everything else.  At
+  handover the outgoing person writes a short note in CHANNEL: open
+  incidents, noisy alerts, risky changes planned for the week.  Schedule:
+  <a href="LINK-TO-ON-CALL-SCHEDULE">on-call schedule</a>.</dd>
+
+  <dd class="sample2">No rota: a small team shares business-hours
+  support; outside those hours the service is best effort, and users are
+  told so.</dd>
+
+  <dt>How is on-call time compensated or balanced, and who
+  decides?  (if there is an out-of-hours rota)</dt>
+
+  <dd>Agree this before the first shift, with the people who will be on
+  call and with whoever is responsible for employment terms; local law
+  or contracts may set rules on rest time and pay.  Record the answer or
+  a link to it here: COMPENSATION-POLICY.</dd>
+
+  <dt>Who is called next, and when?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Level</th><th>Who</th><th>When</th></tr>
+    <tr><td>1</td><td>Primary on call</td><td>Paged by the alert; acknowledges within 15 minutes</td></tr>
+    <tr><td>2</td><td>Secondary on call</td><td>Primary has not acknowledged, or asks for help</td></tr>
+    <tr><td>3</td><td>TEAM-LEAD</td><td>Not mitigated after 30 minutes, or SEV1 declared</td></tr>
+    <tr><td>4</td><td>OWNER-OF-DEPENDENCY (e.g., database, network, vendor support)</td><td>The cause is outside our service; contact: CONTACT-LINK</td></tr>
+   </table>
+  </dd>
+
+  <dt>What pages someone, and what only opens a ticket?</dt>
+
+  <dd class="sample1">A page is for something users notice now, or will
+  notice before the next working day, and that a person can act on: a
+  fast burn of the <a class="def"
+  href="glossary-std.html#errorbudget">error budget</a>, the service
+  down, data at risk.  Everything else opens a ticket in the <a
+  class="def" href="glossary-std.html#issuetracker">issue tracker</a>
+  for working hours.  An alert that pages and needs no action is fixed
+  or removed within one iteration.</dd>
+ </dl>
+ </div> <!-- /oncall -->
+
+
+ <div id="alerts">
+ <h3>Alerts</h3>
+
+ <div class="todo">
+  TODO: One entry per alert, in the order of the alerts table in the <a
+  href="implementation-notes.html#observability">implementation
+  notes</a>.  Give each entry an id and link the alert's notification to
+  it.  Mitigate first, diagnose later.
+ </div>
+
+ <h4 id="higherrorrate">HIGH-ERROR-RATE</h4>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>What it means:</th><td class="sample1">The SLO-NAME error budget is burning fast: more than N% of API requests have failed over the last hour.  Users see errors now.  Pages.</td></tr>
+  <tr><th>First checks:</th><td class="sample1">
+   <ol>
+    <li><a href="LINK-TO-DASHBOARD">Service overview</a>: which endpoints, regions, versions?</li>
+    <li>Deployment history: did a release or configuration change start within an hour of the alert?</li>
+    <li>Logs in LOG-PLATFORM filtered by error and trace id; the dependencies dashboard.</li>
+   </ol></td></tr>
+  <tr><th>Likely causes:</th><td class="sample1">A bad release or configuration change; a failing dependency (database, identity provider); overload.</td></tr>
+  <tr><th>Mitigation:</th><td class="sample1">
+   <ol>
+    <li>Recent change: <a href="#procedures">roll back</a> or disable its feature flag.</li>
+    <li>Overload: <a href="#procedures">scale out</a>; consider shedding non-critical traffic.</li>
+    <li>Dependency down: follow its status page; switch on the degraded mode with COMMAND, if there is one.</li>
+   </ol></td></tr>
+  <tr><th>Escalate when:</th><td class="sample1">Not mitigated within 30 minutes, data may be lost or exposed, or the cause is outside the team (see <a href="#oncall">escalation</a>).</td></tr>
+  <tr><th>Incident and review:</th><td class="sample1">Declare an <a href="#incidents">incident</a> if users were affected for more than N minutes; review it as in <a href="postmortem.html#incident">Incident Review</a>.</td></tr>
+ </table>
+
+ <h4 id="queuebacklog">QUEUE-BACKLOG</h4>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>What it means:</th><td>WHAT THE ALERT MEASURES, AND WHAT USERS NOTICE.  PAGES OR TICKET.</td></tr>
+  <tr><th>First checks:</th><td>DASHBOARDS, LOG QUERIES, COMMANDS</td></tr>
+  <tr><th>Likely causes:</th><td>CAUSES SEEN BEFORE, MOST LIKELY FIRST</td></tr>
+  <tr><th>Mitigation:</th><td>STEPS, EACH A COMMAND OR A LINK TO A <a href="#procedures">PROCEDURE</a></td></tr>
+  <tr><th>Escalate when:</th><td>CONDITION AND WHO</td></tr>
+  <tr><th>Incident and review:</th><td>WHEN TO DECLARE AN INCIDENT AND WRITE A REVIEW</td></tr>
+ </table>
+
+ <div class="tip">
+  TIP: After each page, ask whether this entry helped.  If a step was
+  missing or wrong, fix the entry the same day; if the alert needed no
+  action, change the alert.
+ </div>
+ </div> <!-- /alerts -->
+
+
+ <div id="procedures">
+ <h3>Routine Procedures</h3>
+
+ <div class="todo">
+  TODO: Keep each procedure to a short checklist that someone who did
+  not write it can follow.  Prefer one automated, documented command
+  over many manual steps, and say how to check that it worked.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>Install:</th><td class="sample1">See the <a href="install.html">Installation guide</a></td></tr>
+  <tr><th>Deploy / Upgrade:</th><td class="sample1">Merging to main deploys through the pipeline with a canary stage; see the <a href="release-checklist.html">release checklist</a></td></tr>
+  <tr><th>Roll back:</th><td class="sample1">
+   <ol>
+    <li>Disable the feature flag, if the change is behind one</li>
+    <li>Otherwise redeploy the previous artifact with COMMAND</li>
+    <li>Database migrations are not rolled back; they are compatible with the previous release</li>
+    <li>Check: error rate and latency back to normal on the <a href="LINK-TO-DASHBOARD">service overview</a></li>
+   </ol></td></tr>
+  <tr><th>Start / Stop / Restart:</th><td class="sample1"><ol><li>STEP</li><li>STEP</li></ol></td></tr>
+  <tr><th>Scale out:</th><td class="sample1">Autoscaling between N and M replicas on CPU and queue depth; override with COMMAND.  Known limits: see <a href="design-scalability.html">scalability design</a>.</td></tr>
+  <tr><th>Reload Configuration / Rotate Secrets:</th><td class="sample1">
+   <ol>
+    <li>STEP</li>
+    <li>STEP</li>
+    <li>After a suspected exposure: rotate first, then follow the <a href="security-policy.html">security policy</a></li>
+   </ol></td></tr>
+  <tr><th>Restore from backup:</th><td class="sample1">
+   <ol>
+    <li>Declare an <a href="#incidents">incident</a>; agree the restore point with the <a class="def" href="glossary-std.html#incidentcommander">incident commander</a></li>
+    <li>STEPS OR LINK</li>
+    <li>Check the restored data before reopening traffic</li>
+   </ol>
+   Recovery objectives: <a href="design-persistence.html#backup">persistence design</a> and <a href="implementation-notes.html#backup">implementation notes</a>.  Last tested: YYYY-MM-DD.</td></tr>
+  <tr><th>Periodic Cleanup:</th><td class="sample1">Handled by the nightly job.  If it fails, incomplete uploads older than one day can safely be removed manually.</td></tr>
+ </table>
+ </div> <!-- /procedures -->
+
+
+ <div id="incidents">
+ <h3>Incidents</h3>
+
+ <div class="todo">
+  TODO: Link to the organization's incident process if one exists, and
+  record only what differs for this system.
+ </div>
+
+ <dl>
+  <dt>How are incidents classified?</dt>
+
+  <dd class="sample1">SEV1: service down or data loss for many users.
+  SEV2: major feature degraded.  SEV3: minor impact, a workaround
+  exists.</dd>
+
+  <dt>How is an incident declared and run?</dt>
+
+  <dd class="sample1">Anyone may declare one in CHANNEL; when in doubt,
+  declare.  Name an incident commander, who coordinates and decides,
+  and a communications lead, who updates users and stakeholders; in a
+  small team one person may hold both roles until help arrives.
+  Mitigate first (roll back, disable the flag, fail over) and diagnose
+  later.  Keep a timeline in the channel.</dd>
+
+  <dt>How are users and stakeholders told?  (if people outside the
+  team depend on the service)</dt>
+
+  <dd class="sample1">The communications lead updates the <a
+  href="LINK-TO-STATUS-PAGE">status page</a> every 30 minutes for SEV1
+  and SEV2, and when the incident ends.  Customers with a contract are
+  told as it requires: CONTRACT-TERMS.</dd>
+
+  <dt>Does anyone outside the team have to be notified?  (if
+  applicable)</dt>
+
+  <dd>If personal data may have been lost or exposed, involve
+  PRIVACY-OWNER at once: a personal data breach can carry short legal
+  deadlines (see the <a href="privacy.html">privacy notice and
+  records</a>).  For security incidents and actively exploited
+  vulnerabilities, see <a href="security-policy.html#regulatory">Regulatory
+  Reporting</a>.  The decision maker named in the security policy's <a
+  href="security-policy.html#roles">Internal Handling</a> decides; the
+  roles listed under Regulatory Reporting send the notification.</dd>
+
+  <dt>What happens afterwards?</dt>
+
+  <dd class="sample1">A blameless <a
+  href="postmortem.html#incident">incident review</a> (postmortem)
+  within five working days whenever its <a
+  href="postmortem.html#required">criteria</a> are met, at least for
+  every SEV1 and SEV2.  Reviews are stored in LOCATION.</dd>
+ </dl>
+ </div> <!-- /incidents -->
+
+
+ <div id="roles">
+ <h3>Ownership and Review</h3>
+
+ <dl>
+  <dt>Who owns this runbook, and when is it reviewed?</dt>
+
+  <dd class="sample1">PERSONNAME (service owner) keeps it current.  It is
+  checked after every incident and every page that needed a missing
+  step, with each release that changes operations (a new alert,
+  component or procedure), and at least every N MONTHS, by following one
+  procedure end to end.</dd>
+ </dl>
+ </div> <!-- /roles -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

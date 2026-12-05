@@ -39,6 +39,7 @@
     <div><a href="srs.html">Software Requirements Specification</a></div>
     <div><a href="design-architecture.html">Architecture</a> and <a href="design-security.html">security design</a></div>
     <div><a href="install.html">Installation guide</a> and <a href="release-notes.html">release notes</a></div>
+    <div><a href="runbook.html">Operations runbook and on-call</a></div>
     <div><a href="faq.html">FAQ</a></div>
     <div><a href="glossary.html">Glossary</a></div>
    </td>
@@ -51,9 +52,10 @@
   <strong>Process impact:</strong> This document is a brief and fairly
   technical discussion of how the system works in production, and what
   to do when it does not.  It is also known as a "theory of operation"
-  or runbook document.  It should describe key mechanisms, technology
-  dependencies, configuration, observability and operational
-  procedures.  Much of the content can be drawn from design documents.
+  document.  It should describe key mechanisms, technology
+  dependencies, configuration and observability; step-by-step
+  procedures live in the <a href="runbook.html">runbook</a>.  Much of
+  the content can be drawn from design documents.
   This document will be used by QA, support, site reliability and
   on-call engineers.  The goal is to give them the information they
   need to understand, operate and begin to troubleshoot the system
@@ -240,14 +242,14 @@
  <div class="todo">
   TODO: Describe how operators can tell whether the system is healthy,
   and what each alert means.  Every alert should be actionable and
-  link to a runbook entry below.
+  link to its entry in the <a href="runbook.html#alerts">runbook</a>.
  </div>
 
  <div class="axial">
  <table border="1" cellpadding="3" cellspacing="2">
   <tr>
    <th>Service level objectives:</th>
-   <td class="sample1">99.9% of API requests succeed over 30 days; 95% complete in under 300 ms</td>
+   <td class="sample1">99.9% of API requests succeed over 30 days; 95% of search requests complete in under 500 ms (see <a href="design-scalability.html#slos">SLOs</a>)</td>
   </tr>
   <tr>
    <th>Health checks:</th>
@@ -264,8 +266,8 @@
   <tr>
    <th>Alerts:</th>
    <td class="sample1">
-    <div>Error budget burning fast: page on-call.  Runbook: HIGH-ERROR-RATE.</div>
-    <div>Queue depth above N for 15 minutes: ticket.  Runbook: QUEUE-BACKLOG.</div>
+    <div>Error budget burning fast: page on-call.  Runbook: <a href="runbook.html#higherrorrate">HIGH-ERROR-RATE</a>.</div>
+    <div>Queue depth above N for 15 minutes: ticket.  Runbook: <a href="runbook.html#queuebacklog">QUEUE-BACKLOG</a>.</div>
    </td>
   </tr>
  </table>
@@ -278,63 +280,11 @@
  <div id="operationalprocedures">
  <h3>Operational Procedures (Runbook)</h3>
 
- <div class="todo">
-   TODO: Briefly describe procedures that should be followed by
-   operations or on-call engineers in production.  Prefer automation
-   with one documented command over long manual steps.
- </div>
-
- <div class="axial">
- <table border="1" cellpadding="3" cellspacing="2">
-  <tr>
-   <th>Install:</th>
-   <td class="sample1">See the <a href="install.html">Installation guide</a></td>
-  </tr>
-  <tr>
-   <th>Deploy / Upgrade:</th>
-   <td class="sample1">Merging to main deploys through the pipeline with a canary stage; see the <a href="release-checklist.html">release checklist</a></td>
-  </tr>
-  <tr>
-   <th>Roll back:</th>
-   <td class="sample1">
-    <ol>
-     <li>Disable the feature flag, if the change is behind one</li>
-     <li>Otherwise redeploy the previous artifact with COMMAND</li>
-     <li>Database migrations are not rolled back; they are compatible with the previous release</li>
-    </ol>
-   </td>
-  </tr>
-  <tr>
-   <th>Start / Stop / Restart:</th>
-   <td class="sample1">
-    <ol>
-     <li>STEP</li>
-     <li>STEP</li>
-    </ol>
-   </td>
-  </tr>
-  <tr>
-   <th>Scale:</th>
-   <td class="sample1">Autoscaling between N and M replicas on CPU and queue depth; override with COMMAND</td>
-  </tr>
-  <tr>
-   <th>Reload Configuration / Rotate Secrets:</th>
-   <td class="sample1">
-    <ol>
-     <li>STEP</li>
-     <li>STEP</li>
-    </ol>
-   </td>
-  </tr>
-  <tr>
-   <th>Periodic Cleanup:</th>
-   <td class="sample1">
-    Handled by the nightly job.  If it fails, incomplete uploads older
-    than one day can safely be removed manually.
-   </td>
-  </tr>
- </table>
- </div>
+ <p class="sample1">Deploy, roll back, restart, scale, rotate secrets,
+ restore from backup and periodic cleanup are kept as checklists in the
+ <a href="runbook.html#procedures">operations runbook</a>, owned by
+ SERVICE-OWNER.  This document explains why they work; the runbook says
+ what to do.</p>
  </div> <!-- /operationalprocedures -->
 
 
@@ -351,10 +301,10 @@
  <div class="axial">
  <table border="1" cellpadding="3" cellspacing="2">
   <tr><th>What is backed up:</th><td class="sample1">Database (continuous, point-in-time), object storage (versioned), configuration (in version control)</td></tr>
-  <tr><th>Recovery point objective:</th><td class="sample1">At most 15 minutes of data loss</td></tr>
+  <tr><th>Recovery point objective:</th><td class="sample1">At most 5 minutes of data loss</td></tr>
   <tr><th>Recovery time objective:</th><td class="sample1">Service restored within 4 hours</td></tr>
   <tr><th>Where:</th><td class="sample1">A separate account and region, immutable for X days</td></tr>
-  <tr><th>Restore procedure:</th><td class="sample1">STEPS OR LINK.  Last tested: YYYY-MM-DD.</td></tr>
+  <tr><th>Restore procedure:</th><td class="sample1">See <a href="runbook.html#procedures">Restore from backup</a> in the runbook.  Last tested: YYYY-MM-DD.</td></tr>
  </table>
  </div>
  </div> <!-- /backup -->
@@ -364,35 +314,13 @@
  <div id="incidents">
  <h3>On-call and Incident Response</h3>
 
- <div class="todo">
-  TODO: Describe how incidents are detected, escalated, handled and
-  learned from.  Link to the organization's incident process if one
-  exists, and record only what is specific to this system.
- </div>
-
- <dl>
-  <dt>Who is on call, and how are they reached?</dt>
-  <dd class="sample1">ROTATION-NAME in PAGING-TOOL, weekly rotation,
-  with a secondary.  Escalate to TEAM-LEAD after 30 minutes.</dd>
-
-  <dt>How are incidents classified?</dt>
-  <dd class="sample1">SEV1: service down or data loss for many users.
-  SEV2: major feature degraded.  SEV3: minor impact, a workaround
-  exists.</dd>
-
-  <dt>What happens during an incident?</dt>
-  <dd class="sample1">Declare it in CHANNEL, name an incident commander
-  and a communications lead, mitigate first (roll back, disable the
-  flag, fail over) and diagnose later.  Update the status page every
-  30 minutes for SEV1 and SEV2.</dd>
-
-  <dt>What happens afterwards?</dt>
-  <dd class="sample1">A blameless <a
-  href="postmortem.html#incident">incident review</a> (postmortem)
-  within five working days for every SEV1 and SEV2: timeline, impact,
-  contributing factors and action items tracked in the issue tracker.
-  Reviews are stored in LOCATION.</dd>
- </dl>
+ <p class="sample1">The rota and escalation path are in the <a
+ href="runbook.html#oncall">runbook's on-call section</a>; severity
+ levels and how an incident is run in <a
+ href="runbook.html#incidents">Incidents</a>; what is learned
+ afterwards in the <a href="postmortem.html#incident">incident
+ review</a>.  Record here only what is specific to how this system
+ fails.</p>
  </div> <!-- /incidents -->
 
 

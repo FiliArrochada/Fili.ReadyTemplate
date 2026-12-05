@@ -33,7 +33,7 @@
          <a href="design-architecture.html#deployment">Architecture: Deployment</a></div>
     <div><a href="https://opentelemetry.io/">OpenTelemetry</a></div>
     <div><a href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a></div>
-    <div>LINKS TO DASHBOARDS, ALERT RULES AND RUNBOOKS</div>
+    <div>LINKS TO DASHBOARDS, ALERT RULES AND RUNBOOKS (template: <a href="runbook.html#alerts">Operations Runbook &gt; Alerts</a>)</div>
     <div>LINKS TO OTHER DOCUMENTS</div>
    </td>
   </tr>
@@ -300,9 +300,10 @@
 
   <dd class="sample1">Alerts fire on SLO burn rate and on symptoms users
   would notice, not on every high CPU reading.  Each alert links to a
-  dashboard and a runbook, and pages the on-call person during agreed
-  hours.  Each service exposes liveness and readiness health
-  checks.</dd>
+  dashboard and a <a href="runbook.html#alerts">runbook</a> entry; it
+  either pages the person <a href="runbook.html#oncall">on call</a>
+  during agreed hours or opens a ticket.  Each service exposes liveness
+  and readiness health checks.</dd>
  </dl>
  </div> <!-- /observability -->
 

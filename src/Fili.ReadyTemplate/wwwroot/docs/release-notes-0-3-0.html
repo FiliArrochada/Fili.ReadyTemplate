@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../templates/css/inst.css" />
+ <link rel="stylesheet" href="../templates/css/print.css" media="print" />
+ <title>Fili.ReadyTemplate 0.3.0: Release Notes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.3.0</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Fili.ReadyTemplate 0.3.0: Release Notes</h2>
+
+<div class="app">
+<div class="readyset">
+
+ <div id="releaseinfo">
+ <h3>Product Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="../index.html">Fili.ReadyTemplate</a>, a continuation of ReadySET</td>
+  </tr>
+  <tr>
+   <th>Release Number:</th>
+   <td>0.3.0</td>
+  </tr>
+  <tr>
+   <th>Release Date:</th>
+   <td>2026/12/05</td>
+  </tr>
+  <tr>
+   <th>Previous Release:</th>
+   <td><a href="release-notes-0-2-0.html">0.2.0</a></td>
+  </tr>
+  <tr>
+   <th>Customer Support:</th>
+   <td>Questions and problem reports go to the
+       <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">issue tracker</a>.</td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="introduction">
+ <h3>Introduction</h3>
+
+ <p>This release changes the <strong>content of the templates</strong>, not only the site around
+ them. Earlier releases kept the ReadySET 2004 text as it was; this one revises the templates
+ to current practice and standards. Only the browse page and the license page are unchanged. The questions, structure and conventions are the same: TODO
+ and TIP boxes, ALL-CAPS placeholders, coloured sample text and the copyright footnote. What
+ changed is what the questions ask about. If your team copied templates from 0.2.0 or earlier,
+ read <a href="#whatsnew">What's New?</a> and compare the pages you use before copying them
+ again.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="whatsnew">
+ <h3>What's New?</h3>
+
+ <ul>
+  <li><strong>Planning.</strong> The proposal asks for success metrics and a business case; target
+  and benefits covers total cost of ownership; the plan has a roadmap, a release cadence and a
+  definition of done; the status report has a RAG summary, delivery metrics and a decision log;
+  resource needs include recurring costs.</li>
+
+  <li><strong>Requirements.</strong> The SRS follows ISO/IEC/IEEE 29148 and groups its
+  non-functional requirements by the ISO/IEC 25010:2023 quality model, with conventions and
+  traceability sections. User needs cover jobs to be done, accessibility and privacy; interview
+  notes end with a synthesis; features use MoSCoW priorities with user stories and acceptance
+  criteria.</li>
+
+  <li><strong>Use cases.</strong> Goal levels, guarantees and traceability in the format; a view
+  by use-case slice in the suite; new samples for password reset and an AI assistant that acts
+  only with the user's approval.</li>
+
+  <li><strong>Design.</strong> C4 views, architecture decision records, version control and
+  dependency policy, backup and recovery objectives, service level objectives, observability and
+  cost. The scalability page, which was mostly empty, is written out.</li>
+
+  <li><strong>Security and legal.</strong> The security design follows OWASP ASVS 5.0 and covers
+  threat modelling, authentication including passkeys, sessions, authorisation, secrets,
+  encryption, input handling, logging and the software supply chain (SBOM, SLSA). The legal
+  checklist covers personal data and current EU regulation, including GDPR, the Cyber Resilience
+  Act, the AI Act, the European Accessibility Act and the Product Liability Directive, with a
+  reminder that it is not legal advice.</li>
+
+  <li><strong>User interface and user guide.</strong> WCAG 2.2 AA, platforms, interface states, a
+  design system, internationalisation, privacy and usability testing in the UI design; the user
+  guide is organised by tutorials, how-to guides, reference and explanation.</li>
+
+  <li><strong>Quality assurance.</strong> A risk-based test strategy, CI quality gates, flaky
+  tests, test data and environments in the QA plan; tests by level and exploratory charters;
+  test runs with assistive technology; pull-request, design and documentation review
+  checklists.</li>
+
+  <li><strong>Release and operations.</strong> The release checklist has a security section; the
+  installation guide covers configuration and upgrades; release notes have breaking-change and
+  security sections; implementation notes cover observability, backup, incidents and known
+  issues. The software development methodology page, previously a stub, is a full template with
+  issue tracking and communication.</li>
+
+  <li><strong>Glossaries.</strong> More than thirty terms added to the standard glossary, from
+  accessibility and SBOM to service level objectives, DORA metrics and threat models, so the
+  templates can link to a definition instead of explaining it.</li>
+
+  <li><strong>Site pages.</strong> The FAQ, recommended tools and upgrade guide are brought up to
+  date; the upgrade guide uses a git vendor branch instead of CVS.</li>
+
+  <li><strong>Links.</strong> Anchors that had been broken since 2004 are repaired, and
+  <code>templates/risks.html</code> now carries the copyright footnote like every other
+  template.</li>
+ </ul>
+
+ </div> <!-- /whatsnew -->
+
+
+ <div id="installation">
+ <h3>Installation and Upgrade Notes</h3>
+
+ <dl>
+
+ <dt>Installation</dt>
+
+ <dd>Unchanged: download the
+ <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">archive</a>
+ or clone the repository and copy <code>src/Fili.ReadyTemplate/wwwroot/templates</code> into
+ your project.</dd>
+
+
+ <dt>Upgrading documents made from an earlier release</dt>
+
+ <dd>Documents you have already filled in keep working; nothing forces a change. To bring one up
+ to date, compare the template it came from with the new version and copy across the sections
+ you want. The <a href="HOWTO-upgrade.html">upgrade guide</a> describes doing this with a vendor
+ branch in git.</dd>
+
+
+ <dt>Manifest</dt>
+
+ <dd>This release consists of the following items:
+ <ul>
+  <li>HTML templates and CSS stylesheets, with revised content</li>
+  <li>FAQ, HOWTO-upgrade, recommended tools, and release notes</li>
+  <li>The Blazor WebAssembly site that presents them, with English and Portuguese strings</li>
+ </ul>
+ </dd>
+
+
+ <dt>Version Compatibility</dt>
+
+ <dd>Element ids and anchors of earlier releases are kept, so links into the templates continue
+ to work. The one exception is the unused placeholder id <code>TERM2</code> in the standard
+ glossary (<code>glossary-std.html</code>), which nothing referenced.</dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="recentchanges">
+ <h3>Recent Changes</h3>
+
+ <table>
+  <tr class="a"><th>Type</th><th>Summary</th></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Templates revised to current practice and standards (ISO/IEC/IEEE 29148, ISO/IEC 25010:2023, C4, OWASP ASVS 5.0, NIST SSDF, SLSA, WCAG 2.2, current EU regulation)</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Software development methodology page written out as a full template</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>More than thirty new terms in the standard glossary</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>FAQ, recommended tools and upgrade guide refreshed</td></tr>
+  <tr class="a"><td>DEFECT</td><td>Anchors broken since ReadySET 0.9.3 repaired</td></tr>
+  <tr class="a"><td>DEFECT</td><td>Copyright footnote added to the risks template, which had none</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>The site has its own icon</td></tr>
+ </table>
+
+ </div> <!-- /recentchanges -->
+
+
+ <div id="knownproblems">
+ <h3>Known Problems and Workarounds</h3>
+
+ <ul>
+  <li>Several templates are noticeably longer than in 0.2.0. Delete the sections that do not
+  apply to your project; a later release may move long explanations into the FAQ or the
+  glossary.</li>
+  <li>The revised text is in English only. Reading the site in Portuguese shows the English
+  templates with a note, as before.</li>
+  <li>The test cases template has full samples only for the login cases, so the test suite links
+  to the page rather than to individual enrolment cases.</li>
+  <li>Deep links to a page that exists only as a route, such as the browse page, are still
+  answered by GitHub Pages with a 404 status before the application shows the page.</li>
+ </ul>
+
+ </div> <!-- /knownproblems -->
+
+
+</div>
+</div>
+</body>
+</html>

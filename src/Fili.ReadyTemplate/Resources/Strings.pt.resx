@@ -26,7 +26,7 @@
 
   <!-- página inicial -->
   <data name="Home_Title" xml:space="preserve"><value>Fili.ReadyTemplate: Visão Geral do Projeto</value></data>
-  <data name="Home_Notice_Body" xml:space="preserve"><value>é uma continuação do ReadySET 0.9.3, a última versão da biblioteca de modelos de Jason Robbins publicada em readyset.tigris.org antes do encerramento do Tigris.org. As páginas foram convertidas para HTML5 com uma folha de estilos moderna, as ligações que morreram com o Tigris apontam agora para este site ou para o Internet Archive, e o site pode ser lido em mais do que um idioma. O conteúdo dos modelos é o original do ReadySET, sob a</value></data>
+  <data name="Home_Notice_Body" xml:space="preserve"><value>é uma continuação do ReadySET 0.9.3, a última versão da biblioteca de modelos de Jason Robbins publicada em readyset.tigris.org antes do encerramento do Tigris.org. As páginas foram convertidas para HTML5 com uma folha de estilos moderna, as ligações que morreram com o Tigris apontam agora para este site ou para o Internet Archive, e o site pode ser lido em mais do que um idioma. O conteúdo dos modelos parte do original do ReadySET, revisto em 2026 segundo as práticas e normas atuais, e é distribuído sob a</value></data>
   <data name="Home_Notice_LicenseLink" xml:space="preserve"><value>licença ReadySET</value></data>
   <data name="Home_Notice_Disclaimer" xml:space="preserve"><value>Esta continuação não é afiliada nem endossada pelo seu autor. Veja as</value></data>
   <data name="Home_Notice_ReleaseNotesLink" xml:space="preserve"><value>notas de versão</value></data>

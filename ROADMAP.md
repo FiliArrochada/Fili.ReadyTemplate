@@ -5,21 +5,8 @@ grouped by kind and ordered by value within each group; the number in brackets i
 specialist reviews (product, security and compliance, requirements, use cases, architecture, UX and
 accessibility, QA, DevOps, technical writing, editorial) asked for it independently.
 
-## Release 0.3.0: ship the modernised content
-
-The working tree holds the content overhaul; it is not yet a release.
-
-- Bump `<Version>` in `Directory.Build.props` to 0.3.0, add `docs/release-notes-0-3-0.html` in the
-  shape of the 0.2.0 notes, repoint the two "current release notes" links (layout and home page) and
-  update the version label in every static page's `sitenav` line, as `CLAUDE.md` describes.
-- The release notes should say plainly that template content changed, not only the site, because a
-  team that copied 0.2.0 templates into a project will want to know what moved.
-- Decide whether pages with substantial new content carry an additional notice for the new material
-  (for example "Portions modernised by Fili.ReadyTemplate, 2026") next to, never in place of, the
-  ReadySET copyright footnote, and under which licence that new material is offered. Until decided,
-  the footnotes are untouched.
-- `templates/risks.html` has never carried the copyright footnote, not even in ReadySET 0.9.3.
-  Decide whether to add it for consistency (the licence asks to retain it, not to add it).
+The modernised content shipped in 0.3.0. The revisions are offered under the ReadySET license
+with no separate notice, and every template, `risks.html` included, carries the copyright footnote.
 
 ## New templates
 

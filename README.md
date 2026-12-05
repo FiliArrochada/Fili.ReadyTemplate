@@ -4,11 +4,11 @@
 Templates), the set of HTML templates for software project documentation that Jason Robbins
 published at readyset.tigris.org between 2003 and 2004. Tigris.org has since shut down and
 ReadySET 0.9.3 was its last release. This repository keeps the templates available, brings the
-pages up to current web standards, repairs the links that died with Tigris.org, presents them in
-more than one language, and serves the result with GitHub Pages at
-`https://filiarrochada.github.io/Fili.ReadyTemplate/`.
+pages up to current web standards, repairs the links that died with Tigris.org, revises the
+template content to current practice and standards, presents them in more than one language, and
+serves the result with GitHub Pages at `https://filiarrochada.github.io/Fili.ReadyTemplate/`.
 
-The templates themselves are Jason Robbins' work under the ReadySET license (see below).
+The templates are Jason Robbins' work, revised here, under the ReadySET license (see below).
 Fili.ReadyTemplate is maintained by this repository's owner and is not affiliated with or
 endorsed by the ReadySET author.
 
@@ -22,7 +22,7 @@ global.json                      opts `dotnet test` into Microsoft.Testing.Platf
 ROADMAP.md                       proposed templates, site features and follow-ups
 
 src/Fili.ReadyTemplate           the Blazor WebAssembly site (net10.0)
-  wwwroot/templates              the templates: plain HTML, standalone, unchanged since 0.1.0
+  wwwroot/templates              the templates: plain HTML, standalone, revised in 0.3.0
   wwwroot/docs                   FAQ, HOWTO-upgrade, recommended tools, release notes
   wwwroot/docs/readyset          the original ReadySET 0.9.0 to 0.9.3 release notes, kept as history
   wwwroot/content                fragments the shell renders, such as the 2004 project overview
@@ -91,6 +91,11 @@ the `<nav class="sitenav">` line at the top of a copied template; it is the site
 
 ## Release history
 
+- **0.3.0** (2026-12-05): the template content revised to current practice and standards
+  (ISO/IEC/IEEE 29148, ISO/IEC 25010:2023, C4 and ADRs, OWASP ASVS 5.0, supply-chain security,
+  WCAG 2.2, current EU regulation), the methodology page written out, more than thirty glossary
+  terms, anchors broken since 2004 repaired.
+  See [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-3-0.html).
 - **0.2.0** (2026-09-16): the Blazor WebAssembly shell, English and Portuguese, per-culture
   content folders with fallback, `src/` + `tst/` layout, unit tests, GitHub Actions deployment.
   See [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-2-0.html).
@@ -111,13 +116,14 @@ The license governs the templates under any name and cannot be dropped: copyrigh
 work runs for the author's lifetime plus seventy years, and the license is the only permission
 anyone has to redistribute the templates at all. Its conditions are met here:
 
-- Redistribution with or without modification is allowed, so the changes around the templates
-  are permitted.
+- Redistribution with or without modification is allowed, so the changes around and inside the
+  templates are permitted. The 2026 revisions to the templates are offered under the same
+  license, so a copied template carries one set of terms.
 - Every template still ends with its copyright footnote and a link to the license, and the
   license file itself is unchanged, as the license requires. Only a project's own filled-in
   documents may hide the footnote, which `inst.css` explains how to do.
 - The ReadySET name must not be used to endorse or promote a derived product, which is why the
   continuation carries its own name and says everywhere that the author has not endorsed it.
 
-The site code in `src/` and `tst/` is FiliArrochada's, all rights reserved (see [`LICENSE`](LICENSE)),
-and is not covered by that license.
+The site code in `src/` and `tst/`, apart from the templates under `wwwroot/templates`, is
+FiliArrochada's, all rights reserved (see [`LICENSE`](LICENSE)), and is not covered by that license.

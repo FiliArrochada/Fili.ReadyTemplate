@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Architecture Decision Records</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.3.0</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="design.html">Design</a> &gt; Architecture Decision Records</h2>
+
+ <div id="releaseinfo">
+ <h3>Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Internal Release Number:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Last Reviewed:</th>
+   <td>YEAR/MONTH/DAY by PERSONNAME</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="design.html#decisions">Design &gt; Architecture decisions</a></div>
+    <div><a href="design-security.html">Design &gt; Security</a></div>
+    <div><a href="risks.html">Risk list</a></div>
+    <div>Example formats: <a href="https://adr.github.io/madr/">MADR</a>,
+         <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">Michael
+         Nygard's original format</a></div>
+    <div>LINKS TO OTHER DOCUMENTS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> This document is the project's log
+  of <a class="def" href="glossary-std.html#adr">architecture decision
+  records</a> (ADRs).  Each record explains one significant decision:
+  why it was needed, what was considered, what was chosen and what it
+  costs.  New team members read the log to learn why the system is the
+  way it is; the team reads it before reopening a settled question.
+  Write a record when the decision is made, not months later, and keep
+  each record short enough to read in five minutes.
+ </div> <!-- /processimpact -->
+
+ <div class="tip">
+  TIP: Record a decision when it is costly to reverse, affects several
+  parts of the system or several teams, or when people are likely to
+  ask "why did we do it this way?"  Do not record routine choices that
+  any developer can make and undo in a day.
+ </div>
+
+ <div id="log">
+ <h3>Decision Log</h3>
+
+ <div class="todo">
+  TODO: List every record here, newest at the bottom.  Never delete or
+  renumber a record.  When a decision changes, write a new record and
+  mark the old one "Superseded by ADR-NNNN".  Say where the records are
+  kept and who accepts them in <a href="design.html#decisions">Design
+  &gt; Architecture decisions</a>.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr><th>ADR</th><th>Title</th><th>Status</th><th>Date</th></tr>
+  <tr class="sample1">
+   <td><a href="#adr-0001">ADR-0001</a></td>
+   <td>Start as a modular monolith rather than microservices</td>
+   <td>Accepted</td>
+   <td>YYYY-MM-DD</td>
+  </tr>
+  <tr class="sample1">
+   <td><a href="#adr-0002">ADR-0002</a></td>
+   <td>Use a relational database as the system of record</td>
+   <td>Accepted</td>
+   <td>YYYY-MM-DD</td>
+  </tr>
+  <tr>
+   <td><a href="#adr-nnnn">ADR-NNNN</a></td>
+   <td>TITLE</td>
+   <td>Proposed / Accepted / Superseded by ADR-NNNN / Deprecated</td>
+   <td>YYYY-MM-DD</td>
+  </tr>
+ </table>
+ </div> <!-- /log -->
+
+ <div id="format">
+ <h3>Record Format</h3>
+
+ <div class="todo">
+  TODO: Copy the blank record below for each new decision.  Answer the
+  questions in plain sentences.  A record that cannot name at least two
+  real options is probably not a decision yet.
+ </div>
+
+ <div id="adr-nnnn">
+ <h4>ADR-NNNN: TITLE</h4>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>Status:</th><td>Proposed / Accepted / Superseded by ADR-NNNN / Deprecated</td></tr>
+  <tr><th>Date:</th><td>YYYY-MM-DD</td></tr>
+  <tr><th>Deciders:</th><td>PERSONNAME, PERSONNAME</td></tr>
+ </table>
+
+ <dl>
+  <dt>Context and problem: What forces make a decision necessary now?</dt>
+  <dd>2-4 SENTENCES</dd>
+
+  <dt>Decision drivers (optional): Which goals, constraints or quality
+  attributes matter most for this choice?</dt>
+  <dd>DRIVER, DRIVER, DRIVER</dd>
+
+  <dt>Options considered: What were the real alternatives, and what is
+  the main argument for and against each one?</dt>
+  <dd>OPTION 1: PROS AND CONS<br />OPTION 2: PROS AND CONS</dd>
+
+  <dt>Decision: Which option was chosen, and why does it best satisfy the
+  drivers?</dt>
+  <dd>1-3 SENTENCES</dd>
+
+  <dt>Consequences: What becomes easier, what becomes harder, and what
+  must happen next?</dt>
+  <dd>Positive: CONSEQUENCES<br />Negative: CONSEQUENCES<br />Follow-ups:
+  TASKS, ISSUES OR LATER DECISIONS</dd>
+
+  <dt>Links: Which requirements, issues, earlier records or documents
+  does this record relate to?</dt>
+  <dd>LINKS</dd>
+ </dl>
+ </div> <!-- /adr-nnnn -->
+ </div> <!-- /format -->
+
+ <div id="records">
+ <h3>Records</h3>
+
+ <div id="adr-0001">
+ <h4>ADR-0001: Start as a modular monolith rather than microservices</h4>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>Status:</th><td class="sample1">Accepted</td></tr>
+  <tr><th>Date:</th><td>YYYY-MM-DD</td></tr>
+  <tr><th>Deciders:</th><td>PERSONNAME (tech lead), PERSONNAME, PERSONNAME</td></tr>
+ </table>
+
+ <dl>
+  <dt>Context and problem</dt>
+  <dd class="sample1">A team of five must deliver the first release in
+  four months.  The business domains are not yet well understood, and
+  nobody on the team has run a distributed system in production.</dd>
+
+  <dt>Decision drivers</dt>
+  <dd class="sample1">Time to first release; small team; low operating
+  cost; the ability to split services out later if load or team size
+  requires it.</dd>
+
+  <dt>Options considered</dt>
+  <dd class="sample1">
+   <ol>
+    <li>Microservices from the start: independent deployment and
+    scaling, but high operational effort and early guesses about
+    service boundaries.</li>
+    <li>Modular monolith: one deployable unit with enforced module
+    boundaries; simple to run, but every module is released and scaled
+    together.</li>
+   </ol>
+  </dd>
+
+  <dt>Decision</dt>
+  <dd class="sample1">Option 2.  Modules communicate only through their
+  public interfaces, and an architecture test in CI fails the build when
+  a module reaches into another module's internals.</dd>
+
+  <dt>Consequences</dt>
+  <dd class="sample1">Positive: one pipeline and one database to
+  operate; refactoring across modules is cheap.  Negative: a fault in
+  one module can take down the whole application; the whole system
+  scales as one unit.  Follow-ups: review this decision when the team
+  passes ten people or one module needs to scale on its own.</dd>
+
+  <dt>Links</dt>
+  <dd class="sample1"><a href="design-architecture.html">Architecture</a>,
+  <a href="design-scalability.html">Scalability</a></dd>
+ </dl>
+ </div> <!-- /adr-0001 -->
+
+
+ <div id="adr-0002">
+ <h4>ADR-0002: Use a relational database as the system of record</h4>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>Status:</th><td class="sample1">Accepted</td></tr>
+  <tr><th>Date:</th><td>YYYY-MM-DD</td></tr>
+  <tr><th>Deciders:</th><td>PERSONNAME, PERSONNAME</td></tr>
+ </table>
+
+ <dl>
+  <dt>Context and problem</dt>
+  <dd class="sample1">Orders, payments and stock levels must stay
+  consistent with each other, and the finance team needs ad-hoc
+  reports.</dd>
+
+  <dt>Decision drivers</dt>
+  <dd class="sample1">Transactions across several records; mature
+  backup and restore; skills already in the team.</dd>
+
+  <dt>Options considered</dt>
+  <dd class="sample1">A relational database; a document database; an
+  event store with read models.</dd>
+
+  <dt>Decision</dt>
+  <dd class="sample1">A relational database, run as a managed service.
+  Schema changes are made only through versioned migrations.</dd>
+
+  <dt>Consequences</dt>
+  <dd class="sample1">Positive: strong consistency and standard SQL
+  reporting.  Negative: the schema must be migrated with care as the
+  domain changes.  Follow-ups: document backup, restore and retention in
+  the <a href="design-persistence.html">persistence worksheet</a>.</dd>
+
+  <dt>Links</dt>
+  <dd class="sample1">ADR-0001; <a href="design-persistence.html">Persistence</a></dd>
+ </dl>
+ </div> <!-- /adr-0002 -->
+ </div> <!-- /records -->
+
+ <div id="checklist">
+ <h3>Decision Records Checklist</h3>
+
+ <dl>
+  <dt>Completeness: Does every significant decision have a record, and
+  does every accepted record say which options were rejected and
+  why?</dt>
+  <dd>YES, OR WHAT IS MISSING</dd>
+
+  <dt>Currency: Is every superseded or deprecated record marked, and
+  does it point to its replacement?</dt>
+  <dd>YES, OR WHICH RECORDS NEED UPDATING</dd>
+
+  <dt>Have these decisions been communicated to the development team and
+  other stakeholders?</dt>
+
+  <dd class="sample1">Yes, everyone understands.  Feedback is
+  welcome.</dd>
+
+  <dd class="sample1">No, this is a risk that is noted in the <a
+  href="plan.html#risks">Risk Management</a> section.</dd>
+ </dl>
+ </div> <!-- /checklist -->
+
+</div>
+
+
+ <p class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </p>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

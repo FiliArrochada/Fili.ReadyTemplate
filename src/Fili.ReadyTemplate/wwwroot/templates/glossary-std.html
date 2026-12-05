@@ -493,7 +493,8 @@
   <dd>A short document that records one significant design decision:
   its context, the options considered, the decision and its
   consequences.  ADRs are numbered, kept with the code, and superseded
-  rather than edited.  See <a href="https://adr.github.io/">adr.github.io</a>.</dd>
+  rather than edited.  See the <a href="adr.html">ADR template</a> and
+  <a href="https://adr.github.io/">adr.github.io</a>.</dd>
 
   <dt id="c4model">C4 model</dt>
   <dd>A way of diagramming software architecture at four levels of
@@ -506,7 +507,13 @@
   security: what is being built, what can go wrong (e.g., using STRIDE:
   spoofing, tampering, repudiation, information disclosure, denial of
   service, elevation of privilege), what will be done about it, and
-  whether that was enough.  Updated when the design changes.</dd>
+  whether that was enough.  Updated when the design changes.  See the
+  <a href="threat-model.html">threat model worksheet</a>.</dd>
+
+  <dt id="trustboundary">Trust boundary</dt>
+  <dd>A point where data or control passes between parts of a system
+  with different levels of trust, such as the Internet and a private
+  network.  Flows that cross one are common points of attack.</dd>
 
   <dt id="privacybydesign">Privacy by design</dt>
   <dd>Building data protection into the design from the start rather

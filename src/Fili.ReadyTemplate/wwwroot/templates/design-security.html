@@ -106,9 +106,11 @@
  <h3><a class="def" href="glossary-std.html#threatmodel">Threat Model</a></h3>
 
  <div class="todo">
-  TODO: Keep a data-flow diagram showing trust boundaries next to the
-  <a href="design-architecture.html">architecture</a> diagrams. Update the
-  model whenever a change crosses a trust boundary.
+  TODO: Summarise the threat model here. The full worksheet (data flows,
+  entry points, STRIDE table, abuse cases, assumptions, accepted risks
+  and review triggers) is the <a href="threat-model.html">threat
+  model</a>; keep its data-flow diagram next to the
+  <a href="design-architecture.html">architecture</a> diagrams.
  </div>
 
  <dl>
@@ -126,7 +128,7 @@
   </dd>
 
 
-  <dt>Where are the trust boundaries?</dt>
+  <dt>Where are the <a class="def" href="glossary-std.html#trustboundary">trust boundaries</a>?</dt>
 
   <dd class="sample1">
    <ul>
@@ -139,31 +141,16 @@
   </dd>
 
 
-  <dt>Which threats were identified, and how is each addressed?</dt>
-
-  <dd>
-   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
-    <tr>
-     <th>STRIDE category</th><th>Threat</th><th>Mitigation</th><th>Status</th></tr>
-    <tr><td>Spoofing</td><td>Credential stuffing against login</td><td>Passkeys/MFA, breached-password check, rate limiting</td><td>Done</td></tr>
-    <tr><td>Tampering</td><td>Client changes the price in a checkout request</td><td>Prices are computed on the server only</td><td>Done</td></tr>
-    <tr><td>Repudiation</td><td>Administrator denies changing a user's role</td><td>Append-only audit log of all administrative actions</td><td>Planned</td></tr>
-    <tr><td>Information disclosure</td><td>Changing an id in the URL shows another user's order</td><td>Object-level authorisation check on every query</td><td>Done</td></tr>
-    <tr><td>Denial of service</td><td>Expensive search queries flood the database</td><td>Rate limits, timeouts, maximum page size</td><td>Accepted risk: see <a href="plan.html#risks">risks</a></td></tr>
-    <tr><td>Elevation of privilege</td><td>Mass assignment sets an <code>isAdmin</code> field</td><td>Explicit allow-list of bindable fields</td><td>Done</td></tr>
-   </table>
-  </dd>
-
-
-  <dt>What <a class="def" href="glossary-std.html#abusecase">abuse cases</a> have been considered?</dt>
+  <dt>What are the most serious threats and <a class="def" href="glossary-std.html#abusecase">abuse cases</a>, and what is their status?</dt>
 
   <dd class="sample1">
    <ul>
-    <li>A script creates thousands of accounts to abuse the free trial.</li>
-    <li>A logged-in user scrapes every public profile.</li>
-    <li>An insider exports the whole customer list.</li>
-    <li>A compromised dependency reads secrets from the build environment.</li>
+    <li>Credential stuffing against login: passkeys/MFA and rate limiting (done).</li>
+    <li>Changing an id in the URL shows another user's order: object-level authorisation (done).</li>
+    <li>Expensive searches overload the database: accepted risk, see <a href="plan.html#risks">risks</a>.</li>
    </ul>
+   Full list: <a href="threat-model.html#stride">threats</a> and
+   <a href="threat-model.html#abusecases">abuse cases</a> in the threat model.
   </dd>
 
 

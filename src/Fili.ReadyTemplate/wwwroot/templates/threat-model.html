@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Threat Model</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.3.0</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="design.html">Design</a> &gt; <a href="design-security.html">Security</a> &gt; Threat Model</h2>
+
+ <div id="releaseinfo">
+ <h3>Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Internal Release Number:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Last Reviewed:</th>
+   <td>YEAR/MONTH/DAY by PERSONNAME</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="design-security.html">Security</a>,
+         <a href="design-architecture.html">Architecture</a>,
+         <a href="risks.html">Risk list</a>,
+         <a href="use-cases.html">Use cases</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>References:</th>
+   <td>
+    <div><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">OWASP Threat Modeling Cheat Sheet</a></div>
+    <div><a href="https://www.threatmodelingmanifesto.org/">Threat Modeling Manifesto</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> This worksheet is the project's
+  <a class="def" href="glossary-std.html#threatmodel">threat model</a>.
+  It answers four questions: What are we working on? What can go wrong?
+  What are we going to do about it? Did we do a good enough job? The
+  <a href="design-security.html#threatmodel">Security</a> page keeps
+  only a short summary and links here.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Fill this in as a team, in an hour or two, at the design review
+  of anything that crosses a <a class="def"
+  href="glossary-std.html#trustboundary">trust boundary</a>. Start small: one data flow,
+  a few threats per element. A short model that is kept current is
+  worth more than a long one that is never read.
+ </div>
+
+ <div class="tip">
+  TIP: Heavier techniques are optional: attack trees when one attacker
+  goal deserves detailed analysis; LINDDUN
+  (<a href="https://linddun.org/">linddun.org</a>), a privacy threat
+  framework, when privacy harms to personal data matter more than
+  STRIDE alone can show; PASTA when threats must be tied to business
+  impact. Use them only when they help.
+ </div>
+
+
+ <div id="scope">
+ <h3>Scope and Assets</h3>
+
+ <dl>
+  <dt>What is in scope for this model, and what is not?</dt>
+
+  <dd class="sample1">In scope: the public web application, its API,
+  the database and the checkout integration with the payment provider.
+  Out of scope: the payment provider's own systems (covered by their
+  attestation) and the marketing site (static, no personal data).</dd>
+
+
+  <dt>Which assets must be protected, and why?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Asset</th><th>Why it matters</th><th>Data category</th></tr>
+    <tr><td>User credentials and session tokens</td><td>Account takeover</td><td>Secret</td></tr>
+    <tr><td>Customer profiles and order history</td><td>Privacy and legal duty (see <a href="legal.html#privacy">Privacy</a>)</td><td><a class="def" href="glossary-std.html#personaldata">Personal data</a></td></tr>
+    <tr><td>Signing keys and deployment credentials</td><td>Whoever holds them controls production</td><td>Secret</td></tr>
+    <tr><td>Availability of checkout</td><td>Lost revenue</td><td>Service</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /scope -->
+
+
+ <div id="dataflow">
+ <h3>Data Flows and Trust Boundaries</h3>
+
+ <div class="todo">
+  TODO: Draw the data-flow diagram in your usual tool and link it here:
+  LINK TO DATA-FLOW DIAGRAM. Mark each trust boundary, the places where
+  data passes between parts with different levels of trust. Then list
+  the flows below so the model can be reviewed without the picture.
+ </div>
+
+ <dl>
+  <dt>Which data flows cross a trust boundary?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>ID</th><th>From</th><th>To</th><th>Data</th><th>Boundary crossed</th><th>Protection</th></tr>
+    <tr><td>F1</td><td>Browser</td><td>Public API</td><td>Login, orders</td><td>Internet &harr; our network</td><td>TLS, session cookie</td></tr>
+    <tr><td>F2</td><td>Public API</td><td>Database</td><td>Personal data</td><td>Application &harr; data tier</td><td>Private network, per-service account</td></tr>
+    <tr><td>F3</td><td>Public API</td><td>Payment provider</td><td>Payment token</td><td>Our network &harr; third party</td><td>Mutual authentication, signed callbacks</td></tr>
+    <tr><td>F4</td><td>CI/CD pipeline</td><td>Production</td><td>Build artifacts</td><td>Build &harr; production</td><td>Signed artifacts, short-lived credentials</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /dataflow -->
+
+
+ <div id="entrypoints">
+ <h3>Entry Points</h3>
+
+ <dl>
+  <dt>Where can someone outside a trust boundary send input or
+  instructions to the system?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>Public web pages and API endpoints (anonymous and logged in)</li>
+    <li>Administration console</li>
+    <li>Webhooks and callbacks from third parties</li>
+    <li>File uploads and imported data</li>
+    <li>Message queues, scheduled jobs and the build pipeline</li>
+    <li>Language-model prompts and the content they read, if used</li>
+   </ul>
+  </dd>
+
+
+  <dt>Who may use each entry point, and how are they authenticated?</dt>
+
+  <dd>PARAGRAPH OR TABLE; SEE <a href="design-security.html#authn">AUTHENTICATION</a></dd>
+ </dl>
+ </div> <!-- /entrypoints -->
+
+
+ <div id="stride">
+ <h3>Threats (STRIDE)</h3>
+
+ <div class="tip">
+  TIP: For each element or flow above, ask what could go wrong under
+  each STRIDE category: Spoofing, Tampering, Repudiation, Information
+  disclosure, Denial of service, Elevation of privilege. Rate likelihood
+  and impact as High, Medium or Low; there is no need for precise
+  scores. Each threat is mitigated, eliminated, transferred or
+  accepted.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+  <tr><th>ID</th><th>Category</th><th>Threat</th><th>Element</th><th>Likelihood / Impact</th><th>Mitigation</th><th>Owner</th><th>Status</th></tr>
+  <tr><td>T1</td><td>Spoofing</td><td>Credential stuffing against login</td><td>F1</td><td>High / High</td><td>Passkeys or MFA, breached-password check, rate limiting</td><td>ROLE</td><td>Done</td></tr>
+  <tr><td>T2</td><td>Tampering</td><td>Forged payment callback marks an order as paid</td><td>F3</td><td>Medium / High</td><td>Verify the callback signature; confirm the payment with the provider</td><td>ROLE</td><td>Planned</td></tr>
+  <tr><td>T3</td><td>Repudiation</td><td>Administrator denies changing a user's role</td><td>Admin console</td><td>Low / Medium</td><td>Append-only audit log</td><td>ROLE</td><td>Planned</td></tr>
+  <tr><td>T4</td><td>Information disclosure</td><td>Changing an id in the URL shows another user's order</td><td>F1, F2</td><td>High / High</td><td>Object-level authorisation check on every query</td><td>ROLE</td><td>Done</td></tr>
+  <tr><td>T5</td><td>Denial of service</td><td>Expensive searches overload the database</td><td>F2</td><td>Medium / Medium</td><td>Rate limits, timeouts, maximum page size</td><td>ROLE</td><td>Accepted (see A1)</td></tr>
+  <tr><td>T6</td><td>Elevation of privilege</td><td>Compromised build step deploys altered code</td><td>F4</td><td>Low / High</td><td>Pinned pipeline dependencies, ephemeral build agents, signature check before deploy</td><td>ROLE</td><td>In progress</td></tr>
+  <tr><td>T7</td><td>Tampering</td><td>Client changes the price in a checkout request</td><td>F1</td><td>High / High</td><td>Compute prices on the server only</td><td>ROLE</td><td>Done</td></tr>
+  <tr><td>T8</td><td>Elevation of privilege</td><td>Mass assignment sets an <code>isAdmin</code> field</td><td>F1</td><td>Medium / High</td><td>Explicit allow-list of fields a request may set</td><td>ROLE</td><td>Done</td></tr>
+ </table>
+ </div> <!-- /stride -->
+
+
+ <div id="abusecases">
+ <h3>Abuse Cases</h3>
+
+ <dl>
+  <dt>How might a hostile or careless user misuse a normal feature?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>A script registers thousands of accounts to abuse the free
+    trial (see <a href="use-cases.html#UC-01">UC-01</a>).</li>
+    <li>An attacker uses password reset to find out which addresses
+    have accounts (see <a href="use-cases.html#UC-02">UC-02</a>).</li>
+    <li>An insider exports the whole customer list.</li>
+   </ul>
+  </dd>
+
+  <dd>Record each <a class="def" href="glossary-std.html#abusecase">abuse
+  case</a> in the related use case, using the field described in the
+  <a href="use-case-format.html#traceability">use case format</a>, so
+  that requirements and <a href="test-cases.html">test cases</a> can be
+  derived from it.</dd>
+ </dl>
+ </div> <!-- /abusecases -->
+
+
+ <div id="assumptions">
+ <h3>Assumptions</h3>
+
+ <dl>
+  <dt>What does this model take for granted? If an assumption turns out
+  false, which threats must be revisited?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>The identity provider and payment provider operate as documented.</li>
+    <li>Only the API gateway is reachable from the Internet.</li>
+    <li>Administrators use managed devices with phishing-resistant MFA.</li>
+   </ul>
+  </dd>
+ </dl>
+ </div> <!-- /assumptions -->
+
+
+ <div id="acceptedrisks">
+ <h3>Accepted Risks</h3>
+
+ <dl>
+  <dt>Which threats are accepted rather than fixed, who accepted them,
+  and until when?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>ID</th><th>Threat</th><th>Reason</th><th>Accepted by</th><th>Revisit by</th></tr>
+    <tr><td>A1</td><td>T5: search overload</td><td>Partial mitigation in place; full fix costs more than the expected outage</td><td>PERSONNAME, ROLE</td><td>DATE</td></tr>
+   </table>
+  </dd>
+
+  <dd>Copy significant accepted risks to the <a href="risks.html">risk
+  list</a>, where they get an indicator and a contingency plan.</dd>
+ </dl>
+ </div> <!-- /acceptedrisks -->
+
+
+ <div id="review">
+ <h3>Review Triggers</h3>
+
+ <dl>
+  <dt>When will this model be revisited?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>A new external interface, integration or entry point is added.</li>
+    <li>Authentication, authorisation or session handling changes.</li>
+    <li>A new category of data is collected, such as personal, health
+    or payment data.</li>
+    <li>A trust boundary moves, for example a component moves to a new
+    host or provider.</li>
+    <li>After a security incident or a significant penetration-test finding.</li>
+    <li>Otherwise at least once per release. Owner: ROLE.</li>
+   </ul>
+  </dd>
+
+
+  <dt>Did we do a good enough job?</dt>
+
+  <dd>2-4 SENTENCES: WERE THREATS MISSED IN REVIEWS, TESTS OR INCIDENTS?
+  WHAT WILL WE DO DIFFERENTLY NEXT TIME?</dd>
+ </dl>
+ </div> <!-- /review -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/design-security.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

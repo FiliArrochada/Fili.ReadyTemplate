@@ -52,6 +52,8 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo DesignPersistence = new("design-persistence.html", "Tpl_DesignPersistence");
     public static readonly TemplateInfo DesignScalability = new("design-scalability.html", "Tpl_DesignScalability");
     public static readonly TemplateInfo DesignSecurity = new("design-security.html", "Tpl_DesignSecurity");
+    public static readonly TemplateInfo ThreatModel = new("threat-model.html", "Tpl_ThreatModel");
+    public static readonly TemplateInfo Adr = new("adr.html", "Tpl_Adr");
     public static readonly TemplateInfo UserGuide = new("userguide.html", "Tpl_UserGuide");
     public static readonly TemplateInfo TestSuite = new("test-suite.html", "Tpl_TestSuite");
     public static readonly TemplateInfo TestCaseFormat = new("test-case-format.html", "Tpl_TestCaseFormat");
@@ -78,7 +80,7 @@ public sealed class TemplateCatalog
         AllInOne, Overview, Proposal, TargetAndBenefits, Plan, ResourceNeeds, Risks, Legal, QaPlan,
         UserNeeds, InterviewNotes, InterviewChecklist, Srs, UseCaseSuite, UseCases, UseCaseFormat,
         FeatureSet, Features, FeatureFormat, Design, DesignArchitecture, DesignComponents, DesignSrcOrg,
-        DesignUi, DesignPersistence, DesignScalability, DesignSecurity, UserGuide, TestSuite,
+        DesignUi, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes,
         DemoScript, Faq, ImplementationNotes, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
         ReviewMeetingChecklists, Sdm, License,
@@ -106,7 +108,7 @@ public sealed class TemplateCatalog
             new(Design,
                 new TemplateNode(DesignArchitecture), new TemplateNode(DesignComponents), new TemplateNode(DesignSrcOrg),
                 new TemplateNode(DesignUi), new TemplateNode(DesignPersistence), new TemplateNode(DesignScalability),
-                new TemplateNode(DesignSecurity)),
+                new TemplateNode(DesignSecurity), new TemplateNode(ThreatModel), new TemplateNode(Adr)),
         ]),
         new("Group_Implementation",
         [
@@ -151,7 +153,8 @@ public sealed class TemplateCatalog
         [
             new(Design,
                 new TemplateNode(DesignArchitecture), new TemplateNode(DesignSrcOrg), new TemplateNode(DesignUi),
-                new TemplateNode(DesignPersistence), new TemplateNode(DesignSecurity)),
+                new TemplateNode(DesignPersistence), new TemplateNode(DesignSecurity), new TemplateNode(ThreatModel),
+                new TemplateNode(Adr)),
         ]),
         new(4,
         [

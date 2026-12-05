@@ -40,7 +40,7 @@ public sealed class ContentGuardTests
     [Fact]
     public void Pages_are_utf8_with_lf_line_endings()
     {
-        AssertNone("CRLF", "ENCODING");
+        AssertNone("CRLF", "ENCODING", "MOJIBAKE");
     }
 
     [Fact]

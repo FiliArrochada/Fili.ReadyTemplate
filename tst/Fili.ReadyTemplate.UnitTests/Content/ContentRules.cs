@@ -141,6 +141,8 @@ internal static class ContentRules
 /// <summary>All content pages of one tree (a repo checkout, a snapshot or an extracted ref) and their problems.</summary>
 internal sealed class ContentTree
 {
+    private static readonly Regex MojibakePattern = new("[ÂÃ][\u0080-¿]");
+
     private readonly List<ContentProblem> problems = [];
 
     public ContentTree(string repoRoot)
@@ -202,6 +204,14 @@ internal sealed class ContentTree
         {
             problems.Add(new("ENCODING", rel, e.Message.Length > 80 ? e.Message[..80] : e.Message));
             return;
+        }
+
+        // UTF-8 read as Latin-1 and saved again ("InÃ­cio" for "Início") is still valid UTF-8, so the
+        // decode above passes it. Its tell is Ã or Â followed by a character in U+0080..U+00BF, which
+        // no Portuguese or English word contains.
+        if (MojibakePattern.Match(info.Text) is { Success: true } m)
+        {
+            problems.Add(new("MOJIBAKE", rel, m.Value));
         }
 
         ContentRules.Parse(info.Text, info);

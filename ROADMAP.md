@@ -41,22 +41,18 @@ template; a "Security and compliance" activity group is probably warranted once 
 
 ## Site and tooling
 
-1. **Link and anchor test** [5]: a unit test that parses every page under `wwwroot/templates` and
-   `wwwroot/docs` and fails on a relative link to a missing file or a missing `#id` (ALL-CAPS
-   placeholder hrefs excepted). The modernisation found and fixed several anchors that had been
-   broken since 2004; this keeps them fixed.
-2. **Protected-block test**: assert that every template still carries its copyright footnote and
-   `sitenav`, and that the body of `readyset-license.html` is byte-identical to the 2004 original.
-   Today these are rules in `CLAUDE.md`; a test makes them enforceable.
-3. **External link check in CI** [1]: a scheduled workflow (not on every push) that reports dead
+The link-and-anchor and protected-block tests [5] exist (`tst/.../Content/ContentGuardTests.cs`) and
+gate every deploy.
+
+1. **External link check in CI** [1]: a scheduled workflow (not on every push) that reports dead
    external URLs, since link rot is what dated these pages in the first place.
-4. **Markdown export** [2]: most teams keep documents next to code in Markdown. Offer each
+2. **Markdown export** [2]: most teams keep documents next to code in Markdown. Offer each
    template as a downloadable `.md`, generated at build time from the HTML so there is one source.
-5. **"Reviewed against regulation as of DATE"** [1]: a visible field on the legal and security
+3. **"Reviewed against regulation as of DATE"** [1]: a visible field on the legal and security
    templates, because the regulation they cite changes yearly.
-6. **Portuguese content** [1]: the new and changed text falls back to English; translating the
+4. **Portuguese content** [1]: the new and changed text falls back to English; translating the
    glossary first gives the most reuse, then the most-used templates (proposal, SRS, plan).
-7. Remove the unused `.sticky` rules from the stylesheets.
+5. Remove the unused `.sticky` rules from the stylesheets.
 
 ## Content follow-ups
 

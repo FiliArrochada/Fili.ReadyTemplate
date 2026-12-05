@@ -1,4 +1,10 @@
+#!/usr/bin/env dotnet
+#:include ../../tst/Fili.ReadyTemplate.UnitTests/Content/ContentRules.cs
 // Content checker for the static pages under wwwroot/templates and wwwroot/docs.
+//
+// The rules themselves (parsing, links, protected blocks, the licence hash) live in the included
+// ContentRules.cs, which the unit tests compile too: one source, so the guard tests and this
+// checker cannot drift apart. This file adds baselines, git, the diff and the command line.
 //
 // Compares the working tree with a baseline and reports only what is NEW relative to it ("pass" means
 // no new problems). The baseline is either a snapshot directory taken before a run (--baseline) or a
@@ -42,38 +48,18 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Text.RegularExpressions;
+using Fili.ReadyTemplate.ContentChecks;
+using static Fili.ReadyTemplate.ContentChecks.ContentRules;
+using Problem = Fili.ReadyTemplate.ContentChecks.ContentProblem;
+using Tree = Fili.ReadyTemplate.ContentChecks.ContentTree;
 
 return Checker.Run(args);
-
-record Problem(string Cat, string Rel, string Detail);
-
-sealed class PageInfo
-{
-    public required byte[] Raw { get; init; }
-    public string? Text { get; set; }
-    public List<string> Ids { get; } = [];
-    public List<string> Links { get; } = [];
-}
 
 sealed class UsageException(string message) : Exception(message);
 
 static class Checker
 {
-    const string Www = "src/Fili.ReadyTemplate/wwwroot";
-    static readonly string[] ContentDirs = ["templates", "docs"];
-    const string Licence = "templates/readyset-license.html";
-    // sha256 of the <body> of ReadySET 0.9.3's readyset-license.html, LF line endings, with this site's
-    // sitenav line removed. Regenerate with --print-licence-hash <zip or html>; never edit by hand.
-    const string LicenceBodySha256 = "d295a7cb9c84b5e2db9997cf716a85521b8e08baaa7ece4d42973699162f4de9";
     const string NotCovered = "non-ASCII text, inline styles, scripts, external images, email addresses, unknown CSS classes, AI-authorship mentions";
-
-    static readonly Regex Placeholder = new(@"^[A-Z][A-Z0-9_-]*(#.*)?$");
-    static readonly Regex SkipLink = new(@"^(https?:|mailto:|data:|javascript:|tel:|//)", RegexOptions.IgnoreCase);
-    static readonly Regex Comment = new(@"<!--.*?-->", RegexOptions.Singleline);
-    static readonly Regex Tag = new(@"<([a-zA-Z][\w-]*)((?:\s+[^\s=>/""']+(?:\s*=\s*(?:""[^""]*""|'[^']*'|[^\s>]+))?)*)\s*/?>");
-    static readonly Regex Attr = new(@"([^\s=>/""']+)(?:\s*=\s*(?:""([^""]*)""|'([^']*)'|([^\s>]+)))?");
-    static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
     public static int Run(string[] args)
     {
@@ -89,168 +75,6 @@ static class Checker
     }
 
     static string Tag16(string category) => category.Length < 16 ? category.PadRight(16) : category + " ";
-
-    static string Sha(byte[] data) => Convert.ToHexStringLower(SHA256.HashData(data));
-
-    static string Norm(string path) => Path.GetFullPath(path); // normalises, never corrects case
-
-    // ------------------------------------------------------------ parsing
-    static void Parse(string text, PageInfo info)
-    {
-        foreach (Match t in Tag.Matches(Comment.Replace(text, "")))
-        {
-            var name = t.Groups[1].Value.ToLowerInvariant();
-            var attrs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (Match a in Attr.Matches(t.Groups[2].Value))
-            {
-                var v = a.Groups[2].Success ? a.Groups[2].Value : a.Groups[3].Success ? a.Groups[3].Value : a.Groups[4].Value;
-                attrs.TryAdd(a.Groups[1].Value, WebUtility.HtmlDecode(v));
-            }
-            if (attrs.TryGetValue("id", out var id) && id.Length > 0) info.Ids.Add(id);
-            if (name == "a" && attrs.TryGetValue("name", out var n) && n.Length > 0) info.Ids.Add(n);
-            foreach (var k in new[] { "href", "src" })
-                if (attrs.TryGetValue(k, out var link) && link.Trim().Length > 0) info.Links.Add(link.Trim());
-        }
-    }
-
-    static List<string> BalancedDivs(string text, string opener)
-    {
-        var outList = new List<string>();
-        foreach (Match m in Regex.Matches(text, opener))
-        {
-            int depth = 0;
-            string? block = null;
-            foreach (Match t in Regex.Matches(text[m.Index..], @"<div\b|</div\s*>", RegexOptions.IgnoreCase))
-            {
-                depth += t.Value.StartsWith("<div", StringComparison.OrdinalIgnoreCase) ? 1 : -1;
-                if (depth == 0)
-                {
-                    block = text.Substring(m.Index, t.Index + t.Length);
-                    break;
-                }
-            }
-            outList.Add(block ?? text[m.Index..]); // unbalanced: compare what is there
-        }
-        return outList;
-    }
-
-    static Dictionary<string, List<string>> Protected(string text)
-    {
-        static List<string> All(string text, string rx, RegexOptions o) => Regex.Matches(text, rx, o).Select(m => m.Value).ToList();
-        var wisdom = BalancedDivs(text, @"<div class=""todo""\s*>")
-            .Where(b => Regex.IsMatch(b, @"words\s+of\s+wisdom", RegexOptions.IgnoreCase)).TakeLast(1).ToList();
-        return new()
-        {
-            ["head"] = All(text, @"<head\b[^>]*>.*?</head\s*>", RegexOptions.Singleline | RegexOptions.IgnoreCase),
-            ["sitenav"] = All(text, @"<nav class=""sitenav"".*?</nav\s*>", RegexOptions.Singleline),
-            ["footnote"] = BalancedDivs(text, @"<div class=""footnote""\s*>"),
-            ["legal1"] = BalancedDivs(text, @"<div class=""legal1""\s*>"),
-            ["wisdom"] = wisdom,
-        };
-    }
-
-    static string? LicenceBody(string text)
-    {
-        var m = Regex.Match(text.Replace("\r\n", "\n"), @"<body\b[^>]*>(.*)</body\s*>", RegexOptions.Singleline | RegexOptions.IgnoreCase);
-        return m.Success ? Regex.Replace(m.Groups[1].Value, @"<nav class=""sitenav"".*?</nav>\n", "", RegexOptions.Singleline) : null;
-    }
-
-    // ------------------------------------------------------------ one tree
-    sealed class Tree
-    {
-        public string WwwDir { get; }
-        public SortedDictionary<string, PageInfo> Pages { get; } = new(StringComparer.Ordinal);
-        readonly List<Problem> problems = [];
-
-        public Tree(string repoRoot)
-        {
-            WwwDir = Norm(Path.Combine(repoRoot, Www));
-            foreach (var d in ContentDirs)
-            {
-                var dir = Path.Combine(WwwDir, d);
-                if (!Directory.Exists(dir)) continue;
-                foreach (var p in Directory.EnumerateFiles(dir, "*.html", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
-                    Load(p);
-            }
-        }
-
-        string RelOf(string full) => Path.GetRelativePath(WwwDir, full).Replace('\\', '/');
-
-        void Load(string path)
-        {
-            var rel = RelOf(path);
-            var info = new PageInfo { Raw = File.ReadAllBytes(path) };
-            Pages[rel] = info;
-            if (info.Raw.Contains((byte)'\r')) problems.Add(new("CRLF", rel, ""));
-            try
-            {
-                info.Text = StrictUtf8.GetString(info.Raw);
-            }
-            catch (DecoderFallbackException e)
-            {
-                problems.Add(new("ENCODING", rel, e.Message.Length > 80 ? e.Message[..80] : e.Message));
-                return;
-            }
-            Parse(info.Text, info);
-            foreach (var g in info.Ids.GroupBy(i => i, StringComparer.Ordinal).Where(g => g.Count() > 1))
-                problems.Add(new("DUPLICATE-ID", rel, g.Key));
-        }
-
-        // (exists, caseMatches): GitHub Pages is case-sensitive, Windows is not.
-        (bool, bool) ExactExists(string full)
-        {
-            if (!File.Exists(full) && !Directory.Exists(full)) return (false, false);
-            var rel = Path.GetRelativePath(WwwDir, full);
-            if (rel.StartsWith("..", StringComparison.Ordinal) || Path.IsPathRooted(rel)) return (true, true);
-            var cur = WwwDir;
-            foreach (var part in rel.Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
-            {
-                var names = Directory.EnumerateFileSystemEntries(cur).Select(Path.GetFileName);
-                if (!names.Contains(part, StringComparer.Ordinal)) return (true, false);
-                cur = Path.Combine(cur, part);
-            }
-            return (true, true);
-        }
-
-        IEnumerable<Problem> LinkProblems()
-        {
-            var shell = Path.Combine(WwwDir, "index.html");
-            foreach (var (rel, info) in Pages)
-            {
-                var here = Path.GetDirectoryName(Path.Combine(WwwDir, rel))!;
-                foreach (var link in info.Links)
-                {
-                    if (SkipLink.IsMatch(link) || Placeholder.IsMatch(link) || link is "#" or "#top") continue;
-                    var hash = link.IndexOf('#');
-                    var path = hash < 0 ? link : link[..hash];
-                    var frag = hash < 0 ? "" : Uri.UnescapeDataString(link[(hash + 1)..]);
-                    var q = path.IndexOf('?');
-                    path = Uri.UnescapeDataString(q < 0 ? path : path[..q]);
-                    string target = path.Length == 0 ? Path.Combine(WwwDir, rel)
-                        : path.StartsWith('/') ? Norm(Path.Combine(WwwDir, path.TrimStart('/')))
-                        : Norm(Path.Combine(here, path));
-                    if (path.Length > 0)
-                    {
-                        if (target == shell || target.TrimEnd(Path.DirectorySeparatorChar) == WwwDir) continue; // site shell
-                        var (exists, caseOk) = ExactExists(target);
-                        if (!exists) { yield return new("MISSING", rel, link); continue; }
-                        if (!caseOk) { yield return new("CASE", rel, link); continue; }
-                    }
-                    var trel = RelOf(target);
-                    if (frag.Length > 0 && Pages.TryGetValue(trel, out var tp) && tp.Text is not null && !tp.Ids.Contains(frag))
-                        yield return new("ANCHOR", rel, link);
-                }
-            }
-        }
-
-        public Dictionary<Problem, int> AllProblems()
-        {
-            var counts = new Dictionary<Problem, int>();
-            foreach (var p in problems.Concat(LinkProblems()))
-                counts[p] = counts.GetValueOrDefault(p) + 1;
-            return counts;
-        }
-    }
 
     // ------------------------------------------------------------ git and baselines
     static (int Code, byte[] Out, string Err) Git(string root, params string[] args)

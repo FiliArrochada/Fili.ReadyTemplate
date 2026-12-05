@@ -27,7 +27,8 @@ src/Fili.ReadyTemplate           the Blazor WebAssembly site (net10.0)
   wwwroot/docs/readyset          the original ReadySET 0.9.0 to 0.9.3 release notes, kept as history
   wwwroot/content                fragments the shell renders, such as the 2004 project overview
   Resources/Strings*.resx        the shell's strings, English (default) and Portuguese
-tst/Fili.ReadyTemplate.UnitTests xunit v3 tests over the catalog, the parser and the string tables
+tst/Fili.ReadyTemplate.UnitTests xunit v3 tests over the catalog, the parser, the string tables and
+                                 the content pages (links, anchors, footnotes, licence; Content/)
 .github/workflows/pages.yml      tests, publishes and deploys the site to GitHub Pages
 ```
 

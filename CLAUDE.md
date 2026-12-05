@@ -80,6 +80,13 @@ every template, and the ReadySET name not to be used to endorse the derived prod
 `sitenav` line differ, like every other page. Every page that names this project says it is not
 endorsed by the ReadySET author. Keep both.
 
+`tst/Fili.ReadyTemplate.UnitTests/Content/ContentGuardTests.cs` enforces these rules on every build
+and deploy: links and anchors resolve (with exact case, as on GitHub Pages), every page has one
+`sitenav`, every template except the licence page has the copyright footnote, the licence body
+matches the 2004 hash, and pages are LF UTF-8. The rules live once, in `Content/ContentRules.cs`;
+`.claude/scripts/check-content.cs` compiles the same file with `#:include`, so change a rule there
+and both follow.
+
 ## Release notes and versions
 
 The version lives once, in `Directory.Build.props`, and reaches the navigation bar through

@@ -48,13 +48,15 @@ gate every deploy.
 3. **"Reviewed against regulation as of DATE"** [1]: a visible field on the legal and security
    templates, because the regulation they cite changes yearly.
 4. **Portuguese content** [1]: the templates newer than ReadySET, both glossaries, the
-   proposal, the SRS and the plan have Portuguese copies in `templates/pt/` (they link with
-   `../`, which the shell resolves from the culture folder); the rest falls back to English.
-   Next: the design and test templates (design, use cases, test plan, release checklist). A new
+   proposal, the SRS, the plan, the design, the use-case format, the QA plan and the release
+   checklist have Portuguese copies in `templates/pt/` (they link with `../`, which the shell
+   resolves from the culture folder); the rest falls back to English. Next: the use cases and
+   the test pages (use-case suite, test suite, test cases), then the design worksheets. A new
    or changed English page leaves its Portuguese copy stale, so a release that changes a
    translated page should update the copy or list it as a known problem. Keep the term list of
    the first copies (TODO is "A FAZER", TIP is "DICA", plural imperative to the team, milestone
-   is "marco", SRS is "ERS").
+   is "marco", SRS is "ERS", use case is "caso de uso", maintainability is "manutenibilidade",
+   worksheet is "folha de trabalho").
 5. Remove the unused `.sticky` rules from the stylesheets.
 
 ## Content follow-ups

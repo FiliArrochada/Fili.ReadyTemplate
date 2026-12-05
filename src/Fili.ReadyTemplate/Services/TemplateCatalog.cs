@@ -70,6 +70,7 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo Privacy = new("privacy.html", "Tpl_Privacy");
     public static readonly TemplateInfo Traceability = new("traceability.html", "Tpl_Traceability");
     public static readonly TemplateInfo ImplementationNotes = new("implementation-notes.html", "Tpl_ImplementationNotes");
+    public static readonly TemplateInfo Runbook = new("runbook.html", "Tpl_Runbook");
     public static readonly TemplateInfo Glossary = new("glossary.html", "Tpl_Glossary");
     public static readonly TemplateInfo GlossaryStd = new("glossary-std.html", "Tpl_GlossaryStd");
     public static readonly TemplateInfo StatusReport = new("status-report.html", "Tpl_StatusReport");
@@ -87,7 +88,7 @@ public sealed class TemplateCatalog
         FeatureSet, Features, FeatureFormat, Design, DesignArchitecture, DesignComponents, DesignSrcOrg,
         DesignUi, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes,
-        DemoScript, Faq, SecurityPolicy, Accessibility, Privacy, Traceability, ImplementationNotes, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
+        DemoScript, Faq, SecurityPolicy, Accessibility, Privacy, Traceability, ImplementationNotes, Runbook, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
         ReviewMeetingChecklists, Postmortem, Sdm, License,
     ];
 
@@ -132,7 +133,7 @@ public sealed class TemplateCatalog
         ]),
         new("Group_Operations",
         [
-            new(Faq), new(ImplementationNotes),
+            new(Faq), new(ImplementationNotes), new(Runbook),
         ]),
         new("Group_Continuous",
         [
@@ -176,7 +177,7 @@ public sealed class TemplateCatalog
         new(7,
         [
             new(Install), new(ReleaseNotes), new(UserGuide), new(DemoScript), new(Faq), new(SecurityPolicy),
-            new(Privacy), new(Accessibility), new(ImplementationNotes),
+            new(Privacy), new(Accessibility), new(ImplementationNotes), new(Runbook),
         ]),
         new(null, [new(StatusReport), new(Postmortem)]),
     ];

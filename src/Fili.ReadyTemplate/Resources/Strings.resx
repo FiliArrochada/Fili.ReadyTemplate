@@ -127,6 +127,7 @@
   <data name="Tpl_Accessibility" xml:space="preserve"><value>Accessibility statement</value></data>
   <data name="Tpl_Privacy" xml:space="preserve"><value>Privacy notice and records of processing</value></data>
   <data name="Tpl_Traceability" xml:space="preserve"><value>Traceability matrix</value></data>
+  <data name="Tpl_Runbook" xml:space="preserve"><value>Operations runbook and on-call</value></data>
   <data name="Tpl_Postmortem" xml:space="preserve"><value>Incident review and retrospective</value></data>
   <data name="Tpl_ImplementationNotes" xml:space="preserve"><value>Implementation notes</value></data>
   <data name="Tpl_Glossary" xml:space="preserve"><value>Glossary</value></data>

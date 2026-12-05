@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Questões legais</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Questões legais</h2>
+
+ <div class="app">
+ <div class="readyset">
+
+
+ <div id="projectinfo">
+ <h3>Informação do projeto</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Destinatários da versão:</th>
+   <td>
+    <div>Versão de disponibilidade geral</div>
+    <div>Versão específica para cliente: CLIENTE(S)</div>
+    <div>Versão de desenvolvimento (apenas uso interno)</div>
+    <div>Versão de acesso antecipado (acesso externo controlado)</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Mercados:</th>
+   <td>PAISES OU REGIOES ONDE O PRODUTO E OFERECIDO (p. ex., UE, Reino Unido, EUA)</td>
+  </tr>
+  <tr>
+   <th>Licença prevista do produto:</th>
+   <td>
+    <div>Licença comercial (SPDX: <code>LicenseRef-NOME-DO-PROJETO-EULA</code>)</div>
+    <div>Código aberto: IDENTIFICADOR-SPDX (p. ex., <code>Apache-2.0</code>, <code>MIT</code>)</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Contacto jurídico:</th>
+   <td>NOME OU FUNCAO</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../proposal.html">Proposta de projeto</a> &gt;
+         <a href="../target-and-benefits.html">Mercado-alvo e benefícios</a></div>
+    <div><a href="../plan.html">Plano de projeto</a> &gt;
+         <a href="../resource-needs.html">Necessidades de recursos</a></div>
+    <div><a href="../design.html">Desenho</a> &gt;
+         <a href="../design-security.html">Segurança</a></div>
+    <div><a href="../glossary.html">Glossário</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /projectinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este documento
+  descreve as questões legais que podem afetar esta versão.  Não as
+  ponderar com cuidado pode expor a organização de desenvolvimento
+  a ações judiciais, a coimas regulamentares ou à impossibilidade de vender
+  o produto em alguns mercados.
+ </div> <!-- /processimpact -->
+
+
+
+ <div class="todo">
+  A FAZER: Preencham a informação acima e abaixo.  Acrescentem ou removam linhas
+  conforme necessário. Usem a folha de trabalho para ajudar a identificar questões legais.  Peçam
+  a revisão de um jurista sempre que necessário.
+ </div>
+
+ <div class="tip">
+  DICA: Este modelo não constitui aconselhamento jurídico. Ajuda a detetar e a acompanhar
+  questões; as leis diferem entre jurisdições e mudam com frequência, por isso peçam a
+  um jurista qualificado que reveja as vossas conclusões antes de se basearem nelas.
+ </div>
+
+
+
+ <div id="ip">
+ <h3>Titularidade da propriedade intelectual</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+  <tr>
+   <th>Componente</th>
+   <th>Titular</th>
+   <th>Licença (SPDX)</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+  <tr>
+   <td>Nome e logótipo do produto</td>
+   <td>Nós</td>
+   <td>Marca</td>
+   <td>Registo pendente</td>
+   <td>Usar "&trade;", e não "&reg;", até ao registo; domínio e nomes nas lojas de aplicações reservados</td>
+  </tr>
+  <tr>
+   <td>O nosso código-fonte</td>
+   <td>Nós</td>
+   <td><code>LicenseRef-NOME-DO-PROJETO-EULA</code></td>
+   <td>Em conformidade</td>
+   <td>Cabeçalhos SPDX em todos os ficheiros; os contribuidores assinam o CLA (ou a declaração DCO, sign-off)</td>
+  </tr>
+  <tr>
+   <td>Base de dados</td>
+   <td>FORNECEDOR</td>
+   <td>Licença comercial</td>
+   <td>Em conformidade, subscrição paga</td>
+   <td>Licenciada por vCPU; verificar antes de escalar horizontalmente</td>
+  </tr>
+  <tr>
+   <td>Framework web</td>
+   <td>Projeto de código aberto</td>
+   <td><code>MIT</code></td>
+   <td>Em conformidade</td>
+   <td>Aviso de direitos de autor incluído no ficheiro de avisos de terceiros</td>
+  </tr>
+  <tr>
+   <td>Biblioteca de cifra</td>
+   <td>Projeto de código aberto</td>
+   <td><code>Apache-2.0</code></td>
+   <td>Em conformidade</td>
+   <td>Ficheiro NOTICE reproduzido; ver o controlo de exportações abaixo</td>
+  </tr>
+  <tr>
+   <td>Indexador do motor de pesquisa</td>
+   <td>Projeto de código aberto</td>
+   <td><code>GPL-3.0-only</code></td>
+   <td>Em conformidade</td>
+   <td>Corre como processo separado e não modificado; o jurista confirmou que não há obra combinada; oferta do código-fonte incluída</td>
+  </tr>
+  <tr>
+   <td>Módulo de relatórios</td>
+   <td>Projeto de código aberto</td>
+   <td><code>AGPL-3.0-only</code></td>
+   <td>Em violação</td>
+   <td>O uso em rede obrigar-nos-ia a disponibilizar o nosso código-fonte; substituir antes da versão</td>
+  </tr>
+  <tr>
+   <td>Tipos de letra e ícones</td>
+   <td>Projeto de código aberto</td>
+   <td><code>OFL-1.1</code>, <code>CC-BY-4.0</code></td>
+   <td>Em conformidade</td>
+   <td>Atribuição no ecrã Acerca de</td>
+  </tr>
+  <tr>
+   <td>Código e conteúdos produzidos com apoio de IA</td>
+   <td>Nós, quando protegível</td>
+   <td>Termos de serviço da ferramenta</td>
+   <td>Em análise</td>
+   <td>Proveniência registada; resultado revisto e analisado em busca de coincidências com código licenciado</td>
+  </tr>
+  <tr>
+   <td>Dados de treino ou de exemplo</td>
+   <td>TERCEIRO</td>
+   <td>LICENCA</td>
+   <td>Em análise</td>
+   <td>Confirmar que a licença permite esta utilização (p. ex., treino de modelos, redistribuição)</td>
+  </tr>
+  <tr>
+   <td>Patente do algoritmo especial</td>
+   <td>Nós</td>
+   <td>Patente pendente</td>
+   <td>Em conformidade</td>
+   <td>Pesquisa de patentes feita, pedido de patente apresentado</td>
+  </tr>
+ </table>
+
+ <div class="tip">
+  DICA: Gerem a parte de código aberto deste inventário a partir da
+  <a class="def" href="../glossary-std.html#sbom">SBOM</a> da versão (SPDX ou CycloneDX) e de um analisador de licenças na CI, segundo uma política de
+  licenças permitidas, sujeitas a revisão e recusadas. Registem aqui apenas as exceções e
+  as decisões.
+ </div>
+ </div> <!-- /ip -->
+
+
+
+ <div id="compliance">
+ <h3>Conformidade regulamentar</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+  <tr>
+   <th>Tipo</th>
+   <th>Regulamentação</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+  <tr>
+   <td>Privacidade</td>
+   <td>Regulamento Geral sobre a Proteção de Dados (RGPD), Regulamento (UE) 2016/679; UK GDPR; leis estaduais de privacidade dos EUA, conforme aplicável</td>
+   <td>Em conformidade</td>
+   <td>Ver <a href="#privacy">Dados pessoais</a> abaixo; avaliação de impacto sobre a proteção de dados concluída para a localização; <a href="../privacy.html#notice">aviso de privacidade</a> e <a href="../privacy.html#records">registo das atividades de tratamento</a> mantidos atualizados</td>
+  </tr>
+  <tr>
+   <td>Privacidade</td>
+   <td>Dados de crianças (artigo 8.º do RGPD, COPPA)</td>
+   <td>Em conformidade</td>
+   <td>Perguntamos a idade do utilizador antes de pedir qualquer outra informação</td>
+  </tr>
+  <tr>
+   <td>Privacidade</td>
+   <td>Cookies e rastreio semelhante (Diretiva 2002/58/CE, relativa à privacidade e às comunicações eletrónicas)</td>
+   <td>Em conformidade</td>
+   <td>Cookies não essenciais apenas após consentimento prévio (opt-in)</td>
+  </tr>
+  <tr>
+   <td>Acessibilidade</td>
+   <td>Lei Europeia da Acessibilidade (Diretiva (UE) 2019/882), EN 301 549, <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> nível AA</td>
+   <td>Em curso</td>
+   <td>Aplica-se ao nosso serviço de comércio eletrónico; <a href="../accessibility.html#statement">declaração de acessibilidade</a> por publicar</td>
+  </tr>
+  <tr>
+   <td>Segurança do produto</td>
+   <td>Regulamento (UE) 2024/2847 (Regulamento de Ciber-Resiliência)</td>
+   <td>Em curso</td>
+   <td>A notificação de vulnerabilidades e incidentes aplica-se a partir de 11 de setembro de 2026 e os restantes requisitos a partir de 11 de dezembro de 2027; são necessários período de suporte, SBOM e marcação CE (ver <a href="../design-security.html#supplychain">Segurança</a>; prazos de notificação na <a href="../security-policy.html#regulatory">política de segurança</a>)</td>
+  </tr>
+  <tr>
+   <td>Responsabilidade pelos produtos</td>
+   <td>Diretiva (UE) 2024/2853, relativa à responsabilidade decorrente dos produtos defeituosos</td>
+   <td>Em curso</td>
+   <td>O software conta como produto; manter as atualizações de segurança disponíveis</td>
+  </tr>
+  <tr>
+   <td>Inteligência artificial</td>
+   <td>Regulamento (UE) 2024/1689 (Regulamento da Inteligência Artificial)</td>
+   <td>Em conformidade</td>
+   <td>O assistente de conversação é de risco limitado: os utilizadores são informados de que estão a falar com uma IA e os conteúdos gerados são assinalados</td>
+  </tr>
+  <tr>
+   <td>Exportação</td>
+   <td>Regulamento (UE) 2021/821, que cria um regime da União de controlo das exportações de produtos de dupla utilização; Export Administration Regulations dos EUA; listas de sanções</td>
+   <td>Em conformidade</td>
+   <td>Cifra classificada como de mercado de massas; clientes verificados nas listas de sanções</td>
+  </tr>
+  <tr>
+   <td>Setor</td>
+   <td>Pagamentos com cartão (PCI DSS); classificação etária de jogos (PEGI, ESRB ou IARC)</td>
+   <td>Em conformidade</td>
+   <td>Os dados de cartões são tratados apenas pelo prestador de pagamentos; seguimos as orientações para a classificação "Everyone" (todas as idades)</td>
+  </tr>
+ </table>
+ </div> <!-- /compliance -->
+
+
+
+ <div class="tier2">
+ <h4>Valores de estado possíveis</h4>
+ <ul>
+  <li>Em conformidade: podemos avançar com esta versão</li>
+  <li>Em curso: o trabalho está planeado; o comentário deve indicar o prazo</li>
+  <li>Não aplicável: avaliado e não se aplica; o comentário deve dizer porquê</li>
+  <li>Dispensado: decidimos não considerar este aspeto nesta versão</li>
+  <li>Em violação: não estamos em conformidade.  O comentário deve descrever o impacto.</li>
+ </ul>
+ </div>
+
+
+
+ <div id="privacy">
+ <h3>Dados pessoais</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+  <tr>
+   <th>Dados</th>
+   <th>Finalidade</th>
+   <th>Fundamento jurídico</th>
+   <th>Conservação</th>
+   <th>Subcontratantes e localização</th>
+  </tr>
+  <tr>
+   <td>Email e nome da conta</td>
+   <td>Prestar o serviço</td>
+   <td>Contrato</td>
+   <td>Duração da conta + 30 dias</td>
+   <td>Alojamento na nuvem (região da UE)</td>
+  </tr>
+  <tr>
+   <td>Análise de utilização</td>
+   <td>Melhorar o produto</td>
+   <td>Consentimento</td>
+   <td>13 meses</td>
+   <td>Fornecedor de análise (EUA, ao abrigo de cláusulas contratuais-tipo)</td>
+  </tr>
+  <tr>
+   <td>Faturas</td>
+   <td>Registos fiscais</td>
+   <td>Obrigação jurídica</td>
+   <td>PERIODO exigido por lei</td>
+   <td>Prestador de faturação (UE)</td>
+  </tr>
+ </table>
+ </div> <!-- /privacy -->
+
+
+
+ <div id="checklist">
+ <h3>Lista de verificação de questões legais</h3>
+
+ <p>O objetivo desta lista de verificação é ajudar a revelar questões legais que
+ de outro modo poderiam passar despercebidas.  Não ajuda na gestão
+ propriamente dita das questões legais.</p>
+
+ <div class="todo">
+  A FAZER: Respondam às perguntas abaixo.  Se forem dadas várias respostas
+  de exemplo, eliminem as que não se aplicam.  Editem as respostas
+  dadas conforme necessário.
+ </div>
+
+
+ <dl>
+
+  <dt>A organização de desenvolvimento é titular de marcas para o nome do produto
+      e para quaisquer outros nomes usados na sua comercialização?</dt>
+  <dd>Sim.  Assegurem a defesa da vossa titularidade.</dd>
+  <dd>Não.  Façam uma pesquisa de anterioridade e assegurem que não violam marcas de terceiros.</dd>
+
+  <dt>A organização de desenvolvimento é titular ou licenciada de patentes sobre
+  propriedade intelectual usada no produto?</dt>
+  <dd>Sim.  Assegurem a defesa da vossa titularidade.</dd>
+  <dd>Não.  Assegurem que não violam patentes de terceiros.</dd>
+
+  <dt>A organização de desenvolvimento é titular ou licenciada dos direitos de autor sobre
+  o código-fonte usado no produto?</dt>
+  <dd>Sim.  Assegurem a defesa da vossa titularidade.</dd>
+  <dd>Não.  Assegurem que não violam direitos de autor de terceiros.</dd>
+
+  <dt>Os contribuidores externos concedem os direitos de que precisamos?</dt>
+  <dd>Sim.  Os contribuidores assinam um acordo de licença de contribuidor (CLA).</dd>
+  <dd>Sim.  As contribuições entram e saem sob a licença do projeto (inbound=outbound), com a declaração Developer Certificate of Origin (sign-off).</dd>
+  <dd>Não são aceites contribuições externas.</dd>
+
+  <dt>Cada componente do produto está a ser usado de forma
+  conforme com a sua licença?</dt>
+  <dd>Preencham os detalhes na tabela acima.  Verifiquem os avisos e a atribuição,
+  as ofertas de código-fonte dos componentes copyleft e as cláusulas de uso em rede.</dd>
+
+  <dt>Cada conjunto de dados protegido por direitos de autor no produto está a ser
+  usado de forma conforme com a sua licença?</dt>
+  <dd>Preencham os detalhes na tabela acima.</dd>
+
+  <dt>Algum componente ou conjunto de dados foi produzido por outra organização ao abrigo
+  de um contrato?</dt>
+  <dd>Sim.  Revejam as cláusulas do contrato sobre titularidade, cessão e licenciamento.</dd>
+  <dd>Não.  Não é necessária nenhuma ação.</dd>
+
+  <dt>São usadas ferramentas de IA para produzir código, texto, imagens ou outros conteúdos?</dt>
+  <dd>Sim.  Usem apenas ferramentas aprovadas cujos termos nos atribuam o resultado e
+  não treinem com os nossos dados; revejam e analisem o resultado; registem a proveniência.
+  Um resultado puramente gerado pode não estar protegido por direitos de autor em algumas
+  jurisdições.</dd>
+  <dd>Não.  Não é necessária nenhuma ação.</dd>
+
+  <dt>O produto inclui ou depende de funcionalidades de IA?</dt>
+  <dd>Sim.  Registem a classe de risco segundo o Regulamento da Inteligência Artificial (proibido, risco elevado,
+  risco limitado/transparência, risco mínimo) e cumpram as respetivas obrigações.</dd>
+  <dd>Não.  Não é necessária nenhuma ação.</dd>
+
+  <dt>O produto trata dados pessoais?</dt>
+  <dd>Sim.  Registem um fundamento jurídico e um prazo de conservação para cada finalidade
+  num <a href="../privacy.html#records">registo das atividades de tratamento</a>,
+  façam uma <a class="def" href="../glossary-std.html#dpia">AIPD</a> quando o risco for elevado, celebrem contratos de tratamento de dados com os
+  <a class="def" href="../glossary-std.html#processor">subcontratantes</a> e subcontratantes ulteriores, enquadrem as transferências internacionais, assegurem
+  os direitos dos titulares dos dados e estejam em condições de notificar uma violação à autoridade
+  de controlo no prazo de 72 horas.</dd>
+  <dd>Não.  Confirmem que os registos (logs), a análise de utilização e as ferramentas de suporte não recolhem nenhuns.</dd>
+
+  <dt>O produto tem obrigações de <a class="def" href="../glossary-std.html#accessibility">acessibilidade</a>?</dt>
+  <dd>Sim.  Aplica-se a Lei Europeia da Acessibilidade ou <a href="../accessibility.html#regulatory">outra lei</a>; tenham como meta
+  o nível AA das WCAG 2.2 e publiquem uma <a href="../accessibility.html">declaração de acessibilidade</a>.</dd>
+  <dd>Não.  A acessibilidade continua a ser um objetivo de qualidade.</dd>
+
+  <dt>O produto é um produto com elementos digitais vendido na UE
+  (Regulamento de Ciber-Resiliência)?</dt>
+  <dd>Sim.  Declarem um período de suporte, tratem as vulnerabilidades como exigido,
+  preparem a documentação técnica e a declaração UE de conformidade.</dd>
+  <dd>Não.  Registem porquê (p. ex., SaaS puro ou código aberto não comercial).</dd>
+
+  <dt>O produto usa tecnologias sujeitas a controlo de exportações?</dt>
+  <dd>Sim.  Mas não temos planos de exportar.  Notem que disponibilizar uma
+  transferência (download) a nível mundial conta como exportação.</dd>
+  <dd>Sim.  Tomem medidas para obter as autorizações de exportação necessárias.</dd>
+  <dd>Não.  Não é necessária nenhuma ação.</dd>
+
+  <dt>O produto tem de cumprir regulamentação específica do setor?</dt>
+  <dd>Sim. Tomem medidas para a cumprir.  Concretamente...</dd>
+  <dd>Não. Não é necessária nenhuma ação.</dd>
+
+  <dt>Os termos dirigidos aos clientes estão publicados e versionados?</dt>
+  <dd>Sim.  Termos de serviço ou EULA, <a href="../privacy.html#notice">aviso de
+  privacidade</a>, aviso de cookies,
+  declaração de acessibilidade e avisos de terceiros, cada um com data
+  e histórico de alterações.</dd>
+  <dd>Não.  Descrevam as medidas para os publicar antes da versão.</dd>
+
+  <dt>O produto cumpre as políticas da empresa (p. ex., de privacidade
+  e de segurança)?</dt>
+  <dd>Sim.  Descrevam como é cumprida cada política.</dd>
+  <dd>Não.  Descrevam as medidas para pôr o produto em conformidade.</dd>
+  <dd>Não.  Não se aplica nenhuma política.</dd>
+
+ </dl>
+ </div> <!-- /checklist -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/legal.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Notas de implementação</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Notas de implementação</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Versão(ões)</th>
+   <td>
+     X.Y.Z
+     <!-- se este documento se aplicar a várias versões, podem indicá-las uma por linha -->
+   </td>
+  </tr>
+  <tr>
+   <th>Responsável do serviço / escala de piquete:</th>
+   <td>NOME-DA-EQUIPA, NOME-DA-ESCALA em FERRAMENTA-DE-ALERTA</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../srs.html">Especificação de requisitos de software</a></div>
+    <div><a href="../design-architecture.html">Arquitetura</a> e <a href="../design-security.html">desenho de segurança</a></div>
+    <div><a href="../install.html">Guia de instalação</a> e <a href="../release-notes.html">notas de versão</a></div>
+    <div><a href="../runbook.html">Runbook de operações e piquete</a></div>
+    <div><a href="../faq.html">FAQ</a></div>
+    <div><a href="../glossary.html">Glossário</a></div>
+   </td>
+  </tr>
+
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este documento é uma descrição breve e
+  bastante técnica de como o sistema funciona em produção e do que
+  fazer quando não funciona.  É também conhecido como documento de
+  "teoria de funcionamento".  Deve descrever os mecanismos principais, as
+  dependências tecnológicas, a configuração e a observabilidade; os
+  procedimentos passo a passo ficam no <a href="../runbook.html">runbook</a>.  Grande parte
+  do conteúdo pode ser retirada dos documentos de desenho.
+  Este documento será usado por QA, suporte, engenharia de fiabilidade (SRE) e
+  engenheiros de piquete.  O objetivo é dar-lhes a informação de que
+  precisam para compreender, operar e começar a diagnosticar o sistema
+  (ou seja, reconhecer um comportamento como normal ou anormal) às três da
+  manhã.  Mantenham-no no controlo de versões ao lado do código e coloquem
+  uma ligação para ele em cada alerta.
+ </div> <!-- /processimpact -->
+
+
+
+ <div id="typeofimplementation">
+ <h3>Tipo de implementação</h3>
+
+ <div class="todo">
+  A FAZER: Preencham a informação que ajude outros engenheiros a compreender
+  este sistema num relance.  Usem à vontade os termos técnicos relevantes
+  e indiquem as plataformas tecnológicas concretas.
+ </div>
+
+ <div class="axial">
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr>
+   <th>Tipo de sistema:</th>
+   <td>
+    <div class="sample1">Aplicação web (renderizada no servidor ou de página única)</div>
+    <div class="sample2">API HTTP ou gRPC / conjunto de serviços</div>
+    <div class="sample3">Worker em segundo plano ou consumidor de eventos</div>
+    <div class="sample4">Aplicação de desktop ou móvel</div>
+    <div class="sample1">Ferramenta de linha de comandos</div>
+    <div class="sample2">Software embebido ou de dispositivo</div>
+    <div class="sample3">Biblioteca ou framework reutilizável</div>
+    <div class="sample4">Extensão ou plug-in de navegador</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Linguagem(ns) de programação:</th>
+   <td>
+    <div class="sample1">LINGUAGEM VERSAO</div>
+    <div class="sample2">LINGUAGEM para os serviços, scripts de shell para automatização</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Alojamento:</th>
+   <td>
+    <div class="sample1">Contentores num cluster Kubernetes em REGIAO(OES)</div>
+    <div class="sample2">Plataforma gerida / funções serverless em FORNECEDOR-DE-NUVEM</div>
+    <div class="sample3">Instalado pelos clientes na sua própria infraestrutura</div>
+    <div class="sample4">Infraestrutura definida como código em REPOSITORIO</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Armazenamento de dados:</th>
+   <td>
+    <div class="sample1">Base de dados relacional: BASE-DE-DADOS VERSAO (gerida)</div>
+    <div class="sample2">Armazenamento de objetos para os ficheiros carregados</div>
+    <div class="sample3">Cache / message broker: PRODUTO</div>
+    <div class="sample4">Ficheiros locais (JSON, SQLite) no dispositivo do utilizador</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Tecnologias de interface:</th>
+   <td>
+    <div class="sample1">HTML, CSS, JavaScript/TypeScript, FRAMEWORK</div>
+    <div class="sample2">Toolkit de interface nativo ou multiplataforma: TOOLKIT</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Tecnologias de segurança:</th>
+   <td>
+    <div class="sample1">Autenticação: início de sessão único (SSO) com OpenID Connect, com autenticação multifator</div>
+    <div class="sample2">Autenticação entre serviços: identidade de workload ou TLS mútuo</div>
+    <div class="sample3">Autorização: controlo de acesso baseado em funções</div>
+    <div class="sample4">Cifragem: TLS 1.2+ em trânsito, chaves geridas pelo fornecedor em repouso</div>
+    <div class="sample1">Segredos: guardados em COFRE-DE-SEGREDOS, nunca no código nem nas imagens</div>
+   </td>
+  </tr>
+ </table>
+ </div>
+
+ </div> <!-- /typeofimplementation -->
+
+
+
+ <div id="runtime">
+ <h3>Ambiente de execução e configuração</h3>
+
+ <div class="todo">
+  A FAZER: Listem e descrevam os objetos de execução que compõem um sistema em funcionamento.
+  Estes objetos podem ser referidos pelo nome nas secções seguintes.
+ </div>
+
+ <div class="axial">
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr>
+   <th>Componentes:</th>
+   <td>
+    <div class="sample1">web: serve a interface e a API; sem estado, N réplicas</div>
+    <div class="sample2">worker: processa a fila de tarefas; pode ser escalado de forma independente</div>
+    <div class="sample3">tarefa agendada: limpeza noturna às HORA UTC</div>
+    <div class="sample4">Dependências externas: fornecedor de identidade, fornecedor de pagamentos, serviço de email</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Configuração:</th>
+   <td class="sample1">
+
+    <div>Variáveis de ambiente, documentadas na <a
+    href="../install.html#configuration">referência de configuração</a>.
+    Os valores por omissão são seguros para produção.</div>
+
+    <div>Feature flags: geridas em SERVICO-DE-FLAGS; cada flag tem um responsável
+    e uma data de remoção.</div>
+
+    <div>Segredos: COFRE-DE-SEGREDOS, caminho CAMINHO; rodados a cada X dias, ou
+    de imediato após suspeita de exposição.</div>
+
+   </td>
+  </tr>
+  <tr>
+   <th>Tabelas da base de dados:</th>
+   <td class="sample1">
+    <div>TABELA-UM: Cada linha representa um(a) ...</div>
+    <div>TABELA-DOIS: Cada linha representa um(a) ...</div>
+    <div>As migrações de esquema correm automaticamente em cada implantação e têm de se manter
+    compatíveis com a versão anterior.</div>
+    <div>Consultem o <a
+  href="../design-persistence.html">documento de desenho da persistência</a>.</div>
+   </td>
+  </tr>
+
+  <tr>
+   <th>Ficheiros de dados:</th>
+   <td class="sample1">
+    <div>Bucket de armazenamento de objetos NOME-DO-BUCKET: ficheiros carregados pelos utilizadores; uma regra de ciclo de vida apaga os carregamentos incompletos ao fim de um dia.</div>
+   </td>
+  </tr>
+
+  <tr>
+   <th>Logs:</th>
+   <td class="sample1">
+    <div>Logs estruturados (JSON) escritos na saída padrão e
+    recolhidos por PLATAFORMA-DE-LOGS.  Conservados durante X dias.</div>
+
+    <div>Os logs nunca contêm segredos, tokens nem dados pessoais além
+    do id do utilizador.  Cada entrada inclui um trace id.</div>
+   </td>
+  </tr>
+
+ </table>
+ </div>
+ </div> <!-- /runtime -->
+
+
+
+ <div id="specificfeatures">
+ <h3>Implementação de funcionalidades específicas</h3>
+
+ <div class="todo">
+  A FAZER: Escrevam descrições curtas de algoritmos interessantes
+  ou inesperados, pressupostos limitativos ou qualquer outro
+  detalhe de implementação que afete o trabalho de outros grupos.
+  Por exemplo, operações demoradas que não podem ser interrompidas.   Por exemplo,
+  novas tentativas, limites de pedidos e tempos limite nas chamadas a serviços externos.
+ </div>
+
+ <ul class="sample1">
+  <li><strong>Nome da funcionalidade:</strong> DESCRICAO-EM-1-3-FRASES </li>
+
+  <li><strong>Nome da funcionalidade:</strong> DESCRICAO-EM-1-3-FRASES
+   <ul>
+    <li>DETALHES</li>
+    <li>DETALHES</li>
+   </ul>
+  </li>
+
+ </ul>
+ </div> <!-- /specificfeatures -->
+
+
+
+ <div id="observability">
+ <h3>Observabilidade</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam como os operadores podem saber se o sistema está saudável
+  e o que significa cada alerta.  Cada alerta deve exigir uma ação concreta e
+  ter uma ligação para a sua entrada no <a href="../runbook.html#alerts">runbook</a>.
+ </div>
+
+ <div class="axial">
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr>
+   <th>Objetivos de nível de serviço:</th>
+   <td class="sample1">99,9% dos pedidos à API são bem-sucedidos ao longo de 30 dias; 95% das pesquisas terminam em menos de 500 ms (consultem os <a href="../design-scalability.html#slos">SLO</a>)</td>
+  </tr>
+  <tr>
+   <th>Verificações de saúde:</th>
+   <td class="sample1"><code>/healthz</code> (liveness), <code>/readyz</code> (readiness; verifica a base de dados e a fila)</td>
+  </tr>
+  <tr>
+   <th>Métricas e rastreios:</th>
+   <td class="sample1">Exportados com OpenTelemetry para PLATAFORMA-DE-METRICAS.  Métricas principais: taxa de pedidos, taxa de erros, latência, profundidade da fila, saturação.</td>
+  </tr>
+  <tr>
+   <th>Painéis:</th>
+   <td class="sample1"><a href="LIGACAO-PARA-PAINEL">Visão geral do serviço</a>, <a href="LIGACAO-PARA-PAINEL">Dependências</a></td>
+  </tr>
+  <tr>
+   <th>Alertas:</th>
+   <td class="sample1">
+    <div>Orçamento de erro a ser consumido depressa: chama a pessoa de piquete.  Runbook: <a href="../runbook.html#higherrorrate">HIGH-ERROR-RATE</a>.</div>
+    <div>Profundidade da fila acima de N durante 15 minutos: abre um pedido.  Runbook: <a href="../runbook.html#queuebacklog">QUEUE-BACKLOG</a>.</div>
+   </td>
+  </tr>
+ </table>
+ </div>
+ </div> <!-- /observability -->
+
+
+
+
+ <div id="operationalprocedures">
+ <h3>Procedimentos operacionais (runbook)</h3>
+
+ <p class="sample1">Implantar, reverter, reiniciar, escalar, rodar segredos,
+ restaurar a partir de cópia de segurança e a limpeza periódica estão em listas de verificação nos
+ <a href="../runbook.html#procedures">Procedimentos de rotina</a> do runbook, a cargo de
+ RESPONSAVEL-DO-SERVICO.  Este documento explica porque funcionam; o runbook diz
+ o que fazer.</p>
+ </div> <!-- /operationalprocedures -->
+
+
+
+ <div id="backup">
+ <h3>Cópia de segurança, restauro e recuperação de desastres</h3>
+
+ <div class="todo">
+  A FAZER: Indiquem o que tem cópia de segurança, com que frequência, onde e quanto tempo
+  demora um restauro.  Uma cópia de segurança que nunca foi restaurada não é uma
+  cópia de segurança: registem quando foi testado o último restauro.
+ </div>
+
+ <div class="axial">
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr><th>O que tem cópia de segurança:</th><td class="sample1">Base de dados (contínua, com recuperação para um ponto no tempo), armazenamento de objetos (com versões), configuração (no controlo de versões)</td></tr>
+  <tr><th>Objetivo de ponto de recuperação (RPO):</th><td class="sample1">No máximo 5 minutos de perda de dados</td></tr>
+  <tr><th>Objetivo de tempo de recuperação (RTO):</th><td class="sample1">Serviço restabelecido em 4 horas</td></tr>
+  <tr><th>Onde:</th><td class="sample1">Numa conta e região separadas, imutável durante X dias</td></tr>
+  <tr><th>Procedimento de restauro:</th><td class="sample1">Consultem <a href="../runbook.html#procedures">Restaurar a partir de cópia de segurança</a> no runbook.  Último teste: AAAA-MM-DD.</td></tr>
+ </table>
+ </div>
+ </div> <!-- /backup -->
+
+
+
+ <div id="incidents">
+ <h3>Piquete e resposta a incidentes</h3>
+
+ <p class="sample1">A escala e o caminho de escalamento estão na secção <a
+ href="../runbook.html#oncall">Piquete</a> do runbook; os níveis de
+ gravidade e a forma de conduzir um incidente em <a
+ href="../runbook.html#incidents">Incidentes</a>; o que se aprende
+ depois, na <a href="../postmortem.html#incident">revisão de
+ incidente</a>.  Registem aqui apenas o que é específico da forma como este sistema
+ falha.</p>
+ </div> <!-- /incidents -->
+
+
+
+ <div id="security">
+ <h3>Segurança</h3>
+
+ <div class="todo">
+   A FAZER: Escrevam notas sobre segurança que ajudem os engenheiros de operações a manter o
+   sistema seguro enquanto está em funcionamento.  Para o modelo de ameaças, consultem o <a
+   href="../design-security.html">desenho de segurança</a>.
+ </div>
+
+ <p>Tomamos as seguintes precauções para tornar o sistema seguro:</p>
+
+ <ul class="sample1">
+  <li>Contas de serviço com privilégio mínimo; nenhuma credencial de administrador partilhada</li>
+  <li>Dependências e imagens base corrigidas no prazo de X dias após um aviso crítico; as nossas próprias correções seguem a <a href="../security-policy.html#response">política de segurança</a></li>
+  <li>Registo de auditoria das ações administrativas, conservado durante X dias</li>
+ </ul>
+
+ <p>A segurança do sistema depende dos seguintes fatores
+ externos:</p>
+
+ <ul class="sample1">
+  <li>O fornecedor de identidade impor a autenticação multifator</li>
+  <li>O isolamento de rede e a gestão de chaves do fornecedor de nuvem</li>
+  <li>FATOR</li>
+ </ul>
+ </div> <!-- /security -->
+
+
+
+ <div id="performance">
+ <div id="scalability">
+ <h3>Desempenho e escalabilidade</h3>
+
+ <div class="todo">
+   A FAZER:  Escrevam notas sobre desempenho, capacidade e custo que ajudem os
+   engenheiros de operações a operar o sistema de forma eficiente.
+ </div>
+
+ <p class="sample1">NOTAS-SOBRE-DESEMPENHO: carga esperada, estrangulamentos conhecidos, cache.</p>
+
+ <p class="sample1">NOTAS-SOBRE-ESCALABILIDADE: o que escala horizontalmente, o que não escala, limites de capacidade.</p>
+
+ </div> <!-- /scalability -->
+ </div> <!-- /performance -->
+
+
+
+ <div id="knownissues">
+ <h3>Problemas conhecidos</h3>
+
+ <div class="todo">
+   A FAZER: Listem as particularidades operacionais que parecem falhas mas não o são,
+   e os problemas reais que têm uma solução provisória mas ainda não têm correção.
+ </div>
+
+ <ul class="sample1">
+  <li>A latência sobe durante alguns minutos após cada implantação, enquanto as caches aquecem; é o esperado.</li>
+  <li><a href="#">ID-DO-PEDIDO</a> DESCRICAO.  SOLUCAO-PROVISORIA: PASSOS.</li>
+ </ul>
+ </div> <!-- /knownissues -->
+
+
+ <div id="checklist">
+ <h3>Lista de verificação das notas de implementação</h3>
+
+ <dl>
+
+  <dt>Estas notas de implementação dão informação suficiente aos
+  engenheiros de operações e de piquete?</dt>
+
+  <dd>Sim, estas notas foram revistas pela equipa de operações, usadas
+  num game day (exercício de simulação) ou num incidente, e as alterações pedidas foram
+  incorporadas.</dd>
+
+  <dd>Não, estas notas apenas resumem partes de um <a
+  href="LIGACAO-PARA-MANUAL-DE-OPERACOES">manual de operações</a> mais extenso.</dd>
+
+  <dd>Não, há sempre um membro da equipa de desenvolvimento de piquete quando a
+  equipa de operações possa precisar de ajuda.  Isto está indicado no documento
+  <a href="../resource-needs.html">Necessidades de recursos</a> e na
+  <a href="LIGACAO-PARA-ESCALA-DE-PIQUETE">escala de piquete</a>.</dd>
+
+
+  <dt>Estas notas de implementação foram comunicadas às equipas de
+  operações e de desenvolvimento e às outras partes interessadas?</dt>
+
+  <dd>Sim, todos tiveram oportunidade de as rever.  Os comentários são
+  bem-vindos.</dd>
+
+  <dd>Sim, há uma ligação para elas em cada alerta e painel.</dd>
+
+  <dd>Não, alguns programadores ou engenheiros de operações não conhecem
+  este documento.  Este é um risco registado na secção <a
+  href="../plan.html#risks">Gestão de riscos</a> do <a
+  href="../plan.html">Plano de projeto</a>.</dd>
+
+ </dl>
+ </div> <!-- /checklist -->
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/implementation-notes.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Lista de riscos</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+ <h2><a href="../plan.html">Plano de projeto</a> &gt; Lista de riscos</h2>
+
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>ANO/MES/DIA por NOME-DA-PESSOA</td>
+  </tr>
+
+
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../plan.html">Plano de projeto</a></div>
+    <div><a href="../status-report.html">Relatório de estado</a></div>
+    <div><a href="../sdm.html">Metodologia de desenvolvimento de software</a></div>
+    </td>
+  </tr>
+
+  <tr>
+   <th>Referências:</th>
+   <td>
+    <div>ISO 31000:2018, <em>Risk management - Guidelines</em> (Gestão do risco - Linhas de orientação)</div>
+    <div><em>Taxonomy-Based Risk Identification</em>, CMU/SEI-93-TR-006,
+    de Carr, Konda, Monarch, Ulrich e Walker (SEI)</div>
+    <div>NIST SP 800-218, <em>Secure Software Development Framework (SSDF)</em></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este documento
+  regista os principais riscos do projeto e os planos para os controlar.
+  Para cada risco, o plano deve incluir:<dl>
+      <dt>Plano de mitigação</dt><dd>Medidas que vão executar já,
+      para reduzir a probabilidade e/ou o impacto do risco.
+      Em alternativa, podem decidir aceitar o risco.</dd>
+      <dt>Indicador</dt><dd>
+      Um sinal que vão acompanhar para determinar se o risco começa a
+      ter impacto no projeto.  Prefiram um sinal mensurável que já seja
+      recolhido, como uma métrica ou um painel (dashboard).
+      </dd>
+      <dt>Plano de contingência</dt><dd>
+      O que vão fazer se o risco se concretizar.
+      Podem especificar alguns planos de contingência gerais.
+      Nesse caso, só precisam de indicar um plano de contingência
+      se tiverem um plano específico para esse risco em particular.
+      </dd>
+      <dt>Responsável</dt><dd>
+      Uma pessoa identificada que acompanha o indicador e tem autoridade
+      para acionar o plano de contingência.  Uma equipa ou "o cliente" não
+      é um responsável.
+      </dd>
+  </dl>
+  A gravidade de um risco é a sua probabilidade multiplicada pelo seu impacto.
+  Os riscos são classificados como menores se tiverem probabilidade baixa, impacto
+  desprezável, ou probabilidade média e impacto marginal.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Revejam estas listas regularmente, pelo menos uma vez por iteração ou
+  marco, e sempre que algo significativo mude.  Devem ser
+  revistas de tempos a tempos pelos clientes, programadores, segurança e
+  operações.  Considerem todas as categorias: valor do produto, entrega,
+  pessoas, tecnologia, segurança e cadeia de fornecimento, regulamentar e
+  legal, fornecedores, e a utilização de ferramentas de IA.
+ </div>
+
+ <div id="continency">
+    <h3>Planos de contingência gerais</h3>
+    <dl>
+    <dt>Riscos catastróficos</dt>
+
+    <dd class="sample1">Se ocorrer um risco catastrófico, faremos uma
+    reavaliação honesta da viabilidade do projeto e envolveremos
+    as partes interessadas relevantes do projeto.</dd>
+
+    <dd class="sample2">Se ocorrer um risco catastrófico, vamos parar
+    o projeto.  Levaremos connosco as lições aprendidas e quaisquer
+    subprodutos valiosos do projeto.</dd>
+
+    <dd class="sample3">Não reconhecemos nenhum risco catastrófico.
+    Se ocorrer um, vamos fingir que está tudo bem e esperar que
+    nenhuma das partes interessadas repare.</dd>
+
+
+    <dt>Riscos que consomem recursos de desenvolvimento.</dt>
+
+    <dd class="sample1">O projeto tem um prazo fixo.  O
+    backlog está ordenado.  Se perdermos tempo, reduzimos o
+    âmbito a partir do fundo do backlog.</dd>
+
+    <dd class="sample2">As funcionalidades especificadas são todas essenciais.
+    Se perdermos tempo, adiamos a entrega.</dd>
+
+    <dd class="sample3">Se perdermos tempo, estimaremos o tempo
+    das funcionalidades restantes e reuniremos com os clientes para
+    reconsiderar o âmbito e a data de entrega.</dd>
+
+    <dt>Incidentes de segurança</dt>
+
+    <dd class="sample1">Seguimos o nosso <a href="../runbook.html#incidents">plano de
+    resposta a incidentes</a>: conter,
+    avaliar, notificar os utilizadores afetados e as autoridades dentro dos prazos
+    legais, corrigir e fazer uma <a
+    href="../postmortem.html#incident">revisão</a> sem atribuição de culpa (blameless).  Corrigir o incidente tem
+    prioridade sobre o trabalho planeado.</dd>
+
+    <dt>OUTRO TIPO DE RISCO</dt>
+    <dd>OUTRO PLANO DE CONTINGENCIA</dd>
+
+    </dl>
+ </div> <!-- /contingency -->
+
+ <div id="risks">
+ <h3>Riscos principais</h3>
+ <table border="1" cellpadding="3" cellspacing="2" width="100%"  class="sample1">
+  <tr>
+  <th>Nome</th>
+   <th>Descrição</th>
+   <th>Probabilidade</th>
+   <th>Impacto</th>
+   <th>Plano</th>
+   <th>Estado</th>
+   <th>Responsável</th>
+  </tr>
+
+  <tr>
+   <td>Valor</td>
+   <td>Os utilizadores podem não adotar o produto nem pagar por ele, porque o problema
+   é menos penoso do que julgamos.
+   </td>
+   <td>Média</td>
+   <td>Catastrófico</td>
+   <td>
+   Testar os pressupostos mais arriscados com protótipos e um piloto pago
+   antes de construir o âmbito completo.
+   Indicador: ativação e retenção dos utilizadores do piloto face às
+   métricas de sucesso.
+   Contingência: mudar de rumo (pivot) ou parar na próxima revisão de marco.
+   </td>
+   <td>Âmbar</td>
+   <td>Product Owner</td>
+  </tr>
+
+  <tr>
+   <td>Cadeia de fornecimento</td>
+   <td>Uma dependência open source comprometida ou vulnerável, uma ferramenta de
+   compilação ou um passo do pipeline pode chegar à produção.
+   </td>
+   <td>Média</td>
+   <td>Crítico</td>
+   <td>Fixar e rever as dependências, analisá-las na CI, gerar um SBOM
+   para cada versão, proteger o pipeline e assinar os artefactos de compilação
+   (ver SLSA).
+   Indicador: constatações abertas de gravidade alta com mais de 7 dias.
+   Contingência: reversão, correção e execução do plano de incidentes.
+   </td>
+   <td>Verde</td>
+   <td>Programador principal</td>
+  </tr>
+
+  <tr>
+   <td>Privacidade e regulamentação</td>
+   <td>Podemos não cumprir obrigações do Regulamento Geral sobre a Proteção de Dados (RGPD) ou de legislação de privacidade
+   semelhante, de legislação de acessibilidade ou de segurança de produtos que se nos aplique.
+   </td>
+   <td>Média</td>
+   <td>Crítico</td>
+   <td>Identificar a regulamentação aplicável no arranque; concluir uma avaliação
+   de impacto sobre a proteção de dados antes da beta pública; rever com o jurídico
+   em cada marco.
+   Indicador: ações de conformidade em aberto na lista de verificação de lançamento.
+   </td>
+   <td>Âmbar</td>
+   <td>Responsável de entrega</td>
+  </tr>
+
+  <tr>
+   <td>Pessoa-chave</td>
+   <td>Só uma pessoa compreende a infraestrutura e o processo de
+   implantação.
+   </td>
+   <td>Alta</td>
+   <td>Crítico</td>
+   <td>Trabalhar em par na infraestrutura, manter a infraestrutura como código e o
+   <a href="../runbook.html">runbook</a> atualizados, e rodar as implantações pela equipa.
+   Indicador: número de pessoas que implantaram em produção no
+   último mês.
+   </td>
+   <td>Âmbar</td>
+   <td>Responsável de entrega</td>
+  </tr>
+
+  <tr>
+   <td>Âmbito</td>
+   <td>O total das funcionalidades pedidas pode ir além
+   do que a equipa de desenvolvimento consegue entregar no tempo disponível.</td>
+   <td>Alta</td>
+   <td>Marginal</td>
+   <td>Ordenar o backlog por valor; entregar incrementos pequenos e utilizáveis;
+   rever o âmbito em cada marco.
+   Indicador: a data de conclusão prevista a partir do débito (throughput) ultrapassa a
+   data do marco.
+   </td>
+   <td>Verde</td>
+   <td>Product Owner</td>
+  </tr>
+
+
+  </table>
+
+  <h3>Riscos menores</h3>
+
+
+  <div class="todo">
+  A FAZER: Revejam esta lista regularmente,
+  para decidir se a probabilidade ou o impacto de um risco
+  aumentou ao ponto de o tornar um risco "principal".
+ </div>
+ <table border="1" cellpadding="3" cellspacing="2" width="100%"  class="sample1">
+  <tr>
+  <th>Nome</th>
+   <th>Descrição</th>
+   <th>Probabilidade</th>
+   <th>Impacto</th>
+   <th>Estratégia de mitigação</th>
+   <th>Estado</th>
+   <th>Responsável</th>
+  </tr>
+
+  <tr>
+   <td>Dependência de fornecedor (lock-in)</td>
+   <td>Um fornecedor cloud ou SaaS pode subir os preços, mudar as condições ou
+   descontinuar um serviço de que dependemos.</td>
+   <td>Baixa</td>
+   <td>Crítico</td>
+   <td>
+   Preferir normas abertas e serviços portáveis; manter os dados exportáveis;
+   documentar um plano de saída para cada fornecedor crítico.
+   </td>
+   <td>Verde</td>
+   <td>Responsável de entrega</td>
+  </tr>
+
+  <tr>
+   <td>Trabalho assistido por IA</td>
+   <td>Código, testes ou texto produzidos com assistentes de IA podem estar errados,
+   ser inseguros, divulgar dados confidenciais ou trazer obrigações de licença.</td>
+   <td>Média</td>
+   <td>Marginal</td>
+   <td>Usar apenas ferramentas aprovadas; o código gerado tem a mesma revisão e
+   os mesmos testes que qualquer outro código; nunca colar segredos ou dados pessoais em
+   prompts.
+   </td>
+   <td>Verde</td>
+   <td>Programador principal</td>
+  </tr>
+
+  <tr>
+   <td>IA no produto</td>
+   <td>As funcionalidades que usam modelos de IA podem produzir resultados nocivos ou enviesados
+   ou ficar abrangidas pelo Regulamento (UE) 2024/1689 (Regulamento da Inteligência Artificial).</td>
+   <td>Baixa</td>
+   <td>Crítico</td>
+   <td>Classificar cada funcionalidade de IA por risco antes de a construir; avaliar
+   a qualidade e o enviesamento dos resultados; manter uma pessoa no circuito nas decisões
+   que afetam pessoas.
+   </td>
+   <td>Verde</td>
+   <td>Product Owner</td>
+  </tr>
+
+  <tr>
+   <td>Acessibilidade</td>
+   <td>O sistema, tal como entregue, pode excluir utilizadores com deficiência e violar
+   requisitos de acessibilidade.</td>
+   <td>Baixa</td>
+   <td>Crítico</td>
+   <td>Desenhar para o nível AA das WCAG 2.2; verificações automáticas na CI; testar com
+   tecnologias de apoio em cada incremento; auditoria externa antes da
+   disponibilidade geral.
+   </td>
+   <td>Verde</td>
+   <td>Responsável de desenho UX</td>
+  </tr>
+
+  <tr>
+   <td>Custo de funcionamento</td>
+   <td>Os custos da cloud e dos serviços pagos por utilização podem crescer mais depressa
+   do que a receita ou o orçamento.</td>
+   <td>Média</td>
+   <td>Marginal</td>
+   <td>Alertas de orçamento; rever o custo por utilizador ativo todos os meses; desligar
+   os ambientes inativos.
+   </td>
+   <td>Verde</td>
+   <td>Responsável de entrega</td>
+  </tr>
+
+  <tr>
+   <td>Estimativa</td>
+   <td>A equipa pode não conseguir prever a entrega,
+    o que impede os clientes de decidir prioridades com eficácia.</td>
+   <td>Média</td>
+   <td>Marginal</td>
+   <td>
+   Prever a partir do débito medido, e não apenas de estimativas, e
+   comparar as previsões com os valores reais em cada marco.
+   </td>
+   <td>Verde</td>
+   <td>Responsável de entrega</td>
+  </tr>
+
+  <tr>
+   <td>Alterações</td>
+   <td>As necessidades mudam depois de o trabalho sobre elas ter começado,
+   e o esforço é desperdiçado.</td>
+   <td>Baixa</td>
+   <td>Marginal</td>
+   <td>Manter os itens de trabalho pequenos e detalhar apenas os próximos;
+   em projetos orientados por plano, usar um procedimento de controlo de alterações
+   para que só se façam alterações quando o custo compensa.</td>
+   <td>Verde</td>
+   <td>Product Owner</td>
+  </tr>
+
+  <tr>
+   <td>Manutenibilidade</td>
+   <td>A dívida técnica pode atrasar a entrega e tornar o sistema
+   difícil de manter.</td>
+   <td>Baixa</td>
+   <td>Marginal</td>
+   <td>Revisão de código, testes automáticos e uma parte fixa de cada
+   iteração para refatorização e atualizações.</td>
+   <td>Verde</td>
+   <td>Programador principal</td>
+  </tr>
+
+
+
+  <tr class="sample1">
+   <td>NOME-DO-RISCO</td>
+   <td>UMA-A-TRES-FRASES</td>
+   <td>Baixa | Média | Alta</td>
+   <td>Desprezável | Marginal | Crítico | Catastrófico</td>
+   <td>UMA-A-TRES-FRASES</td>
+   <td>Vermelho | Âmbar | Verde | Fechado</td>
+   <td>NOME-DA-PESSOA</td>
+  </tr>
+
+  </table>
+
+  <div class="tier2">
+   <h4>Valores possíveis do estado de um risco:</h4>
+   <dl>
+    <dt>Vermelho</dt><dd>Ativo e com impacto no projeto</dd>
+    <dt>Âmbar</dt><dd>Ativo, mas contido sem impacto no âmbito nem no prazo de entrega.</dd>
+    <dt>Verde</dt><dd>ainda não ativo</dd>
+    <dt>Fechado</dt><dd>Já não é possível, ou foi aceite e registado como decisão</dd>
+   </dl>
+  </div>
+
+ </div> <!-- /strategy -->
+
+
+ <div id="checklist">
+ <h3>Lista de verificação de riscos</h3>
+
+ <dl>
+
+  <dt>Os planos preveem um indicador para detetar quando cada um dos riscos se torna ativo?</dt>
+
+  <dd class="sample1">Sim, se todas as atividades forem executadas como planeado,
+  saberemos se algum dos riscos se está a tornar problemático.</dd>
+
+  <dd class="sample2">Não, alguns riscos podem apanhar-nos desprevenidos.</dd>
+
+
+  <dt>Foram atribuídos os "responsáveis pelos riscos" certos para os acompanhar?</dt>
+
+  <dd class="sample1">Sim, para cada risco o responsável atribuído consegue detetar
+  o indicador, pode acionar o plano de contingência e é a pessoa
+  que sofrerá com o risco.</dd>
+
+  <dd class="sample2">Não, em alguns casos o responsável atribuído pode não
+  reparar ou não se importar, ou não tem autoridade suficiente.</dd>
+
+
+  <dt>Cada risco tem uma estratégia de mitigação,
+  ou o risco é aceitável?</dt>
+
+  <dd class="sample1">Sim, temos planos para controlar cada risco.</dd>
+
+  <dd class="sample2">Sim, temos planos para controlar alguns riscos e
+  aceitámos outros (os riscos de segurança aceites também ficam registados no
+  <a href="../threat-model.html#acceptedrisks">modelo de ameaças</a>).</dd>
+
+  <dd class="sample3">Não, este plano deixa vários riscos em aberto.</dd>
+
+
+  <dt>Cada risco tem um plano de contingência?</dt>
+
+  <dd class="sample1">Sim, a maior parte dos riscos custa tempo de desenvolvimento e
+  aplica-se o plano geral, e para cada um dos restantes existe um
+  plano de contingência acima. </dd>
+
+  <dd class="sample2">Não, há alguns riscos para os quais ainda temos de planear.</dd>
+
+
+  <dt>Foram considerados os riscos de segurança, de cadeia de fornecimento, regulamentares, de fornecedores e de
+  pessoas-chave, e não apenas os riscos de entrega?</dt>
+
+  <dd class="sample1">Sim, cada categoria foi revista com os especialistas
+  relevantes.</dd>
+
+  <dd class="sample2">Não, até agora só considerámos o calendário e o âmbito.</dd>
+
+
+  <dt>Este plano de controlo de riscos foi comunicado à equipa de desenvolvimento e
+  às outras partes interessadas?</dt>
+
+
+  <dd class="sample1">Sim, este documento é mantido no repositório do
+  projeto e os riscos principais aparecem em cada <a
+  href="../status-report.html">relatório de estado</a>.  Também será
+  discutido com os clientes antes de se comprometerem com o projeto.
+  Os comentários são bem-vindos.</dd>
+
+  <dd class="sample2">Não, a nossa cultura não permite discutir riscos.</dd>
+
+
+  <dt>Existe um procedimento para identificar novos riscos e
+  rever os existentes?</dt>
+
+  <dd class="sample1">Sim, os riscos são revistos em cada revisão de iteração
+  ou reunião de marco, e qualquer pessoa pode acrescentar um a qualquer momento.</dd>
+
+  <dd class="sample2">A DEFINIR</dd>
+
+
+  <dt>Tendo em conta estes riscos, vale a pena executar o projeto?</dt>
+
+  <dd class="sample1">Sim, é um projeto de baixo risco</dd>
+
+  <dd class="sample2">Não, outros projetos podem entregar o mesmo valor com menor risco.</dd>
+
+  <dd class="sample3">Sim. É um projeto invulgarmente arriscado pelos
+  padrões comerciais, mas acreditamos que temos aqui planos adequados,
+  tendo em conta o valor que o projeto pode entregar.</dd>
+
+
+  <dt>Existe um canal de comunicação seguro e anónimo
+  que permita aos membros da equipa levantar preocupações junto da direção?</dt>
+
+  <dd class="sample1">Sim</dd>
+
+  <dd class="sample2"> Não, tudo depende da atenção e da
+  força de caráter do gestor de projeto.</dd>
+
+ </dl>
+ </div> <!-- /checklist -->
+
+
+
+</div>
+
+<div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/risks.html">words
+  of wisdom</a> and discuss ways to improve this template.
+</div> <!-- /todo -->
+
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

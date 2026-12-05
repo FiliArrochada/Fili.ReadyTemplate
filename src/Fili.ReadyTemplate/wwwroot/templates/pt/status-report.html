@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Relatório de estado</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Relatório de estado</h2>
+
+ <h3>Informação do projeto</h3>
+ <div class="todo">
+  A FAZER: Copiem este ficheiro para cada relatório de estado, ou mantenham
+  um único ficheiro no controlo de versões e deixem que o seu histórico
+  guarde os relatórios anteriores.  Preencham a informação abaixo e,
+  sempre que possível, limitem-na a um ecrã: liguem para os dashboards e
+  para o issue tracker (sistema de gestão de pedidos) em vez de copiarem
+  os seus dados.  Avisem as partes interessadas no canal da equipa quando
+  este relatório estiver disponível.
+ </div>
+
+ <div class="todo">
+  A FAZER: Editem as linhas da tabela seguinte.  Algumas linhas têm
+  vários exemplos; selecionem/editem apenas um.
+ </div>
+
+ <div id="projectinfo">
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Data do relatório de estado:</th>
+   <td>ANO/MES/DIA (período abrangido: de ANO/MES/DIA a ANO/MES/DIA)</td>
+  </tr>
+  <tr>
+   <th>Estado geral:</th>
+   <td>
+    <div class="sample1">Verde: dentro do previsto.  Não é necessária ajuda.</div>
+    <div class="sample2">Âmbar: em risco.  Os problemas estão a ser resolvidos dentro da equipa.</div>
+    <div class="sample3">Vermelho: fora do previsto.  É necessária uma decisão ou ajuda da gestão e das partes interessadas.</div>
+    <div class="sample4">Concluído (ou Interrompido): este é o relatório de estado final.</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Próximo marco / versão:</th>
+   <td>NOME-DO-MARCO, versão X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Data do marco:</th>
+   <td>
+    <div>Estimativa original: ANO/MES/DIA</div>
+    <div>Previsão atual: ANO/MES/DIA (85% de confiança)</div>
+
+    <div class="sample1">Alteração desde o último relatório: sem alteração</div>
+    <div class="sample2">Alteração desde o último relatório: atraso de 2 dias</div>
+    <div class="sample3">Alteração desde o último relatório: ganho de 4 dias</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../plan.html">Plano de projeto</a> &gt;
+         <a href="../resource-needs.html">Necessidades de recursos</a></div>
+    <div><a href="../plan.html">Plano de projeto</a> &gt;
+         <a href="../risks.html">Lista de riscos</a></div>
+    <div><a href="../qa-plan.html">Plano de QA</a></div>
+    <div><a href="LIGACAO-PARA-DASHBOARD">Dashboards de entrega e de produto</a></div>
+    <div><a href="../glossary.html">Glossário</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /projectinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este relatório ajuda a manter as
+  partes interessadas informadas sobre o estado do projeto, para que
+  possam ajustar corretamente as expectativas.  Explicações
+  fundamentadas de pequenas alterações no calendário são muito melhores
+  do que grandes atrasos sem explicação, e um Âmbar cedo é melhor do que
+  um Vermelho tardio.
+ </div> <!-- /processimpact -->
+
+ <div id="ragsummary">
+ <h3>Estado por área</h3>
+ <div class="todo">
+  A FAZER: Classifiquem cada área como Vermelho, Âmbar ou Verde, indiquem
+  a tendência desde o último relatório e expliquem numa linha cada
+  classificação que não seja Verde.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1" width="100%">
+  <tr>
+   <th>Área</th>
+   <th>Estado</th>
+   <th>Tendência</th>
+   <th>Comentário</th>
+  </tr>
+  <tr>
+   <td>Resultados e âmbito</td>
+   <td>Verde</td>
+   <td>A melhorar</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td>Calendário</td>
+   <td>Âmbar</td>
+   <td>A piorar</td>
+   <td>A integração com o fornecedor de pagamentos demorou mais 2 semanas do que o previsto.</td>
+  </tr>
+  <tr>
+   <td>Orçamento e custos de funcionamento</td>
+   <td>Verde</td>
+   <td>Estável</td>
+   <td>62% do orçamento gasto a 58% do tempo previsto.</td>
+  </tr>
+  <tr>
+   <td>Qualidade, segurança e acessibilidade</td>
+   <td>Verde</td>
+   <td>Estável</td>
+   <td></td>
+  </tr>
+  <tr>
+   <td>Equipa e recursos</td>
+   <td>Âmbar</td>
+   <td>Estável</td>
+   <td>Um programador de licença durante 3 semanas a partir de DATA.</td>
+  </tr>
+ </table>
+ </div> <!-- /ragsummary -->
+
+ <div id="metrics">
+ <h3>Métricas-chave</h3>
+ <div class="todo">
+  A FAZER: Indiquem sempre as mesmas poucas métricas, para que as
+  tendências sejam visíveis.  Incluam a métrica estrela polar (north-star) e os
+  resultados-chave da <a
+  href="../proposal.html#successmetrics">proposta</a> e, quando se
+  aplicarem, as métricas do fluxo de entrega.  Liguem cada valor à sua fonte.
+ </div>
+
+ <div class="tip">
+  DICA: As métricas do fluxo de entrega, como as popularizadas pela investigação <a class="def" href="../glossary-std.html#dorametrics">DORA</a>
+  (frequência de implantação, tempo de execução das alterações, taxa de
+  falha das alterações, tempo de recuperação de implantações falhadas e
+  taxa de retrabalho de implantações), descrevem a saúde do sistema de
+  entrega.  Usem-nas para detetar tendências e iniciar conversas,
+  nunca para comparar ou classificar pessoas ou equipas.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1" width="100%">
+  <tr>
+   <th>Métrica</th>
+   <th>Último relatório</th>
+   <th>Este relatório</th>
+   <th>Objetivo</th>
+  </tr>
+  <tr>
+   <td>Métrica estrela polar: clubes ativos por semana</td>
+   <td>85</td>
+   <td>112</td>
+   <td>400 até DATA</td>
+  </tr>
+  <tr>
+   <td>Frequência de implantação</td>
+   <td>4 por semana</td>
+   <td>6 por semana</td>
+   <td>Diária</td>
+  </tr>
+  <tr>
+   <td>Tempo de execução das alterações (mediana, do commit à produção)</td>
+   <td>2,5 dias</td>
+   <td>1,8 dias</td>
+   <td>&lt; 1 dia</td>
+  </tr>
+  <tr>
+   <td>Taxa de falha das alterações</td>
+   <td>8%</td>
+   <td>12%</td>
+   <td>&lt; 10%</td>
+  </tr>
+  <tr>
+   <td>Tempo de recuperação de implantações falhadas (mediana)</td>
+   <td>40 min</td>
+   <td>25 min</td>
+   <td>&lt; 1 hora</td>
+  </tr>
+  <tr>
+   <td>Defeitos em aberto (críticos / altos / outros); vulnerabilidades com mais de 7 dias</td>
+   <td><a href="CONSULTA-NO-ISSUE-TRACKER">0 / 3 / 21</a>; 1</td>
+   <td><a href="CONSULTA-NO-ISSUE-TRACKER">0 / 2 / 17</a>; 0</td>
+   <td>0 / 0 / qualquer; 0</td>
+  </tr>
+  <tr>
+   <td>Esforço e despesa neste período</td>
+   <td>DIAS-PESSOA; MONTANTE</td>
+   <td>DIAS-PESSOA; MONTANTE</td>
+   <td>PREVISTO</td>
+  </tr>
+ </table>
+ </div> <!-- /metrics -->
+
+ <div id="detailedstatus">
+ <h3>Destaques e problemas</h3>
+ <div class="todo">
+  A FAZER: Indiquem 3 a 6 pontos curtos: o que foi entregue, o que correu
+  mal e o motivo de qualquer alteração na previsão.  O texto abaixo é
+  apenas um exemplo; substituam-no pelas vossas próprias palavras.
+ </div>
+
+ <ul class="sample1">
+  <li>Lançado o incremento 2 (jogos e notificações) na versão beta
+  pública; 112 clubes ativos esta semana.</li>
+
+  <li>A taxa de falha das alterações subiu para 12% depois de duas
+  versões das notificações terem exigido reversão.  Acrescentámos testes
+  de contrato ao serviço de notificações.</li>
+
+  <li>A previsão do marco atrasou 2 dias porque a integração com o
+  fornecedor de pagamentos demorou mais do que o previsto.</li>
+
+  <li>Para proteger o marco, passámos o <a
+  href="LIGACAO-PARA-ISSUE-TRACKER">pedido 92</a> e o <a
+  href="LIGACAO-PARA-ISSUE-TRACKER">pedido 101</a> para a próxima versão, porque
+  são os que menos contam para os resultados-chave.</li>
+ </ul>
+ </div> <!-- /detailedstatus -->
+
+ <div id="decisions">
+ <h3>Decisões e ajuda necessária</h3>
+ <div class="todo">
+  A FAZER: Indiquem o que precisam dos leitores deste relatório, quem tem
+  de agir e até quando.  Escrevam "Nenhuma" se não for necessário nada.
+ </div>
+
+ <ul class="sample1">
+  <li>Aprovar a auditoria externa de acessibilidade (MONTANTE) até DATA, ou
+  a beta pública passa para DATA.  Decisão: PATROCINADOR.</li>
+ </ul>
+ </div> <!-- /decisions -->
+
+ <div id="risks">
+ <h3>Gestão de riscos</h3>
+ <div class="todo">
+  A FAZER: Indiquem 3 a 5 dos principais riscos do projeto que ainda
+  estejam por resolver, com o seu estado e responsável.  Esta lista pode
+  ser uma cópia <strong>atualizada</strong> da <a href="../risks.html">lista
+  de riscos</a>, do <a href="../plan.html#risks">plan.html</a> ou de um
+  relatório de estado anterior.
+ </div>
+
+ <ul class="sample1">
+  <li>Vermelho: pessoa-chave.  Só uma pessoa consegue implantar a
+  integração de pagamentos.  Trabalho em par agendado para o próximo
+  sprint.  Responsável: NOME-DA-PESSOA.</li>
+
+  <li>Âmbar: privacidade.  A avaliação de impacto sobre a proteção de
+  dados ainda não foi aprovada; é obrigatória antes da disponibilidade
+  geral.  Responsável: NOME-DA-PESSOA.</li>
+
+  <li>Verde: custo de funcionamento.  O custo por clube ativo está dentro
+  do orçamento.  Responsável: NOME-DA-PESSOA.</li>
+ </ul>
+ </div> <!-- /risks -->
+
+ <div id="upcomingactivity">
+ <h3>Próximas atividades</h3>
+ <div class="todo">
+  A FAZER: Indiquem em alguns pontos o que vão fazer entre agora e o
+  próximo relatório de estado.  O texto abaixo é apenas um exemplo;
+  substituam-no pelas vossas próprias palavras.  Sempre que possível,
+  liguem para o sprint ou para o marco no issue tracker.
+ </div>
+
+ <ul class="sample1">
+  <li>Objetivo do sprint: os organizadores podem cobrar as inscrições de um jogo (<a
+  href="LIGACAO-PARA-ISSUE-TRACKER">quadro do sprint</a>)</li>
+  <li>Corrigir o <a href="LIGACAO-PARA-ISSUE-TRACKER">pedido 130</a> e o
+  <a href="LIGACAO-PARA-ISSUE-TRACKER">pedido 133</a></li>
+  <li>Teste de usabilidade com 5 organizadores, incluindo 2 utilizadores de leitores de ecrã</li>
+  <li>Revisão do sprint e demonstração às partes interessadas: quinta-feira, 1 hora</li>
+  <li>Percorrer a <a href="../release-checklist.html">lista de verificação de lançamento</a></li>
+  <li>Lançar a versão X.Y.Z</li>
+ </ul>
+ </div> <!-- /upcomingactivity -->
+
+ <div id="trackingtoplan">
+ <h3>Acompanhamento face ao plano</h3>
+ <div class="todo">
+  A FAZER: Equipas orientadas por planos: copiem a estrutura de
+  decomposição do trabalho (WBS) do <a href="../plan.html">plano de
+  projeto</a> e colem-na aqui, com uma coluna para o esforço efetivamente
+  gasto até agora.  As equipas iterativas podem, em alternativa, ligar
+  para um gráfico burn-up ou de fluxo cumulativo do marco atual e apagar
+  esta tabela.
+ </div>
+
+ <div class="sample1">
+ <table border="1" cellpadding="3" cellspacing="2">
+ <tr><th>Passo</th><th>Descrição</th><th><div>Horas</div><div>previstas</div></th><th><div>Gastas</div><div>até à data</div></th></tr>
+
+ <tr><th>1.</th><td>Descoberta e preparação</td><td></td><td></td></tr>
+
+ <tr><th>1.1.</th><td class="level2">Investigação com utilizadores e validação do problema</td><td>30h</td><td>0h</td></tr>
+
+ <tr><th>1.2.</th><td class="level2">Integração e formação da equipa</td><td>20h</td><td>0h</td></tr>
+
+ <tr><th>1.3.</th><td class="level2">Repositório, pipeline de CI/CD e ambientes</td><td>15h</td><td>0h</td></tr>
+
+ <tr><th>2.</th><td>Conceção</td><td></td><td></td></tr>
+
+ <tr><th>2.1.</th><td class="level2">Mapeamento de histórias e backlog inicial</td><td>20h</td><td>0h</td></tr>
+
+ <tr><th>2.2.</th><td class="level2">Especificação de requisitos</td><td>20h</td><td>0h</td></tr>
+
+ <tr><th>2.3.</th><td class="level2">Validação dos requisitos com os utilizadores</td><td>10h</td><td>0h</td></tr>
+
+ <tr><th>3.</th><td>Elaboração</td><td></td><td></td></tr>
+
+ <tr><th>3.1.</th><td class="level2">Arquitetura e registos das decisões-chave</td><td>10h</td><td>0h</td></tr>
+
+ <tr><th>3.2.</th><td class="level3">Desenho detalhado (dividido por componente)</td><td></td><td></td></tr>
+
+ <tr><th>3.2.A.</th><td class="level4">Desenho de componentes e de APIs</td><td>10h</td><td>0h</td></tr>
+
+ <tr><th>3.2.B.</th><td class="level4">Desenho de UX e de uma interface de utilizador acessível</td><td>15h</td><td>0h</td></tr>
+
+ <tr><th id="TASK-3.2.C">3.2.C.</th><td class="level4">Desenho do modelo de dados e da proteção de dados</td><td>5h</td><td>0h</td></tr>
+
+ <tr><th>3.3.</th><td class="level3">Modelo de ameaças e revisão do desenho</td><td>8h</td><td>0h</td></tr>
+
+ <tr><th>4.</th><td>Construção (em incrementos)</td><td></td><td></td></tr>
+
+ <tr><th>4.1.A.</th><td class="level2">Entrega de incrementos</td><td></td><td></td></tr>
+
+ <tr><th>4.1.A.1.</th><td class="level3">Incremento 1</td><td>40h</td><td>0h</td></tr>
+
+ <tr><th>4.1.A.2.</th><td class="level3">Incremento 2</td><td>40h</td><td>0h</td></tr>
+
+ <tr><th>4.1.A.3.</th><td class="level3">Incremento 3</td><td>40h</td><td>0h</td></tr>
+
+ <tr><th>4.1.B.</th><td class="level2">Documentação técnica e registos de decisões</td><td>10h</td><td>0h</td></tr>
+
+ <tr><th>4.1.C.</th><td class="level2">Documentação de utilizador e ajuda no produto</td><td>10h</td><td>0h</td></tr>
+
+ <tr><th>4.1.D.</th><td class="level2">Testes</td><td></td><td></td></tr>
+
+ <tr><th>4.1.D.1.</th><td class="level3">Estratégia e planeamento de testes</td><td>8h</td><td>0h</td></tr>
+
+ <tr><th>4.1.D.2.</th><td class="level3">Testes automáticos (escritos com cada funcionalidade)</td><td>40h</td><td>0h</td></tr>
+
+ <tr><th>4.1.D.3.</th><td class="level3">Testes exploratórios, de acessibilidade e de desempenho</td><td>15h</td><td>0h</td></tr>
+
+ <tr><th>4.2.</th><td class="level2">Revisão de segurança e de dependências</td><td>8h</td><td>0h</td></tr>
+
+ <tr><th>5.</th><td>Transição</td><td></td><td></td></tr>
+
+ <tr><th>5.A.</th><td class="level2">Automatização e empacotamento das versões</td><td>5h</td><td>0h</td></tr>
+
+ <tr><th>5.B.</th><td class="level2">Monitorização, <a href="../runbook.html">runbook</a> e passagem ao piquete</td><td>8h</td><td>0h</td></tr>
+
+ <tr><th>5.C.</th><td class="level2">Documentação e formação para outros grupos</td><td>3h</td><td>0h</td></tr>
+
+ <tr><th>6.</th><td>Reflexão</td><td></td><td></td></tr>
+
+ <tr><th>6.1. </th><td class="level2"><a href="../postmortem.html#retrospective">Retrospetivas</a> e revisão dos resultados</td><td>12h</td><td>0h</td></tr>
+
+ <tr><th></th><th>Total</th><th>402 horas</th><th>0h</th></tr>
+ </table>
+ </div>
+ </div> <!-- /trackingtoplan -->
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/status-report.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

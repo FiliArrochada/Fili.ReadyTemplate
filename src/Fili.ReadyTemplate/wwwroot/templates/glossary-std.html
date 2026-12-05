@@ -44,6 +44,7 @@
   <a href="#designgoals_section">Design goals</a> | 
   <a href="#qa_section">QA terms</a> |
   <a href="#qagoals_section">QA goals</a> |
+  <a href="#qmodel2023_section">ISO/IEC 25010:2023 quality model</a> |
   <a href="#additional_section">Additional terms</a> 
  </div>
 
@@ -852,6 +853,9 @@
  <div id="qagoals_section"> 
  <h3>QA Goals</h3>
 
+ <p>These goals keep their original names; the ISO/IEC 25010:2023
+ names are in the <a href="#qmodel2023_section">next group</a>.</p>
+
  <dl>
 
    <dt id="qg_Func_Correctness">Functionality &gt; Correctness</dt>
@@ -1058,6 +1062,243 @@
 
  </dl>
  </div> <!-- /qagoals_section -->
+
+
+ <div id="qmodel2023_section">
+ <h3>ISO/IEC 25010:2023 Product Quality Model</h3>
+
+ <p>The nine characteristics of the 2023 product quality model, each
+ followed by its sub-characteristics.  Where an older QA goal covers
+ roughly the same ground, the entry names it.</p>
+
+ <dl>
+
+   <dt id="q23_FunctionalSuitability">Functional suitability</dt>
+   <dd>The degree to which the product provides functions that meet
+   stated and implied needs when used under specified conditions.</dd>
+
+   <dt id="q23_FunctionalCompleteness">Functional suitability &gt; Functional completeness</dt>
+   <dd>The functions cover all the specified tasks and user objectives.</dd>
+
+   <dt id="q23_FunctionalCorrectness">Functional suitability &gt; Functional correctness</dt>
+   <dd>The product gives accurate results.  Formerly <a href="#qg_Func_Correctness"
+   class="def">Correctness</a>, together with <a href="#qg_Func_Accuracy"
+   class="def">Accuracy</a> and <a href="#qg_Func_Factual" class="def">Factual
+   correctness</a>.</dd>
+
+   <dt id="q23_FunctionalAppropriateness">Functional suitability &gt; Functional appropriateness</dt>
+   <dd>The functions help users accomplish their tasks and objectives,
+   without unnecessary steps.</dd>
+
+   <dt id="q23_PerformanceEfficiency">Performance efficiency</dt>
+   <dd>The degree to which the product performs its functions within
+   time and throughput targets and uses resources economically.</dd>
+
+   <dt id="q23_TimeBehaviour">Performance efficiency &gt; Time behaviour</dt>
+   <dd>Response times and throughput meet requirements.  Formerly <a
+   href="#qg_Scalability_PerformLoad" class="def">Performance under load</a>.</dd>
+
+   <dt id="q23_ResourceUtilization">Performance efficiency &gt; Resource utilization</dt>
+   <dd>The amounts and types of resources used meet requirements.
+   Formerly <a href="#qg_Efficiency" class="def">Efficiency</a>.</dd>
+
+   <dt id="q23_Capacity">Performance efficiency &gt; Capacity</dt>
+   <dd>The maximum limits of the product, such as users or data volume,
+   meet requirements.  Formerly <a href="#qg_Scalability_Volume"
+   class="def">Large data volume</a>.</dd>
+
+   <dt id="q23_Compatibility">Compatibility</dt>
+   <dd>The degree to which the product can exchange information with
+   other products and work alongside them in a shared environment.
+   Formerly <a href="#qg_Func_Compatibility" class="def">Compatibility</a>.</dd>
+
+   <dt id="q23_CoExistence">Compatibility &gt; Co-existence</dt>
+   <dd>The product works while sharing resources with other products,
+   without harming them.</dd>
+
+   <dt id="q23_Interoperability">Compatibility &gt; Interoperability</dt>
+   <dd>The product exchanges information with other systems and uses
+   the information exchanged.</dd>
+
+   <dt id="q23_InteractionCapability">Interaction capability</dt>
+   <dd>The degree to which specified users can interact with the
+   product through its user interface to complete their tasks.  It
+   replaces the older characteristic usability.</dd>
+
+   <dt id="q23_AppropriatenessRecognizability">Interaction capability &gt; Appropriateness recognizability</dt>
+   <dd>Users can tell whether the product suits their needs.  Formerly
+   <a href="#qg_Use_Understand" class="def">Understandability and
+   readability</a>.</dd>
+
+   <dt id="q23_Learnability">Interaction capability &gt; Learnability</dt>
+   <dd>Specified users can learn to use the functions within a given
+   time.  Formerly <a href="#qg_Use_Learnability" class="def">Learnability
+   and memorability</a>.</dd>
+
+   <dt id="q23_Operability">Interaction capability &gt; Operability</dt>
+   <dd>The product is easy to operate and control.  Formerly <a
+   href="#qg_Use_Task" class="def">Task support</a> and <a
+   href="#qg_Use_Efficiency" class="def">Efficiency</a> of use; not the
+   same as the older <a href="#qg_Operability" class="def">Operability</a>,
+   which is about administrators.</dd>
+
+   <dt id="q23_UserErrorProtection">Interaction capability &gt; User error protection</dt>
+   <dd>The product prevents users from making errors and limits their
+   effects.  Formerly <a href="#qg_Use_Safety" class="def">Safety</a>.</dd>
+
+   <dt id="q23_UserEngagement">Interaction capability &gt; User engagement</dt>
+   <dd>The interface presents functions and information in an inviting
+   way that encourages continued use.  Formerly <a href="#qg_Use_Subjective"
+   class="def">Subjective satisfaction</a>.</dd>
+
+   <dt id="q23_Inclusivity">Interaction capability &gt; Inclusivity</dt>
+   <dd>People of different backgrounds, abilities, ages and languages
+   can use the product.  Formerly <a href="#qg_Use_Accessibility"
+   class="def">Accessibility</a>.</dd>
+
+   <dt id="q23_UserAssistance">Interaction capability &gt; User assistance</dt>
+   <dd>People with the widest range of characteristics and capabilities
+   can reach their goals with the product, with support where they need
+   it.</dd>
+
+   <dt id="q23_SelfDescriptiveness">Interaction capability &gt; Self-descriptiveness</dt>
+   <dd>The product makes its capabilities and use obvious without extra
+   documentation or help.  Formerly <a href="#qg_Use_Consistency"
+   class="def">Consistency and familiarity</a>.</dd>
+
+   <dt id="q23_Reliability">Reliability</dt>
+   <dd>The degree to which the product performs its functions under
+   specified conditions for a specified time without interruption or
+   failure.</dd>
+
+   <dt id="q23_Faultlessness">Reliability &gt; Faultlessness</dt>
+   <dd>The product works without fault in normal operation.  Formerly <a
+   href="#qg_Rely_ConsistLoad" class="def">Consistency under load</a> and
+   <a href="#qg_Rely_ConsistConcur" class="def">Consistency under
+   concurrency</a>.</dd>
+
+   <dt id="q23_Availability">Reliability &gt; Availability</dt>
+   <dd>The product is operational and accessible when it is needed.
+   Formerly <a href="#qg_Rely_AvailLoad" class="def">Availability under
+   load</a>.</dd>
+
+   <dt id="q23_FaultTolerance">Reliability &gt; Fault tolerance</dt>
+   <dd>The product keeps working as intended despite hardware or
+   software faults or invalid input.  Formerly <a href="#qg_Func_Robustness"
+   class="def">Robustness</a>.</dd>
+
+   <dt id="q23_Recoverability">Reliability &gt; Recoverability</dt>
+   <dd>After an interruption or failure, the product recovers the data
+   affected and returns to the desired state.  Closest older goal: <a
+   href="#qg_Rely_Longevity" class="def">Longevity</a>.</dd>
+
+   <dt id="q23_Security">Security</dt>
+   <dd>The degree to which the product defends against attack and
+   protects information so that people and systems get only the access
+   they are authorized for.  Formerly <a href="#qg_Security"
+   class="def">Security</a>.</dd>
+
+   <dt id="q23_Confidentiality">Security &gt; Confidentiality</dt>
+   <dd>Data is accessible only to those authorized to access it.</dd>
+
+   <dt id="q23_Integrity">Security &gt; Integrity</dt>
+   <dd>The state of the system and its data are protected from
+   unauthorized change or deletion.</dd>
+
+   <dt id="q23_NonRepudiation">Security &gt; Non-repudiation</dt>
+   <dd>Actions or events can be proven to have taken place, so they
+   cannot be denied later.</dd>
+
+   <dt id="q23_Accountability">Security &gt; Accountability</dt>
+   <dd>The actions of an entity can be traced uniquely to that
+   entity.</dd>
+
+   <dt id="q23_Authenticity">Security &gt; Authenticity</dt>
+   <dd>The identity of a subject or resource can be proved to be the
+   one claimed.</dd>
+
+   <dt id="q23_Resistance">Security &gt; Resistance</dt>
+   <dd>The product keeps operating while under attack by a malicious
+   actor.</dd>
+
+   <dt id="q23_Maintainability">Maintainability</dt>
+   <dd>The degree to which the product can be modified effectively and
+   efficiently to improve, correct or adapt it.</dd>
+
+   <dt id="q23_Modularity">Maintainability &gt; Modularity</dt>
+   <dd>The product is made of separate components, so a change to one
+   has little impact on the others.</dd>
+
+   <dt id="q23_Reusability">Maintainability &gt; Reusability</dt>
+   <dd>A part of the product can be used in more than one system or to
+   build other assets.</dd>
+
+   <dt id="q23_Analysability">Maintainability &gt; Analysability</dt>
+   <dd>The impact of a change, and the cause of a defect or failure,
+   can be assessed efficiently.  Formerly <a
+   href="#qg_Maintainability_Understand" class="def">Understandability</a>.</dd>
+
+   <dt id="q23_Modifiability">Maintainability &gt; Modifiability</dt>
+   <dd>The product can be changed without introducing defects or
+   degrading its quality.  Formerly <a href="#qg_Maintainability_Evolvability"
+   class="def">Evolvability</a>.</dd>
+
+   <dt id="q23_Testability">Maintainability &gt; Testability</dt>
+   <dd>Test criteria can be set and tests run efficiently to check that
+   they are met.  Formerly <a href="#qg_Maintainability_Testability"
+   class="def">Testability</a>.</dd>
+
+   <dt id="q23_Flexibility">Flexibility</dt>
+   <dd>The degree to which the product can be adapted to changes in its
+   requirements, contexts of use or system environment.  New in the
+   2023 model; it absorbs the older portability.</dd>
+
+   <dt id="q23_Adaptability">Flexibility &gt; Adaptability</dt>
+   <dd>The product can be adapted to different or evolving hardware,
+   software or other operational or usage environments.</dd>
+
+   <dt id="q23_Scalability">Flexibility &gt; Scalability</dt>
+   <dd>The product can handle growing or shrinking workloads, or adapt
+   its capacity to them.  Formerly <a href="#qg_Scalability"
+   class="def">Scalability</a>.</dd>
+
+   <dt id="q23_Installability">Flexibility &gt; Installability</dt>
+   <dd>The product can be installed and uninstalled effectively and
+   efficiently in a given environment.  Closest older goal: <a
+   href="#qg_Operability" class="def">Operability</a>.</dd>
+
+   <dt id="q23_Replaceability">Flexibility &gt; Replaceability</dt>
+   <dd>The product can replace another product with the same purpose
+   in the same environment.</dd>
+
+   <dt id="q23_Safety">Safety</dt>
+   <dd>The degree to which the product, under defined conditions, avoids
+   states in which human life, health, property or the environment is
+   endangered.  New in the 2023 model.</dd>
+
+   <dt id="q23_OperationalConstraint">Safety &gt; Operational constraint</dt>
+   <dd>The product keeps its operation within safe parameters or states
+   when it meets an operational hazard.</dd>
+
+   <dt id="q23_RiskIdentification">Safety &gt; Risk identification</dt>
+   <dd>The product can identify a course of events or operations that
+   would expose life, property or the environment to unacceptable
+   risk.</dd>
+
+   <dt id="q23_FailSafe">Safety &gt; Fail safe</dt>
+   <dd>The product places itself automatically in a safe operating mode,
+   or reverts to a safe condition, when it fails.</dd>
+
+   <dt id="q23_HazardWarning">Safety &gt; Hazard warning</dt>
+   <dd>The product warns of unacceptable risks to operations or internal
+   controls in time for them to react.</dd>
+
+   <dt id="q23_SafeIntegration">Safety &gt; Safe integration</dt>
+   <dd>The product stays safe during and after integration with one or
+   more other components.</dd>
+
+ </dl>
+ </div> <!-- /qmodel2023_section -->
 
 
  <div id="additional_section">

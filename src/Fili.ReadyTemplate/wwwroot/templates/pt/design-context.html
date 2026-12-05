@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Desenho: contexto do sistema</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.3</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; Contexto do sistema</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação do projeto</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>AAAA-MM-DD</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design.html#structuraldesign">Desenho &gt; Desenho estrutural</a></div>
+    <div><a href="../design-architecture.html">Desenho &gt; Arquitetura</a>, o nível seguinte</div>
+    <div><a href="../use-case-suite.html">Conjunto de casos de uso</a>, cujos atores são as pessoas abaixo</div>
+    <div><a href="../threat-model.html#dataflow">Modelo de ameaças &gt; Fluxos de dados e fronteiras de confiança</a></div>
+    <div><a href="../privacy.html">Aviso de privacidade e registo das atividades de tratamento</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> O contexto do sistema é a vista
+  mais exterior do desenho: o sistema como uma única caixa, as pessoas
+  que o usam e os outros sistemas de que depende ou que serve.  Mostra
+  num relance o âmbito do projeto, nomeia cada parte externa com quem a
+  equipa tem de chegar a acordo, e é o ponto de partida para a
+  arquitetura, o modelo de ameaças e a lista de subcontratantes.
+  Qualquer pessoa que entre no projeto, técnica ou não, deve
+  compreendê-lo num minuto.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Preencham as tabelas e depois desenhem o diagrama a partir
+  delas, com os mesmos nomes.  Mantenham o próprio sistema como uma só
+  caixa: o que está dentro dele pertence à página de <a
+  href="../design-architecture.html">arquitetura</a>.  Revejam esta
+  página sempre que uma integração for acrescentada ou retirada.
+ </div>
+
+
+
+ <div id="scope">
+ <h3>Âmbito</h3>
+
+ <dl>
+  <dt>O que é o sistema, numa frase, e o que fica fora dele?</dt>
+
+  <dd class="sample1">A aplicação do clube permite aos organizadores
+  planear jogos e cobrar quotas, e aos sócios responder e pagar.  Fora
+  dela: os pagamentos, o envio de emails e SMS, e o sistema de reservas
+  dos próprios recintos, que usamos mas não operamos.</dd>
+ </dl>
+ </div> <!-- /scope -->
+
+
+
+ <div id="people">
+ <h3>Pessoas</h3>
+
+ <dl>
+  <dt>Quem usa o sistema, e para quê?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Pessoa ou função</th><th>Usa o sistema para</th><th>Através de</th></tr>
+    <tr><td>Organizador</td><td>Planear jogos, pedir quotas, ver quem pagou</td><td>Aplicação web</td></tr>
+    <tr><td>Sócio</td><td>Dizer se vem, pagar</td><td>Aplicação web instalada no telemóvel, ligações por email e SMS</td></tr>
+    <tr><td>Equipa de apoio</td><td>Responder a perguntas, corrigir pagamentos</td><td>Ecrãs de administração</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /people -->
+
+
+
+ <div id="externalsystems">
+ <h3>Sistemas externos</h3>
+
+ <dl>
+  <dt>Com que outros sistemas troca dados?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Sistema</th><th>Operado por</th><th>O que é trocado, e em que sentido</th><th>Se estiver indisponível</th></tr>
+    <tr><td>Prestador de pagamentos</td><td>Fornecedor</td><td>Pedidos de pagamento para fora; confirmações de pagamento para dentro (notificações assinadas)</td><td>As quotas podem ser registadas como pagas em dinheiro; o pagamento online espera</td></tr>
+    <tr><td>Serviço de email e SMS</td><td>Fornecedor</td><td>Convites e lembretes para fora, com nomes e contactos dos sócios</td><td>As mensagens ficam em fila e são reenviadas; a aplicação continua a funcionar</td></tr>
+    <tr><td>Sistema de reservas de recintos</td><td>A nossa equipa do produto de recintos</td><td>Reservas de campos para dentro, só de leitura</td><td>Os jogos são introduzidos à mão</td></tr>
+   </table>
+  </dd>
+
+
+  <dt>Quais deles recebem dados pessoais, e quais atravessam uma fronteira de confiança?</dt>
+
+  <dd class="sample1">O prestador de pagamentos e o serviço de email e
+  SMS recebem ambos dados pessoais e constam como subcontratantes do <a
+  href="../privacy.html">registo das atividades de tratamento</a>.  Os
+  três atravessam uma fronteira de confiança e aparecem como fluxos no
+  <a href="../threat-model.html#dataflow">modelo de ameaças</a>.</dd>
+ </dl>
+ </div> <!-- /externalsystems -->
+
+
+
+ <div id="diagram">
+ <h3>Diagrama</h3>
+
+ <div class="tip">
+  DICA: Desenhem-no em qualquer ferramenta, com uma legenda, e liguem-no
+  aqui: LIGAÇÃO PARA O DIAGRAMA.  Um diagrama escrito como texto e
+  guardado no repositório é revisto com o código; o exemplo abaixo é um
+  fluxograma Mermaid, que a maioria dos sites de alojamento de código
+  apresenta dentro de um bloco delimitado marcado com
+  <code>mermaid</code>.  Identifiquem cada seta com o que circula, e não
+  apenas com o protocolo.
+ </div>
+
+<pre class="sample1">flowchart LR
+  organizador([Organizador]) -- planeia jogos, pede quotas --&gt; app[Aplicação do clube]
+  socio([Sócio]) -- responde, paga --&gt; app
+  apoio([Equipa de apoio]) -- corrige pagamentos --&gt; app
+  app -- pedidos de pagamento --&gt; pag[[Prestador de pagamentos]]
+  pag -- confirmações de pagamento --&gt; app
+  app -- convites, lembretes --&gt; msg[[Serviço de email e SMS]]
+  recinto[[Sistema de reservas de recintos]] -- reservas de campos --&gt; app</pre>
+ </div> <!-- /diagram -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

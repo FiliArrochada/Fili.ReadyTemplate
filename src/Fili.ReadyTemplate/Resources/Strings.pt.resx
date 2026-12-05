@@ -106,6 +106,7 @@
   <data name="Tpl_DesignArchitecture" xml:space="preserve"><value>Desenho: arquitetura</value></data>
   <data name="Tpl_DesignComponents" xml:space="preserve"><value>Desenho: componentes</value></data>
   <data name="Tpl_DesignSrcOrg" xml:space="preserve"><value>Desenho: código-fonte e compilação</value></data>
+  <data name="Tpl_DesignContext" xml:space="preserve"><value>Desenho: contexto do sistema</value></data>
   <data name="Tpl_DesignUi" xml:space="preserve"><value>Desenho: interface de utilizador</value></data>
   <data name="Tpl_ContentStyle" xml:space="preserve"><value>Guia de estilo de conteúdos e textos da interface</value></data>
   <data name="Tpl_UsabilityTest" xml:space="preserve"><value>Plano e resultados de testes de usabilidade</value></data>

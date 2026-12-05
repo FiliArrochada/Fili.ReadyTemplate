@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Design: System Context</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.3</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="design.html">Design</a> &gt; System Context</h2>
+
+ <div id="releaseinfo">
+ <h3>Project Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Last reviewed:</th>
+   <td>YYYY-MM-DD</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="design.html#structuraldesign">Design &gt; Structural design</a></div>
+    <div><a href="design-architecture.html">Design &gt; Architecture</a>, the next level in</div>
+    <div><a href="use-case-suite.html">Use case suite</a>, whose actors are the people below</div>
+    <div><a href="threat-model.html#dataflow">Threat model &gt; Data flows and trust boundaries</a></div>
+    <div><a href="privacy.html">Privacy notice and records of processing</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> The system context is the outermost
+  view of the design: the system as one box, the people who use it and
+  the other systems it depends on or serves.  It shows the scope of the
+  project at a glance, names every outside party the team must agree
+  with, and is the starting point for the architecture, the threat
+  model and the list of data processors.  Anyone joining the project,
+  technical or not, should understand it in a minute.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Fill in the tables, then draw the diagram from them with the
+  same names.  Keep the system itself as one box: what is inside it
+  belongs on the <a href="design-architecture.html">architecture</a>
+  page.  Review this page whenever an integration is added or
+  removed.
+ </div>
+
+
+
+ <div id="scope">
+ <h3>Scope</h3>
+
+ <dl>
+  <dt>What is the system, in one sentence, and what is outside it?</dt>
+
+  <dd class="sample1">The club app lets organisers plan games and
+  collect fees, and members reply and pay.  Outside it: payments, email
+  and text delivery, and the venues' own booking system, which we use
+  but do not run.</dd>
+ </dl>
+ </div> <!-- /scope -->
+
+
+
+ <div id="people">
+ <h3>People</h3>
+
+ <dl>
+  <dt>Who uses the system, and for what?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Person or role</th><th>Uses the system to</th><th>Through</th></tr>
+    <tr><td>Organiser</td><td>Plan games, ask for fees, see who has paid</td><td>Web app</td></tr>
+    <tr><td>Member</td><td>Say whether they are coming, pay</td><td>Web app installed on a phone, email and text links</td></tr>
+    <tr><td>Support staff</td><td>Answer questions, correct payments</td><td>Admin screens</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /people -->
+
+
+
+ <div id="externalsystems">
+ <h3>External Systems</h3>
+
+ <dl>
+  <dt>Which other systems does it exchange data with?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>System</th><th>Run by</th><th>What is exchanged, and which way</th><th>If it is unavailable</th></tr>
+    <tr><td>Payment provider</td><td>Supplier</td><td>Payment requests out; payment confirmations in (signed callbacks)</td><td>Fees can be recorded as cash; online payment waits</td></tr>
+    <tr><td>Email and text service</td><td>Supplier</td><td>Invitations and reminders out, with member names and contact details</td><td>Messages are queued and retried; the app still works</td></tr>
+    <tr><td>Venue booking system</td><td>Our venue product team</td><td>Pitch bookings in, read only</td><td>Games are entered by hand</td></tr>
+   </table>
+  </dd>
+
+
+  <dt>Which of them receive personal data, and which cross a trust boundary?</dt>
+
+  <dd class="sample1">The payment provider and the email and text
+  service both receive personal data and are listed as processors in the
+  <a href="privacy.html">records of processing</a>.  All three cross a
+  trust boundary and appear as flows in the <a
+  href="threat-model.html#dataflow">threat model</a>.</dd>
+ </dl>
+ </div> <!-- /externalsystems -->
+
+
+
+ <div id="diagram">
+ <h3>Diagram</h3>
+
+ <div class="tip">
+  TIP: Draw it in any tool, with a legend, and link it here:
+  LINK TO DIAGRAM.  A diagram written as text and kept in the
+  repository is reviewed with the code; the sample below is a Mermaid
+  flowchart, which renders on most code hosting sites inside a fenced
+  block marked <code>mermaid</code>.  Label every arrow with what
+  flows, not with the protocol alone.
+ </div>
+
+<pre class="sample1">flowchart LR
+  organiser([Organiser]) -- plans games, asks for fees --&gt; app[Club app]
+  member([Member]) -- replies, pays --&gt; app
+  support([Support staff]) -- corrects payments --&gt; app
+  app -- payment requests --&gt; pay[[Payment provider]]
+  pay -- payment confirmations --&gt; app
+  app -- invitations, reminders --&gt; msg[[Email and text service]]
+  venue[[Venue booking system]] -- pitch bookings --&gt; app</pre>
+ </div> <!-- /diagram -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

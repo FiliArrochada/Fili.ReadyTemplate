@@ -46,7 +46,8 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo Features = new("features.html", "Tpl_Features");
     public static readonly TemplateInfo FeatureFormat = new("feature-format.html", "Tpl_FeatureFormat");
     public static readonly TemplateInfo Design = new("design.html", "Tpl_Design");
-    public static readonly TemplateInfo DesignArchitecture = new("design-architecture.html", "Tpl_DesignArchitecture");
+    public static readonly TemplateInfo DesignContext = new("design-context.html", "Tpl_DesignContext");
+    public static readonly TemplateInfo DesignArchitecture =new("design-architecture.html", "Tpl_DesignArchitecture");
     public static readonly TemplateInfo DesignComponents = new("design-components.html", "Tpl_DesignComponents");
     public static readonly TemplateInfo DesignSrcOrg = new("design-src-org.html", "Tpl_DesignSrcOrg");
     public static readonly TemplateInfo DesignUi = new("design-ui.html", "Tpl_DesignUi");
@@ -90,7 +91,7 @@ public sealed class TemplateCatalog
     [
         AllInOne, Overview, Proposal, Opportunity, TargetAndBenefits, Plan, ResourceNeeds, Risks, Legal, QaPlan,
         UserNeeds, InterviewNotes, InterviewChecklist, Srs, UseCaseSuite, UseCases, UseCaseFormat,
-        FeatureSet, Features, FeatureFormat, Design, DesignArchitecture, DesignComponents, DesignSrcOrg,
+        FeatureSet, Features, FeatureFormat, Design, DesignContext, DesignArchitecture, DesignComponents, DesignSrcOrg,
         DesignUi, ContentStyle, UsabilityTest, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes, Changelog,
         DemoScript, Faq, SecurityPolicy, Accessibility, Privacy, Traceability, ImplementationNotes, Runbook, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
@@ -117,7 +118,7 @@ public sealed class TemplateCatalog
         new("Group_Design",
         [
             new(Design,
-                new TemplateNode(DesignArchitecture), new TemplateNode(DesignComponents), new TemplateNode(DesignSrcOrg),
+                new TemplateNode(DesignContext), new TemplateNode(DesignArchitecture), new TemplateNode(DesignComponents), new TemplateNode(DesignSrcOrg),
                 new TemplateNode(DesignUi), new TemplateNode(ContentStyle), new TemplateNode(UsabilityTest), new TemplateNode(DesignPersistence), new TemplateNode(DesignScalability),
                 new TemplateNode(DesignSecurity), new TemplateNode(Adr)),
         ]),
@@ -169,7 +170,7 @@ public sealed class TemplateCatalog
         new(3,
         [
             new(Design,
-                new TemplateNode(DesignArchitecture), new TemplateNode(DesignSrcOrg), new TemplateNode(DesignUi), new TemplateNode(ContentStyle),
+                new TemplateNode(DesignContext), new TemplateNode(DesignArchitecture), new TemplateNode(DesignSrcOrg), new TemplateNode(DesignUi), new TemplateNode(ContentStyle),
                 new TemplateNode(UsabilityTest), new TemplateNode(DesignPersistence), new TemplateNode(DesignSecurity), new TemplateNode(ThreatModel),
                 new TemplateNode(Adr)),
         ]),

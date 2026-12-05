@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Arquitetura</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; Arquitetura</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../srs.html">Especificação de requisitos de software</a></div>
+    <div><a href="../design.html">Desenho</a> &gt;
+         <a href="../design-components.html">Componentes</a></div>
+    <div><a href="../design.html">Desenho</a> &gt;
+         <a href="../design-scalability.html">Folha de trabalho de escalabilidade</a></div>
+    <div><a href="../design.html">Desenho</a> &gt;
+         <a href="../design-security.html">Folha de trabalho de segurança</a></div>
+    <div><a href="../design.html#decisions">Registos de decisões de arquitetura</a> (<a href="../adr.html">registo</a>)</div>
+    <div><a href="../glossary.html">Glossário</a></div>
+    <div>LIGACOES PARA ESPECIFICACOES DE API (OpenAPI, AsyncAPI, ...)</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div class="todo">
+  A FAZER: Respondam às perguntas abaixo para definir a arquitetura do
+  vosso sistema.  É fornecido algum texto de exemplo.  Os diagramas
+  seguem a notação escolhida na <a href="../design.html#structuraldesign">página
+  de desenho</a> (p. ex., diagramas C4 de contexto, de contentores e de implantação).
+ </div>
+
+
+
+
+ <div id="overview">
+ <h3>Visão geral</h3>
+
+ <dl>
+  <dt>Quais são os factos mais importantes que um programador deve saber
+  sobre a arquitetura deste sistema?</dt>
+
+  <dd>PARAGRAFO OU TOPICOS</dd>
+
+
+  <dt>Qual é o contexto do sistema: quem o utiliza, e de que sistemas
+  externos depende ou a que sistemas externos presta serviço?</dt>
+
+  <dd class="sample1">Ver o <a href="LIGACAO-PARA-DIAGRAMA">diagrama de
+  contexto do sistema</a>.  Os clientes utilizam as aplicações web e
+  móvel; os funcionários utilizam a aplicação de back-office.  O sistema
+  depende de um fornecedor de identidade (OpenID Connect), de um
+  fornecedor de pagamentos e de um serviço de envio de email, e envia
+  exportações diárias para o sistema financeiro.</dd>
+
+
+  <dt>Que estilo de arquitetura de software está a ser usado?</dt>
+
+  <dd class="sample1">Aplicação de computador ou móvel com armazenamento
+  local e módulos de extensão (plug-ins).</dd>
+
+  <dd class="sample2">Aplicação web de página única ou aplicação móvel que
+  chama uma API de backend, com uma base de dados relacional.</dd>
+
+  <dd class="sample3">Monólito modular: uma única unidade implantável
+  dividida em módulos com fronteiras impostas, para que os módulos possam
+  ser extraídos mais tarde, se necessário.</dd>
+
+  <dd class="sample4">Microsserviços: serviços implantáveis de forma
+  independente, cada um dono dos seus dados, que comunicam por APIs e eventos.</dd>
+
+  <dd class="sample1">Orientado a eventos: os componentes reagem a eventos
+  publicados num message broker ou num fluxo de eventos.</dd>
+
+  <dd class="sample2">Serverless: funções acionadas por pedidos HTTP,
+  filas e agendamentos, que usam armazenamentos de dados geridos.</dd>
+
+  <dd class="sample3">Clientes local-first / offline-first que se
+  sincronizam com um servidor quando têm ligação.</dd>
+
+  <dd class="sample4">Pipeline de dados (pipe-and-filter): etapas de
+  ingestão, transformação e publicação, em lote ou em fluxo contínuo.</dd>
+
+
+  <dt>Quais são os objetivos desta arquitetura, por ordem de prioridade?</dt>
+
+  <dd>
+   <ol>
+    <li><a class="def" href="../glossary-std.html#dg_easy_integration">Facilidade de integração</a></li>
+
+    <li><a class="def" href="../glossary-std.html#dg_extensibility">Extensibilidade</a></li>
+
+    <li><a class="def" href="../glossary-std.html#dg_cap_match">Adequação da capacidade (capacity matching)</a></li>
+
+    <li>Operabilidade: cada parte pode ser implantada, observada e
+    revertida em segurança</li>
+
+   </ol>
+  </dd>
+
+ </dl>
+ </div> <!-- /overview -->
+
+
+
+
+ <div id="components">
+ <h3>Contentores e componentes</h3>
+
+ <dl>
+  <dt>Quais são os contentores (unidades implantáveis ou executáveis em
+  separado) e os componentes deste sistema?</dt>
+
+  <dd class="sample1">Os contentores deste sistema estão definidos neste <a
+  href="LIGACAO-PARA-MODELO">diagrama de contentores</a>, gerado a partir
+  do modelo de arquitetura guardado no repositório.</dd>
+
+  <dd class="sample2">
+   Os contentores e componentes deste sistema estão listados abaixo por tipo:
+   <ul>
+    <li>Clientes
+     <ul>
+      <li><a href="../design-components.html#C-00">C-00: NOME-DO-COMPONENTE, p. ex., aplicação web (aplicação de página única)</a></li>
+      <li><a href="../design-components.html#C-01">C-01: NOME-DO-COMPONENTE, p. ex., aplicação móvel</a></li>
+     </ul>
+    </li>
+    <li>Serviços aplicacionais
+     <ul>
+      <li><a href="../design-components.html#C-10">C-10: NOME-DO-COMPONENTE, p. ex., API</a></li>
+      <li><a href="../design-components.html#C-11">C-11: NOME-DO-COMPONENTE, p. ex., worker em segundo plano</a></li>
+      <li><a href="../design-components.html#C-12">C-12: NOME-DO-COMPONENTE-PLUG-IN</a></li>
+     </ul>
+    </li>
+    <li>Armazenamento de dados e mensagens
+     <ul>
+      <li><a href="../design-components.html#C-20">C-20: NOME-DO-COMPONENTE, p. ex., base de dados relacional</a></li>
+     </ul>
+    </li>
+   </ul>
+  </dd>
+ </dl>
+ </div> <!-- /components -->
+
+
+
+ <div id="deployment">
+ <h3>Implantação</h3>
+
+ <dl>
+  <dt>Como serão os contentores implantados na infraestrutura?</dt>
+
+  <dd class="sample1">A implantação está definida neste <a
+  href="LIGACAO-PARA-MODELO">diagrama de implantação</a> e, de forma
+  vinculativa, pela infraestrutura como código em <tt>deploy/</tt>.</dd>
+
+  <dd class="sample2">
+   Um único servidor (pequena ferramenta interna):
+   <ul>
+    <li>Uma máquina virtual que executa contentores com um ficheiro compose
+     <ul>
+      <li>Proxy inverso que termina o TLS</li>
+      <li><a href="../design-components.html#C-10">C-10: API do NOME-DO-PROJETO</a>, que também serve a
+      <a href="../design-components.html#C-00">C-00: aplicação web</a> como ficheiros estáticos</li>
+      <li><a href="../design-components.html#C-20">C-20: base de dados</a> com um volume com cópia de segurança todas as noites</li>
+     </ul>
+    </li>
+   </ul>
+  </dd>
+
+  <dd class="sample3">
+   Plataforma de cloud gerida:
+   <ul>
+    <li>Rede de distribuição de conteúdos (CDN)
+     <ul>
+      <li>Recursos estáticos da <a href="../design-components.html#C-00">C-00: aplicação web</a></li>
+     </ul>
+    </li>
+    <li>Plataforma de contentores (p. ex., Kubernetes ou um serviço de contentores gerido), duas zonas de disponibilidade
+     <ul>
+      <li><a href="../design-components.html#C-10">C-10: API</a>, 3-12 réplicas atrás de um balanceador de carga, com escalamento automático</li>
+      <li><a href="../design-components.html#C-11">C-11: worker</a>, escalado de acordo com a profundidade da fila</li>
+      <li><a href="../design-components.html#C-12">C-12: plug-in</a>, carregado dentro do C-10</li>
+     </ul>
+    </li>
+    <li>Serviços geridos
+     <ul>
+      <li><a href="../design-components.html#C-20">C-20: base de dados gerida</a>, primária com uma réplica de reserva numa segunda zona</li>
+      <li>Fila de mensagens gerida</li>
+     </ul>
+    </li>
+   </ul>
+  </dd>
+
+  <dd class="sample4">Serverless e edge: recursos estáticos e
+  encaminhamento de pedidos no edge; endpoints da API como funções; uma
+  base de dados serverless gerida; funções agendadas para trabalhos em lote.</dd>
+
+
+  <dt>Como é definida a infraestrutura, e que ambientes existem?</dt>
+
+  <dd class="sample1">Toda a infraestrutura é declarada como código (p. ex.,
+  Terraform/OpenTofu, Bicep, Pulumi) e aplicada pelo pipeline de CI/CD;
+  ninguém altera a produção à mão.  Ambientes: local (contentores),
+  uma pré-visualização temporária por cada pull request, pré-produção
+  (staging) e produção, todos construídos a partir das mesmas imagens e
+  diferentes apenas na configuração.</dd>
+
+
+  <dt>Como são lançadas e revertidas as novas versões?</dt>
+
+  <dd class="sample1">Atualização progressiva (rolling update) com
+  verificações de saúde; uma verificação de prontidão falhada interrompe
+  o lançamento.  A reversão volta a implantar a imagem anterior.  As
+  migrações da base de dados são retrocompatíveis, para que a versão
+  antiga e a nova possam funcionar lado a lado.</dd>
+
+  <dd class="sample2">Versão canário: 5% do tráfego vai para a nova versão
+  durante 30 minutos, que é promovida automaticamente se a taxa de erros
+  e a latência se mantiverem dentro dos SLO.  As funcionalidades
+  arriscadas são entregues desligadas, por trás de feature flags.</dd>
+
+
+  <dt>Que aspetos/recursos do seu ambiente são partilhados?</dt>
+
+  <dd class="sample1">Tudo corre num único servidor, por isso todos os
+  recursos da máquina são partilhados por todos os contentores.  Cada
+  contentor tem limites de CPU e de memória.</dd>
+
+  <dd class="sample2">O cluster, o tráfego de saída da rede e a base de
+  dados gerida são partilhados com serviços de outras equipas.  Um vizinho
+  ruidoso pode tornar-nos mais lentos, por isso definimos pedidos e limites
+  de recursos, tamanhos dos pools de ligações e quotas da cloud, e
+  alertamos quando nos aproximamos deles.</dd>
+
+
+  <dt>Como são os pedidos distribuídos por instâncias redundantes ou com
+  balanceamento de carga?</dt>
+
+  <dd class="sample1">Não fazemos balanceamento de carga nem redundância
+  para failover.  Uma falha do servidor é uma falha do serviço, o que é
+  aceitável para esta ferramenta interna.</dd>
+
+  <dd class="sample2">As instâncias da API não têm estado; o estado da sessão
+  e da cache fica num armazenamento partilhado, para que um balanceador de
+  carga possa enviar qualquer pedido a qualquer instância saudável sem
+  sessões fixas (sticky sessions).  As instâncias que falham as
+  verificações de saúde são retiradas e substituídas automaticamente.</dd>
+
+
+  <dt>Que configurações alternativas de implantação são possíveis?</dt>
+
+  <dd class="sample1">Esta é a única implantação suportada.</dd>
+
+  <dd class="sample2">As mesmas imagens podem correr num único servidor
+  para desenvolvimento ou clientes pequenos, ou numa plataforma de
+  contentores para produção.  Os clientes podem alojá-lo eles próprios
+  (on-premises) com a sua própria base de dados.</dd>
+
+  <dd class="sample3">O worker pode ser separado numa implantação própria e
+  escalado de forma independente.  A API ainda não pode ser dividida; as
+  fronteiras entre módulos estão a ser reforçadas para que possa vir a ser.</dd>
+
+ </dl>
+ </div> <!-- /deployment -->
+
+
+
+
+ <div id="integration">
+ <h3>Integração e APIs</h3>
+
+ <dl>
+
+  <dt>Como serão integrados os componentes?  Concretamente, como vão
+  comunicar?</dt>
+
+  <dd class="sample1">Todo o nosso código corre num único processo; os
+  módulos chamam-se uns aos outros apenas através das suas interfaces
+  públicas.  A base de dados é acedida através de um driver ou ORM.</dd>
+
+  <dd class="sample2">Os clientes chamam a API por HTTPS com JSON,
+  descrita por um documento OpenAPI que é a fonte de verdade para o código
+  dos clientes e para a documentação.  Os serviços publicam eventos de
+  domínio num message broker, descritos por um documento AsyncAPI.  As
+  chamadas internas entre serviços usam gRPC.  Os plug-ins implementam
+  uma interface em processo documentada e versionada.</dd>
+
+
+  <dt>Como são versionadas as APIs e os formatos de mensagem, e o que
+  conta como uma alteração incompatível (breaking change)?</dt>
+
+  <dd class="sample1">As alterações aditivas (novos campos opcionais, novos
+  endpoints) são permitidas a qualquer momento, e os consumidores têm de
+  ignorar os campos desconhecidos.  Uma alteração incompatível recebe uma
+  nova versão principal (<tt>/v2/</tt> ou um novo tipo de evento) e a
+  antiga é suportada durante SEIS meses após um aviso de descontinuação.
+  Os testes de contrato correm no CI para apanhar quebras acidentais.</dd>
+
+
+  <dt>Como lidam os chamadores com falhas, novas tentativas e duplicados?</dt>
+
+  <dd class="sample1">Cada chamada remota tem um tempo limite e só repete
+  com recuo exponencial (exponential backoff) e jitter quando a operação
+  pode ser repetida em segurança.  Os pedidos que criam ou alteram coisas
+  aceitam uma chave de idempotência, para que um pagamento repetido não
+  seja cobrado duas vezes.  A entrega de mensagens é pelo menos uma vez
+  (at-least-once), por isso os consumidores são idempotentes.  Os eventos
+  são escritos na mesma transação que a alteração dos dados
+  (transactional outbox) para que nenhum se perca.  Um disjuntor
+  (circuit breaker) interrompe as chamadas a uma dependência que continua
+  a falhar.</dd>
+
+
+  <dt>Que mecanismos de arquitetura estão a ser usados para facilitar
+  futuras extensões ou modificações?</dt>
+
+  <dd class="sample1">O acesso aos dados fica por trás de uma camada de
+  repositório, para que a base de dados possa ser trocada com um esforço
+  limitado.  Fora isso, as extensões e modificações só podem ser feitas ao
+  nível do desenho e exigem uma nova versão.</dd>
+
+  <dd class="sample2">Podem acrescentar-se novos clientes desde que usem a
+  API pública.  Novos consumidores podem subscrever eventos existentes sem
+  alterar o publicador.  Novos plug-ins podem ser carregados em tempo de
+  execução se cumprirem a interface de plug-in.  As feature flags permitem
+  implantar comportamento novo desligado e ativá-lo gradualmente.</dd>
+ </dl>
+ </div> <!-- /integration -->
+
+
+
+ <div id="scenarios">
+ <h3>Cenários de arquitetura</h3>
+
+ <div class="todo">
+  A FAZER: Indiquem cenários de arquitetura que mostrem como as partes
+  comunicam entre contentores, processos e máquinas.  Concentrem-se nos
+  cenários em que o próprio sistema em execução está a mudar ou sob
+  pressão: arranque (incluindo migrações da base de dados), encerramento e
+  escoamento, lançamento ou reversão de uma versão, aumento de escala,
+  perda de uma instância, de uma zona ou de uma dependência, e reposição a
+  partir de uma cópia de segurança.
+ </div>
+
+ <p>Os diagramas seguintes descrevem passo a passo como as partes do
+ sistema se comportam em alguns cenários importantes:</p>
+
+ <ul>
+  <li><a href="LIGACAO-PARA-DIAGRAMA">Arranque do sistema e encerramento controlado</a></li>
+  <li><a href="LIGACAO-PARA-DIAGRAMA">Implantação progressiva e reversão</a></li>
+  <li><a href="LIGACAO-PARA-DIAGRAMA">Falha de uma dependência ou de uma zona de disponibilidade</a></li>
+  <li><a href="LIGACAO-PARA-DIAGRAMA">NOME DO CENARIO</a></li>
+ </ul>
+ </div> <!-- /scenarios -->
+
+
+
+ <div id="checklist">
+ <h3>Lista de verificação da arquitetura</h3>
+
+ <div class="todo">
+  A FAZER: Avaliem a vossa arquitetura em relação a cada um dos vossos objetivos.
+ </div>
+
+ <dl>
+  <dt>Facilidade de integração: Foram previstos mecanismos para todos os
+  tipos de integração necessários?</dt>
+
+  <dd class="sample1">Sim.  Os novos componentes partilham um único guia de
+  estilo de API, e os sistemas externos são integrados através de APIs e
+  eventos documentados e versionados, com testes de contrato.</dd>
+
+
+  <dt>Extensibilidade: Que tipos de componentes podem ser acrescentados
+  mais tarde, e como?</dt>
+
+  <dd>Ver acima.</dd>
+
+
+  <dt>Adequação da capacidade: Como fez esta arquitetura corresponder as
+  necessidades de recursos dos componentes à infraestrutura?</dt>
+
+  <dd class="sample1">A API e os workers, sem estado, correm em instâncias
+  pequenas e baratas que podem falhar individualmente e escalar
+  horizontalmente com a carga.  A base de dados, a única parte com estado
+  e de uso intensivo de E/S, corre num serviço gerido com desempenho de
+  armazenamento aprovisionado e uma réplica de reserva.  A geração de
+  relatórios, pesada em CPU, corre no worker para não poder tornar mais
+  lentos os pedidos interativos.</dd>
+
+
+  <dt>Operabilidade: Cada contentor pode ser implantado, observado e
+  revertido de forma independente, e foi considerada a falha de cada
+  dependência?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>A arquitetura foi comunicada à equipa de desenvolvimento e às outras
+  partes interessadas?</dt>
+
+  <dd class="sample1">Sim, todos compreendem.  Os comentários são
+  bem-vindos.</dd>
+
+  <dd class="sample1">Não, este é um risco registado na secção <a
+  href="../plan.html#risks">Gestão de riscos</a>.</dd>
+
+ </dl>
+ </div> <!-- /checklist -->
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/design-architecture.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

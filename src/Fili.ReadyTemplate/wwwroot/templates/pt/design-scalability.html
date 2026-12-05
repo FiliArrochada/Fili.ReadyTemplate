@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Escalabilidade</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; Escalabilidade</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design.html">Desenho</a> &gt;
+         <a href="../design-architecture.html#deployment">Arquitetura: implantação</a></div>
+    <div><a href="https://opentelemetry.io/">OpenTelemetry</a></div>
+    <div><a href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a></div>
+    <div>LIGACOES PARA PAINEIS, REGRAS DE ALERTA E RUNBOOKS (modelo: <a href="../runbook.html#alerts">Runbook de operações &gt; Alertas</a>)</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+
+ <div id="overview">
+ <h3>Visão geral</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam brevemente a abordagem à escalabilidade, à fiabilidade
+  e à observabilidade.  Ordenem os objetivos deste desenho por prioridade
+  (por exemplo, latência previsível, disponibilidade, elasticidade, custo).
+  Escalem só até onde a carga esperada o exige, com margem: preparar o
+  sistema para tráfego que nunca chega custa dinheiro e complexidade.
+ </div>
+
+ <p>2-4 FRASES.</p>
+
+ </div> <!-- /overview -->
+
+
+ <div id="slos">
+ <h3>Objetivos de nível de serviço</h3>
+
+ <div class="todo">
+  A FAZER: Escolham alguns indicadores de nível de serviço (<a class="def" href="../glossary-std.html#sli">SLI</a>) que reflitam
+  o que os utilizadores sentem, definam um alvo (<a class="def" href="../glossary-std.html#slo">SLO</a>) para cada um num período,
+  e combinem de antemão o que acontece quando o <a class="def" href="../glossary-std.html#errorbudget">orçamento de erro</a> (error
+  budget, a falha permitida) se esgota.  Os <a class="def" href="../glossary-std.html#sla">SLA</a> externos, se existirem, devem ser menos exigentes
+  do que os SLO internos.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>SLI (como é medido)</th>
+   <th>SLO (alvo)</th>
+   <th>Período</th>
+  </tr>
+  <tr class="sample1">
+   <td>Disponibilidade: proporção de pedidos à API que não falham com um
+   erro do servidor, medida no balanceador de carga</td>
+   <td>99,9% (orçamento de erro: cerca de 43 minutos por 30 dias)</td>
+   <td>Últimos 30 dias (janela móvel)</td>
+  </tr>
+  <tr class="sample2">
+   <td>Latência: proporção de pesquisas respondidas em 500 ms</td>
+   <td>95%</td>
+   <td>Últimos 30 dias (janela móvel)</td>
+  </tr>
+  <tr class="sample3">
+   <td>Atualidade: proporção de ficheiros carregados processados em 5 minutos</td>
+   <td>99%</td>
+   <td>Últimos 7 dias (janela móvel)</td>
+  </tr>
+  <tr>
+   <td>SLI</td>
+   <td>ALVO</td>
+   <td>PERIODO</td>
+  </tr>
+ </table>
+
+ <dl>
+  <dt>Qual é a política de orçamento de erro?</dt>
+
+  <dd class="sample1">Enquanto houver orçamento, as equipas lançam à
+  vontade.  Quando o orçamento de um SLO se esgota, as versões com novas
+  funcionalidades desse serviço ficam suspensas, exceto correções, até
+  que recupere; os incidentes que consumam mais de 20% de um orçamento
+  têm uma <a href="../postmortem.html#incident">revisão de incidente</a>
+  sem atribuição de culpa (blameless).</dd>
+ </dl>
+ </div> <!-- /slos -->
+
+
+ <div id="parameters">
+ <h3>Parâmetros relevantes</h3>
+
+ <div class="todo">
+  A FAZER: Listem os parâmetros de carga de trabalho e de volume de dados
+  que determinam o uso de recursos, com o valor atual e o valor que o
+  desenho tem de suportar (por exemplo, o esperado daqui a 12-24 meses, com margem).
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Parâmetro</th>
+   <th>Descrição</th>
+   <th>Hoje</th>
+   <th>Alvo do desenho</th>
+  </tr>
+  <tr>
+   <td>registered_users</td>
+   <td>Número de contas de utilizador registadas.</td>
+   <td>N</td>
+   <td>N</td>
+  </tr>
+  <tr>
+   <td>peak_concurrent_users</td>
+   <td>Utilizadores ativos em simultâneo na hora de maior movimento.</td>
+   <td>N</td>
+   <td>N</td>
+  </tr>
+  <tr>
+   <td>peak_requests_per_second</td>
+   <td>Pedidos à API por segundo no pico, e a sua razão face à média.</td>
+   <td>N</td>
+   <td>N</td>
+  </tr>
+  <tr>
+   <td>data_growth_per_month</td>
+   <td>Novas linhas, documentos ou gigabytes guardados por mês.</td>
+   <td>N</td>
+   <td>N</td>
+  </tr>
+  <tr>
+   <td>tenants</td>
+   <td>Número de organizações clientes (tenants), e a dimensão da maior.</td>
+   <td>N</td>
+   <td>N</td>
+  </tr>
+ </table>
+ </div> <!-- /parameters -->
+
+
+ <div id="mechanisms">
+ <h3>Mecanismos de escalabilidade</h3>
+
+ <dl>
+  <dt>Como é que o sistema escala horizontalmente?</dt>
+
+  <dd class="sample1">As instâncias da API não guardam estado e correm atrás
+  de um balanceador de carga.  A plataforma acrescenta instâncias quando o
+  uso de CPU ou os pedidos por instância passam um limiar (mínimo DUAS,
+  máximo VINTE); os workers escalam conforme o tamanho da fila e podem
+  descer a zero.</dd>
+
+  <dd class="sample2">O sistema corre como uma instância numa só máquina.
+  Escala verticalmente (uma máquina maior) até DATA ou CARGA, o que cobre o
+  alvo do desenho; esta escolha é deliberada e está registada num ADR.</dd>
+
+
+  <dt>O que fica em cache, onde, e como se mantém correto?</dt>
+
+  <dd class="sample1">Os recursos estáticos têm uma impressão digital no
+  nome e ficam em cache durante um ano nos browsers e na rede de
+  distribuição de conteúdos.  As respostas da API que são iguais para
+  todos os utilizadores levam cabeçalhos HTTP de cache.  Uma cache
+  partilhada de chave-valor guarda os resultados de consultas caras
+  durante 5 minutos, e as entradas são removidas quando os dados de
+  origem mudam.  Os pedidos pela mesma entrada em falta são agrupados,
+  para que uma chave muito usada que expira não sobrecarregue a base de
+  dados de uma só vez.</dd>
+
+
+  <dt>Como escala a camada de dados?</dt>
+
+  <dd class="sample1">Pool de ligações; índices verificados com os registos
+  de consultas lentas; consultas de leitura intensiva servidas por uma
+  réplica de leitura (aceitando alguns segundos de atraso); dados
+  particionados por tenant se uma só base de dados deixar de chegar.</dd>
+
+
+  <dt>O que acontece em sobrecarga?</dt>
+
+  <dd class="sample1">O trabalho lento passa por filas, para que os picos
+  sejam absorvidos.  Cada cliente tem um limite de pedidos e recebe HTTP
+  429 com um tempo de espera para nova tentativa quando o ultrapassa.  Se
+  uma dependência estiver lenta, o sistema degrada-se de forma controlada
+  (por exemplo, esconde as recomendações) em vez de falhar a página
+  inteira, e descarta primeiro a carga de baixa prioridade.</dd>
+ </dl>
+ </div> <!-- /mechanisms -->
+
+ <div id="estimates">
+ <h3>Objetivos de desempenho, estimativas e testes de carga</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Ação</th>
+   <th>Objetivo</th>
+   <th>Fórmula de tempo</th>
+   <th>Descrição</th>
+  </tr>
+  <tr>
+   <td>login</td>
+   <td>p95 abaixo de 300 ms</td>
+   <td>O(log(registered_users))</td>
+   <td>Tempo para encontrar um utilizador pelo nome de login e verificar
+   as credenciais, excluindo o redirecionamento do fornecedor de identidade.</td>
+  </tr>
+  <tr>
+   <td>search</td>
+   <td>p95 abaixo de 500 ms</td>
+   <td>O(log(catalog_size) + page_size)</td>
+   <td>Tempo para devolver a primeira página de resultados da pesquisa.</td>
+  </tr>
+  <tr>
+   <td>export_report</td>
+   <td>99% em menos de 2 minutos</td>
+   <td>O(rows_in_report)</td>
+   <td>Corre de forma assíncrona num worker; o utilizador é notificado
+   quando o ficheiro está pronto.</td>
+  </tr>
+ </table>
+
+ <dl>
+  <dt>Como serão verificados estes objetivos antes e depois da versão?</dt>
+
+  <dd class="sample1">Os testes de carga (por exemplo, com k6, Gatling,
+  JMeter ou Locust) ficam no repositório e correm num ambiente semelhante
+  ao de produção, com volumes de dados realistas, antes de cada versão
+  importante: um teste de carga no alvo do desenho, um teste de stress
+  para encontrar o ponto de rutura, e um teste de resistência (soak) de
+  várias horas para revelar fugas.  Um teste de fumo de desempenho curto
+  corre na CI para apanhar regressões.  Depois da versão, as métricas de
+  produção são comparadas com as estimativas.</dd>
+
+
+  <dt>Que margem de capacidade se mantém, e como é revista a
+  capacidade?</dt>
+
+  <dd class="sample1">O uso no pico deve ficar abaixo de 60% da capacidade
+  testada.  A capacidade, o crescimento e o custo são revistos todos os
+  trimestres face aos parâmetros acima.</dd>
+ </dl>
+ </div> <!-- /estimates -->
+
+
+ <div id="observability">
+ <h3>Observabilidade</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam como a equipa vai saber o que o sistema em execução
+  está a fazer.  Prefiram uma norma aberta e independente de fornecedores
+  para a instrumentação, como o <a href="https://opentelemetry.io/">OpenTelemetry</a>,
+  para que o backend possa mudar sem voltar a instrumentar o código.
+ </div>
+
+ <dl>
+  <dt>Registos (logs): o que é registado, em que formato, e durante quanto tempo?</dt>
+
+  <dd class="sample1">Registos estruturados (JSON) com data e hora, nível,
+  serviço, versão e id de rastreio.  Não se registam segredos, tokens nem
+  dados pessoais desnecessários.  Os registos são guardados durante 30
+  dias, os registos de auditoria de segurança durante UM ano.</dd>
+
+
+  <dt>Métricas: quais são recolhidas?</dt>
+
+  <dd class="sample1">Para cada serviço: taxa de pedidos, erros e
+  duração; para cada recurso: utilização, saturação e erros (CPU,
+  memória, pools de ligações, tamanho das filas).  Além dos SLI acima e
+  de algumas métricas de negócio (por exemplo, encomendas por minuto).</dd>
+
+
+  <dt>Rastreios (traces): como se seguem os pedidos entre componentes?</dt>
+
+  <dd class="sample1">Cada serviço é instrumentado com OpenTelemetry e
+  propaga o contexto com cabeçalhos W3C Trace Context, incluindo através
+  do message broker, para que um pedido possa ser seguido desde o
+  browser até à base de dados.  Os rastreios são amostrados, mantendo
+  todos os erros e pedidos lentos.</dd>
+
+
+  <dt>Alertas e resposta: quem é avisado de quê, e como?</dt>
+
+  <dd class="sample1">Os alertas disparam com a taxa de consumo do SLO e
+  com sintomas que os utilizadores notariam, não com cada leitura alta
+  de CPU.  Cada alerta liga a um painel e a uma entrada do <a
+  href="../runbook.html#alerts">runbook</a>; ou faz uma chamada à pessoa
+  de <a href="../runbook.html#oncall">piquete</a> no horário combinado,
+  ou abre um pedido.  Cada serviço expõe verificações de saúde de
+  liveness e readiness.</dd>
+ </dl>
+ </div> <!-- /observability -->
+
+
+ <div id="cost">
+ <h3>Custo</h3>
+
+ <dl>
+  <dt>Quanto vai custar a operação, e como cresce o custo com a carga?</dt>
+
+  <dd class="sample1">Cerca de MONTANTE por mês com a carga atual e
+  MONTANTE no alvo do desenho; os maiores itens são a base de dados e a
+  transferência de dados de saída.  O custo unitário a acompanhar é o
+  custo por 1000 encomendas (ou por tenant ativo).</dd>
+
+
+  <dt>Como se mantém o custo sob controlo?</dt>
+
+  <dd class="sample1">Cada recurso na cloud tem etiquetas de serviço e de
+  ambiente; os orçamentos alertam a 80% e a 100%.  Os ambientes de
+  pré-visualização são apagados quando o pull request fecha, os ambientes
+  fora de produção descem a zero fora do horário de trabalho, e a
+  dimensão das instâncias é revista face ao uso real todos os
+  trimestres.</dd>
+ </dl>
+ </div> <!-- /cost -->
+
+
+ <div id="checklist">
+ <h3>Lista de verificação da escalabilidade do sistema</h3>
+
+ <dl>
+
+  <dt>Em que medida estes mecanismos ajudam a atingir os vossos
+  objetivos?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Os SLO são medidos a partir de tráfego real e estão visíveis num
+  painel que toda a equipa usa?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>O sistema foi testado em carga no alvo do desenho, e quando foi
+  isso feito pela última vez?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Alguém de piquete conseguiria diagnosticar um pedido lento usando
+  apenas os registos, métricas e rastreios descritos acima?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Estes mecanismos de escalabilidade foram comunicados à equipa de
+  desenvolvimento e às outras partes interessadas?</dt>
+
+  <dd class="sample1">Sim, todos compreendem.  Os comentários são
+  bem-vindos.</dd>
+
+  <dd class="sample1">Não, é um risco registado na secção de <a
+  href="../plan.html#risks">Gestão de riscos</a>.</dd>
+
+ </dl>
+
+ </div> <!-- /checklist -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/design-scalability.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

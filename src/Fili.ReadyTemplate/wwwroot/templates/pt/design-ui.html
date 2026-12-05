@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Interface de utilizador</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; Interface de utilizador</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div>LIGACOES PARA AS NORMAS RELEVANTES</div>
+    <div>LIGACOES PARA FICHEIROS DE DESENHO, PROTOTIPOS E O SISTEMA DE DESENHO</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="overview">
+ <h3>Visão geral</h3>
+ <div class="todo">
+  A FAZER: Respondam às perguntas abaixo para vos ajudar a desenhar as
+  funcionalidades de interface de utilizador do vosso sistema.  É dado
+  algum texto de exemplo.  Acrescentem ou apaguem texto conforme for preciso.
+ </div>
+
+ <dl>
+
+  <dt>Quais são os factos mais importantes que um programador deve saber
+  sobre a interface de utilizador (IU) deste sistema?</dt>
+
+  <dd>PARAGRAFO OU TOPICOS</dd>
+
+
+  <dt>Quais são os objetivos, por ordem de prioridade, da interface de utilizador deste sistema?</dt>
+
+  <dd>
+   <ol>
+    <li><a class="def" href="../glossary-std.html#dg_use_understand">Compreensibilidade e facilidade de aprendizagem</a></li>
+
+    <li><a class="def" href="../glossary-std.html#dg_use_efficiency">Suporte às tarefas e eficiência</a></li>
+
+    <li>Acessibilidade: utilizável por pessoas com deficiência e com qualquer método de entrada suportado</li>
+
+    <li><a class="def" href="../glossary-std.html#dg_use_safety">Segurança de utilização</a></li>
+
+    <li><a class="def" href="../glossary-std.html#dg_use_consistency">Consistência e familiaridade</a></li>
+   </ol>
+  </dd>
+ </dl>
+ </div> <!-- /overview -->
+
+
+
+ <div id="metaphors">
+ <h3>Metáforas, exemplos e normas</h3>
+
+ <dl>
+  <dt>Qual é a metáfora central ou o modelo mental deste desenho de IU?</dt>
+
+  <dd>PARAGRAFO</dd>
+
+
+  <dt>Que sistemas existentes têm interfaces de utilizador semelhantes à
+  IU que querem construir?  Que aspetos concretos são semelhantes?</dt>
+
+  <dd>
+   <ul class="sample1">
+    <li>Uma grande loja online: o nosso catálogo terá departamentos,
+    pesquisa facetada e filtros, e um cesto persistente, como nesses sites.</li>
+
+    <li>Uma suite de escritório comum: vamos usar uma caixa de pesquisa de comandos
+    (escreve-se o nome de um comando para o executar) tal como essas suites.</li>
+
+    <li><a href="LIGACAO-PARA-SISTEMA">IU-EXISTENTE</a>: DESCRICAO</li>
+   </ul>
+  </dd>
+
+
+  <dt>Que normas, diretrizes e estilos de desenho de IU estão a seguir?</dt>
+
+  <dd>
+   <ul class="sample1">
+    <li><a href="https://www.w3.org/TR/WCAG22/">Diretrizes de Acessibilidade para Conteúdo Web (WCAG) 2.2</a>, nível AA</li>
+    <li><a href="https://www.w3.org/WAI/ARIA/apg/">WAI-ARIA Authoring Practices Guide</a> (guia de práticas de autoria) para widgets personalizados</li>
+    <li>Diretrizes das plataformas: Apple Human Interface Guidelines, Material Design (Android), Fluent (Windows)</li>
+    <li>O nosso próprio sistema de desenho (design system): LIGACAO-PARA-SISTEMA-DE-DESENHO</li>
+   </ul>
+  </dd>
+
+ </dl>
+ </div> <!-- /metaphors -->
+
+
+
+
+ <div id="taskmodels">
+ <h3>Modelos de tarefas</h3>
+
+ <dl>
+  <dt>Que tipos de utilizadores vão usar este sistema?</dt>
+
+  <dd>Consultem o <a href="../user-needs.html">documento de necessidades dos utilizadores</a>.
+  Incluam utilizadores de tecnologias de apoio (leitores de ecrã,
+  ampliadores de ecrã, controlo por voz, acesso por manípulo) e
+  utilizadores de todas as línguas suportadas.</dd>
+
+
+  <dt>Que tipos de tarefas vão esses utilizadores realizar?</dt>
+
+  <dd>Consultem o <a href="../use-case-suite.html">conjunto de casos de uso</a>.</dd>
+
+ </dl>
+ </div> <!-- /taskmodels -->
+
+
+
+
+ <div id="platforms">
+ <h3>Plataformas e formatos</h3>
+
+ <dl>
+  <dt>Que plataformas e formatos de dispositivo são suportados, e qual é
+  desenhado primeiro?</dt>
+
+  <dd class="sample1">Aplicação web responsiva, desenhada primeiro para
+  dispositivos móveis (mobile-first), suportada na versão principal atual e
+  na anterior dos principais navegadores de computador e de dispositivos
+  móveis.  Instalável como aplicação web progressiva (PWA).  Sem aplicação
+  nativa nesta versão.</dd>
+
+  <dd class="sample2">Aplicações móveis nativas (iOS, Android) e uma aplicação
+  de computador (Windows, macOS, Linux) que partilham um sistema de desenho.</dd>
+
+
+  <dt>Que pontos de quebra responsivos (breakpoints) ou classes de tamanho
+  de janela usa o esquema de página, e o que muda em cada um?</dt>
+
+  <dd class="sample1">Compacto (abaixo de 600 px CSS): uma só coluna,
+  navegação inferior.  Médio (600-1023 px): duas colunas, barra de
+  navegação lateral.  Expandido (1024 px ou mais): navegação lateral e
+  painel de detalhe.  O conteúdo reorganiza-se a 320 px CSS de largura e
+  com zoom de 400% sem deslocamento horizontal.</dd>
+ </dl>
+ </div> <!-- /platforms -->
+
+
+
+
+ <div id="content">
+ <h3>Modelo de conteúdo / contextos de interação</h3>
+
+ <div class="todo">
+  A FAZER: Listem os contextos de interação.  Cada contexto de interação
+  é um "lugar" onde os utilizadores veem informação e onde escolhem
+  comandos ou opções.  Numa interface gráfica, um contexto de interação
+  acabará por ser implementado como um ecrã, uma página, uma caixa de
+  diálogo, uma folha ou um painel.  Noutras aplicações, um contexto de
+  interação pode ser implementado, por exemplo, como uma pergunta de um
+  assistente de voz, uma vez numa conversa de chat ou um painel de
+  controlo físico.
+ </div>
+
+ <div class="tip">
+  DICA: Cada contexto de interação é um modo exclusivo: o utilizador só
+  pode usar um contexto de interação de cada vez.  Todos os componentes
+  de um contexto estão visíveis e utilizáveis ao mesmo tempo.  Por
+  exemplo, se um ecrã tem três separadores, são três contextos de
+  interação, porque só se pode usar um separador de cada vez.  Em ecrãs
+  pequenos, um contexto pode ter de ser dividido em vários; registem-no aqui.
+ </div>
+
+ <div class="todo">
+  A FAZER: Para cada contexto de interação, listem os componentes
+  abstratos desse contexto.  Cada componente é uma informação ou um
+  elemento de interação da interface.  Numa interface gráfica, cada
+  componente abstrato acabará por se tornar um componente do sistema de
+  desenho, mas a escolha dos componentes concretos faz-se mais tarde.
+  Liguem cada contexto ao seu wireframe ou protótipo.
+ </div>
+
+ <div class="tip">
+  DICA: A maioria dos casos de uso de alta frequência deve ser realizada
+  num único contexto de interação.  Um caso de uso que exija três
+  contextos de interação pode ser difícil de usar.  No entanto, contextos
+  de interação com demasiados componentes também podem ser difíceis de usar.
+ </div>
+
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th><div>Contexto de interação</div><div>--Componentes abstratos de IU</div></th>
+   <th>Finalidade</th>
+   <th>Conteúdo / restrições / comportamento</th>
+  </tr>
+
+  <tr>
+   <td><a href="LIGACAO-PARA-PROTOTIPO">Ecrã de início de sessão</a></td>
+   <td>Verificar que o utilizador atual é de facto a pessoa que diz ser.</td>
+   <td>Cumpre o critério Autenticação Acessível das WCAG 2.2: não é exigido nenhum quebra-cabeças nem teste de memória.</td>
+  </tr>
+
+  <tr>
+   <td>--Título</td>
+
+   <td>Dizer ao utilizador que este ecrã serve para iniciar sessão.</td>
+
+   <td>"Iniciar sessão em NOME-DO-PROJETO".  O título da página coincide.</td>
+  </tr>
+
+  <tr>
+   <td>--Mensagem de estado</td>
+
+   <td>Dar ao utilizador informação sobre o processo de início de sessão.</td>
+
+   <td>Inicialmente vazia.  Anunciada aos leitores de ecrã (região dinâmica).
+   Mostra "A iniciar sessão..." durante a espera.  Em caso de falha: "O email ou
+   a palavra-passe não estão corretos. Tente novamente ou reponha a palavra-passe."
+   Nunca diz qual dos dois estava errado.</td>
+  </tr>
+
+  <tr>
+   <td>--Início de sessão com chave de acesso</td>
+
+   <td>Permitir que o utilizador inicie sessão sem palavra-passe.</td>
+
+   <td>"Iniciar sessão com uma chave de acesso (passkey)".  Proposto primeiro quando o dispositivo o suporta.</td>
+  </tr>
+
+  <tr>
+   <td>--Nome de utilizador ou email</td>
+
+   <td>Identificar a conta a que o utilizador atual está a tentar aceder.</td>
+
+   <td>Etiqueta visível (não apenas um texto de exemplo).  Suporta o
+   preenchimento automático do navegador e dos gestores de palavras-passe.
+   Os erros de validação aparecem junto ao campo e em texto, não só pela cor.</td>
+  </tr>
+
+  <tr>
+   <td>--Palavra-passe</td>
+
+   <td>Verificar que o utilizador atual conhece um segredo que só o
+   verdadeiro utilizador dessa conta deve conhecer.</td>
+
+   <td>Oculta, com um botão "Mostrar palavra-passe".  Colar e gestores de
+   palavras-passe permitidos.  As regras de comprimento seguem a NIST SP
+   800-63B; sem regras de composição nem mudanças periódicas obrigatórias.</td>
+  </tr>
+
+  <tr>
+   <td>--Iniciar sessão</td>
+
+   <td>Permitir que o utilizador indique que terminou o preenchimento.</td>
+
+   <td>Sempre ativo; campos vazios produzem uma mensagem de erro em vez de
+   um botão desativado sem explicação.  Falhas repetidas são limitadas no
+   servidor, com uma mensagem que diz quando tentar novamente.</td>
+  </tr>
+
+  <tr>
+   <td>--Esqueci-me da palavra-passe</td>
+
+   <td>Permitir que o utilizador atual inicie um processo para recuperar o acesso.</td>
+
+   <td>Uma ligação, acessível por teclado.  Dá a mesma resposta quer a
+   conta exista quer não.</td>
+  </tr>
+
+  <tr>
+   <td><a href="LIGACAO-PARA-PROTOTIPO">NOME-DO-ECRA</a></td>
+   <td>FINALIDADE</td>
+   <td></td>
+  </tr>
+
+  <tr>
+   <td>--NOME-DO-COMPONENTE-ABSTRATO</td>
+   <td>FINALIDADE</td>
+   <td>CONTEUDO</td>
+  </tr>
+
+  <tr>
+   <td>--NOME-DO-COMPONENTE-ABSTRATO</td>
+   <td>FINALIDADE</td>
+   <td>CONTEUDO</td>
+  </tr>
+
+  <tr>
+   <td><a href="LIGACAO-PARA-PROTOTIPO">NOME-DO-ECRA-PRINCIPAL</a></td>
+   <td>FINALIDADE</td>
+   <td></td>
+  </tr>
+
+  <tr>
+   <td>--NOME-DO-COMPONENTE-ABSTRATO</td>
+   <td>FINALIDADE</td>
+   <td>CONTEUDO</td>
+  </tr>
+
+  <tr>
+   <td>--NOME-DO-COMPONENTE-ABSTRATO</td>
+   <td>FINALIDADE</td>
+   <td>CONTEUDO</td>
+  </tr>
+
+  <tr>
+   <td>--NOME-DO-COMPONENTE-ABSTRATO</td>
+   <td>FINALIDADE</td>
+   <td>CONTEUDO</td>
+  </tr>
+
+  <tr>
+   <td><a href="LIGACAO-PARA-PROTOTIPO">NOME-DA-CAIXA-DE-DIALOGO</a></td>
+   <td>FINALIDADE</td>
+   <td></td>
+  </tr>
+
+  <tr>
+   <td>--NOME-DO-COMPONENTE-ABSTRATO</td>
+   <td>FINALIDADE</td>
+   <td>CONTEUDO</td>
+  </tr>
+
+  <tr>
+   <td>--NOME-DO-COMPONENTE-ABSTRATO</td>
+   <td>FINALIDADE</td>
+   <td>CONTEUDO</td>
+  </tr>
+
+ </table>
+ </div> <!-- /content -->
+
+
+
+
+ <div id="states">
+ <h3>Estados vazio, a carregar, de erro e offline</h3>
+
+ <div class="tip">
+  DICA: Cada ecrã que mostra dados tem pelo menos cinco estados: primeira
+  utilização (vazio), a carregar, parcial, erro e ideal.  Desenhem-nos
+  todos, não apenas o ideal.
+ </div>
+
+ <dl>
+  <dt>O que mostra cada ecrã principal quando ainda não há dados?</dt>
+
+  <dd class="sample1">A lista de projetos vazia explica o que é um projeto
+  e oferece uma ação principal, "Criar o primeiro projeto".</dd>
+
+
+  <dt>Como se mostram as situações de carregamento, lentidão e falta de ligação?</dt>
+
+  <dd class="sample1">Marcadores de esqueleto com o tamanho do conteúdo
+  final (sem deslocamento do esquema).  Ao fim de 10 segundos, uma
+  mensagem com a ação "Tentar novamente".  Offline: uma faixa persistente,
+  e as alterações ficam em fila e são sincronizadas mais tarde.</dd>
+
+
+  <dt>Como são escritos e apresentados os erros?</dt>
+
+  <dd class="sample1">Linguagem simples: o que aconteceu, porquê (se se
+  souber) e o que fazer a seguir.  Nunca só códigos de erro, nunca culpar
+  o utilizador.  Os erros de formulário são listados no topo, com ligação
+  para cada campo, e mantidos junto ao campo; os dados introduzidos nunca se perdem.</dd>
+ </dl>
+ </div> <!-- /states -->
+
+
+
+
+ <div id="designsystem">
+ <h3>Sistema de desenho e tokens</h3>
+
+ <dl>
+  <dt>Que sistema de desenho e biblioteca de componentes usa a IU, e
+  quem é o seu responsável?</dt>
+
+  <dd class="sample1">O nosso sistema de desenho interno (LIGACAO), construído
+  sobre uma biblioteca de componentes open source.  A equipa de desenho é
+  responsável pelos tokens e pelas especificações dos componentes; as
+  alterações passam por uma revisão de desenho.</dd>
+
+
+  <dt>Como são definidos os tokens de desenho (design tokens) e como são
+  partilhados entre os ficheiros de desenho e o código?</dt>
+
+  <dd class="sample1">Cor, tipografia, espaçamento, raio, elevação e
+  movimento são tokens com nome num único ficheiro de origem no
+  repositório, exportados para propriedades personalizadas de CSS e para
+  cada plataforma nativa.  Os componentes usam tokens semânticos (por
+  exemplo, "text-primary", "surface-danger"), nunca valores diretos.</dd>
+
+
+  <dt>Que temas são suportados?</dt>
+
+  <dd class="sample1">Claro e escuro, seguindo por omissão a definição do
+  sistema operativo, com possibilidade de escolha pelo utilizador; o modo de
+  alto contraste / cores forçadas é respeitado.  Todos os temas cumprem
+  os objetivos de contraste indicados abaixo.</dd>
+ </dl>
+ </div> <!-- /designsystem -->
+
+
+
+
+ <div id="accessibility">
+ <h3>Acessibilidade</h3>
+
+ <div class="tip">
+  DICA: O nível AA das WCAG 2.2 é um objetivo por omissão sensato e é o
+  nível a que remete a maioria das leis e regras de contratação pública
+  (por exemplo, a Lei Europeia da Acessibilidade através da EN 301 549, e
+  a Section 508 dos EUA).  Verifiquem
+  <a href="../accessibility.html#regulatory">que leis se aplicam</a> aos vossos mercados.
+ </div>
+
+ <dl>
+  <dt>Qual é o objetivo de conformidade de acessibilidade, e como é
+  verificado?</dt>
+
+  <dd class="sample1">WCAG 2.2 AA em todos os ecrãs.  Verificações
+  automáticas na CI em cada alteração; testes manuais com teclado e com
+  leitor de ecrã de cada novo ecrã (por exemplo, NVDA ou JAWS no Windows,
+  VoiceOver no macOS e no iOS, TalkBack no Android); uma auditoria feita
+  por pessoas com deficiência antes de cada versão principal.  É publicada
+  uma <a href="../accessibility.html#statement">declaração de
+  acessibilidade</a>, sustentada por um <a
+  href="../accessibility.html#report">relatório de conformidade</a>.</dd>
+
+
+  <dt>Como é desenhado o suporte ao teclado e às tecnologias de apoio?</dt>
+
+  <dd class="sample1">Todas as ações funcionam só com o teclado, numa ordem
+  de foco lógica, com um indicador de foco bem visível que nunca fica
+  escondido atrás de cabeçalhos fixos.  Primeiro os elementos HTML nativos;
+  ARIA apenas para widgets personalizados, seguindo o Authoring Practices
+  Guide.  Cada página tem um h1, regiões de referência (landmarks) e uma
+  ligação "Saltar para o conteúdo".</dd>
+
+
+  <dt>Quais são os requisitos visuais e motores?</dt>
+
+  <dd class="sample1">Contraste do texto de pelo menos 4,5:1 (3:1 para texto
+  grande); ícones, contornos e indicadores de foco pelo menos 3:1.  A cor
+  nunca é a única forma de transmitir informação.  Alvos de toque e clique
+  com pelo menos 24x24 px CSS (44x44 em ecrãs táteis, por regra nossa).
+  Nenhuma ação exige arrastar ou um gesto com vários dedos sem uma
+  alternativa com um único ponteiro.  O texto pode ser ampliado até 200% e
+  o espaçamento aumentado sem perda.</dd>
+
+
+  <dt>Como é tratado o movimento?</dt>
+
+  <dd class="sample1">As animações são curtas e com significado, e são
+  reduzidas ou removidas quando o utilizador pediu movimento reduzido.
+  Nada pisca mais de três vezes por segundo.  Os conteúdos multimédia de
+  reprodução automática podem ser pausados.</dd>
+ </dl>
+ </div> <!-- /accessibility -->
+
+
+
+
+ <div id="i18n">
+ <h3>Internacionalização e localização</h3>
+
+ <dl>
+  <dt>Que línguas e regiões (locales) são suportadas no lançamento e mais tarde?</dt>
+
+  <dd class="sample1">Inglês e português no lançamento; árabe (da direita
+  para a esquerda) na versão 2.  A língua da IU segue as definições do
+  utilizador, pode ser mudada a qualquer momento e está marcada para que
+  os leitores de ecrã a pronunciem corretamente.</dd>
+
+
+  <dt>Como trata o desenho a expansão do texto e as escritas da direita
+  para a esquerda?</dt>
+
+  <dd class="sample1">Os esquemas admitem textos cerca de 40% mais longos e
+  nunca põem texto em imagens.  O esquema usa propriedades lógicas
+  (início/fim) para se espelhar nas línguas da direita para a esquerda;
+  os ícones direcionais espelham-se, os outros não.</dd>
+
+
+  <dt>Como são formatados plurais, datas, números, moedas e nomes?</dt>
+
+  <dd class="sample1">Todos os textos são externalizados com ICU MessageFormat
+  para plurais e género; nada de concatenar textos.  Datas, horas, números
+  e moedas usam formatação de acordo com a região (dados CLDR); os fusos
+  horários são indicados explicitamente onde importam.  Os campos de nome
+  e de morada não pressupõem uma estrutura ocidental.</dd>
+ </dl>
+ </div> <!-- /i18n -->
+
+
+
+
+ <div id="constraints">
+ <h3>Restrições técnicas / contexto de utilização</h3>
+
+ <dl>
+  <dt>Que pressupostos fazem sobre os dispositivos de saída?</dt>
+
+  <dd class="sample1">Qualquer ecrã, desde um telemóvel com 320 px CSS de
+  largura até um grande monitor de computador, com qualquer nível de zoom,
+  na vertical ou na horizontal, com ecrãs de alta densidade.  O som nunca é
+  a única forma de dar informação.</dd>
+
+  <dd class="sample2">Fazemos muito poucos pressupostos sobre o dispositivo
+  ou o navegador do utilizador, além de que consegue apresentar HTML e CSS
+  conformes às normas.  O conteúdo essencial funciona sem JavaScript.</dd>
+
+  <dd class="sample3">Este quiosque de "pagamento na bomba" tem um ecrã tátil
+  de 7 polegadas usado ao ar livre sob luz solar intensa, além de um
+  altifalante e de uma entrada para auscultadores para orientação áudio.</dd>
+
+
+  <dt>Que pressupostos fazem sobre os dispositivos de entrada que vão usar?</dt>
+
+  <dd class="sample2">Toque, rato, trackpad, teclado, caneta, controlo por
+  voz e dispositivos de manípulo, isolados ou combinados.  Nunca é preciso passar o cursor por cima (hover).</dd>
+
+  <dd class="sample3">Este quiosque de "pagamento na bomba" tem um ecrã tátil
+  e um teclado físico com os dígitos 0-9, "OK" e "Cancelar" para os
+  utilizadores que não conseguem usar o ecrã tátil.</dd>
+
+
+  <dt>Que pressupostos fazem sobre o tempo que os utilizadores vão
+  dedicar às tarefas?</dt>
+
+  <dd class="sample1">Espera-se que os casos de uso UC-02 e UC-04 demorem
+  alguns minutos cada.  O caso de uso UC-00 deve demorar menos de 5
+  segundos.  Todos os outros casos de uso devem demorar menos de 30
+  segundos cada.  Os limites de tempo, quando inevitáveis, podem ser prolongados pelo utilizador.</dd>
+
+
+  <dt>Que frameworks, bibliotecas ou outras tecnologias de IU
+  vão usar?</dt>
+
+  <dd class="sample1">Uma framework web baseada em componentes com
+  renderização no servidor, a biblioteca de componentes do nosso sistema
+  de desenho e propriedades personalizadas de CSS para os tokens.</dd>
+
+  <dd class="sample2">Toolkits nativos em cada plataforma (por exemplo, SwiftUI,
+  Jetpack Compose) que partilham os tokens de desenho.</dd>
+
+
+  <dt>Quais são os orçamentos de desempenho da IU?</dt>
+
+  <dd class="sample1">Core Web Vitals "bons" no percentil 75 dos
+  carregamentos de página de utilizadores reais: Largest Contentful Paint de
+  no máximo 2,5 s, Interaction to Next Paint de no máximo 200 ms, Cumulative
+  Layout Shift de no máximo 0,1, medidos num telemóvel de gama média numa
+  rede móvel lenta.  JavaScript por rota de no máximo NNN KB comprimido.</dd>
+
+  <dd class="sample2">Aplicação nativa: arranque a frio em menos de 2 segundos
+  no nosso dispositivo de referência de gama baixa; sem frames perdidos durante o deslocamento.</dd>
+ </dl>
+ </div> <!-- /constraints -->
+
+
+
+
+ <div id="privacy">
+ <h3>Privacidade e desenho ético</h3>
+
+ <dl>
+  <dt>Como pede a IU consentimento e permissões?</dt>
+
+  <dd class="sample1">Os cookies e o rastreamento não essenciais estão
+  desligados até o utilizador dar consentimento; "Rejeitar tudo" tem o
+  mesmo destaque que "Aceitar tudo" e o consentimento pode ser retirado tão
+  facilmente como foi dado, como exige o Regulamento Geral sobre a Proteção de Dados (RGPD).
+  As permissões do dispositivo (localização, câmara, notificações) só são
+  pedidas no momento em que são necessárias, com uma explicação.</dd>
+
+
+  <dt>Como garantem que a IU não contém padrões enganosos?</dt>
+
+  <dd class="sample1">A revisão de desenho rejeita caixas pré-assinaladas,
+  custos escondidos, culpabilização do utilizador (confirmshaming), falsa
+  urgência e cancelamentos mais difíceis do que a adesão.  As opções por
+  omissão favorecem a privacidade do utilizador.</dd>
+
+
+  <dt>Que dados pessoais são mostrados no ecrã, e como são protegidos?</dt>
+
+  <dd>1-3 FRASES. Consultem também o <a href="../design-security.html">desenho de segurança</a>.</dd>
+ </dl>
+ </div> <!-- /privacy -->
+
+
+
+
+ <div id="usabilitytesting">
+ <h3>Testes de usabilidade e investigação</h3>
+
+ <dl>
+  <dt>Como e quando será o desenho testado com utilizadores reais?</dt>
+
+  <dd class="sample1">Testes remotos moderados com 5 participantes por ronda,
+  sobre protótipos clicáveis, antes do desenvolvimento de cada funcionalidade
+  importante, incluindo pelo menos um participante que usa tecnologias de
+  apoio.  As tarefas vêm dos casos de uso de alta frequência.</dd>
+
+
+  <dt>O que vai ser medido depois do lançamento da versão?</dt>
+
+  <dd class="sample1">Taxa de sucesso das tarefas, tempo por tarefa, taxa de
+  erro e um questionário de satisfação normalizado (por exemplo, SUS).
+  Análise de utilização do produto só com consentimento, e só para os
+  eventos listados em LIGACAO-PARA-DOCUMENTO.</dd>
+ </dl>
+ </div> <!-- /usabilitytesting -->
+
+
+
+
+ <div id="checklist">
+ <h3>Lista de verificação da interface de utilizador</h3>
+
+ <div class="todo">
+   A FAZER: Respondam às perguntas seguintes para ajudar a avaliar o desenho.
+   Podem acrescentar ou retirar perguntas conforme o vosso projeto.
+ </div>
+
+ <div class="tier2">
+ <h4>Compreensibilidade e facilidade de aprendizagem</h4>
+ <dl>
+  <dt>Há ícones ou etiquetas que possam ser mal
+  interpretados?  Os botões só com ícone têm um nome acessível?</dt>
+
+  <dd>1-3 FRASES</dd>
+
+
+  <dt>O lugar e o estado atuais do utilizador estão bem
+  visíveis?  Por exemplo, passo 2 de 5, ou modo de edição vs. modo de consulta.</dt>
+
+  <dd>1-3 FRASES</dd>
+
+
+  <dt>As opções avançadas estão claramente
+  separadas das opções mais usadas?</dt>
+
+  <dd>1-3 FRASES</dd>
+
+
+  <dt>Não há opções nem comandos invisíveis?  Por exemplo, ações mostradas
+  só ao passar o cursor, ou só através de um gesto difícil de descobrir.</dt>
+
+  <dd>1-3 FRASES</dd>
+
+  </dl>
+
+
+  <h4>Suporte às tarefas e eficiência</h4>
+  <dl>
+
+  <dt>Que casos de uso obrigam o utilizador a
+  passar por mais de dois contextos de interação?</dt>
+
+  <dd>1-3 FRASES</dd>
+
+
+  <dt>Que casos de uso obrigam o utilizador a executar passos de IU lentos
+  ou difíceis?  Por exemplo, voltar a introduzir informação já dada,
+  escrever códigos longos num telemóvel, ou operações de arrastar demoradas.</dt>
+
+  <dd>1-3 FRASES</dd>
+  </dl>
+
+
+  <h4>Acessibilidade</h4>
+  <dl>
+  <dt>Todos os casos de uso podem ser concluídos só com o teclado, com um
+  leitor de ecrã e com zoom de 400%?</dt>
+
+  <dd>1-3 FRASES</dd>
+
+
+  <dt>Todos os temas (claro, escuro, alto contraste) cumprem os objetivos
+  de contraste, e a IU respeita o movimento reduzido?</dt>
+
+  <dd>1-3 FRASES</dd>
+  </dl>
+
+
+  <h4>Segurança de utilização</h4>
+  <dl>
+  <dt>Há ações perigosas ou irreversíveis que sejam
+  feitas num só passo?  Há forma de anular sempre que possível?</dt>
+
+  <dd>1-3 FRASES</dd>
+  </dl>
+
+
+  <h4>Consistência e familiaridade</h4>
+  <dl>
+  <dt>Os elementos de IU do vosso sistema funcionam como nos sistemas de
+  exemplo existentes e nas convenções de plataforma que identificaram?</dt>
+
+  <dd>1-3 FRASES</dd>
+
+
+  <dt>Todos os elementos do vosso sistema que
+  parecem iguais funcionam realmente da mesma maneira?</dt>
+
+  <dd>1-3 FRASES</dd>
+
+
+  <dt>Todos os elementos usam componentes e tokens do sistema de desenho,
+  salvo quando há uma razão registada para serem diferentes?</dt>
+
+  <dd>1-3 FRASES</dd>
+
+
+  <dt>As etiquetas são usadas de forma consistente em todo o sistema e em
+  todas as línguas?  Por exemplo, não usar "avançar/recuar" nalguns contextos
+  e "seguinte/anterior" noutros.</dt>
+
+  <dd>1-3 FRASES</dd>
+ </dl>
+ </div>
+ </div> <!-- /checklist -->
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/design-ui.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Componentes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; <a
+ href="../design-architecture.html">Arquitetura</a> &gt; Componentes</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design-architecture.html#components">Arquitetura &gt; Contentores e componentes</a></div>
+    <div><a href="../design-architecture.html#deployment">Arquitetura &gt; Implantação</a></div>
+    <div>LIGACOES PARA ESPECIFICACOES DE API (OpenAPI, AsyncAPI, ...)</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div class="todo">
+  A FAZER: Descrevam brevemente cada contentor e cada componente
+  significativo do sistema.  Concentrem-se nas questões de arquitetura,
+  como responsabilidades, propriedade, mecanismos de comunicação,
+  condicionantes do ambiente que afetam as opções de implantação, estado
+  e concorrência.  Indiquem os aspetos principais de cada interface, mas
+  coloquem a ligação para as especificações das interfaces (OpenAPI,
+  AsyncAPI, protobuf, JSON Schema) ou para a documentação gerada em vez
+  de as duplicar.
+ </div>
+ <div class="tip">
+  Cada interface pode ser uma API HTTP, um serviço gRPC, eventos ou
+  mensagens num broker, uma API de plug-ins, uma interface de linha de
+  comandos, configuração (ficheiros ou variáveis de ambiente), um formato
+  de ficheiro de dados, ou uma interface de utilizador interativa.  Um
+  componente pode ter várias interfaces: p. ex., um serviço pode tratar
+  pedidos de API, consumir eventos, ler a configuração de variáveis de
+  ambiente e expor endpoints de health check e de métricas para a
+  plataforma que o executa.
+ </div>
+
+ <div class="tip">
+  DICA: Usem uma âncora HTML para cada componente, para que se possa
+  colocar uma ligação direta a partir de outros documentos, issues, pull
+  requests e mensagens de chat.  Mantenham os ids dos componentes
+  alinhados com os nomes usados nos diagramas de arquitetura e no
+  código.
+ </div>
+
+
+ <div id="C-00">
+ <h3>C-00: NOME DO COMPONENTE</h3>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+   <tr>
+    <th>Descrição:</th>
+    <td>DESCRICAO E RESPONSABILIDADES</td>
+   </tr>
+   <tr>
+    <th>Responsável:</th>
+    <td>EQUIPA OU PESSOA</td>
+   </tr>
+   <tr>
+    <th>Tecnologia e restrições do ambiente:</th>
+    <td>LINGUAGEM/RUNTIME, EMPACOTAMENTO (P. EX., IMAGEM DE CONTENTOR), LIMITES DE CPU/MEMORIA, SO/ARQUITETURA, ETC.</td>
+   </tr>
+   <tr>
+    <th>Interfaces fornecidas:</th>
+    <td>DESCREVER BREVEMENTE AS INTERFACES, COM LIGACOES PARA AS SUAS ESPECIFICACOES</td>
+   </tr>
+   <tr>
+    <th>Dependências:</th>
+    <td>COMPONENTES E SERVICOS EXTERNOS QUE ESTE CHAMA, E O QUE ACONTECE QUANDO CADA UM ESTA INDISPONIVEL</td>
+   </tr>
+   <tr>
+    <th>Dados, estado e escalabilidade:</th>
+    <td>DADOS QUE LHE PERTENCEM; SEM ESTADO OU COM ESTADO; CONCORRENCIA; COMO ESCALA</td>
+   </tr>
+  </table>
+ </div>
+
+
+ <div id="C-01">
+ <h3>C-01: NOME DO COMPONENTE</h3>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+   <tr>
+    <th>Descrição:</th>
+    <td>DESCRICAO E RESPONSABILIDADES</td>
+   </tr>
+   <tr>
+    <th>Responsável:</th>
+    <td>EQUIPA OU PESSOA</td>
+   </tr>
+   <tr>
+    <th>Tecnologia e restrições do ambiente:</th>
+    <td>LINGUAGEM/RUNTIME, EMPACOTAMENTO (P. EX., IMAGEM DE CONTENTOR), LIMITES DE CPU/MEMORIA, SO/ARQUITETURA, ETC.</td>
+   </tr>
+   <tr>
+    <th>Interfaces fornecidas:</th>
+    <td>DESCREVER BREVEMENTE AS INTERFACES, COM LIGACOES PARA AS SUAS ESPECIFICACOES</td>
+   </tr>
+   <tr>
+    <th>Dependências:</th>
+    <td>COMPONENTES E SERVICOS EXTERNOS QUE ESTE CHAMA, E O QUE ACONTECE QUANDO CADA UM ESTA INDISPONIVEL</td>
+   </tr>
+   <tr>
+    <th>Dados, estado e escalabilidade:</th>
+    <td>DADOS QUE LHE PERTENCEM; SEM ESTADO OU COM ESTADO; CONCORRENCIA; COMO ESCALA</td>
+   </tr>
+  </table>
+ </div>
+
+
+ <div id="C-10">
+ <h3>C-10: NOME DO COMPONENTE</h3>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+   <tr>
+    <th>Descrição:</th>
+    <td>DESCRICAO E RESPONSABILIDADES</td>
+   </tr>
+   <tr>
+    <th>Responsável:</th>
+    <td>EQUIPA OU PESSOA</td>
+   </tr>
+   <tr>
+    <th>Tecnologia e restrições do ambiente:</th>
+    <td>LINGUAGEM/RUNTIME, EMPACOTAMENTO (P. EX., IMAGEM DE CONTENTOR), LIMITES DE CPU/MEMORIA, SO/ARQUITETURA, ETC.</td>
+   </tr>
+   <tr>
+    <th>Interfaces fornecidas:</th>
+    <td>DESCREVER BREVEMENTE AS INTERFACES, COM LIGACOES PARA AS SUAS ESPECIFICACOES</td>
+   </tr>
+   <tr>
+    <th>Dependências:</th>
+    <td>COMPONENTES E SERVICOS EXTERNOS QUE ESTE CHAMA, E O QUE ACONTECE QUANDO CADA UM ESTA INDISPONIVEL</td>
+   </tr>
+   <tr>
+    <th>Dados, estado e escalabilidade:</th>
+    <td>DADOS QUE LHE PERTENCEM; SEM ESTADO OU COM ESTADO; CONCORRENCIA; COMO ESCALA</td>
+   </tr>
+  </table>
+ </div>
+
+
+ <div id="C-11">
+ <h3>C-11: NOME DO COMPONENTE</h3>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+   <tr>
+    <th>Descrição:</th>
+    <td>DESCRICAO E RESPONSABILIDADES</td>
+   </tr>
+   <tr>
+    <th>Responsável:</th>
+    <td>EQUIPA OU PESSOA</td>
+   </tr>
+   <tr>
+    <th>Tecnologia e restrições do ambiente:</th>
+    <td>LINGUAGEM/RUNTIME, EMPACOTAMENTO (P. EX., IMAGEM DE CONTENTOR), LIMITES DE CPU/MEMORIA, SO/ARQUITETURA, ETC.</td>
+   </tr>
+   <tr>
+    <th>Interfaces fornecidas:</th>
+    <td>DESCREVER BREVEMENTE AS INTERFACES, COM LIGACOES PARA AS SUAS ESPECIFICACOES</td>
+   </tr>
+   <tr>
+    <th>Dependências:</th>
+    <td>COMPONENTES E SERVICOS EXTERNOS QUE ESTE CHAMA, E O QUE ACONTECE QUANDO CADA UM ESTA INDISPONIVEL</td>
+   </tr>
+   <tr>
+    <th>Dados, estado e escalabilidade:</th>
+    <td>DADOS QUE LHE PERTENCEM; SEM ESTADO OU COM ESTADO; CONCORRENCIA; COMO ESCALA</td>
+   </tr>
+  </table>
+ </div>
+
+
+ <div id="C-12">
+ <h3>C-12: NOME DO COMPONENTE</h3>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+   <tr>
+    <th>Descrição:</th>
+    <td>DESCRICAO E RESPONSABILIDADES</td>
+   </tr>
+   <tr>
+    <th>Responsável:</th>
+    <td>EQUIPA OU PESSOA</td>
+   </tr>
+   <tr>
+    <th>Tecnologia e restrições do ambiente:</th>
+    <td>LINGUAGEM/RUNTIME, EMPACOTAMENTO (P. EX., IMAGEM DE CONTENTOR), LIMITES DE CPU/MEMORIA, SO/ARQUITETURA, ETC.</td>
+   </tr>
+   <tr>
+    <th>Interfaces fornecidas:</th>
+    <td>DESCREVER BREVEMENTE AS INTERFACES, COM LIGACOES PARA AS SUAS ESPECIFICACOES</td>
+   </tr>
+   <tr>
+    <th>Dependências:</th>
+    <td>COMPONENTES E SERVICOS EXTERNOS QUE ESTE CHAMA, E O QUE ACONTECE QUANDO CADA UM ESTA INDISPONIVEL</td>
+   </tr>
+   <tr>
+    <th>Dados, estado e escalabilidade:</th>
+    <td>DADOS QUE LHE PERTENCEM; SEM ESTADO OU COM ESTADO; CONCORRENCIA; COMO ESCALA</td>
+   </tr>
+  </table>
+ </div>
+
+
+ <div id="C-20">
+ <h3>C-20: NOME DO COMPONENTE</h3>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+   <tr>
+    <th>Descrição:</th>
+    <td>DESCRICAO E RESPONSABILIDADES</td>
+   </tr>
+   <tr>
+    <th>Responsável:</th>
+    <td>EQUIPA OU PESSOA</td>
+   </tr>
+   <tr>
+    <th>Tecnologia e restrições do ambiente:</th>
+    <td>LINGUAGEM/RUNTIME, EMPACOTAMENTO (P. EX., IMAGEM DE CONTENTOR), LIMITES DE CPU/MEMORIA, SO/ARQUITETURA, ETC.</td>
+   </tr>
+   <tr>
+    <th>Interfaces fornecidas:</th>
+    <td>DESCREVER BREVEMENTE AS INTERFACES, COM LIGACOES PARA AS SUAS ESPECIFICACOES</td>
+   </tr>
+   <tr>
+    <th>Dependências:</th>
+    <td>COMPONENTES E SERVICOS EXTERNOS QUE ESTE CHAMA, E O QUE ACONTECE QUANDO CADA UM ESTA INDISPONIVEL</td>
+   </tr>
+   <tr>
+    <th>Dados, estado e escalabilidade:</th>
+    <td>DADOS QUE LHE PERTENCEM; SEM ESTADO OU COM ESTADO; CONCORRENCIA; COMO ESCALA</td>
+   </tr>
+  </table>
+ </div>
+
+
+</div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/design-components.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

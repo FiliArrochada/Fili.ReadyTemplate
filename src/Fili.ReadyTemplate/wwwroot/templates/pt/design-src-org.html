@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Organização do código-fonte e sistema de compilação</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; Organização do código-fonte e sistema de compilação</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div>LIGACAO-PARA-O-REPOSITORIO</div>
+    <div>LIGACAO-PARA-O-GUIA-DE-CONTRIBUICAO-E-O-MODELO-DE-PULL-REQUEST</div>
+    <div>LIGACAO-PARA-A-DEFINICAO-DO-PIPELINE-DE-CI-CD</div>
+    <div><a href="https://semver.org/">Versionamento Semântico (Semantic Versioning)</a></div>
+    <div><a href="https://slsa.dev/">SLSA</a> (níveis da cadeia de fornecimento para a integridade da compilação)</div>
+    <div><a href="https://reproducible-builds.org/">Compilações reprodutíveis (Reproducible Builds)</a></div>
+    <div>LIGACOES-PARA-OUTROS-DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+
+ <div id="overview">
+ <h3>Visão geral</h3>
+
+ <div class="todo">
+  A FAZER: Respondam às perguntas abaixo para definir a organização do
+  código-fonte, o fluxo de trabalho de controlo de versões e o processo
+  de compilação.  É dado algum texto de exemplo.  Acrescentem ou
+  apaguem texto conforme for preciso.  Por exemplo, nem todos os
+  projetos precisam de compilar em todas as plataformas.
+ </div>
+
+ <dl>
+  <dt>Quais são os factos mais importantes que um programador deve saber
+  sobre esta organização do código-fonte e este sistema de compilação?</dt>
+
+  <dd class="sample1">Tudo está num único repositório git.  Um clone
+  acabado de fazer compila e corre todos os testes com um só comando,
+  usando apenas as versões das ferramentas fixadas no repositório.  Cada
+  alteração chega ao ramo principal através de um pull request revisto
+  cujas verificações passaram, e o ramo principal está sempre pronto a
+  ser lançado.</dd>
+
+
+  <dt>Quais são os objetivos, por ordem de prioridade, desta organização do código-fonte e deste sistema de compilação?</dt>
+
+  <dd class="sample1">
+   <ol>
+    <li>Um comando documentado para compilar, testar e executar localmente</li>
+
+    <li>Separação entre os ficheiros sob controlo de versões e os ficheiros
+    gerados pelo processo de compilação</li>
+
+    <li>Compilações reprodutíveis: o mesmo commit produz sempre os mesmos
+    artefactos</li>
+
+    <li>Feedback rápido: as verificações dos pull requests terminam em menos de DEZ minutos</li>
+
+    <li>Funciona em todas as plataformas de desenvolvimento em uso (ou num
+    contentor de desenvolvimento)</li>
+   </ol>
+  </dd>
+
+ </dl>
+ </div> <!-- /overview -->
+
+
+
+ <div id="versioncontrol">
+ <h3>Repositório e ramos</h3>
+
+ <dl>
+  <dt>Como está o código dividido em repositórios?</dt>
+
+  <dd class="sample1">Monorepo: todas as aplicações, serviços e
+  bibliotecas partilhadas num único repositório de <a class="def" href="../glossary-std.html#vc">controlo
+  de versões</a>, para que uma alteração transversal seja um único pull
+  request atómico.  A ferramenta de compilação só volta a compilar e a
+  testar o que uma alteração afeta.</dd>
+
+  <dd class="sample2">Polyrepo: um repositório por serviço implantável ou
+  biblioteca publicada.  O código partilhado é consumido como pacotes
+  com versão, e as alterações entre repositórios são coordenadas
+  através dessas versões.</dd>
+
+
+  <dt>Que fluxo de trabalho de ramos e integração é usado?</dt>
+
+  <dd class="sample1">Desenvolvimento baseado no tronco (trunk-based
+  development): ramos de curta duração (um ou dois dias) integrados em
+  <tt>main</tt> por pull request; o trabalho por terminar fica escondido
+  atrás de feature flags.  As versões são tags em
+  <tt>main</tt>.</dd>
+
+  <dd class="sample2">Como acima, mais um ramo <tt>release/X.Y</tt> criado
+  para cada versão suportada; as correções entram primeiro em <tt>main</tt> e
+  são depois aplicadas para trás com cherry-pick.</dd>
+
+
+  <dt>Que regras protegem o ramo principal?</dt>
+
+  <dd class="sample1">Sem pushes diretos; pelo menos uma revisão de aprovação,
+  de um responsável pelo código quando mudam caminhos com responsável; todas as
+  verificações obrigatórias a verde; ramo atualizado antes da integração;
+  histórico linear (integração por squash ou rebase).  As mensagens de commit
+  seguem uma convenção escrita para que as notas de versão possam ser
+  geradas.</dd>
+
+
+  <dt>Quem é responsável por que partes do código?</dt>
+
+  <dd class="sample1">Um ficheiro <tt>CODEOWNERS</tt> associa caminhos às equipas
+  que têm de rever as alterações a esses caminhos.  Cada diretório de topo tem um
+  responsável.</dd>
+ </dl>
+ </div> <!-- /versioncontrol -->
+
+
+
+ <div id="directories">
+ <h3>Diretórios e ficheiros principais nas cópias de trabalho dos programadores</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam a finalidade de cada diretório que vai aparecer na
+  cópia de trabalho de um programador, e incluam os ficheiros que sejam
+  importantes para a estrutura geral ou para o processo de compilação.
+  O exemplo é neutro em relação à linguagem; substituam-no pelas
+  convenções do vosso ecossistema.
+ </div>
+
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr><th>Caminho</th><th>CV</th><th>Descrição</th></tr>
+  <tr>
+   <td>README.md</td>
+   <td>Sim</td>
+   <td>O que é o projeto, e como o compilar, testar e executar</td>
+  </tr>
+  <tr>
+   <td>CONTRIBUTING.md, LICENSE</td>
+   <td>Sim</td>
+   <td>Como contribuir; termos da licença</td>
+  </tr>
+  <tr>
+   <td>.gitignore, .gitattributes, .editorconfig</td>
+   <td>Sim</td>
+   <td>Ficheiros que o git ignora, regras de fim de linha, definições partilhadas do editor</td>
+  </tr>
+  <tr>
+   <td>CODEOWNERS</td>
+   <td>Sim</td>
+   <td>Revisores obrigatórios por caminho</td>
+  </tr>
+  <tr>
+   <td>FICHEIROS-DE-COMPILACAO (p. ex., package.json, pom.xml, build.gradle.kts, *.sln, Cargo.toml, pyproject.toml)</td>
+   <td>Sim</td>
+   <td>Definição da compilação e definições de compilação partilhadas</td>
+  </tr>
+  <tr>
+   <td>FICHEIROS-DE-BLOQUEIO (p. ex., package-lock.json, poetry.lock, Cargo.lock)</td>
+   <td>Sim</td>
+   <td>Versões exatas de todas as dependências diretas e transitivas</td>
+  </tr>
+  <tr>
+   <td>FIXACAO-DAS-FERRAMENTAS (p. ex., .tool-versions, global.json, rust-toolchain.toml, .nvmrc)</td>
+   <td>Sim</td>
+   <td>Versões exatas do compilador, SDK e runtime</td>
+  </tr>
+  <tr>
+   <td>.devcontainer/</td>
+   <td>Sim</td>
+   <td>Ambiente de desenvolvimento opcional em contentor</td>
+  </tr>
+  <tr>
+   <td>DIRETORIO-DE-CI (p. ex., .github/workflows/, .gitlab-ci.yml)</td>
+   <td>Sim</td>
+   <td>Definições do pipeline de CI/CD</td>
+  </tr>
+  <tr>
+   <td>src/</td>
+   <td>Sim</td>
+   <td>Código-fonte, uma pasta por módulo, pacote ou serviço</td>
+  </tr>
+  <tr>
+   <td>tests/</td>
+   <td>Sim</td>
+   <td>Testes automáticos (unitários, de integração, ponta a ponta), espelhando <tt>src/</tt></td>
+  </tr>
+  <tr>
+   <td>docs/</td>
+   <td>Sim</td>
+   <td>Documentos do projeto (visão geral, plano, requisitos, desenho); <tt>docs/adr/</tt> contém os <a href="../adr.html">registos de decisões</a></td>
+  </tr>
+  <tr>
+   <td>deploy/</td>
+   <td>Sim</td>
+   <td>Definições de contentores (Dockerfile), infraestrutura como código, manifestos de implantação</td>
+  </tr>
+  <tr>
+   <td>scripts/</td>
+   <td>Sim</td>
+   <td>Scripts utilitários para os programadores e para a CI</td>
+  </tr>
+  <tr>
+   <td>.env.example</td>
+   <td>Sim</td>
+   <td>Nomes das definições necessárias para executar localmente, com valores fictícios seguros</td>
+  </tr>
+  <tr>
+   <td>.env</td>
+   <td>Não</td>
+   <td>Definições locais e segredos; ignorado pelo git e nunca incluído num commit</td>
+  </tr>
+  <tr>
+   <td>RESULTADO-DA-COMPILACAO (p. ex., build/, dist/, bin/, obj/, target/)</td>
+   <td>Não</td>
+   <td>Resultado do processo de compilação</td>
+  </tr>
+  <tr>
+   <td>CACHE-DE-DEPENDENCIAS (p. ex., node_modules/, .venv/)</td>
+   <td>Não</td>
+   <td>Dependências descarregadas, restauradas a partir do ficheiro de bloqueio</td>
+  </tr>
+ </table>
+ </div> <!-- /directories -->
+
+
+
+ <div id="targets">
+ <h3>Comandos de compilação e pipeline de CI</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam os comandos que os programadores vão usar no
+  desenvolvimento do dia a dia, e o que o pipeline de CI executa.  Os
+  programadores e a CI devem executar os mesmos comandos, para que uma
+  compilação local a verde preveja uma compilação de CI a verde.
+ </div>
+
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr><th>Comando</th><th>Descrição</th></tr>
+  <tr>
+   <td nowrap="nowrap">build = default</td>
+   <td>Restaura as dependências a partir do ficheiro de bloqueio e compila o
+       código para o diretório de resultado da compilação.</td>
+  </tr>
+
+  <tr>
+   <td>test</td>
+   <td>Executa os testes automáticos e indica a cobertura.</td>
+  </tr>
+
+  <tr>
+   <td>lint / format</td>
+   <td>Verifica ou corrige o estilo do código e executa a análise estática.</td>
+  </tr>
+
+  <tr>
+   <td>run</td>
+   <td>Arranca o sistema localmente, com as suas dependências (base de dados,
+       fila) em contentores, e recarrega quando há alterações.</td>
+  </tr>
+
+  <tr>
+   <td>package</td>
+   <td>Produz o artefacto implantável (p. ex., imagem de contentor,
+       instalador, pacote) etiquetado com a versão e o commit.</td>
+  </tr>
+
+  <tr>
+   <td>clean</td>
+   <td>Apaga os ficheiros gerados por comandos de compilação anteriores.
+       Os ficheiros sob controlo de versões não são tocados.</td>
+  </tr>
+ </table>
+
+ <dl>
+  <dt>O que executa o pipeline de CI, e quando?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>Em cada pull request: compilação, testes, lint, análise estática,
+    análise de dependências e de segredos, verificação de licenças.</li>
+    <li>Na integração em <tt>main</tt>: o que está acima, mais os testes de integração;
+    publicar um artefacto assinado com um SBOM e a proveniência da compilação; implantar
+    em staging.</li>
+    <li>Numa tag de versão: promover o mesmo artefacto para produção (nunca
+    é recompilado).</li>
+   </ul>
+  </dd>
+ </dl>
+ </div> <!-- /targets -->
+
+
+
+ <div id="options">
+ <h3>Opções de configuração da compilação</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr><th>Propriedade</th><th>Descrição</th></tr>
+
+  <tr>
+   <td>version</td>
+   <td>Número desta versão, segundo o
+       <a href="https://semver.org/">Versionamento Semântico (Semantic Versioning)</a>.  Definido
+       num só sítio (ou derivado da tag do git) e gravado em cada
+       artefacto juntamente com o identificador do commit.</td>
+  </tr>
+
+  <tr>
+   <td>configuration</td>
+   <td>Debug ou Release.  A CI compila sempre em Release.</td>
+  </tr>
+
+  <tr>
+   <td>APP_ENVIRONMENT</td>
+   <td>As definições de que ambiente o sistema em execução carrega (local,
+       staging, produção).  O mesmo artefacto é usado em todos
+       eles.</td>
+  </tr>
+
+  <tr>
+   <td>PROPRIEDADE</td>
+   <td>DESCRICAO</td>
+  </tr>
+
+ </table>
+
+ <p>Estas propriedades de compilação estão em NOME-DO-FICHEIRO.  Os segredos nunca
+ ficam em ficheiros de compilação: a CI lê-os do seu cofre de segredos, e os programadores
+ de um ficheiro local ignorado pelo git ou de um gestor de segredos.</p>
+ </div> <!-- /options -->
+
+
+
+ <div id="dependencies">
+ <h3>Dependências e compilações reprodutíveis</h3>
+
+ <dl>
+  <dt>Como são escolhidas, fixadas e atualizadas as dependências de terceiros?</dt>
+
+  <dd class="sample1">As novas dependências são aprovadas na revisão tendo em conta
+  a licença, a atividade de manutenção e o historial de segurança.  Todas
+  as versões são fixadas em ficheiros de bloqueio (uma lista central de versões num
+  monorepo).  Um bot (p. ex., Dependabot, Renovate) abre pull requests de
+  atualização todas as semanas; as correções de segurança são integradas dentro do prazo
+  definido na <a href="../design-security.html">folha de trabalho de segurança</a>.</dd>
+
+
+  <dt>De onde vêm as dependências?</dt>
+
+  <dd class="sample1">Apenas dos registos oficiais, através de um
+  proxy interno que as guarda em cache, para que as compilações sobrevivam a uma
+  indisponibilidade a montante ou a um pacote apagado.</dd>
+
+
+  <dt>Como se tornam as compilações reprodutíveis e rastreáveis?</dt>
+
+  <dd class="sample1">As versões das ferramentas estão fixadas no repositório;
+  as compilações de CI correm em imagens de contentor fixadas, em runners limpos e efémeros;
+  as marcas temporais e os caminhos ficam fora dos artefactos.  Cada versão
+  publica um SBOM (CycloneDX ou SPDX) e a proveniência assinada da compilação, de
+  acordo com o SLSA.</dd>
+ </dl>
+ </div> <!-- /dependencies -->
+
+
+
+ <div id="checklist">
+ <h3>Lista de verificação da organização do código-fonte e do sistema de compilação</h3>
+
+ <dl>
+  <dt>Compilação com um só comando: Um novo programador consegue passar do clone a
+  testes a passar seguindo o README?</dt>
+
+  <dd class="sample1">Sim.  Verificamos isto sempre que alguém entra na equipa e
+  sempre que a imagem do contentor de desenvolvimento muda.</dd>
+
+
+  <dt>Separação entre ficheiros sob controlo de versões e ficheiros fora do controlo
+  de versões: Em que medida foi conseguida?</dt>
+
+  <dd class="sample1">Foi conseguida.  Todos os ficheiros gerados vão para
+  diretórios de resultado ignorados, e a CI falha se uma compilação deixar a
+  cópia de trabalho modificada.</dd>
+
+
+  <dt>Reprodutibilidade: Voltar a compilar uma tag de uma versão antiga produziria o
+  mesmo artefacto?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Feedback rápido: Quanto tempo demoram as verificações dos pull requests, e o que
+  se faz quando ficam mais lentas?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Independência da plataforma: Em que medida foi
+  conseguida?</dt>
+
+  <dd class="sample1">As compilações correm da mesma forma em Windows, macOS e Linux,
+  e no contentor de desenvolvimento.  Os scripts são multiplataforma, os nomes de ficheiros
+  não diferem apenas em maiúsculas e minúsculas, e os fins de linha são fixados pelo
+  <tt>.gitattributes</tt>.</dd>
+
+
+
+  <dt>Estas decisões de implementação foram comunicadas à equipa de
+  desenvolvimento e a outras partes interessadas?</dt>
+
+  <dd class="sample1">Sim, toda a gente as compreende.  Os comentários são
+  bem-vindos.</dd>
+
+  <dd class="sample1">Não, este é um risco que está registado na secção <a
+  href="../plan.html#risks">Gestão de riscos</a>.</dd>
+
+ </dl>
+ </div> <!-- /checklist -->
+
+</div>
+
+
+ <p class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/design-src-org.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </p>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

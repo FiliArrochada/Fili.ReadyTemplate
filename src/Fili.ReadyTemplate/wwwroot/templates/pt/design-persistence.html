@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Persistência</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; Persistência</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design.html">Desenho</a> &gt;
+         <a href="../design-security.html">Folha de trabalho de segurança</a></div>
+    <div>LIGACAO PARA A AVALIACAO DE PROTECAO DE DADOS / PRIVACIDADE (modelo: <a href="../privacy.html#records">Privacidade &gt; Registo das atividades de tratamento</a>)</div>
+    <div>LIGACAO PARA O RUNBOOK DE COPIAS DE SEGURANCA E RECUPERACAO DE DESASTRES (modelo: <a href="../runbook.html#procedures">Runbook de operações e piquete &gt; Procedimentos de rotina</a>)</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+
+ <div id="overview">
+ <h3>Visão geral</h3>
+ <div class="todo">
+  A FAZER: Respondam às perguntas abaixo para desenhar as funcionalidades
+  de persistência necessárias.  É dado algum texto de exemplo.  Acrescentem
+  ou apaguem texto conforme for necessário.
+ </div>
+
+ <dl>
+
+  <dt>Quais são os factos mais importantes que um programador deve saber
+  sobre o armazenamento persistente de dados neste sistema?</dt>
+
+  <dd>PARAGRAFO OU TOPICOS</dd>
+
+
+  <dt>Quais são os objetivos da persistência neste sistema, por ordem de prioridade?</dt>
+
+  <dd>
+   <ol>
+    <li><a class="def" href="../glossary-std.html#dg_expressiveness">Expressividade</a></li>
+
+    <li><a class="def" href="../glossary-std.html#dg_easy_access">Facilidade de acesso</a></li>
+
+    <li><a class="def" href="../glossary-std.html#dg_data_reliability">Fiabilidade</a></li>
+
+    <li><a class="def" href="../glossary-std.html#dg_data_capacity">Capacidade de dados</a></li>
+
+    <li><a class="def" href="../glossary-std.html#dg_data_security">Segurança dos dados</a></li>
+
+    <li><a class="def" href="../glossary-std.html#dg_data_performance">Desempenho</a></li>
+
+    <li><a class="def" href="../glossary-std.html#dg_data_interop">Interoperabilidade</a></li>
+   </ol>
+  </dd>
+
+
+  <dt>Que repositórios de dados são usados, para quê, e qual deles é o
+  sistema de referência (system of record) para cada tipo de dados?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%">
+    <tr><th>Repositório</th><th>Tipo</th><th>Dados guardados</th><th>Sistema de referência?</th></tr>
+    <tr class="sample1">
+     <td>Base de dados principal</td>
+     <td>Relacional</td>
+     <td>Clientes, encomendas, pagamentos</td>
+     <td>Sim</td>
+    </tr>
+    <tr class="sample2">
+     <td>Índice de pesquisa</td>
+     <td>Motor de pesquisa</td>
+     <td>Catálogo de produtos, reconstruído a partir da base de dados principal</td>
+     <td>Não (derivado)</td>
+    </tr>
+    <tr class="sample3">
+     <td>Cache</td>
+     <td>Chave-valor</td>
+     <td>Sessões, contadores de limitação de pedidos, páginas em cache</td>
+     <td>Não (pode perder-se)</td>
+    </tr>
+    <tr class="sample4">
+     <td>Armazenamento de objetos</td>
+     <td>Blob / objeto</td>
+     <td>Documentos e imagens carregados</td>
+     <td>Sim</td>
+    </tr>
+    <tr>
+     <td>REPOSITORIO</td>
+     <td>RELACIONAL / DOCUMENTOS / CHAVE-VALOR / PESQUISA / SERIES-TEMPORAIS / OBJETOS / ...</td>
+     <td>DADOS</td>
+     <td>SIM / NAO</td>
+    </tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /overview -->
+
+
+
+ <div id="database">
+ <h3>Bases de dados</h3>
+
+ <dl>
+
+  <dt>Qual é o desenho lógico dos dados?</dt>
+
+  <dd class="sample1">O desenho lógico dos dados está descrito neste
+  <a href="LIGACAO-PARA-MODELO">modelo de dados</a> ou neste <a
+  href="LIGACAO-PARA-DIAGRAMA">diagrama entidade-relação</a>.
+
+   <p>Outras restrições lógicas sobre os dados:</p>
+   <ul>
+    <li>Os alunos podem repetir um curso (e ter assim dois registos do
+    mesmo curso no seu histórico escolar) se e só se tiverem obtido
+    nota "C-" ou inferior, ou se o número do curso for 198, 199, 298 ou
+    299.</li>
+
+    <li>A nota "A+" só é válida em registos do histórico escolar do
+    semestre de outono de 1990 ou posteriores.  Antes desse semestre, a
+    nota mais alta possível era "A".</li>
+
+    <li>RESTRICAO LOGICA QUE NAO PODE SER EXPRESSA NO DIAGRAMA</li>
+
+    <li>RESTRICAO LOGICA QUE NAO PODE SER EXPRESSA NO DIAGRAMA</li>
+   </ul>
+  </dd>
+
+
+  <dt>Qual é o esquema físico: tabelas, vistas, índices, coleções
+  ou padrões de chaves?</dt>
+
+  <dd class="sample1">O esquema físico é definido pelos scripts de
+  migração em <tt>LIGACAO-PARA-MIGRACOES</tt>; a cada versão é gerado um
+  diagrama a partir da base de dados: <a href="LIGACAO-PARA-DIAGRAMA">diagrama
+  do esquema</a>.</dd>
+
+
+  <dt>Como serão guardados na base de dados os objetos da aplicação?</dt>
+
+  <dd class="sample1">Através de um mapeador objeto-relacional (por exemplo, Entity
+  Framework Core, Hibernate, SQLAlchemy, Prisma), com SQL escrito à mão
+  para as consultas de relatórios.</dd>
+
+  <dd class="sample2">Através de uma biblioteca de consultas leve, com o SQL
+  guardado no repositório e testado contra uma base de dados real em
+  contentores.</dd>
+
+  <dd class="sample3">Cada agregado é guardado como um documento JSON,
+  com um campo de versão do esquema para que os documentos antigos possam
+  ser lidos e atualizados.</dd>
+
+
+  <dt>Como é alterado o esquema?</dt>
+
+  <dd class="sample1">Cada alteração é um script de migração versionado no
+  repositório, aplicado automaticamente pelo pipeline de implantação,
+  nunca à mão.  As alterações que quebrariam a versão em execução seguem
+  o padrão expandir-e-contrair (expand-and-contract): acrescentar a nova
+  coluna, implantar código que escreve em ambas, preencher os dados
+  existentes, mudar as leituras e, numa versão posterior, remover a coluna
+  antiga.  As migrações são testadas contra uma cópia anonimizada recente
+  dos dados de produção antes de cada versão.</dd>
+
+
+  <dt>Que controlos de acesso à base de dados serão usados?</dt>
+
+  <dd class="sample1">A aplicação liga-se com uma conta própria que só
+  pode ler e escrever nas suas próprias tabelas; as migrações correm com
+  uma conta separada, com mais privilégios.  As credenciais são de curta
+  duração (uma identidade de carga de trabalho na cloud ou um gestor de
+  segredos) e nunca são guardadas em ficheiros de configuração nem no
+  código-fonte.  A base de dados só aceita ligações a partir da rede
+  privada da aplicação.  As pessoas obtêm, a pedido, acesso só de leitura
+  e auditado.</dd>
+
+
+  <dt>Como são cifrados os dados armazenados?</dt>
+
+  <dd class="sample1">Todas as ligações usam TLS.  O armazenamento e as
+  cópias de segurança são cifrados em repouso com chaves guardadas num
+  serviço de gestão de chaves e rodadas todos os anos.  Os campos
+  especialmente sensíveis (por exemplo, números de identificação civil)
+  são também cifrados pela aplicação.  Ver a
+  <a href="../design-security.html">folha de trabalho de segurança</a>.</dd>
+
+
+  <dt>A base de dados desta aplicação está acessível a outras
+  aplicações?</dt>
+
+  <dd class="sample1">Não.  Cada serviço é dono dos seus dados.  As outras
+  aplicações usam a API pública ou subscrevem eventos publicados; a
+  análise de dados lê de uma réplica ou de um data warehouse alimentado
+  por captura de alterações de dados (change data capture), nunca da base
+  de dados de produção.</dd>
+
+  <dd class="sample2">Sim.  A base de dados é um ponto de integração para
+  ferramentas de relatórios, através de vistas só de leitura que formam um
+  contrato documentado e versionado.  As restrições da base de dados
+  protegem a integridade, para que um cliente com defeito não possa
+  corromper os dados.</dd>
+
+ </dl>
+ </div> <!-- /database -->
+
+
+
+
+ <div id="filestorage">
+ <h3>Armazenamento de ficheiros e objetos</h3>
+
+ <dl>
+  <dt>Que dados têm de ser guardados em ficheiros ou objetos?</dt>
+
+  <dd class="sample1">Nada é guardado em ficheiros; está tudo na base de dados.</dd>
+
+  <dd class="sample2">Os anexos carregados são guardados no armazenamento de
+  objetos; a base de dados guarda apenas os seus metadados e a chave.</dd>
+
+  <dd class="sample3">Todos os documentos do utilizador são guardados em
+  ficheiros no dispositivo do utilizador e, opcionalmente, sincronizados
+  com o seu armazenamento na cloud.</dd>
+
+
+  <dt>Quais são as convenções para caminhos, chaves e nomes de ficheiros?</dt>
+
+  <dd class="sample1">Não aplicável</dd>
+
+  <dd class="sample2">Os objetos são guardados como
+  <tt>tenants/ID-DO-TENANT/attachments/UUID</tt>; o nome original do
+  ficheiro é mantido apenas como metadados e nunca é aceite como
+  caminho.</dd>
+
+  <dd class="sample3">Os utilizadores guardam os ficheiros onde quiserem,
+  com a extensão <tt>.EXT</tt>.</dd>
+
+
+  <dt>Que controlos de acesso serão usados?</dt>
+
+  <dd class="sample1">Não aplicável</dd>
+
+  <dd class="sample2">O bucket é privado.  Só a identidade de carga de
+  trabalho da API pode escrever; as transferências usam URL pré-assinados
+  que expiram ao fim de CINCO minutos.  Os carregamentos têm limite de
+  tamanho e são analisados contra malware antes de serem usados.</dd>
+
+  <dd class="sample3">Os ficheiros herdam as permissões do sistema
+  operativo do próprio utilizador.</dd>
+
+
+  <dt>Que formato de ficheiro será usado?</dt>
+
+  <dd class="sample1">O formato de ficheiro normalizado <a href="LIGACAO-PARA-NORMA">XYZ</a>.</dd>
+
+  <dd class="sample2">JSON validado por um JSON Schema publicado, com um
+  campo de versão do formato.</dd>
+
+  <dd class="sample3">Ficheiro de base de dados SQLite, para documentos que
+  precisam de consultas e de atualizações parciais seguras.</dd>
+
+  <dd class="sample4">Parquet ou CSV para exportações de dados.</dd>
+
+  <dd class="sample1">YAML ou TOML para configuração editada por pessoas.</dd>
+
+ </dl>
+ </div> <!-- /filestorage -->
+
+
+
+ <div id="distributedstorage">
+ <h3>Armazenamento no cliente e distribuído</h3>
+
+ <dl>
+  <dt>Que informação (se alguma) será guardada nos dispositivos dos
+  clientes ou na periferia da rede (edge)?  Durante quanto tempo?</dt>
+
+  <dd class="sample1">Um cookie de sessão (Secure, HttpOnly, SameSite)
+  identifica a sessão do utilizador; expira quando a sessão termina ou
+  após OITO horas de inatividade.  Os cookies não essenciais só são
+  definidos depois do consentimento.</dd>
+
+  <dd class="sample2">Para "manter sessão iniciada", é guardado um token de
+  atualização (refresh token) num cookie Secure e HttpOnly durante no
+  máximo 30 dias.  É renovado a cada utilização e revogado ao terminar a
+  sessão ou ao mudar a palavra-passe.</dd>
+
+  <dd class="sample3">A aplicação mantém uma cópia offline dos dados do
+  utilizador no armazenamento do navegador (IndexedDB) ou numa base de
+  dados local no telemóvel, e sincroniza as alterações quando está online;
+  os conflitos são resolvidos segundo REGRA.  Terminar a sessão apaga a
+  cópia local.</dd>
+
+  <dd class="sample4">As páginas e imagens públicas ficam em cache numa rede
+  de distribuição de conteúdos (CDN) durante até UMA hora; nada pessoal
+  fica em cache aí.</dd>
+
+ </dl>
+ </div> <!-- /distributedstorage -->
+
+
+
+ <div id="backup">
+ <h3>Cópias de segurança, restauro, conservação e residência</h3>
+
+ <dl>
+  <dt>Quais são os objetivos de recuperação e como são feitas as cópias de segurança?</dt>
+
+  <dd class="sample1">Objetivo de ponto de recuperação (RPO): 5 minutos.
+  Objetivo de tempo de recuperação (RTO): 4 horas.  A base de dados usa
+  cópia de segurança contínua com recuperação para um ponto no tempo
+  durante 35 dias, mais uma cópia diária para uma conta e uma região
+  separadas, que não pode ser apagada nem alterada durante 90 dias
+  (proteção contra ransomware e erros de operação).  O armazenamento
+  de objetos é versionado e replicado.</dd>
+
+
+  <dt>Como e com que frequência é testado o restauro?</dt>
+
+  <dd class="sample1">Todos os trimestres restauramos a cópia de segurança
+  mais recente num ambiente isolado, verificamos os dados restaurados e
+  registamos o tempo gasto face ao RTO.  O <a
+  href="../runbook.html#procedures">runbook de restauro</a> é atualizado
+  após cada teste.</dd>
+
+
+  <dt>Durante quanto tempo é conservada cada categoria de dados, e como é
+  apagada?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%">
+    <tr><th>Categoria de dados</th><th>Prazo de conservação</th><th>Motivo</th><th>Apagamento</th></tr>
+    <tr class="sample1">
+     <td>Conta de cliente</td>
+     <td>Até ao encerramento da conta + 30 dias</td>
+     <td>Contrato</td>
+     <td>Apagamento definitivo; sai das cópias de segurança em 90 dias</td>
+    </tr>
+    <tr class="sample1">
+     <td>Faturas</td>
+     <td>NUMERO anos</td>
+     <td>Obrigação jurídica (legislação fiscal)</td>
+     <td>Tarefa de purga agendada</td>
+    </tr>
+    <tr>
+     <td>CATEGORIA</td>
+     <td>PERIODO</td>
+     <td>FUNDAMENTO JURIDICO OU NECESSIDADE DO NEGOCIO</td>
+     <td>MECANISMO</td>
+    </tr>
+   </table>
+  </dd>
+
+
+  <dt>Onde têm os dados de ser armazenados e tratados (residência dos dados)?</dt>
+
+  <dd class="sample1">Todos os dados pessoais, incluindo cópias de
+  segurança, registos (logs) e réplicas, ficam em regiões da UE, como
+  exigem os contratos com os nossos clientes e as regras de transferência
+  do Regulamento Geral sobre a Proteção de Dados (RGPD).  Os
+  subcontratantes ulteriores que recebem dados pessoais estão indicados
+  na <a href="../privacy.html#records">documentação de
+  privacidade</a>.</dd>
+
+  <dd class="sample2">Não se aplicam requisitos de residência; os dados
+  são armazenados em REGIAO.</dd>
+
+ </dl>
+ </div> <!-- /backup -->
+
+
+
+
+ <div id="checklist">
+ <h3>Lista de verificação dos mecanismos de persistência</h3>
+
+ <dl>
+  <dt>Expressividade: Em que medida foi alcançada?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Facilidade de acesso: Em que medida foi alcançada?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Fiabilidade: Em que medida foi alcançada?  Quando foi testado
+  o último restauro, e cumpriu o RPO e o RTO?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Capacidade: Em que medida foi alcançada?  A que ritmo crescem
+  os dados, e quando será atingido um limite?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Segurança: Em que medida foi alcançada?  Todas as categorias
+  de dados pessoais estão abrangidas por uma regra de conservação?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Desempenho: Em que medida foi alcançado?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>Interoperabilidade: Em que medida foi alcançada?  Os
+  utilizadores e clientes podem exportar os seus dados num formato aberto?</dt>
+
+  <dd>2-4 FRASES</dd>
+
+
+  <dt>O desenho da persistência foi comunicado à equipa de
+  desenvolvimento e às outras partes interessadas?</dt>
+
+  <dd class="sample1">Sim, todos compreendem.  Os comentários são
+  bem-vindos.</dd>
+
+  <dd class="sample1">Não; é um risco registado na secção de <a
+  href="../plan.html#risks">Gestão de riscos</a>.</dd>
+
+ </dl>
+ </div> <!-- /checklist -->
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/design-persistence.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

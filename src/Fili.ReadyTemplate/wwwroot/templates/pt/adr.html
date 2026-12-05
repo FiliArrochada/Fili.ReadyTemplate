@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Registos de decisões de arquitetura</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.3.3</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; Registos de decisões de arquitetura</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>ANO/MES/DIA por NOME-DA-PESSOA</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design.html#decisions">Desenho &gt; Decisões de arquitetura</a></div>
+    <div><a href="../design-security.html">Desenho &gt; Segurança</a></div>
+    <div><a href="../risks.html">Lista de riscos</a></div>
+    <div>Formatos de exemplo: <a href="https://adr.github.io/madr/">MADR</a>,
+         <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">formato
+         original de Michael Nygard</a></div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este documento é o registo do
+  projeto de <a class="def" href="../glossary-std.html#adr">registos de
+  decisões de arquitetura</a> (ADR, Architecture Decision Records).  Cada
+  registo explica uma decisão importante: porque foi necessária, o que
+  foi considerado, o que foi escolhido e quanto custa.  Os novos membros
+  da equipa leem o registo para perceber porque é que o sistema é como
+  é; a equipa lê-o antes de reabrir uma questão já resolvida.
+  Escrevam o registo quando a decisão é tomada, não meses depois, e
+  mantenham cada registo curto o suficiente para ser lido em cinco minutos.
+ </div> <!-- /processimpact -->
+
+ <div class="tip">
+  DICA: Registem uma decisão quando for cara de reverter, afetar várias
+  partes do sistema ou várias equipas, ou quando for provável que alguém
+  pergunte "porque é que fizemos assim?"  Não registem escolhas de rotina
+  que qualquer programador pode fazer e desfazer num dia.
+ </div>
+
+ <div id="log">
+ <h3>Registo de decisões</h3>
+
+ <div class="todo">
+  A FAZER: Listem aqui todos os registos, os mais recentes no fim.  Nunca
+  apaguem nem renumerem um registo.  Quando uma decisão muda, escrevam um
+  novo registo e marquem o antigo como "Substituído pelo ADR-NNNN".  Uma
+  proposta recusada fica no registo como "Rejeitado".  Indiquem onde os
+  registos são guardados e quem os aceita em <a href="../design.html#decisions">Desenho
+  &gt; Decisões de arquitetura</a>.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr><th>ADR</th><th>Título</th><th>Estado</th><th>Data</th></tr>
+  <tr class="sample1">
+   <td><a href="#adr-0001">ADR-0001</a></td>
+   <td>Começar com um monólito modular em vez de microsserviços</td>
+   <td>Aceite</td>
+   <td>AAAA-MM-DD</td>
+  </tr>
+  <tr class="sample1">
+   <td><a href="#adr-0002">ADR-0002</a></td>
+   <td>Usar uma base de dados relacional como sistema de registo</td>
+   <td>Aceite</td>
+   <td>AAAA-MM-DD</td>
+  </tr>
+  <tr>
+   <td><a href="#adr-nnnn">ADR-NNNN</a></td>
+   <td>TITULO</td>
+   <td>Proposto / Aceite / Rejeitado / Substituído pelo ADR-NNNN / Descontinuado</td>
+   <td>AAAA-MM-DD</td>
+  </tr>
+ </table>
+ </div> <!-- /log -->
+
+ <div id="format">
+ <h3>Formato do registo</h3>
+
+ <div class="todo">
+  A FAZER: Copiem o registo em branco abaixo para cada nova decisão.
+  Respondam às perguntas em frases simples.  Um registo que não consiga
+  indicar pelo menos duas opções reais provavelmente ainda não é uma decisão.
+ </div>
+
+ <div id="adr-nnnn">
+ <h4>ADR-NNNN: TITULO</h4>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>Estado:</th><td>Proposto / Aceite / Rejeitado / Substituído pelo ADR-NNNN / Descontinuado</td></tr>
+  <tr><th>Data:</th><td>AAAA-MM-DD</td></tr>
+  <tr><th>Decisores:</th><td>NOME-DA-PESSOA, NOME-DA-PESSOA</td></tr>
+ </table>
+
+ <dl>
+  <dt>Contexto e problema: Que fatores tornam necessária uma decisão agora?</dt>
+  <dd>2-4 FRASES</dd>
+
+  <dt>Fatores de decisão (opcional): Que objetivos, restrições ou atributos
+  de qualidade mais pesam nesta escolha?</dt>
+  <dd>FATOR, FATOR, FATOR</dd>
+
+  <dt>Opções consideradas: Quais eram as alternativas reais, e qual é o
+  principal argumento a favor e contra cada uma?</dt>
+  <dd>OPCAO 1: VANTAGENS E DESVANTAGENS<br />OPCAO 2: VANTAGENS E DESVANTAGENS</dd>
+
+  <dt>Decisão: Que opção foi escolhida, e porque é a que melhor satisfaz
+  os fatores de decisão?</dt>
+  <dd>1-3 FRASES</dd>
+
+  <dt>Consequências: O que fica mais fácil, o que fica mais difícil e o
+  que tem de acontecer a seguir?</dt>
+  <dd>Positivas: CONSEQUENCIAS<br />Negativas: CONSEQUENCIAS<br />Seguimento:
+  TAREFAS, PROBLEMAS OU DECISOES POSTERIORES</dd>
+
+  <dt>Ligações: Com que requisitos, problemas, registos anteriores ou
+  documentos se relaciona este registo?</dt>
+  <dd>LIGACOES</dd>
+ </dl>
+ </div> <!-- /adr-nnnn -->
+ </div> <!-- /format -->
+
+ <div id="records">
+ <h3>Registos</h3>
+
+ <div id="adr-0001">
+ <h4>ADR-0001: Começar com um monólito modular em vez de microsserviços</h4>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>Estado:</th><td class="sample1">Aceite</td></tr>
+  <tr><th>Data:</th><td>AAAA-MM-DD</td></tr>
+  <tr><th>Decisores:</th><td>NOME-DA-PESSOA (líder técnico), NOME-DA-PESSOA, NOME-DA-PESSOA</td></tr>
+ </table>
+
+ <dl>
+  <dt>Contexto e problema</dt>
+  <dd class="sample1">Uma equipa de cinco pessoas tem de entregar a
+  primeira versão em quatro meses.  Os domínios de negócio ainda não
+  são bem compreendidos, e ninguém na equipa operou um sistema
+  distribuído em produção.</dd>
+
+  <dt>Fatores de decisão</dt>
+  <dd class="sample1">Tempo até à primeira versão; equipa pequena; baixo
+  custo de operação; possibilidade de separar serviços mais tarde se a
+  carga ou a dimensão da equipa o exigirem.</dd>
+
+  <dt>Opções consideradas</dt>
+  <dd class="sample1">
+   <ol>
+    <li>Microsserviços desde o início: implantação e escalabilidade
+    independentes, mas grande esforço operacional e suposições precoces
+    sobre as fronteiras dos serviços.</li>
+    <li>Monólito modular: uma única unidade implantável, com fronteiras
+    entre módulos impostas; simples de operar, mas todos os módulos são
+    lançados e escalados em conjunto.</li>
+   </ol>
+  </dd>
+
+  <dt>Decisão</dt>
+  <dd class="sample1">Opção 2.  Os módulos comunicam apenas através das
+  respetivas interfaces públicas, e um teste de arquitetura na CI faz
+  falhar a compilação quando um módulo acede aos detalhes internos de outro.</dd>
+
+  <dt>Consequências</dt>
+  <dd class="sample1">Positivas: um só pipeline e uma só base de dados
+  para operar; refatorar entre módulos é barato.  Negativas: uma falha
+  num módulo pode deitar abaixo toda a aplicação; todo o sistema escala
+  como uma só unidade.  Seguimento: rever esta decisão quando a equipa
+  ultrapassar dez pessoas ou um módulo precisar de escalar sozinho.</dd>
+
+  <dt>Ligações</dt>
+  <dd class="sample1"><a href="../design-architecture.html">Arquitetura</a>,
+  <a href="../design-scalability.html">Escalabilidade</a></dd>
+ </dl>
+ </div> <!-- /adr-0001 -->
+
+
+ <div id="adr-0002">
+ <h4>ADR-0002: Usar uma base de dados relacional como sistema de registo</h4>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr><th>Estado:</th><td class="sample1">Aceite</td></tr>
+  <tr><th>Data:</th><td>AAAA-MM-DD</td></tr>
+  <tr><th>Decisores:</th><td>NOME-DA-PESSOA, NOME-DA-PESSOA</td></tr>
+ </table>
+
+ <dl>
+  <dt>Contexto e problema</dt>
+  <dd class="sample1">As encomendas, os pagamentos e os níveis de stock
+  têm de se manter coerentes entre si, e a equipa financeira precisa de
+  relatórios ad hoc.</dd>
+
+  <dt>Fatores de decisão</dt>
+  <dd class="sample1">Transações que abrangem vários registos; cópias de
+  segurança e reposição maduras; competências que a equipa já tem.</dd>
+
+  <dt>Opções consideradas</dt>
+  <dd class="sample1">Uma base de dados relacional; uma base de dados de
+  documentos; um event store com modelos de leitura.</dd>
+
+  <dt>Decisão</dt>
+  <dd class="sample1">Uma base de dados relacional, como serviço gerido.
+  As alterações ao esquema são feitas apenas através de migrações versionadas.</dd>
+
+  <dt>Consequências</dt>
+  <dd class="sample1">Positivas: consistência forte e relatórios em SQL
+  padrão.  Negativas: o esquema tem de ser migrado com cuidado à medida
+  que o domínio muda.  Seguimento: documentar cópias de segurança,
+  reposição e retenção na <a href="../design-persistence.html">folha de
+  trabalho de persistência</a>.</dd>
+
+  <dt>Ligações</dt>
+  <dd class="sample1">ADR-0001; <a href="../design-persistence.html">Persistência</a></dd>
+ </dl>
+ </div> <!-- /adr-0002 -->
+ </div> <!-- /records -->
+
+ <div id="checklist">
+ <h3>Lista de verificação dos registos de decisões</h3>
+
+ <dl>
+  <dt>Completude: Todas as decisões importantes têm um registo, e cada
+  registo aceite indica que opções foram rejeitadas e
+  porquê?</dt>
+  <dd>SIM, OU O QUE FALTA</dd>
+
+  <dt>Atualidade: Cada registo substituído ou descontinuado está
+  assinalado, e aponta para o que o substitui?</dt>
+  <dd>SIM, OU QUE REGISTOS PRECISAM DE ATUALIZACAO</dd>
+
+  <dt>Estas decisões foram comunicadas à equipa de desenvolvimento e às
+  outras partes interessadas?</dt>
+
+  <dd class="sample1">Sim, todos compreendem.  As opiniões são
+  bem-vindas.</dd>
+
+  <dd class="sample1">Não, isto é um risco assinalado na secção <a
+  href="../plan.html#risks">Gestão de riscos</a>.</dd>
+ </dl>
+ </div> <!-- /checklist -->
+
+</div>
+
+
+ <p class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </p>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

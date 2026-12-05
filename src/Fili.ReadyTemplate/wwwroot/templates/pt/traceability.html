@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Matriz de rastreabilidade</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.3.3</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../srs.html">Requisitos</a> &gt; Matriz de rastreabilidade</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>ANO/MES/DIA por NOME-DA-PESSOA</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../srs.html#traceability">ERS &gt; Rastreabilidade</a>,
+         <a href="../use-case-format.html#traceability">Formato de caso de uso &gt; Dos casos de uso aos testes</a></div>
+    <div><a href="../test-suite.html">Conjunto de testes</a>,
+         <a href="../release-checklist.html">Lista de verificação de lançamento</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Esta página estabelece a
+  <a class="def" href="../glossary-std.html#traceability">rastreabilidade</a>
+  dos requisitos: para cada requisito, a necessidade de onde vem, a
+  funcionalidade ou o caso de uso que o concretiza, o teste que o
+  verifica e a versão que o entrega.  Permite que a <a
+  href="../srs.html">ERS</a> (especificação de requisitos de software) se
+  mantenha curta, mostra as lacunas de cobertura antes de uma versão e
+  indica à equipa o que mais verificar quando um requisito muda.
+ </div> <!-- /processimpact -->
+
+ <div class="tip">
+  DICA: Rastreiem apenas o que alguém vai consultar.  Uma matriz que
+  ninguém mantém atualizada é pior do que nenhuma, porque as pessoas
+  confiam nela.  Algumas linhas exatas valem mais do que uma tabela
+  completa com meses de atraso.
+ </div>
+
+ <div id="scope">
+ <h3>Âmbito</h3>
+
+ <dl>
+  <dt>Que requisitos são rastreados, e com que profundidade?</dt>
+  <dd class="sample1">Todos os requisitos Must, mais todos os requisitos
+  de segurança, privacidade e acessibilidade, desde a necessidade até ao
+  teste e à versão.  Os requisitos Should e Could são rastreados apenas
+  até à respetiva funcionalidade.</dd>
+  <dd class="sample2">Todos os requisitos: o produto cabe numa só tabela.</dd>
+  <dd>AMBITO.  Rastreiem por completo apenas onde um erro sai caro:
+  requisitos regulamentares, de segurança física, de segurança
+  informática ou contratuais, ou requisitos que um cliente vai auditar.
+  Nos outros casos, a tabela de rastreabilidade da ERS pode bastar, e
+  esta página pode ficar por usar.</dd>
+
+  <dt>Onde ficam as ligações?</dt>
+  <dd class="sample1">Os requisitos e as funcionalidades são itens no
+  issue tracker (sistema de gestão de pedidos); cada teste leva o id do
+  requisito no nome ou numa etiqueta; a matriz abaixo é gerada a partir
+  de ambos antes de cada versão e colada aqui.</dd>
+  <dd>ISSUE TRACKER, FERRAMENTA DE GESTAO DE TESTES, ESTA PAGINA.  Se uma
+  ferramenta gerar a matriz, coloquem uma ligação para o respetivo
+  relatório e apaguem a tabela de exemplo abaixo.</dd>
+ </dl>
+ </div> <!-- /scope -->
+
+ <div id="matrix">
+ <h3>Matriz</h3>
+
+ <div class="todo">
+  A FAZER: Acrescentem uma linha por requisito, usando os ids das <a
+  href="../user-needs.html">necessidades dos utilizadores</a>, da <a
+  href="../srs.html">ERS</a>, das <a href="../features.html">especificações
+  de funcionalidades</a>, dos <a href="../use-cases.html">casos de uso</a>
+  e dos <a href="../test-cases.html">casos de teste</a>.  Deixem a célula
+  vazia, em vez de adivinhar, quando falta uma ligação; as células vazias
+  são as lacunas.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Necessidade</th>
+   <th>Requisito</th>
+   <th>Funcionalidade ou caso de uso</th>
+   <th>Teste</th>
+   <th>Versão</th>
+   <th>Estado</th>
+  </tr>
+  <tr class="sample1">
+   <td><a href="../user-needs.html#J-02">J-02</a></td>
+   <td><a href="../features.html#F-01">F-01</a> Registo de utilizadores</td>
+   <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+   <td><a href="../test-cases.html#login-1">login-1</a>,
+   <a href="../test-cases.html#login-2">login-2</a></td>
+   <td><a href="../release-notes.html">1.0</a></td>
+   <td>Verificado</td>
+  </tr>
+  <tr class="sample1">
+   <td><a href="../user-needs.html#accessibility">Necessidades de acessibilidade</a></td>
+   <td><a href="../srs.html#nonfunctional">NFR-USE-02</a> WCAG 2.2 AA</td>
+   <td>Todas; <a href="../features.html#F-01">F-01</a> AC-4</td>
+   <td><a href="../accessibility.html#report">Auditoria de acessibilidade</a></td>
+   <td>1.0</td>
+   <td>Verificado, 2 problemas conhecidos</td>
+  </tr>
+  <tr class="sample1">
+   <td><a href="../user-needs.html#privacy">Necessidades de privacidade</a></td>
+   <td><a href="../srs.html#nonfunctional">NFR-PRV-01</a> Exportar e
+   apagar dados pessoais</td>
+   <td><a href="../use-cases.html#UC-03">UC-03</a></td>
+   <td></td>
+   <td>1.1</td>
+   <td>Aprovado, não testado</td>
+  </tr>
+  <tr class="sample1">
+   <td><a href="../user-needs.html#J-01">J-01</a></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td>Necessidade ainda não coberta</td>
+  </tr>
+  <tr>
+   <td>NECESSIDADE OU ORIGEM</td>
+   <td>ID-DO-REQUISITO</td>
+   <td>FUNCIONALIDADE OU CASO DE USO</td>
+   <td>TESTE OU REVISAO</td>
+   <td>VERSAO</td>
+   <td>Proposto / Aprovado / Implementado / Verificado / Abandonado</td>
+  </tr>
+ </table>
+ </div> <!-- /matrix -->
+
+ <div id="coverage">
+ <h3>Cobertura</h3>
+
+ <dl>
+  <dt>Todos os requisitos no âmbito têm pelo menos um teste ou uma
+  revisão?</dt>
+  <dd class="sample1">Não: o NFR-PRV-01 ainda não tem teste.</dd>
+  <dd>SIM, OU QUE REQUISITOS NAO TEM</dd>
+
+  <dt>Cada necessidade dá origem a pelo menos um requisito, e cada
+  requisito vem de uma necessidade ou de outra origem (lei, contrato,
+  norma)?</dt>
+  <dd class="sample1">Não: a J-01 não tem nenhum requisito.</dd>
+  <dd>SIM, OU QUE NECESSIDADES OU REQUISITOS ESTAO ORFAOS</dd>
+
+  <dt>Se os testes forem rastreados: cada teste de aceitação ou de
+  sistema remete para um requisito?  Um teste órfão pode estar obsoleto,
+  ou revelar um requisito que ninguém escreveu.</dt>
+  <dd>SIM, OU QUE TESTES ESTAO ORFAOS</dd>
+
+  <dt>Todos os requisitos previstos para esta versão passaram nos
+  respetivos testes?</dt>
+  <dd>SIM, OU QUAIS FORAM ADIADOS, E PORQUE</dd>
+ </dl>
+ </div> <!-- /coverage -->
+
+ <div id="gaps">
+ <h3>Lacunas e ações</h3>
+
+ <div class="todo">
+  A FAZER: Listem cada lacuna encontrada acima e decidam o que fazer com
+  ela.  Uma lacuna num requisito Must, de segurança ou legal bloqueia a
+  versão, a menos que alguém aceite o risco por escrito.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr><th>Lacuna</th><th>Impacto</th><th>Ação</th><th>Responsável</th></tr>
+  <tr class="sample1">
+   <td>O NFR-PRV-01 não tem teste</td>
+   <td>Os dados pessoais podem não ser apagados; um risco legal</td>
+   <td>Acrescentar um teste automático de exportação e eliminação antes da versão 1.1</td>
+   <td>NOME-DA-PESSOA (QA)</td>
+  </tr>
+  <tr class="sample1">
+   <td>A J-01 não tem nenhum requisito</td>
+   <td>Os jogadores continuam a perder jogos; a principal razão para usar o site</td>
+   <td>Escrever uma funcionalidade de calendário de jogos e incluí-la na próxima iteração</td>
+   <td>NOME-DA-PESSOA (product owner)</td>
+  </tr>
+  <tr>
+   <td>LACUNA</td>
+   <td>IMPACTO</td>
+   <td>ACAO</td>
+   <td>NOME-DA-PESSOA</td>
+  </tr>
+ </table>
+ </div> <!-- /gaps -->
+
+ <div id="maintenance">
+ <h3>Manutenção</h3>
+
+ <dl>
+  <dt>Quando é que a matriz é atualizada?</dt>
+  <dd class="sample1">Quando um requisito é acrescentado, alterado ou
+  abandonado (na mesma alteração), e mais uma vez antes de cada versão,
+  como parte da <a href="../release-checklist.html#qa">lista de
+  verificação de lançamento</a>.</dd>
+
+  <dt>Quem é o responsável?</dt>
+  <dd>NOME-DA-PESSOA.  Cada autor atualiza as linhas dos seus próprios
+  requisitos e testes; o responsável verifica a cobertura antes de uma
+  versão.</dd>
+ </dl>
+ </div> <!-- /maintenance -->
+
+</div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

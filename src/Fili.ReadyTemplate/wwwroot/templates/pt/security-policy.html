@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Política de segurança</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.3.3</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Política de segurança</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>ANO/MES/DIA por NOME-DA-PESSOA</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design-security.html#supplychain">Segurança &gt; Cadeia de fornecimento e gestão de vulnerabilidades</a>,
+         <a href="../legal.html#compliance">Conformidade regulamentar</a>,
+         <a href="../faq.html">FAQ</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>Referências:</th>
+   <td>
+    <div><a href="https://www.rfc-editor.org/rfc/rfc9116.html">RFC 9116: A File Format to Aid in Security Vulnerability Disclosure (security.txt)</a></div>
+    <div>ISO/IEC 29147 (divulgação de vulnerabilidades) e ISO/IEC 30111 (processos de tratamento de vulnerabilidades)</div>
+    <div><a href="https://www.first.org/cvss/">CVSS (Common Vulnerability Scoring System)</a></div>
+    <div><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng">Regulamento (UE) 2024/2847 (Regulamento de Ciber-Resiliência)</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Esta é a política de segurança do
+  projeto e a sua política de <a class="def" href="../glossary-std.html#cvd">divulgação
+  coordenada de vulnerabilidades</a>. Diz a quem está fora da equipa
+  como reportar um problema de segurança de forma privada e o que acontece a seguir.
+  Publiquem-na como <code>SECURITY.md</code> no repositório ou numa página
+  de segurança, e apontem para ela a partir de <code>/.well-known/security.txt</code>. A
+  página <a href="../design-security.html">Segurança</a> guarda apenas um resumo.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Escrevam esta política antes da primeira versão pública, e não depois
+  de chegar o primeiro reporte. Mantenham-na curta o suficiente para se ler em cinco minutos.
+  Cada promessa aqui feita (um tempo de resposta, um porto seguro, uma recompensa) é um
+  compromisso: escrevam apenas o que a equipa consegue realmente cumprir. Saltem as secções
+  marcadas "se aplicável" ou "opcional" até passarem a aplicar-se.
+ </div>
+
+
+ <div id="scope">
+ <h3>Âmbito e versões suportadas</h3>
+
+ <dl>
+  <dt>Que produtos, serviços e versões abrange esta política?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Versão</th><th>Suportada</th><th>Correções de segurança até</th></tr>
+    <tr><td>3.x</td><td>Sim</td><td>Até à 4.0 mais 12 meses</td></tr>
+    <tr><td>2.x</td><td>Só correções de segurança</td><td>DATA</td></tr>
+    <tr><td>1.x e anteriores</td><td>Não</td><td>Terminou em DATA: atualize, por favor</td></tr>
+   </table>
+  </dd>
+
+
+  <dt>O que fica fora do âmbito?</dt>
+
+  <dd class="sample1">Serviços de terceiros que utilizamos (reporte-os aos
+  respetivos donos); ataques de negação de serviço, spam e engenharia social
+  sobre o pessoal; resultados de scanners sem um impacto demonstrado.</dd>
+ </dl>
+ </div> <!-- /scope -->
+
+
+ <div id="reporting">
+ <h3>Como reportar uma vulnerabilidade</h3>
+
+ <dl>
+  <dt>Como pode alguém reportar uma vulnerabilidade de forma privada?</dt>
+
+  <dd class="sample1">Por favor, não abra um issue público. Use o formulário
+  de reporte privado de vulnerabilidades da nossa plataforma de alojamento de código
+  (LIGACAO-PARA-FORMULARIO-DE-REPORTE-PRIVADO), ou escreva para ENDERECO-DE-CONTACTO-DE-SEGURANCA,
+  cifrando os detalhes sensíveis com a chave em LIGACAO-PARA-CHAVE-PUBLICA.</dd>
+
+
+  <dt>O que deve conter um reporte, e o que não pode fazer quem reporta?</dt>
+
+  <dd class="sample1">O produto e a versão afetados, os passos para
+  reproduzir, o impacto, se tem conhecimento de que está a ser explorada, e como
+  gostaria de ser creditado.</dd>
+
+  <dd class="sample1">Não aceda, altere nem apague dados que não sejam
+  seus; pare e reporte assim que vir dados de outras pessoas. Não
+  degrade o serviço para os outros. Não partilhe os detalhes publicamente
+  antes da data de divulgação acordada.</dd>
+ </dl>
+ </div> <!-- /reporting -->
+
+
+ <div id="response">
+ <h3>Processo de resposta e tempos-alvo</h3>
+
+ <dl>
+  <dt>O que acontece depois de recebido um reporte, e com que rapidez?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Passo</th><th>Alvo</th></tr>
+    <tr><td>Confirmar a receção (por uma pessoa, não por uma resposta automática)</td><td>N DIAS UTEIS</td></tr>
+    <tr><td>Confirmar ou rejeitar o problema; classificar a sua gravidade (por exemplo com CVSS) e se já está a ser explorado</td><td>N DIAS UTEIS</td></tr>
+    <tr><td>Atualizações de estado a quem reportou</td><td>Pelo menos a cada N DIAS</td></tr>
+    <tr><td>Correção publicada: crítica ou ativamente explorada</td><td>N DIAS</td></tr>
+    <tr><td>Correção publicada: alta</td><td>N DIAS</td></tr>
+    <tr><td>Correção publicada: média e baixa</td><td>Próxima versão planeada</td></tr>
+    <tr><td>Alvo falhado</td><td>Explicar a quem reportou porquê, dar uma nova data, publicar uma solução alternativa se possível</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /response -->
+
+
+ <div id="disclosure">
+ <h3>Divulgação coordenada</h3>
+
+ <dl>
+  <dt>Quando são tornados públicos os detalhes?</dt>
+
+  <dd class="sample1">Publicamos um <a class="def"
+  href="../glossary-std.html#advisory">aviso de segurança</a> quando houver uma correção disponível, e
+  pedimos a quem reporta que aguarde até lá, ou N DIAS após o reporte,
+  o que ocorrer primeiro. Podemos acordar um prazo mais longo para correções complexas,
+  e publicar mais cedo se o problema já estiver a ser explorado.
+  Os distribuidores a jusante podem receber o aviso N DIAS antes, mediante um
+  acordo escrito de não o partilhar.</dd>
+
+
+  <dt id="safeharbour">Porto seguro ("safe harbour", se aplicável): o que prometemos
+  aos investigadores que agem de boa-fé?</dt>
+
+  <dd class="sample1">Se seguir esta política, consideraremos a sua
+  investigação autorizada, não intentaremos qualquer ação judicial contra si por causa dela,
+  e di-lo-emos se outra pessoa o fizer. (Confirmem a redação com um
+  consultor jurídico: não pode vincular terceiros nem as autoridades.)</dd>
+
+
+  <dt id="credit">Créditos e recompensas (opcional): como agradecemos
+  a quem reporta?</dt>
+
+  <dd class="sample1">Com o seu acordo, quem reporta é nomeado no
+  aviso e em LIGACAO-PARA-AGRADECIMENTOS. Não pagamos por reportes.</dd>
+
+  <dd class="sample2">Pagamos recompensas através de PROGRAMA-DE-BUG-BOUNTY; aplicam-se as
+  respetivas regras, montantes e âmbito.</dd>
+ </dl>
+ </div> <!-- /disclosure -->
+
+
+ <div id="advisories">
+ <h3>Avisos de segurança</h3>
+
+ <dl>
+  <dt>Onde são anunciadas as vulnerabilidades corrigidas, e como ficam os utilizadores
+  a saber delas?</dt>
+
+  <dd class="sample1">Os avisos são publicados em LIGACAO-PARA-AVISOS e
+  nas <a href="../release-notes.html">notas de versão</a>. Cada um indica
+  as versões afetadas e corrigidas, a gravidade, uma solução alternativa se
+  existir, os créditos e um identificador CVE. Os utilizadores podem subscrever em LIGACAO-PARA-SUBSCRICAO.
+  As atualizações de segurança são gratuitas.</dd>
+
+  <dd>Os identificadores CVE são atribuídos por uma CVE Numbering Authority (CNA) cujo âmbito abranja
+  o produto, como uma plataforma de alojamento de código que seja CNA, ou, na falta dela, uma
+  CNA de último recurso. Se publicarem um <a class="def"
+  href="../glossary-std.html#sbom">SBOM</a>, declarações VEX ao lado dele podem
+  indicar quais os componentes afetados.</dd>
+ </dl>
+ </div> <!-- /advisories -->
+
+
+ <div id="securitytxt">
+ <h3>security.txt</h3>
+
+ <div class="tip">
+  DICA: O RFC 9116 define o ficheiro: texto simples servido por HTTPS em
+  <code>/.well-known/security.txt</code>. Apenas <code>Contact</code> (o preferido
+  primeiro) e <code>Expires</code> são obrigatórios; recomenda-se manter Expires a menos
+  de um ano de distância e assinar o ficheiro com OpenPGP.
+ </div>
+
+ <dl>
+  <dt>O que contém o nosso security.txt, e quem o renova?</dt>
+
+  <dd class="sample1"><pre>Contact: https://DOMINIO-DO-PROJETO/security/report
+Contact: mailto:ENDERECO-DE-CONTACTO-DE-SEGURANCA
+Expires: AAAA-MM-DDT00:00:00Z
+Encryption: https://DOMINIO-DO-PROJETO/security/pgp-key.txt
+Policy: https://DOMINIO-DO-PROJETO/security/policy
+Preferred-Languages: en, CODIGOS-DE-IDIOMA
+Canonical: https://DOMINIO-DO-PROJETO/.well-known/security.txt</pre>
+  Responsável: FUNCAO. Lembrete de renovação definido para DATA.</dd>
+ </dl>
+ </div> <!-- /securitytxt -->
+
+
+ <div id="regulatory">
+ <h3>Notificação regulamentar (se aplicável)</h3>
+
+ <div class="todo">
+  A FAZER: Preencham esta secção se colocarem software ou hardware no mercado da UE
+  no âmbito de uma atividade comercial (o software de código aberto não monetizado fica,
+  em geral, fora do âmbito). O Regulamento de Ciber-Resiliência (CRA) exige então uma
+  política de divulgação coordenada de vulnerabilidades, um endereço de contacto e
+  atualizações de segurança gratuitas acompanhadas de avisos. Desde 11 de setembro de 2026,
+  os fabricantes têm de notificar as vulnerabilidades ativamente exploradas e os incidentes
+  graves através da plataforma única de comunicação de informações da ENISA, também para produtos
+  já colocados no mercado; a maioria das restantes obrigações aplica-se a partir de 11 de dezembro
+  de 2027. Registem a decisão em <a href="../legal.html#compliance">Conformidade
+  regulamentar</a>, verificada por um consultor jurídico.
+ </div>
+
+ <dl>
+  <dt>O CRA aplica-se a nós? Se sim, quem envia as notificações, e
+  como são cumpridos os prazos?</dt>
+
+  <dd>
+   <p class="sample1">Sim: somos o fabricante de PRODUTO, vendido na
+   UE.</p>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Notificação</th><th>Vulnerabilidade ativamente explorada</th><th>Incidente grave</th></tr>
+    <tr><td>Notificação de alerta precoce</td><td>No prazo de 24 horas após tomar conhecimento</td><td>No prazo de 24 horas após tomar conhecimento</td></tr>
+    <tr><td>Notificação de vulnerabilidade ou de incidente</td><td>No prazo de 72 horas após tomar conhecimento</td><td>No prazo de 72 horas após tomar conhecimento</td></tr>
+    <tr><td>Relatório final</td><td>O mais tardar 14 dias após estar disponível uma medida corretiva ou de atenuação</td><td>No prazo de um mês após a notificação de incidente</td></tr>
+    <tr><td>Enviada por</td><td>FUNCAO, substituto FUNCAO</td><td>FUNCAO, substituto FUNCAO</td></tr>
+   </table>
+   Os utilizadores afetados são também informados, com as medidas que devem tomar.
+  </dd>
+ </dl>
+ </div> <!-- /regulatory -->
+
+
+ <div id="roles">
+ <h3>Tratamento interno</h3>
+
+ <dl>
+  <dt>Quem trata os reportes dentro da equipa?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Função</th><th>Responsabilidade</th><th>Pessoa ou escala</th></tr>
+    <tr><td>Contacto de segurança</td><td>Lê os reportes, responde, mantém quem reportou informado</td><td>NOME-DA-PESSOA, substituto NOME-DA-PESSOA</td></tr>
+    <tr><td>Responsável pela correção</td><td>Reproduz, corrige e testa em privado; publica a correção e o aviso em conjunto</td><td>FUNCAO</td></tr>
+    <tr><td>Decisor</td><td>Aprova a gravidade, a data de divulgação e as notificações regulamentares</td><td>FUNCAO</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample1">Os reportes são acompanhados em privado, visíveis apenas para estas
+  funções, nunca no <a class="def"
+  href="../glossary-std.html#issuetracker">issue tracker</a> público. Depois de fechado o reporte,
+  perguntem como o problema foi introduzido e o que o teria detetado.</dd>
+ </dl>
+ </div> <!-- /roles -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

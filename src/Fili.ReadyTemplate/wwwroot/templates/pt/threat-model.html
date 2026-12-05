@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Modelo de ameaças</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.3.3</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; <a href="../design-security.html">Segurança</a> &gt; Modelo de ameaças</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>ANO/MES/DIA por NOME-DA-PESSOA</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design-security.html">Segurança</a>,
+         <a href="../design-architecture.html">Arquitetura</a>,
+         <a href="../risks.html">Lista de riscos</a>,
+         <a href="../use-cases.html">Casos de uso</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>Referências:</th>
+   <td>
+    <div><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">OWASP Threat Modeling Cheat Sheet</a></div>
+    <div><a href="https://www.threatmodelingmanifesto.org/">Threat Modeling Manifesto</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Esta folha de trabalho é o
+  <a class="def" href="../glossary-std.html#threatmodel">modelo de ameaças</a> do projeto.
+  Responde a quatro perguntas: Em que estamos a trabalhar? O que pode correr mal?
+  O que vamos fazer quanto a isso? Fizemos um trabalho suficientemente bom? A página
+  <a href="../design-security.html#threatmodel">Segurança</a> guarda
+  apenas um breve resumo e uma ligação para aqui.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Preencham isto em equipa, numa ou duas horas, na revisão de desenho
+  de tudo o que atravesse uma <a class="def"
+  href="../glossary-std.html#trustboundary">fronteira de confiança</a>. Comecem pequeno: um fluxo de dados,
+  algumas ameaças por elemento. Um modelo curto e mantido atualizado
+  vale mais do que um longo que nunca é lido.
+ </div>
+
+ <div class="tip">
+  DICA: Técnicas mais pesadas são opcionais: árvores de ataque quando um objetivo
+  do atacante merece análise detalhada; LINDDUN
+  (<a href="https://linddun.org/">linddun.org</a>), um modelo de ameaças
+  à privacidade, quando os danos à privacidade de dados pessoais pesam mais do que
+  o STRIDE sozinho consegue mostrar; PASTA quando as ameaças têm de ser ligadas ao
+  impacto no negócio. Usem-nas apenas quando ajudam.
+ </div>
+
+
+ <div id="scope">
+ <h3>Âmbito e ativos</h3>
+
+ <dl>
+  <dt>O que está no âmbito deste modelo, e o que não está?</dt>
+
+  <dd class="sample1">No âmbito: a aplicação web pública, a sua API,
+  a base de dados e a integração do pagamento com o fornecedor de pagamentos.
+  Fora do âmbito: os sistemas do próprio fornecedor de pagamentos (cobertos pela
+  respetiva certificação) e o site de marketing (estático, sem dados pessoais).</dd>
+
+
+  <dt>Que ativos têm de ser protegidos, e porquê?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Ativo</th><th>Porque importa</th><th>Categoria de dados</th></tr>
+    <tr><td>Credenciais de utilizador e tokens de sessão</td><td>Apropriação de contas</td><td>Secreto</td></tr>
+    <tr><td>Perfis de clientes e histórico de encomendas</td><td>Privacidade e obrigação legal (ver <a href="../legal.html#privacy">Privacidade</a>)</td><td><a class="def" href="../glossary-std.html#personaldata">Dados pessoais</a></td></tr>
+    <tr><td>Chaves de assinatura e credenciais de implantação</td><td>Quem as tiver controla a produção</td><td>Secreto</td></tr>
+    <tr><td>Disponibilidade do pagamento</td><td>Receita perdida</td><td>Serviço</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /scope -->
+
+
+ <div id="dataflow">
+ <h3>Fluxos de dados e fronteiras de confiança</h3>
+
+ <div class="todo">
+  A FAZER: Desenhem o diagrama de fluxo de dados na ferramenta habitual e coloquem aqui a ligação:
+  LIGACAO PARA O DIAGRAMA DE FLUXO DE DADOS. Assinalem cada fronteira de confiança, os pontos onde
+  os dados passam entre partes com níveis de confiança diferentes. Depois listem
+  os fluxos abaixo para que o modelo possa ser revisto sem a imagem.
+ </div>
+
+ <dl>
+  <dt>Que fluxos de dados atravessam uma fronteira de confiança?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>ID</th><th>De</th><th>Para</th><th>Dados</th><th>Fronteira atravessada</th><th>Proteção</th></tr>
+    <tr><td>F1</td><td>Browser</td><td>API pública</td><td>Início de sessão, encomendas</td><td>Internet &harr; a nossa rede</td><td>TLS, cookie de sessão</td></tr>
+    <tr><td>F2</td><td>API pública</td><td>Base de dados</td><td>Dados pessoais</td><td>Aplicação &harr; camada de dados</td><td>Rede privada, conta por serviço</td></tr>
+    <tr><td>F3</td><td>API pública</td><td>Fornecedor de pagamentos</td><td>Token de pagamento</td><td>A nossa rede &harr; terceiro</td><td>Autenticação mútua, callbacks assinados</td></tr>
+    <tr><td>F4</td><td>Pipeline de CI/CD</td><td>Produção</td><td>Artefactos de compilação</td><td>Compilação &harr; produção</td><td>Artefactos assinados, credenciais de curta duração</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /dataflow -->
+
+
+ <div id="entrypoints">
+ <h3>Pontos de entrada</h3>
+
+ <dl>
+  <dt>Onde é que alguém fora de uma fronteira de confiança pode enviar dados ou
+  instruções ao sistema?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>Páginas web públicas e endpoints da API (anónimos e com sessão iniciada)</li>
+    <li>Consola de administração</li>
+    <li>Webhooks e callbacks de terceiros</li>
+    <li>Carregamento de ficheiros e dados importados</li>
+    <li>Filas de mensagens, tarefas agendadas e o pipeline de compilação</li>
+    <li>Prompts de modelos de linguagem e o conteúdo que leem, se forem usados</li>
+   </ul>
+  </dd>
+
+
+  <dt>Quem pode usar cada ponto de entrada, e como é autenticado?</dt>
+
+  <dd>PARAGRAFO OU TABELA; VER <a href="../design-security.html#authn">AUTENTICACAO</a></dd>
+ </dl>
+ </div> <!-- /entrypoints -->
+
+
+ <div id="stride">
+ <h3>Ameaças (STRIDE)</h3>
+
+ <div class="tip">
+  DICA: Para cada elemento ou fluxo acima, perguntem o que pode correr mal em
+  cada categoria STRIDE: Spoofing (falsificação de identidade), Tampering (adulteração),
+  Repudiation (repúdio), Information disclosure (divulgação de informação), Denial of
+  service (negação de serviço), Elevation of privilege (elevação de privilégios). Classifiquem
+  a probabilidade e o impacto como Alto, Médio ou Baixo; não são precisas pontuações
+  exatas. Cada ameaça é mitigada, eliminada, transferida ou
+  aceite.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+  <tr><th>ID</th><th>Categoria</th><th>Ameaça</th><th>Elemento</th><th>Probabilidade / Impacto</th><th>Mitigação</th><th>Responsável</th><th>Estado</th></tr>
+  <tr><td>T1</td><td>Falsificação de identidade</td><td>Credential stuffing (teste em massa de credenciais roubadas) contra o início de sessão</td><td>F1</td><td>Alto / Alto</td><td>Passkeys ou MFA, verificação de palavras-passe comprometidas, limitação de pedidos</td><td>FUNCAO</td><td>Concluído</td></tr>
+  <tr><td>T2</td><td>Adulteração</td><td>Um callback de pagamento forjado marca uma encomenda como paga</td><td>F3</td><td>Médio / Alto</td><td>Verificar a assinatura do callback; confirmar o pagamento junto do fornecedor</td><td>FUNCAO</td><td>Planeado</td></tr>
+  <tr><td>T3</td><td>Repúdio</td><td>Um administrador nega ter alterado a função de um utilizador</td><td>Consola de administração</td><td>Baixo / Médio</td><td>Registo de auditoria só de acrescento</td><td>FUNCAO</td><td>Planeado</td></tr>
+  <tr><td>T4</td><td>Divulgação de informação</td><td>Alterar um id no URL mostra a encomenda de outro utilizador</td><td>F1, F2</td><td>Alto / Alto</td><td>Verificação de autorização ao nível do objeto em cada consulta</td><td>FUNCAO</td><td>Concluído</td></tr>
+  <tr><td>T5</td><td>Negação de serviço</td><td>Pesquisas dispendiosas sobrecarregam a base de dados</td><td>F2</td><td>Médio / Médio</td><td>Limites de pedidos, tempos limite, tamanho máximo de página</td><td>FUNCAO</td><td>Aceite (ver A1)</td></tr>
+  <tr><td>T6</td><td>Elevação de privilégios</td><td>Um passo de compilação comprometido implanta código alterado</td><td>F4</td><td>Baixo / Alto</td><td>Dependências do pipeline fixadas, agentes de compilação efémeros, verificação de assinatura antes da implantação</td><td>FUNCAO</td><td>Em curso</td></tr>
+  <tr><td>T7</td><td>Adulteração</td><td>O cliente altera o preço num pedido de pagamento</td><td>F1</td><td>Alto / Alto</td><td>Calcular os preços apenas no servidor</td><td>FUNCAO</td><td>Concluído</td></tr>
+  <tr><td>T8</td><td>Elevação de privilégios</td><td>Atribuição em massa (mass assignment) define um campo <code>isAdmin</code></td><td>F1</td><td>Médio / Alto</td><td>Lista explícita dos campos que um pedido pode definir</td><td>FUNCAO</td><td>Concluído</td></tr>
+ </table>
+ </div> <!-- /stride -->
+
+
+ <div id="abusecases">
+ <h3>Casos de abuso</h3>
+
+ <dl>
+  <dt>Como pode um utilizador hostil ou descuidado usar indevidamente uma funcionalidade normal?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>Um script regista milhares de contas para abusar do período
+    de experiência gratuito (ver <a href="../use-cases.html#UC-01">UC-01</a>).</li>
+    <li>Um atacante usa a reposição da palavra-passe para descobrir que endereços
+    têm conta (ver <a href="../use-cases.html#UC-02">UC-02</a>).</li>
+    <li>Alguém de dentro da organização exporta a lista completa de clientes.</li>
+   </ul>
+  </dd>
+
+  <dd>Registem cada <a class="def" href="../glossary-std.html#abusecase">caso
+  de abuso</a> no caso de uso relacionado, usando o campo descrito no
+  <a href="../use-case-format.html#traceability">formato de caso de uso</a>, para
+  que os requisitos e os <a href="../test-cases.html">casos de teste</a> possam
+  ser derivados dele.</dd>
+ </dl>
+ </div> <!-- /abusecases -->
+
+
+ <div id="assumptions">
+ <h3>Pressupostos</h3>
+
+ <dl>
+  <dt>O que é que este modelo dá como garantido? Se um pressuposto se revelar
+  falso, que ameaças têm de ser revistas?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>O fornecedor de identidade e o fornecedor de pagamentos funcionam como documentado.</li>
+    <li>Só o gateway da API está acessível a partir da Internet.</li>
+    <li>Os administradores usam dispositivos geridos com MFA resistente a phishing.</li>
+   </ul>
+  </dd>
+ </dl>
+ </div> <!-- /assumptions -->
+
+
+ <div id="acceptedrisks">
+ <h3>Riscos aceites</h3>
+
+ <dl>
+  <dt>Que ameaças são aceites em vez de corrigidas, quem as aceitou,
+  e até quando?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>ID</th><th>Ameaça</th><th>Motivo</th><th>Aceite por</th><th>Rever até</th></tr>
+    <tr><td>A1</td><td>T5: sobrecarga de pesquisa</td><td>Mitigação parcial em vigor; a correção completa custa mais do que a indisponibilidade esperada</td><td>NOME-DA-PESSOA, FUNCAO</td><td>DATA</td></tr>
+   </table>
+  </dd>
+
+  <dd>Copiem os riscos aceites significativos para a <a href="../risks.html">lista
+  de riscos</a>, onde recebem um indicador e um plano de contingência.</dd>
+ </dl>
+ </div> <!-- /acceptedrisks -->
+
+
+ <div id="review">
+ <h3>Motivos de revisão</h3>
+
+ <dl>
+  <dt>Quando será este modelo revisto?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>É acrescentada uma nova interface externa, integração ou ponto de entrada.</li>
+    <li>Muda a autenticação, a autorização ou a gestão de sessões.</li>
+    <li>Passa a ser recolhida uma nova categoria de dados, como dados pessoais, de saúde
+    ou de pagamento.</li>
+    <li>Uma fronteira de confiança muda de sítio, por exemplo um componente passa para um novo
+    servidor ou fornecedor.</li>
+    <li>Após um incidente de segurança ou uma constatação significativa de um teste de intrusão.</li>
+    <li>Caso contrário, pelo menos uma vez por versão. Responsável: FUNCAO.</li>
+   </ul>
+  </dd>
+
+
+  <dt>Fizemos um trabalho suficientemente bom?</dt>
+
+  <dd>2-4 FRASES: HOUVE AMEACAS QUE ESCAPARAM EM REVISOES, TESTES OU INCIDENTES?
+  O QUE VAMOS FAZER DE FORMA DIFERENTE DA PROXIMA VEZ?</dd>
+ </dl>
+ </div> <!-- /review -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

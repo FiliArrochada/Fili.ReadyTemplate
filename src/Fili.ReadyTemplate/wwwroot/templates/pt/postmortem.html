@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Revisão de incidentes e retrospetiva</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.3.3</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Revisão de incidentes e retrospetiva</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>ANO/MES/DIA por NOME-DA-PESSOA</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../implementation-notes.html#incidents">Notas de implementação &gt; Piquete e resposta a incidentes</a>,
+         <a href="../design-scalability.html#slos">Objetivos de nível de serviço</a>,
+         <a href="../security-policy.html">Política de segurança</a>,
+         <a href="../plan.html#wbs">Plano de projeto &gt; Decomposição do trabalho</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>Referências:</th>
+   <td>
+    <div><a href="https://sre.google/sre-book/postmortem-culture/">Site Reliability Engineering, capítulo 15: Postmortem Culture: Learning from Failure</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Esta página é o registo do que a
+  equipa aprende com o que aconteceu: uma <a class="def"
+  href="../glossary-std.html#incidentreview">revisão de incidente</a> (também
+  chamada postmortem ou revisão pós-incidente) depois de um incidente, e uma
+  breve <a class="def" href="../glossary-std.html#retrospective">retrospetiva</a>
+  no fim de cada iteração.  Ambas seguem as mesmas regras sem atribuição
+  de culpa e produzem ações no mesmo formato, acompanhadas com o resto
+  do trabalho.  As <a href="../implementation-notes.html#incidents">notas
+  de implementação</a> descrevem como se trata um incidente enquanto decorre; esta
+  página cobre o que a equipa aprende depois.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Copiem esta página uma vez por revisão.  Usem a <a href="#incident">Parte 1</a>
+  depois de um incidente ou quase-incidente que cumpra os critérios abaixo; usem a <a
+  href="#retrospective">Parte 2</a> no fim de cada iteração ou
+  versão.  Apaguem a parte que não usarem.  Respondam às perguntas permanentes
+  (regras comuns, quando é obrigatória uma revisão, quem a revê, quando
+  há retrospetivas) uma só vez; as cópias seguintes mantêm essas respostas.  Mantenham
+  cada revisão curta: uma ou duas páginas costumam bastar, e uma revisão
+  terminada esta semana vale mais do que uma completa no próximo mês.
+ </div>
+
+
+ <div id="principles">
+ <h3>Regras comuns</h3>
+
+ <dl>
+  <dt>O que significa para nós "sem atribuição de culpa" (blameless)?</dt>
+
+  <dd class="sample1">Partimos do princípio de que todos agiram de boa-fé com a
+  informação, o tempo e as ferramentas que tinham.  Perguntamos o que fez uma ação
+  parecer razoável naquele momento, não quem errou.  Não apontamos
+  pessoas como causa, e "erro humano" nunca é o fim de uma
+  análise: perguntamos o que permitiu que o erro tivesse impacto.  Nada
+  do que aqui se escreve é usado em avaliações de desempenho.  As revisões são partilhadas com
+  toda a equipa e com FUNCOES-OU-GRUPOS, sem dados pessoais nem de
+  clientes.</dd>
+
+
+  <dt>Como se escrevem e acompanham as ações?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Ação</th><th>Tipo</th><th>Responsável</th><th>Prioridade</th><th>Prazo</th><th>Ligação de acompanhamento</th></tr>
+    <tr><td>Alertar quando a fila tiver mais de 10 minutos</td><td>Detetar</td><td>NOME-DA-PESSOA</td><td>P1</td><td>AAAA-MM-DD</td><td>LIGACAO-PARA-ISSUE</td></tr>
+    <tr><td>Acrescentar uma fase canary ao pipeline de implantação</td><td>Prevenir</td><td>NOME-DA-PESSOA</td><td>P2</td><td>AAAA-MM-DD</td><td>LIGACAO-PARA-ISSUE</td></tr>
+    <tr><td>Documentar a reversão no runbook</td><td>Mitigar</td><td>NOME-DA-PESSOA</td><td>P2</td><td>AAAA-MM-DD</td><td>LIGACAO-PARA-ISSUE</td></tr>
+   </table>
+  </dd>
+
+  <dd>Cada ação tem um único responsável, um prazo e uma entrada no <a
+  class="def" href="../glossary-std.html#issuetracker">issue tracker</a> (sistema de gestão de pedidos),
+  onde é priorizada com o restante trabalho.  O tipo indica se a ação
+  torna o problema menos provável (prevenir), mais rápido de detetar (detetar)
+  ou menos prejudicial (mitigar); uma retrospetiva pode usar também "processo".
+  Prefiram poucas ações concretas que serão feitas a uma lista longa.</dd>
+ </dl>
+ </div> <!-- /principles -->
+
+
+ <div id="incident">
+ <h3>Parte 1: Revisão de incidente</h3>
+
+ <dl>
+  <dt id="required">Quando é obrigatória uma revisão de incidente?</dt>
+
+  <dd class="sample1">Para todos os incidentes de NIVEL-DE-SEVERIDADE ou superior; quando um
+  incidente consome mais de N% de um <a class="def"
+  href="../glossary-std.html#errorbudget">orçamento de erro</a> (error budget); quando há dados
+  perdidos ou expostos; quando a deteção dependeu da comunicação de um utilizador e não da
+  monitorização; para todos os incidentes de segurança; e para um quase-incidente que
+  podia ter cumprido um destes critérios.  Qualquer pessoa da equipa pode pedir
+  a revisão de qualquer outro acontecimento.</dd>
+
+
+  <dt id="summary">O que aconteceu, em três ou quatro frases?</dt>
+
+  <dd class="sample1">Em AAAA-MM-DD, das HH:MM às HH:MM UTC, cerca de N%
+  dos pedidos de checkout falharam depois de uma alteração de configuração ter removido um
+  limite de ligações à base de dados.  A monitorização alertou o engenheiro de piquete
+  ao fim de 12 minutos; reverter a alteração repôs o serviço.  Não se perderam
+  dados.</dd>
+
+
+  <dt id="impact">Qual foi o impacto?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+    <tr><th>Utilizadores afetados:</th><td class="sample1">Cerca de N utilizadores, ou N% dos pedidos, em REGIAO</td></tr>
+    <tr><th>Duração:</th><td class="sample1">N minutos de impacto nos utilizadores</td></tr>
+    <tr><th>SLO e orçamento de erro:</th><td class="sample1">Consumidos N% do orçamento mensal do <a class="def" href="../glossary-std.html#slo">SLO</a> NOME-DO-SLO</td></tr>
+    <tr><th>Dados:</th><td class="sample1">Nada perdido nem exposto, ou O QUE, QUANTOS REGISTOS, DE QUEM</td></tr>
+    <tr><th>Outros:</th><td class="sample1">Pedidos de suporte, créditos de serviço, consequências contratuais ou regulamentares</td></tr>
+   </table>
+  </dd>
+
+
+  <dt id="timeline">O que aconteceu e quando?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Hora (UTC)</th><th>Acontecimento</th></tr>
+    <tr><td>HH:MM</td><td>Alteração ID-DA-ALTERACAO implantada (início do impacto)</td></tr>
+    <tr><td>HH:MM</td><td>Alerta de taxa de erros chama o engenheiro de piquete (deteção)</td></tr>
+    <tr><td>HH:MM</td><td>Incidente declarado em CANAL; nomeado o coordenador do incidente (resposta)</td></tr>
+    <tr><td>HH:MM</td><td>Alteração revertida; taxa de erros de volta ao normal (mitigação)</td></tr>
+    <tr><td>HH:MM</td><td>Limite de ligações reposto e publicado (resolução)</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample1">Tempo até à deteção: 12 minutos; até à mitigação: N minutos (desde o início do impacto).</dd>
+
+
+  <dt id="factors">O que contribuiu para o incidente e para o seu
+  impacto?</dt>
+
+  <dd class="sample1">O esquema de configuração permitia um limite de ligações
+  vazio; a alteração foi revista, mas a revisão não mostrava
+  o valor resultante; a carga em staging era demasiado pequena para esgotar
+  as ligações; o painel agrupava os erros por serviço, o que escondia qual
+  o endpoint que falhou.</dd>
+
+  <dd>Enumerem vários fatores, técnicos e organizacionais, em vez de uma
+  única causa raiz: os incidentes costumam precisar de mais do que uma condição.
+  Para cada fator, perguntem porque foi possível e porque não foi detetado
+  mais cedo.</dd>
+
+
+  <dt id="learned">O que correu bem, o que correu mal e onde tivemos
+  sorte?</dt>
+
+  <dd class="sample1">Correu bem: o alerta disparou e a reversão demorou
+  dois minutos.  Correu mal: ninguém sabia quem era o responsável pelo ficheiro de
+  configuração.  Sorte: a alteração foi implantada fora das horas de ponta.</dd>
+
+
+  <dt id="incidentactions">Que ações vamos tomar?</dt>
+
+  <dd>Usem a <a href="#principles">tabela de ações</a>.  Incluam
+  ações de deteção e de mitigação, não apenas de prevenção.</dd>
+
+
+  <dt id="security">Foi um incidente de segurança?  (se aplicável)</dt>
+
+  <dd class="sample1">Não.</dd>
+
+  <dd class="sample2">Sim: tratado ao abrigo da <a
+  href="../security-policy.html">política de segurança</a>.  FUNCAO decidiu em
+  DATA se era obrigatória uma notificação regulamentar (ver <a
+  href="../security-policy.html#regulatory">Notificação regulamentar</a>) e
+  se os utilizadores afetados têm de ser informados.  Esta revisão tem acesso restrito
+  até a correção e qualquer aviso de segurança estarem publicados.</dd>
+
+
+  <dt id="followup">Quem revê esta revisão, onde fica guardada e quando são
+  verificadas as ações?</dt>
+
+  <dd class="sample1">FUNCAO-DO-AUTOR (normalmente o coordenador do incidente)
+  redige-a no prazo de N DIAS UTEIS após a resolução; FUNCAO-DO-REVISOR revê-a
+  com as pessoas envolvidas.  A versão final é guardada em
+  LOCAL e resumida na próxima REUNIAO-DE-EQUIPA.  As ações em aberto são
+  verificadas em cada retrospetiva de iteração até estarem concluídas ou serem explicitamente
+  abandonadas, com o motivo registado.</dd>
+ </dl>
+
+ <div class="tip">
+  DICA: Escrevam a cronologia a partir dos registos de chat, dos alertas e dos registos de implantação
+  enquanto estão frescos.  Uma revisão está terminada quando as suas ações estão
+  no issue tracker, não quando o documento está completo.
+ </div>
+ </div> <!-- /incident -->
+
+
+ <div id="retrospective">
+ <h3>Parte 2: Retrospetiva de iteração</h3>
+
+ <dl>
+  <dt id="cadence">Quando fazemos retrospetivas e quanto tempo
+  duram?</dt>
+
+  <dd class="sample1">No fim de cada iteração, durante no máximo N
+  MINUTOS, com toda a equipa.  O facilitador vai rodando.</dd>
+
+
+  <dt id="previous">As ações anteriores foram feitas e ajudaram?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Ação</th><th>Estado</th><th>Efeito</th></tr>
+    <tr><td>Trabalhar em par em todas as migrações de base de dados</td><td>Feita</td><td>Nenhuma migração revertida nesta iteração; manter</td></tr>
+    <tr><td>Alertar quando a fila tiver mais de 10 minutos</td><td>Não iniciada</td><td>Ainda necessária; transita, com novo prazo</td></tr>
+   </table>
+  </dd>
+
+
+  <dt id="format">O que correu bem, o que deve mudar e o que vamos
+  experimentar?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+    <tr><th>Correu bem:</th><td class="sample1">Os pull requests pequenos foram revistos no prazo de um dia</td></tr>
+    <tr><th>A mudar:</th><td class="sample1">Houve histórias dadas como concluídas sem a documentação de utilizador atualizada</td></tr>
+    <tr><th>A experimentar:</th><td class="sample1">Acrescentar a documentação de utilizador à definição de concluído (definition of done) durante uma iteração e depois decidir</td></tr>
+   </table>
+  </dd>
+
+
+  <dt id="outcomes">Estamos a alcançar os resultados que planeámos?  (se o
+  plano pedir uma revisão de resultados)</dt>
+
+  <dd class="sample1">Métrica de sucesso NOME-DA-METRICA: objetivo OBJETIVO, atualmente
+  VALOR, tendência A-SUBIR-OU-A-DESCER.  Ver as <a
+  href="../proposal.html#successmetrics">métricas de sucesso</a> e o
+  passo de reflexão do <a href="../plan.html#wbs">plano de projeto</a>.
+  Decisão: CONTINUAR, AJUSTAR OU PARAR.</dd>
+
+
+  <dt id="retroactions">O que vamos mudar na próxima iteração?</dt>
+
+  <dd>No máximo N ações, normalmente uma a três, no formato da tabela
+  de ações.  Uma experiência diz como saberemos se resultou.</dd>
+ </dl>
+
+ <div class="tip">
+  DICA: Se o mesmo problema surgir em três retrospetivas seguidas,
+  a ação não está a resultar.  Mudem a ação, tornem-na mais pequena ou
+  levem o problema a quem possa eliminar a sua causa.
+ </div>
+ </div> <!-- /retrospective -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

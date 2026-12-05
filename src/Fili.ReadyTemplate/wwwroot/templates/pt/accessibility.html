@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Declaração de acessibilidade e relatório de conformidade</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.3.3</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Declaração de acessibilidade e relatório de conformidade</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>ANO/MES/DIA por NOME-DA-PESSOA</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../design-ui.html#accessibility">Desenho da interface de utilizador &gt; Acessibilidade</a>,
+         <a href="../legal.html">Questões legais</a>,
+         <a href="../qa-plan.html">Plano de QA</a>,
+         <a href="../release-checklist.html">Lista de verificação de lançamento</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>Referências:</th>
+   <td>
+    <div><a href="https://www.w3.org/TR/WCAG22/">Diretrizes de Acessibilidade para Conteúdo Web (WCAG) 2.2</a> (também publicadas como ISO/IEC 40500:2025)</div>
+    <div><a href="https://www.w3.org/WAI/planning/statements/">W3C WAI: Developing an Accessibility Statement (como elaborar uma declaração de acessibilidade)</a></div>
+    <div><a href="https://eur-lex.europa.eu/eli/dec_impl/2018/1523/oj">Decisão de Execução (UE) 2018/1523 da Comissão: modelo de declaração de acessibilidade</a></div>
+    <div><a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng">Lei Europeia da Acessibilidade, Diretiva (UE) 2019/882</a></div>
+    <div><a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/">ETSI EN 301 549: requisitos de acessibilidade para produtos e serviços TIC</a></div>
+    <div><a href="https://www.itic.org/policy/accessibility/vpat">ITI: Voluntary Product Accessibility Template (VPAT)</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Esta página diz aos utilizadores
+  até que ponto o produto é <a class="def" href="../glossary-std.html#accessibility">acessível</a>,
+  o que ainda não funciona e como comunicar uma barreira.
+  A <a href="#statement">Parte 1</a> é a <a class="def"
+  href="../glossary-std.html#accessibilitystatement">declaração de acessibilidade</a>
+  pública, publicada no próprio sítio Web do produto.  A <a href="#report">Parte 2</a> é
+  o relatório de conformidade que a sustenta, guardado como prova e partilhado
+  com os clientes que o pedirem.  O <a href="../design-ui.html#accessibility">desenho
+  da interface</a> define o objetivo; o <a href="../qa-plan.html">plano de QA</a> diz
+  como é testado.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Preencham primeiro a Parte 2: a declaração só pode dizer o que a
+  avaliação concluiu.  Publiquem a Parte 1 num local onde os utilizadores a encontrem a partir de
+  qualquer página (por exemplo, uma ligação no rodapé) e mantenham-na num formato acessível.  Declarem
+  apenas o que foi realmente testado e indiquem uma data para cada problema conhecido
+  que pretendam corrigir.
+ </div>
+
+
+ <div id="statement">
+ <h3>Parte 1: Declaração de acessibilidade</h3>
+
+ <dl>
+  <dt>Que produto, versão e plataformas abrange esta declaração?</dt>
+
+  <dd class="sample1">NOME-DO-PRODUTO versão N.N: o sítio Web em
+  URL-DO-PRODUTO e as aplicações móveis para PLATAFORMAS.</dd>
+ </dl>
+
+ <div id="status">
+ <dl>
+  <dt>Qual é o estado de conformidade, segundo que norma e com que
+  nível?</dt>
+
+  <dd class="sample1">NOME-DO-PRODUTO está <strong>parcialmente conforme</strong>
+  com as <a class="def" href="../glossary-std.html#wcag">WCAG</a> 2.2, nível AA
+  (e, na UE, com os requisitos para a Web da <a class="def"
+  href="../glossary-std.html#en301549">EN 301 549</a>): algumas partes não estão plenamente
+  conformes, conforme indicado abaixo.</dd>
+
+  <dd class="sample2">Plenamente conforme: todos os critérios de sucesso são cumpridos,
+  sem exceções.  Não conforme: a maioria dos critérios ainda não é cumprida.</dd>
+ </dl>
+ </div> <!-- /status -->
+
+ <div id="exceptions">
+ <dl>
+  <dt>Que conteúdo não é acessível, porquê, e quando será
+  corrigido?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Conteúdo</th><th>Motivo</th><th>Problema e alternativa</th><th>Correção prevista</th></tr>
+    <tr><td>Gráficos na página de relatórios</td><td>Não conformidade (1.1.1)</td><td>Sem alternativa em texto; os dados também são disponibilizados numa tabela</td><td>Versão N.N, DATA</td></tr>
+    <tr><td>Faturas antigas anteriores a ANO (PDF)</td><td>Encargo desproporcionado</td><td>Sem etiquetas de estrutura; é enviada uma cópia acessível a pedido</td><td>Não prevista; reavaliada em DATA</td></tr>
+    <tr><td>Widget de mapa de terceiros</td><td>Fora do âmbito de aplicação (não está sob o nosso controlo)</td><td>A morada também é indicada em texto</td><td>Pedido feito ao fornecedor; revisão em DATA</td></tr>
+   </table>
+  </dd>
+ </dl>
+
+ <div class="tip">
+  DICA: Quando uma lei admite o "encargo desproporcionado" como motivo, este tem
+  de ser fundamentado, não apenas invocado: registem a avaliação de custos e benefícios
+  que o sustenta e revejam-na periodicamente.
+ </div>
+ </div> <!-- /exceptions -->
+
+ <div id="preparation">
+ <dl>
+  <dt>Como e quando foi elaborada esta declaração, e quando será
+  revista?</dt>
+
+  <dd class="sample1">Elaborada em DATA com base numa autoavaliação da
+  equipa (ver Parte 2); última revisão em DATA; próxima revisão até DATA ou na
+  próxima versão principal, consoante o que ocorrer primeiro.</dd>
+
+  <dd class="sample2">Elaborada em DATA com base numa avaliação realizada por
+  AVALIADOR-EXTERNO independente, com relatório datado de DATA.</dd>
+ </dl>
+ </div> <!-- /preparation -->
+
+ <div id="feedback">
+ <dl>
+  <dt>Como podem os utilizadores comunicar uma barreira ou pedir conteúdo noutro
+  formato, e em quanto tempo recebem resposta?</dt>
+
+  <dd class="sample1">Utilize o formulário de comentários sobre acessibilidade em
+  URL-DO-FORMULARIO-DE-COMENTARIOS ou CANAL-DE-CONTACTO (por exemplo, uma linha telefónica ou um chat).
+  Respondemos no prazo de N DIAS-UTEIS e dizemos-lhe o que vamos fazer e
+  quando.  Os pedidos são tratados por FUNCAO.</dd>
+ </dl>
+ </div> <!-- /feedback -->
+
+ <div id="enforcement">
+ <dl>
+  <dt>Quando a lei o exige: o que podem os utilizadores fazer se a nossa resposta não
+  os satisfizer?</dt>
+
+  <dd class="sample1">Pode apresentar queixa à ENTIDADE-FISCALIZADORA, a autoridade
+  competente em PAIS, em URL-DA-ENTIDADE-FISCALIZADORA.</dd>
+
+  <dd class="sample2">Não se nos aplica nenhum procedimento legal de fiscalização; pode
+  recorrer a FUNCAO através de CANAL-DE-CONTACTO.</dd>
+ </dl>
+ </div> <!-- /enforcement -->
+ </div> <!-- /statement -->
+
+
+ <div id="report">
+ <h3>Parte 2: Relatório de conformidade</h3>
+
+ <div class="tip">
+  DICA: Se os clientes pedirem um <a class="def"
+  href="../glossary-std.html#acr">relatório de conformidade de acessibilidade (ACR, Accessibility Conformance Report)</a>,
+  comum na contratação pública, copiem esta parte para a edição do modelo VPAT
+  que indicarem (WCAG, Section 508, EN 301 549 ou International).  Um ACR
+  descreve; não é um certificado.
+ </div>
+
+ <dl>
+  <dt>O que foi avaliado (âmbito), quando e por quem?</dt>
+
+  <dd class="sample1">NOME-DO-PRODUTO N.N, avaliado em DATA por FUNCAO: os N percursos de utilizador
+  mais usados (registo, início de sessão, pesquisa, finalização da compra, definições
+  da conta), em NAVEGADORES-E-DISPOSITIVOS.  Os ecrãs de administração não foram
+  avaliados.</dd>
+
+
+  <dt>Que métodos foram usados?</dt>
+
+  <dd class="sample1">Os métodos do <a href="../qa-plan.html">plano
+  de QA</a>: verificações automáticas na CI (só encontram parte dos
+  problemas) e testes manuais com teclado, ampliação e leitor de ecrã.</dd>
+
+
+  <dt>Qual é o resultado de cada critério de sucesso?</dt>
+
+  <dd>Registem um resultado para cada critério de nível A e AA no modelo
+  VPAT (que já os enumera) ou numa folha de cálculo, e coloquem aqui a ligação.
+  Nesta tabela, mostrem apenas os critérios que não são totalmente cumpridos,
+  mais os que mereçam uma observação.</dd>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Critério</th><th>Nível</th><th>Resultado</th><th>Observações</th></tr>
+    <tr><td>1.1.1 Conteúdo não textual</td><td>A</td><td>Cumpre parcialmente</td><td>Os gráficos dos relatórios não têm alternativas em texto</td></tr>
+    <tr><td>1.4.3 Contraste (mínimo)</td><td>AA</td><td>Cumpre</td><td>Verificado em todos os temas</td></tr>
+    <tr><td>2.4.11 Foco não obscurecido (mínimo)</td><td>AA</td><td>Cumpre parcialmente</td><td>O aviso de cookies pode tapar o campo com o foco</td></tr>
+    <tr><td>CRITERIO</td><td>NIVEL</td><td>Cumpre (Supports) / Cumpre parcialmente (Partially Supports) / Não cumpre (Does Not Support) / Não aplicável (Not Applicable)</td><td>OBSERVACOES</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample1">Cada falha é também registada no issue tracker em LIGACAO-PARA-ISSUE-TRACKER,
+  com o critério, os passos e a versão prevista.</dd>
+ </dl>
+ </div> <!-- /report -->
+
+
+ <div id="regulatory">
+ <h3>Que leis exigem uma declaração</h3>
+
+ <div class="todo">
+  A FAZER: Esta lista é um ponto de partida à data de dezembro de 2026, não um
+  parecer jurídico.  Registem as regras aplicáveis em
+  <a href="../legal.html#compliance">Conformidade regulamentar</a>, verificadas por um
+  consultor jurídico.
+ </div>
+
+ <dl>
+  <dt>Quais destas se aplicam ao produto?</dt>
+
+  <dd>
+   <ul>
+    <li><strong>Apenas organismos do setor público da UE:</strong> a
+    Diretiva (UE) 2016/2102, relativa à acessibilidade dos sítios Web e das aplicações móveis
+    de organismos do setor público, exige uma declaração para cada sítio Web
+    e aplicação móvel, com um mecanismo de comentários e uma ligação para o
+    procedimento de execução.  A Parte 1 segue o seu modelo de declaração
+    (Decisão de Execução (UE) 2018/1523).</li>
+    <li><strong>Produtos e serviços vendidos a consumidores na UE:</strong>
+    a Lei Europeia da Acessibilidade, Diretiva (UE) 2019/882, aplica-se
+    desde 28 de junho de 2025 através da legislação nacional.  Os prestadores de serviços têm de
+    explicar, num formato acessível, como o serviço cumpre os seus
+    requisitos (Anexo V), por exemplo, nos termos e condições.
+    As microempresas que prestam serviços estão isentas.</li>
+    <li><strong>A EN 301 549</strong> é a norma europeia de acessibilidade das TIC
+    para a qual as regras da UE remetem.  A versão 4.1.1 (setembro de 2026)
+    passa os seus requisitos para a Web para as WCAG 2.2, mas uma versão só confere
+    presunção de conformidade depois de citada no Jornal Oficial da União
+    Europeia; verifiquem que versão é citada pela lei que se vos aplica antes de
+    declarar conformidade com ela.</li>
+    <li><strong>Contratação pública federal nos EUA:</strong> a Section 508 exige as WCAG
+    2.0, níveis A e AA, para as TIC abrangidas; os compradores costumam pedir um ACR na
+    edição VPAT 508 ou International.</li>
+    <li><strong>Outros mercados:</strong> LEIS-NOUTROS-MERCADOS.</li>
+   </ul>
+  </dd>
+ </dl>
+ </div> <!-- /regulatory -->
+
+
+ <div id="roles">
+ <h3>Responsabilidade e revisão</h3>
+
+ <dl>
+  <dt>Quem é responsável pela declaração e pelo relatório, e quando são
+  revistos?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Função</th><th>Responsabilidade</th><th>Pessoa</th></tr>
+    <tr><td>Responsável</td><td>Mantém as duas partes atualizadas; aprova cada versão</td><td>NOME-DA-PESSOA</td></tr>
+    <tr><td>Avaliador</td><td>Realiza a avaliação da Parte 2</td><td>FUNCAO ou AVALIADOR-EXTERNO</td></tr>
+    <tr><td>Responsável pelos comentários</td><td>Responde às comunicações dos utilizadores no prazo prometido; regista os problemas no issue tracker</td><td>FUNCAO, substituto FUNCAO</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample1">As duas partes são revistas em cada versão principal, após
+  uma reformulação significativa e pelo menos uma vez por ano.  A revisão é uma
+  linha da <a href="../release-checklist.html">lista de verificação de lançamento</a>.</dd>
+ </dl>
+ </div> <!-- /roles -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

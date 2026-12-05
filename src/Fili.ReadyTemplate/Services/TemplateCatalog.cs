@@ -28,7 +28,8 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo AllInOne = new("all-in-one.html", "Tpl_AllInOne");
     public static readonly TemplateInfo Overview = new("index.html", "Tpl_Overview");
     public static readonly TemplateInfo Proposal = new("proposal.html", "Tpl_Proposal");
-    public static readonly TemplateInfo TargetAndBenefits = new("target-and-benefits.html", "Tpl_TargetAndBenefits");
+    public static readonly TemplateInfo Opportunity = new("opportunity.html", "Tpl_Opportunity");
+    public static readonly TemplateInfo TargetAndBenefits =new("target-and-benefits.html", "Tpl_TargetAndBenefits");
     public static readonly TemplateInfo Plan = new("plan.html", "Tpl_Plan");
     public static readonly TemplateInfo ResourceNeeds = new("resource-needs.html", "Tpl_ResourceNeeds");
     public static readonly TemplateInfo Risks = new("risks.html", "Tpl_Risks");
@@ -87,7 +88,7 @@ public sealed class TemplateCatalog
     /// <summary>Every template, in no particular order; the browse page sorts by localized name.</summary>
     public IReadOnlyList<TemplateInfo> All { get; } =
     [
-        AllInOne, Overview, Proposal, TargetAndBenefits, Plan, ResourceNeeds, Risks, Legal, QaPlan,
+        AllInOne, Overview, Proposal, Opportunity, TargetAndBenefits, Plan, ResourceNeeds, Risks, Legal, QaPlan,
         UserNeeds, InterviewNotes, InterviewChecklist, Srs, UseCaseSuite, UseCases, UseCaseFormat,
         FeatureSet, Features, FeatureFormat, Design, DesignArchitecture, DesignComponents, DesignSrcOrg,
         DesignUi, ContentStyle, UsabilityTest, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
@@ -101,7 +102,7 @@ public sealed class TemplateCatalog
         new("Group_Planning",
         [
             new(Overview),
-            new(Proposal, new TemplateNode(TargetAndBenefits)),
+            new(Proposal, new TemplateNode(Opportunity), new TemplateNode(TargetAndBenefits)),
             new(Plan, new TemplateNode(ResourceNeeds), new TemplateNode(Risks)),
             new(QaPlan),
         ]),
@@ -155,7 +156,7 @@ public sealed class TemplateCatalog
         new(1,
         [
             new(Overview),
-            new(Proposal, new TemplateNode(TargetAndBenefits)),
+            new(Proposal, new TemplateNode(Opportunity), new TemplateNode(TargetAndBenefits)),
             new(Plan, new TemplateNode(ResourceNeeds)),
             new(Legal),
             new(Glossary),

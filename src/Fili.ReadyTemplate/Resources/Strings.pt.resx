@@ -85,6 +85,7 @@
   <data name="Tpl_AllInOne" xml:space="preserve"><value>Resumo tudo-em-um</value></data>
   <data name="Tpl_Overview" xml:space="preserve"><value>Visão geral do projeto</value></data>
   <data name="Tpl_Proposal" xml:space="preserve"><value>Proposta de projeto</value></data>
+  <data name="Tpl_Opportunity" xml:space="preserve"><value>Avaliação de oportunidade</value></data>
   <data name="Tpl_TargetAndBenefits" xml:space="preserve"><value>Mercado-alvo e benefícios</value></data>
   <data name="Tpl_Plan" xml:space="preserve"><value>Plano de projeto</value></data>
   <data name="Tpl_ResourceNeeds" xml:space="preserve"><value>Necessidades de recursos</value></data>

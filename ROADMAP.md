@@ -28,7 +28,10 @@ Implementation) does the same for the repository's pull request template, carryi
 half of the review checklist. The content and UI copy style guide (`content-style.html`, under
 Design) sets voice, words, messages, accessible writing and the checks behind the definition of
 done's "ready for translation", and the usability test plan and findings (`usability-test.html`,
-under Design) plans a test round and records what it found, with a severity scale. The rest is
+under Design) plans a test round and records what it found, with a severity scale. The
+opportunity assessment (`opportunity.html`, under the proposal) comes before the proposal: the
+idea in a few lines, its assumptions by kind, cheap tests and a go or stop decision; it names the
+Lean Canvas as an alternative to its first section rather than reproducing it. The rest is
 ranked by risk and urgency
 first, then by how many reviews asked.
 
@@ -37,7 +40,7 @@ first, then by how many reviews asked.
 2. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
    reporting platform and the Annex I duties would then move out of the security policy's
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
-3. Smaller worksheets, one request each: lean canvas or opportunity assessment (discovery before the proposal), context diagram, interview
+3. Smaller worksheets, one request each: context diagram, interview
    consent form, research synthesis (affinity mapping), design
    system or component inventory, OKR tracking page, and an
    optional privacy threat worksheet (LINDDUN) for data-heavy systems.

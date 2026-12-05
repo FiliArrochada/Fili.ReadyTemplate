@@ -20,16 +20,16 @@ matrix (`traceability.html`, under the SRS), the incident review and retrospecti
 (`postmortem.html`, under "Continuous or final"), and a "Security and compliance" group on the
 browse page holding the legal page, the threat model, the security policy, the privacy notice and
 records of processing (`privacy.html`) and the accessibility statement (`accessibility.html`).
-The rest is ranked by risk and urgency first, then by how many reviews asked.
+The operations runbook and on-call page (`runbook.html`, under Operations) now holds the
+procedures that used to sit in the implementation notes. The rest is ranked by risk and urgency
+first, then by how many reviews asked.
 
-1. **Operations runbook and on-call** [2]: alerts, dashboards, procedures; implementation notes
-   and the scalability page now refer to one.
-2. **Split the incident review and the retrospective** [1], if either part grows past the page
+1. **Split the incident review and the retrospective** [1], if either part grows past the page
    budget: `postmortem.html` asks teams to delete the part they do not use on every copy.
-3. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
+2. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
    reporting platform and the Annex I duties would then move out of the security policy's
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
-4. Smaller worksheets, one request each: changelog (Keep a Changelog), definition of done, lean
+3. Smaller worksheets, one request each: changelog (Keep a Changelog), definition of done, lean
    canvas or opportunity assessment (discovery before the proposal), context diagram, interview
    consent form, research synthesis (affinity mapping), usability test plan and findings, design
    system or component inventory, content and UI-copy style guide, OKR tracking page, an optional
@@ -47,10 +47,11 @@ gate every deploy.
    template as a downloadable `.md`, generated at build time from the HTML so there is one source.
 3. **"Reviewed against regulation as of DATE"** [1]: a visible field on the legal and security
    templates, because the regulation they cite changes yearly.
-4. **Portuguese content** [1]: the templates newer than ReadySET have Portuguese copies in
-   `templates/pt/` (they link with `../`, which the shell resolves from the culture folder); the
-   rest falls back to English. Translating the glossary next gives the most reuse, then the
-   most-used templates (proposal, SRS, plan). Keep the term list of the first copies (TODO is
+4. **Portuguese content** [1]: the templates newer than ReadySET and both glossaries have
+   Portuguese copies in `templates/pt/` (they link with `../`, which the shell resolves from the
+   culture folder); the rest falls back to English. Next: the most-used templates (proposal,
+   SRS, plan). A new or changed English page leaves its Portuguese copy stale, so a release that
+   changes a translated page should update the copy or list it as a known problem. Keep the term list of the first copies (TODO is
    "A FAZER", TIP is "DICA", plural imperative to the team).
 5. Remove the unused `.sticky` rules from the stylesheets.
 
@@ -67,6 +68,10 @@ gate every deploy.
 - **Link the privacy page from the rest of the set**: the `faq.html` LINK-TO-PRIVACY-NOTICE
   placeholder (as a note, since it stands for the project's own URL) and the data protection
   mentions in `design-persistence.html` to `privacy.html#records`.
+- **Link the runbook from the rest of the set**: `design-security.html` (incident response
+  runbook), the `release-checklist.html` operations rows, the plan and status-report WBS 5.B
+  rows, `resource-needs.html` (on-call staffing), `risks.html`; and point `postmortem.html`'s
+  Related Documents at `runbook.html#incidents`.
 - **Link the traceability matrix from the rest of the set**: `use-case-format.html#traceability`,
   `test-suite.html` and the QA section of `release-checklist.html`.
 - **Re-verify the GDPR record-keeping exemption** once the "Omnibus IV" amendment (2025/0130(COD))

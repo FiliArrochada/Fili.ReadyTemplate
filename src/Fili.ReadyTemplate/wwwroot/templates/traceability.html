@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Traceability Matrix</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.3.3</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="srs.html">Requirements</a> &gt; Traceability Matrix</h2>
+
+ <div id="releaseinfo">
+ <h3>Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Internal Release Number:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Last Reviewed:</th>
+   <td>YEAR/MONTH/DAY by PERSONNAME</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="srs.html#traceability">SRS &gt; Traceability</a>,
+         <a href="use-case-format.html#traceability">Use case format &gt; From use cases to tests</a></div>
+    <div><a href="test-suite.html">Test Suite</a>,
+         <a href="release-checklist.html">Release Checklist</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> This page gives the requirements
+  <a class="def" href="glossary-std.html#traceability">traceability</a>:
+  for each requirement, the need it comes from, the feature or use case
+  that delivers it, the test that verifies it and the release that ships
+  it.  It lets the <a href="srs.html">SRS</a> stay short, shows coverage
+  gaps before a release, and tells the team what else to check when a
+  requirement changes.
+ </div> <!-- /processimpact -->
+
+ <div class="tip">
+  TIP: Trace only what someone will look at.  A matrix that nobody keeps
+  up to date is worse than none, because people trust it.  A few
+  accurate rows beat a complete table that is months old.
+ </div>
+
+ <div id="scope">
+ <h3>Scope</h3>
+
+ <dl>
+  <dt>Which requirements are traced, and how deep?</dt>
+  <dd class="sample1">Every Must requirement, plus all security, privacy
+  and accessibility requirements, from need to test and release.  Should
+  and Could requirements are traced only to their feature.</dd>
+  <dd class="sample2">All requirements: the product fits one table.</dd>
+  <dd>SCOPE.  Trace fully only where a mistake is costly: regulated,
+  safety, security or contractual requirements, or requirements a
+  customer will audit.  Otherwise the SRS traceability table may be
+  enough, and this page can stay unused.</dd>
+
+  <dt>Where do the links live?</dt>
+  <dd class="sample1">Requirements and features are items in the issue
+  tracker; each test carries the requirement id in its name or tag; the
+  matrix below is generated from both before each release and pasted
+  here.</dd>
+  <dd>ISSUE TRACKER, TEST MANAGEMENT TOOL, THIS PAGE.  If a tool
+  generates the matrix, link to its report and delete the sample table
+  below.</dd>
+ </dl>
+ </div> <!-- /scope -->
+
+ <div id="matrix">
+ <h3>Matrix</h3>
+
+ <div class="todo">
+  TODO: Add one row per requirement, using the ids from the <a
+  href="user-needs.html">user needs</a>, the <a href="srs.html">SRS</a>,
+  the <a href="features.html">feature specs</a>, the <a
+  href="use-cases.html">use cases</a> and the <a
+  href="test-cases.html">test cases</a>.  Leave a cell empty, rather
+  than guessing, when a link is missing; empty cells are the gaps.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Need</th>
+   <th>Requirement</th>
+   <th>Feature or use case</th>
+   <th>Test</th>
+   <th>Release</th>
+   <th>Status</th>
+  </tr>
+  <tr class="sample1">
+   <td><a href="user-needs.html#J-02">J-02</a></td>
+   <td><a href="features.html#F-01">F-01</a> User registration</td>
+   <td><a href="use-cases.html#UC-01">UC-01</a></td>
+   <td><a href="test-cases.html#login-1">login-1</a>,
+   <a href="test-cases.html#login-2">login-2</a></td>
+   <td><a href="release-notes.html">1.0</a></td>
+   <td>Verified</td>
+  </tr>
+  <tr class="sample1">
+   <td><a href="user-needs.html#accessibility">Accessibility needs</a></td>
+   <td><a href="srs.html#nonfunctional">NFR-USE-02</a> WCAG 2.2 AA</td>
+   <td>All; <a href="features.html#F-01">F-01</a> AC-4</td>
+   <td><a href="accessibility.html#report">Accessibility audit</a></td>
+   <td>1.0</td>
+   <td>Verified, 2 known problems</td>
+  </tr>
+  <tr class="sample1">
+   <td><a href="user-needs.html#privacy">Privacy needs</a></td>
+   <td><a href="srs.html#nonfunctional">NFR-PRV-01</a> Export and
+   delete personal data</td>
+   <td><a href="use-cases.html#UC-03">UC-03</a></td>
+   <td></td>
+   <td>1.1</td>
+   <td>Approved, not tested</td>
+  </tr>
+  <tr class="sample1">
+   <td><a href="user-needs.html#J-01">J-01</a></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td></td>
+   <td>Need not yet covered</td>
+  </tr>
+  <tr>
+   <td>NEED OR SOURCE</td>
+   <td>REQ-ID</td>
+   <td>FEATURE OR USE CASE</td>
+   <td>TEST OR REVIEW</td>
+   <td>RELEASE</td>
+   <td>Proposed / Approved / Implemented / Verified / Dropped</td>
+  </tr>
+ </table>
+ </div> <!-- /matrix -->
+
+ <div id="coverage">
+ <h3>Coverage</h3>
+
+ <dl>
+  <dt>Does every requirement in scope have at least one test or
+  review?</dt>
+  <dd class="sample1">No: NFR-PRV-01 has no test yet.</dd>
+  <dd>YES, OR WHICH REQUIREMENTS DO NOT</dd>
+
+  <dt>Does every need lead to at least one requirement, and every
+  requirement to a need or another source (law, contract,
+  standard)?</dt>
+  <dd class="sample1">No: J-01 has no requirement.</dd>
+  <dd>YES, OR WHICH NEEDS OR REQUIREMENTS ARE ORPHANS</dd>
+
+  <dt>If tests are traced: does every acceptance or system test trace to
+  a requirement?  An orphan may be obsolete, or reveal a requirement
+  nobody wrote down.</dt>
+  <dd>YES, OR WHICH TESTS ARE ORPHANS</dd>
+
+  <dt>Did every requirement planned for this release pass its
+  tests?</dt>
+  <dd>YES, OR WHICH ONES ARE DEFERRED, AND WHY</dd>
+ </dl>
+ </div> <!-- /coverage -->
+
+ <div id="gaps">
+ <h3>Gaps and Actions</h3>
+
+ <div class="todo">
+  TODO: List each gap found above and decide what to do about it.  A gap
+  in a Must, security or legal requirement blocks the release unless
+  someone accepts the risk in writing.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr><th>Gap</th><th>Impact</th><th>Action</th><th>Owner</th></tr>
+  <tr class="sample1">
+   <td>NFR-PRV-01 has no test</td>
+   <td>Personal data might not be deleted; a legal risk</td>
+   <td>Add an automated export and delete test before release 1.1</td>
+   <td>PERSONNAME (QA)</td>
+  </tr>
+  <tr class="sample1">
+   <td>J-01 has no requirement</td>
+   <td>Players keep missing matches; the main reason to use the site</td>
+   <td>Write a match-schedule feature and add it to the next iteration</td>
+   <td>PERSONNAME (product owner)</td>
+  </tr>
+  <tr>
+   <td>GAP</td>
+   <td>IMPACT</td>
+   <td>ACTION</td>
+   <td>PERSONNAME</td>
+  </tr>
+ </table>
+ </div> <!-- /gaps -->
+
+ <div id="maintenance">
+ <h3>Maintenance</h3>
+
+ <dl>
+  <dt>When is the matrix updated?</dt>
+  <dd class="sample1">When a requirement is added, changed or dropped
+  (in the same change), and once more before each release, as part of
+  the <a href="release-checklist.html#qa">release checklist</a>.</dd>
+
+  <dt>Who owns it?</dt>
+  <dd>PERSONNAME.  Each author updates the rows for their own
+  requirements and tests; the owner checks coverage before a
+  release.</dd>
+ </dl>
+ </div> <!-- /maintenance -->
+
+</div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

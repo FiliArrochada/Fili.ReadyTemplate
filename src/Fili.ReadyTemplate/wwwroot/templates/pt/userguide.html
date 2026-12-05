@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Guia do utilizador</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Guia do utilizador</h2>
+
+
+ <div class="todo">
+  A FAZER: Preencham a informação sobre este produto. Certifiquem-se de
+  que usam o nome do <strong>produto</strong> e o número de versão
+  <strong>externo</strong>, e não informação interna.
+ </div>
+
+ <div id="projectinfo">
+ <h3>Informação da versão do produto</h3>
+ <div class="axial">
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr>
+   <th>Produto:</th>
+   <td><a href="https://PRODUCT-SITE/">NOME-DO-PRODUTO</a></td>
+  </tr>
+  <tr>
+   <th>Número da versão:</th>
+   <td>
+     X.Y.Z
+   </td>
+  </tr>
+  <tr>
+   <th>Data da versão:</th>
+   <td>
+     AAAA-MM-DD
+   </td>
+  </tr>
+  <tr>
+   <th>Versão da documentação:</th>
+   <td class="sample1">Documentação da X.Y (mais recente).  Outras versões:
+     <a href="https://DOCS-SITE/versions/">lista de versões</a>.
+     Última atualização em AAAA-MM-DD.
+   </td>
+  </tr>
+  <tr>
+   <th>Apoio ao cliente:</th>
+   <td class="sample1">Para mais informação ou para obter apoio, visite a
+      nossa <a href="https://PRODUCT-SITE/support/">página de apoio</a>,
+      o fórum da comunidade ou CONTACTO-DE-APOIO.
+   </td>
+  </tr>
+ </table>
+ </div>
+ </div> <!-- /projectinfo -->
+
+
+ <div id="audience">
+ <h3>Público e entrega</h3>
+
+ <dl>
+  <dt>Quem lê este guia e o que já sabe?</dt>
+
+  <dd class="sample1">Utilizadores finais, novos e regulares, do NOME-DO-PRODUTO;
+  não se assume nenhuma formação técnica.  Os administradores têm um guia à parte.</dd>
+
+
+  <dt>Onde e em que formatos é entregue a documentação?</dt>
+
+  <dd class="sample1">Um sítio web de documentação (com pesquisa, adaptável
+  e com ligação para cada secção), ajuda contextual dentro do produto
+  (dicas, ligações "Saber mais" e um painel de ajuda que abrem a página
+  correspondente) e um PDF para transferir e usar offline.</dd>
+
+
+  <dt>Como é produzida a documentação e como se mantém em sintonia com o
+  produto?</dt>
+
+  <dd class="sample1">É escrita em Markdown no repositório do produto
+  ("documentação como código"), revista na mesma alteração que a
+  funcionalidade, gerada por um gerador de sítios estáticos e publicada
+  com cada versão.  A definição de concluído de cada funcionalidade inclui
+  a respetiva documentação.</dd>
+ </dl>
+ </div> <!-- /audience -->
+
+
+ <div id="toc">
+ <h3>Índice</h3>
+ <div class="todo">
+  A FAZER: Preencham abaixo o esquema do guia do utilizador.
+ </div>
+
+ <div class="tip">
+  DICA: Organizem em torno do que os leitores querem fazer, e não em
+  torno dos menus do produto.  Uma opção comprovada é o modelo
+  <a href="https://diataxis.fr/">Diátaxis</a>, que separa quatro tipos de
+  documentação: tutoriais (aprender fazendo), guias práticos (resolver uma
+  tarefa), referência (factos exatos) e explicação (contexto e conceitos).
+  Também podem organizar por função ou por caso de uso.
+ </div>
+
+
+ <ol class="sample1">
+  <li>Introdução
+   <ul>
+    <li>O que é o NOME-DO-PRODUTO?</li>
+    <li>Sobre este guia do utilizador</li>
+    <li>Novidades da X.Y</li>
+   </ul>
+  </li>
+  <li>Tutoriais
+   <ul>
+    <li>Primeiros passos: o seu primeiro RESULTADO-DA-TAREFA em 10 minutos</li>
+    <li>NOME-DO-TUTORIAL</li>
+   </ul>
+  </li>
+  <li>Guias práticos
+   <ul>
+    <li>Como TAREFA</li>
+    <li>Como TAREFA</li>
+    <li>Como TAREFA</li>
+    <li>Como TAREFA</li>
+   </ul>
+  </li>
+  <li>Referência
+   <ul>
+    <li>Definições</li>
+    <li>Atalhos de teclado</li>
+    <li>Mensagens de erro e o que fazer perante elas</li>
+    <li>TEMA-DE-REFERENCIA</li>
+   </ul>
+  </li>
+  <li>Explicação
+   <ul>
+    <li>Conceitos principais</li>
+    <li>Privacidade e os seus dados</li>
+    <li>Funcionalidades de acessibilidade</li>
+   </ul>
+  </li>
+  <li>Resolução de problemas e perguntas frequentes</li>
+  <li>Obter ajuda e dar opinião</li>
+ </ol>
+ </div> <!-- toc -->
+
+
+ <div id="quality">
+ <h3>Normas de escrita e de acessibilidade</h3>
+
+ <dl>
+  <dt>Que guia de estilo e que regras de escrita segue a documentação?</dt>
+
+  <dd class="sample1">Linguagem clara: frases curtas, voz ativa,
+  tratamento direto do leitor, uma tarefa por página e passos em listas
+  numeradas que começam pelo objetivo.  Os termos correspondem
+  exatamente às etiquetas mostradas no produto.  NOME-DO-GUIA-DE-ESTILO
+  para tudo o resto.</dd>
+
+
+  <dt>Como é a documentação tornada acessível?</dt>
+
+  <dd class="sample1">O sítio de documentação cumpre as
+  <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> AA.  Os títulos são
+  estruturados, todas as imagens têm texto alternativo (ou estão marcadas
+  como decorativas), os vídeos têm legendas e transcrições, e as
+  instruções nunca dependem apenas da cor, da posição ou da forma ("o
+  botão verde à direita").  O PDF é etiquetado.</dd>
+
+
+  <dt>Como se mantêm atuais as capturas de ecrã e os vídeos?</dt>
+
+  <dd class="sample1">As capturas de ecrã só são usadas quando ajudam,
+  mostram o tema por omissão, contêm apenas dados inventados e são
+  regeneradas automaticamente a partir do produto por um script em cada
+  versão.  Cada uma tem uma legenda que repete em texto a informação
+  essencial.</dd>
+ </dl>
+ </div> <!-- /quality -->
+
+
+ <div id="versions">
+ <h3>Versões, pesquisa e localização</h3>
+
+ <dl>
+  <dt>Como são tratadas as versões da documentação?</dt>
+
+  <dd class="sample1">O sítio mostra por omissão a versão mais recente, com
+  um seletor de versões para cada versão suportada.  As páginas de
+  versões não suportadas têm um aviso com ligação para a mais recente.
+  Os URL antigos são redirecionados em vez de deixarem de funcionar.</dd>
+
+
+  <dt>Como encontram os leitores o que precisam?</dt>
+
+  <dd class="sample1">Pesquisa de texto integral em todas as páginas,
+  tolerante a erros de escrita e a sinónimos, e também pesquisa no painel
+  de ajuda do produto.  As pesquisas sem resultados são revistas todos
+  os meses para encontrar temas em falta.</dd>
+
+
+  <dt>Em que línguas está disponível a documentação e como se mantêm as
+  traduções atualizadas?</dt>
+
+  <dd class="sample1">Inglês (original), português e espanhol.
+  As páginas traduzidas que ficam atrás do original mostram um aviso e
+  uma ligação para a página em inglês.  As capturas de ecrã são feitas
+  em cada língua.</dd>
+
+
+  <dt>Como dão os leitores opinião sobre a documentação?</dt>
+
+  <dd class="sample1">"Esta página foi útil?" em todas as páginas e uma
+  ligação para comunicar um problema; a opinião recebida é triada em
+  conjunto com os issues do produto.</dd>
+ </dl>
+ </div> <!-- /versions -->
+
+</div>
+
+
+<div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/userguide.html">words
+  of wisdom</a> and discuss ways to improve this template.
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

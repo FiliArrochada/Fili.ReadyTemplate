@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Formato de funcionalidade</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+
+<h2><a href="../srs.html">ERS</a> &gt;
+    <a href="../feature-set.html">Conjunto de funcionalidades</a> &gt; Formato de especificação de funcionalidade</h2>
+
+ <div id="processimpact">
+  <b>Impacto no processo:</b> Esta página de referência
+  documenta o formato das descrições de funcionalidades e dá dicas para
+  as escrever.  Podem copiar e colar o modelo de especificação de
+  funcionalidade no vosso documento de <a
+  href="../features.html">Funcionalidades</a>.  Este ficheiro não deve
+  ser editado para conter funcionalidades concretas.
+ </div> <!-- /processimpact -->
+
+
+<div class="todo">
+ A FAZER: Copiem e colem este modelo de especificação de funcionalidade
+ as vezes que forem necessárias no vosso documento de <a
+ href="../features.html">Funcionalidades</a>.
+</div>
+
+<div id="F-00"> 
+<h3>F-00: NOME-DA-FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must (obrigatória) | Should (importante) | Could (desejável) | Won't (não nesta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS (ou pontos de história)</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.
+  (Necessidade: <a href="../user-needs.html#jobs">ID DA TAREFA OU NECESSIDADE</a>)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO OBSERVAVEL.</li>
+    <li>CA-2: REGRA QUE SE PODE VERIFICAR COMO VERDADEIRA OU FALSA.</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="attributes">
+<h3>Valores dos atributos da funcionalidade</h3>
+
+<ul>
+ <li>Prioridade (<a class="def" href="../glossary-std.html#moscow">MoSCoW</a>; os nomes mais antigos do ReadySET
+ estão indicados entre parênteses)
+  <ul>
+
+   <li>Must (Essencial): A versão não poderia ou nunca seria usada sem
+   esta funcionalidade, ou uma lei ou um contrato exige-a.  Seria muito
+   mais difícil testar, documentar ou empacotar o produto sem esta
+   funcionalidade.</li>
+
+   <li>Should (Esperada): As partes interessadas principais desejam e
+   esperam fortemente esta funcionalidade.  Pode ter-lhes sido prometida
+   numa determinada versão.  A sua falta reduziria substancialmente o
+   sucesso da versão, mas existe uma alternativa.</li>
+
+   <li>Could (Desejada): As partes interessadas desejam esta
+   funcionalidade.  A sua falta reduziria o sucesso do projeto.  É a
+   primeira a ser retirada quando o tempo escasseia.</li>
+
+   <li>Won't (Opcional ou posterior): Acordou-se que fica fora desta
+   versão.  Registá-la evita a mesma discussão no mês seguinte.</li>
+
+   <li>Mantenham as funcionalidades Must bem abaixo da capacidade da
+   equipa (uma regra prática comum é não mais do que cerca de 60% do
+   esforço), para que a versão sobreviva a surpresas.</li>
+  </ul>
+ </li>
+
+ <li>Estado
+  <ul>
+   <li>Proposta: Escrita, mas ainda não acordada.  Aprovada: Acordada
+   para uma versão.  Em curso.  Concluída: Construída e a cumprir os
+   seus critérios de aceitação nas verificações da própria equipa.
+   Verificada: Aceite pela equipa de QA ou pelo responsável do produto
+   (product owner).  Adiada: Passada para uma versão posterior.
+   Rejeitada: Não será construída; mantenham a entrada e o motivo.</li>
+  </ul>
+ </li>
+
+ <li>Esforço
+  <ul>
+   <li>XL: Demasiado grande para estimar.  Dividam-na em funcionalidades
+   mais pequenas (um épico e as suas histórias) antes de a planearem.</li>
+
+   <li>L: Várias semanas de esforço da equipa.  Considerem dividi-la.</li>
+
+   <li>M: Até cerca de uma semana.  S: Um ou dois dias.  XS: Horas.</li>
+
+   <li>As equipas que estimam em pontos de história podem registá-los
+   em vez disso; em qualquer dos casos, os tamanhos são relativos e só
+   comparáveis dentro de uma mesma equipa.</li>
+
+   <li>Notem que "acrescentar" uma funcionalidade significa fazer todo o
+   seu desenho, implementação, documentação técnica e para utilizadores,
+   verificações de acessibilidade e de segurança, testes e versão.
+   Mesmo a funcionalidade mais fácil leva horas a acrescentar.</li>
+
+  </ul>
+ </li>
+
+ <li>Risco
+  <ul>
+   <li>Perigosa: Implementar esta funcionalidade com sucesso exigiria
+   ultrapassar fatores de risco em número superior a três ou
+   desconhecido.  Deve ser dividida em partes, melhor especificada, ou
+   os fatores de risco devem ser eliminados antes da implementação.</li>
+
+   <li>3 riscos: Implementar esta funcionalidade exigiria ultrapassar
+   três fatores de risco.  Uma única versão deve conter, no máximo,
+   algumas funcionalidades tão arriscadas, e devem ser considerados
+   planos de contingência.  Devem conseguir listar os riscos.</li>
+
+   <li>2 riscos: Implementar esta funcionalidade exigiria ultrapassar
+   dois fatores de risco.  É normal em funcionalidades exigentes.
+   Devem conseguir listar os riscos.</li>
+
+   <li>1 risco: Implementar esta funcionalidade tal como especificada
+   exigiria ultrapassar um fator de risco.  É normal em muitas
+   funcionalidades.  Devem conseguir descrever o risco.</li>
+
+   <li>Segura: Implementar esta funcionalidade tal como especificada é
+   apenas uma questão de tempo e esforço; não há risco real de
+   falha.</li>
+
+   <li>Um "fator de risco" é uma tarefa ou um facto que está atualmente
+   em dúvida, mas que tem de correr bem para que a funcionalidade seja
+   implementada com sucesso.  Registem os fatores de risco nas notas da
+   funcionalidade e no <a href="../plan.html#risks">plano de projeto</a>.</li>
+  </ul>
+ </li>
+
+ <li>História de utilizador
+  <ul>
+   <li>Uma frase do ponto de vista do utilizador: "Como FUNCAO, quero
+   OBJETIVO, para que BENEFICIO."  A função deve ser um ator real ou uma <a class="def" href="../glossary-std.html#persona">persona</a>
+   das <a href="../user-needs.html#actors">necessidades dos utilizadores</a>, e o
+   benefício deve poder ser rastreado até uma das suas tarefas.</li>
+
+   <li>Uma boa história é independente, negociável, valiosa, estimável,
+   pequena e testável (INVEST).  Uma história demasiado grande para uma
+   iteração é um épico; dividam-na por passo do fluxo de trabalho, regra
+   de negócio ou variação de dados, e não por camada técnica.</li>
+  </ul>
+ </li>
+
+ <li>Critérios de aceitação
+  <ul>
+   <li>As condições que têm de ser todas verdadeiras para a
+   funcionalidade ser aceite.  Em conjunto, são os requisitos
+   funcionais testáveis da funcionalidade; cada um deve dar origem a
+   pelo menos um <a href="../test-cases.html">caso de teste</a>.</li>
+
+   <li>Escrevam-nos como regras ("Os nomes de utilizador têm 3-32
+   carateres") ou como cenários na forma Dado/Quando/Então (Given/When/Then,
+   usada por ferramentas BDD, como as que leem Gherkin): <i>dado</i> um
+   contexto, <i>quando</i> ocorre um evento, <i>então</i> segue-se um
+   resultado observável.  Descrevam o comportamento, não cliques na
+   interface.</li>
+
+   <li>Incluam os caminhos infelizes (dados inválidos, falta de
+   permissão, serviço indisponível) e qualquer condição de
+   acessibilidade, privacidade ou desempenho específica desta
+   funcionalidade.  Os requisitos de qualidade que se aplicam a todas as
+   funcionalidades pertencem à <a
+   href="../srs.html#nonfunctional">ERS</a> ou à definição de concluído
+   da equipa.</li>
+  </ul>
+ </li>
+
+</ul>
+ </div> <!-- /attributes -->
+
+
+<div id="furtherinfo">
+<h3>Mais informação</h3>
+
+<p>Para mais informação e conselhos, vejam:</p>
+
+<ul>
+ <li>Words of wisdom sobre <a
+ href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/feature-set.html">conjuntos de funcionalidades</a>.</li>
+
+ <li>Words of wisdom sobre <a
+ href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/features.html">especificações de funcionalidades</a>.</li>
+</ul>
+
+</div> <!-- /furtherinfo -->
+
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</div>
+</body>
+</html>

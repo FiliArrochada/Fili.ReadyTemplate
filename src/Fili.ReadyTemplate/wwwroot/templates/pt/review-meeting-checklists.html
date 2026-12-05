@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Listas de verificação de reunião de revisão</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Listas de verificação de reunião de revisão</h2>
+
+
+ <div id="artifacts">
+ <h3>Listas de verificação por tipo de artefacto</h3>
+
+ <div class="todo">
+  A FAZER: Reduzam estas listas às perguntas que apanham defeitos
+  reais no vosso projeto e acrescentem uma pergunta sempre que escapar
+  um defeito que um revisor poderia ter detetado.  Uma lista curta que
+  é usada vale mais do que uma longa que é ignorada.  Tudo o que uma
+  ferramenta consiga verificar (formatação, estilo, dependências com
+  vulnerabilidades conhecidas) pertence à CI, não a esta lista.
+ </div>
+
+ <div class="tip">
+  DICA: Copiem a lista de verificação de pull request para o modelo de
+  pull request do vosso repositório, para que os autores a verifiquem
+  antes de pedirem revisão.  Comecem os comentários de revisão pelo seu
+  peso (por exemplo, "blocking:", "suggestion:", "nit:") para que o
+  autor saiba o que tem de mudar.
+ </div>
+
+ <div id="pullrequest">
+ <h4>Pull request (revisão de código)</h4>
+
+ <dl>
+  <dt>Âmbito e intenção</dt>
+  <dd>
+   <ul>
+    <li>A alteração é pequena e centrada num único objetivo, com uma descrição do motivo?</li>
+    <li>Liga ao issue, ao requisito ou ao <a class="def" href="../glossary-std.html#usecase">caso de uso</a> que implementa?</li>
+    <li>Faz o que a descrição diz, e nada que não esteja relacionado?</li>
+   </ul>
+  </dd>
+
+  <dt>Correção e desenho</dt>
+  <dd>
+   <ul>
+    <li>Estão tratados os casos limite, os valores vazios e nulos, os fusos horários e a concorrência?</li>
+    <li>Os erros são tratados, e não engolidos, e as falhas de chamadas externas são repetidas ou comunicadas de forma sensata?</li>
+    <li>O código é legível, coerente com o desenho existente e não mais complexo do que o necessário?</li>
+    <li>As alterações incompatíveis em APIs, esquemas ou configuração estão versionadas e migradas?</li>
+   </ul>
+  </dd>
+
+  <dt>Testes</dt>
+  <dd>
+   <ul>
+    <li>Existem testes ao nível certo para a alteração, e falhariam se a alteração fosse revertida?</li>
+    <li>Uma correção de erro inclui um teste que reproduz o erro?</li>
+    <li>Os testes são deterministas (sem esperas fixas, estado partilhado ou dependência da ordem dos testes)?</li>
+    <li>Os testes verificam o comportamento e não detalhes de implementação?</li>
+   </ul>
+  </dd>
+
+  <dt>Segurança</dt>
+  <dd>
+   <ul>
+    <li>Toda a entrada não confiável é validada e a saída é codificada para o seu contexto (HTML, SQL, shell, registos)?</li>
+    <li>A autenticação e a autorização são verificadas em cada novo endpoint ou ação?</li>
+    <li>Não há segredos, chaves ou dados pessoais no código, nos registos, nos testes ou nas mensagens de erro?</li>
+    <li>As novas dependências são necessárias, mantidas, têm uma licença aceitável e estão livres de vulnerabilidades conhecidas?</li>
+    <li>Os resultados de <a class="def" href="../glossary-std.html#sast">SAST</a> e da análise de dependências para esta alteração foram resolvidos ou justificados?</li>
+   </ul>
+  </dd>
+
+  <dt>Acessibilidade (alterações à interface de utilizador)</dt>
+  <dd>
+   <ul>
+    <li>É possível fazer tudo com o teclado, com um indicador de foco visível?</li>
+    <li>Os controlos têm nomes e funções acessíveis, e as imagens têm alternativas de texto?</li>
+    <li>O contraste de cores, o redimensionamento do texto e o reflow são aceitáveis (<a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> AA)?</li>
+    <li>Os erros e as mensagens de estado são anunciados aos utilizadores de leitores de ecrã?</li>
+   </ul>
+  </dd>
+
+  <dt>Observabilidade e operações</dt>
+  <dd>
+   <ul>
+    <li>Uma pessoa de piquete conseguirá perceber, pelos registos, métricas ou traços, quando e porque falha este código?</li>
+    <li>Os níveis de registo são adequados, sem registar dados pessoais?</li>
+    <li>A alteração está atrás de uma <a class="def" href="../glossary-std.html#featureflag">feature flag</a> ou é, de outro modo, segura de reverter?</li>
+    <li>Os percursos sensíveis ao desempenho (consultas, ciclos sobre dados de utilizadores) são limitados?</li>
+   </ul>
+  </dd>
+
+  <dt>Código assistido por IA</dt>
+  <dd>
+   <ul>
+    <li>O autor compreende, e consegue explicar, cada linha, seja quem ou o que for que a escreveu?</li>
+    <li>Todas as APIs, funções de bibliotecas e nomes de pacotes existem mesmo nas versões que usamos?</li>
+    <li>O código gerado foi verificado quanto a problemas de licença e quanto a segredos ou dados internos colados em prompts?</li>
+    <li>Os testes gerados verificam comportamento relevante, em vez de repetirem a implementação?</li>
+    <li>A alteração segue as nossas convenções, ou acrescenta uma segunda forma de fazer algo que já fazemos?</li>
+   </ul>
+  </dd>
+
+  <dt>Documentação e versão</dt>
+  <dd>
+   <ul>
+    <li>A documentação de utilizador, as descrições da API, o registo de alterações (changelog) e as notas de versão estão atualizados?</li>
+    <li>As novas definições de configuração estão documentadas, com valores por omissão seguros?</li>
+   </ul>
+  </dd>
+ </dl>
+ </div> <!-- /pullrequest -->
+
+ <div id="designreview">
+ <h4>Revisão do desenho e da arquitetura</h4>
+ <ul>
+  <li>O desenho cumpre os requisitos e os objetivos de qualidade do <a href="../qa-plan.html#goals">plano de QA</a>?</li>
+  <li>As alternativas consideradas e os motivos da escolha estão registados (por exemplo, num <a class="def" href="../glossary-std.html#adr">registo de decisão de arquitetura</a>)?</li>
+  <li>Foi feito ou atualizado um <a class="def" href="../glossary-std.html#threatmodel">modelo de ameaças</a> (<a href="../threat-model.html">folha de trabalho</a>): ativos, <a class="def" href="../glossary-std.html#trustboundary">fronteiras de confiança</a>, ameaças e mitigações?</li>
+  <li>Como será o desenho testado, implantado, monitorizado e revertido?</li>
+  <li>O que acontece quando cada dependência está lenta ou indisponível?</li>
+  <li>Trata os dados pessoais de forma lícita e mínima (privacidade desde a conceção)?</li>
+  <li>É acessível desde a conceção, e não deixado para corrigir depois de a interface estar construída?</li>
+ </ul>
+ </div> <!-- /designreview -->
+
+ <div id="docreview">
+ <h4>Revisão de requisitos e de documentos</h4>
+ <ul>
+  <li>Cada requisito é necessário, inequívoco, verificável e rastreável até uma necessidade?</li>
+  <li>Cada requisito tem <a class="def" href="../glossary-std.html#acceptancecriteria">critérios de aceitação</a> que um teste possa verificar?</li>
+  <li>Os requisitos de qualidade (desempenho, segurança, acessibilidade) estão indicados com metas mensuráveis?</li>
+  <li>O documento está correto, completo para o seu público e coerente com os outros documentos?</li>
+  <li>Está escrito em linguagem clara, com títulos, tabelas e imagens acessíveis?</li>
+ </ul>
+ </div> <!-- /docreview -->
+
+ <p>Leitura adicional:</p>
+ <ul>
+  <li><a href="https://google.github.io/eng-practices/review/">Google engineering practices: code review</a></li>
+  <li><a href="https://owasp.org/www-project-code-review-guide/">OWASP Code Review Guide</a></li>
+ </ul>
+ </div> <!-- /artifacts -->
+ 
+ <div id="style">
+ <h3>Guias de estilo</h3>
+
+ <div class="todo">
+  A FAZER: Indiquem o guia de estilo de cada linguagem que usam, e a
+  configuração do formatador e do linter, no repositório, que o faz
+  cumprir.  Os revisores não devem ter de comentar a formatação.
+ </div>
+
+ <ul class="sample1">
+  <li>LINGUAGEM: GUIA-DE-ESTILO, imposto por FORMATADOR e LINTER na CI</li>
+  <li><a href="https://google.github.io/styleguide/">Guias de estilo da Google</a> para muitas linguagens</li>
+  <li><a href="https://peps.python.org/pep-0008/">PEP 8</a> para Python</li>
+  <li>As diretrizes de desenho de API e de nomenclatura da vossa plataforma</li>
+  <li>O guia de estilo de escrita da vossa organização para a documentação e para o texto da interface</li>
+ </ul>
+ </div> <!-- /style -->
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/review-meeting-checklists.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

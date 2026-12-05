@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Guia de instalação / início rápido</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Guia de instalação / início rápido</h2>
+
+
+ <div class="todo">
+  A FAZER: Preencham a informação sobre este produto.  Certifiquem-se
+  de que usam o nome do <strong>produto</strong> e o número de versão
+  <strong>externo</strong>, e não informação interna.  Apaguem as
+  secções dos métodos de instalação que não oferecem.
+ </div>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão do produto</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Produto:</th>
+   <td>NOME-DO-PRODUTO</td>
+  </tr>
+  <tr>
+   <th>Número da versão:</th>
+   <td>
+     X.Y.Z
+   </td>
+  </tr>
+  <tr>
+   <th>Data da versão:</th>
+   <td>
+     AAAA-MM-DD
+   </td>
+  </tr>
+  <tr>
+   <th>Apoio ao cliente:</th>
+   <td class="sample1">Para mais informação ou para obter apoio, visite o
+      nosso <a href="https://COMPANY.example/products/PRODUCTNAME/">sítio web</a>
+       ou abra um pedido no nosso <a href="https://COMPANY.example/support/">portal de apoio</a>.
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+
+ <div id="introduction">
+ <h3>Introdução</h3>
+
+ <p>Este documento descreve como instalar, configurar, atualizar, remover
+ e começar a usar o NOME-DO-PRODUTO.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="systemrequirements">
+ <h3>Plataformas suportadas e requisitos</h3>
+
+ <p class="sample1">Os requisitos de sistema detalhados estão descritos nas <a
+ href="../release-notes.html">notas de versão</a>.</p>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="axial sample2">
+  <tr><th>Sistemas operativos:</th><td>Windows 11, macOS VERSAO e posteriores, Linux (x64 e arm64; DISTRIBUICOES)</td></tr>
+  <tr><th>Ambiente de execução de contentores:</th><td>Qualquer ambiente compatível com OCI; Kubernetes VERSAO e posteriores</td></tr>
+  <tr><th>Navegadores:</th><td>Versão principal atual e anterior do Chrome, do Edge, do Firefox e do Safari</td></tr>
+  <tr><th>Dependências:</th><td>AMBIENTE-DE-EXECUCAO VERSAO, BASE-DE-DADOS VERSAO</td></tr>
+  <tr><th>Recursos:</th><td>X núcleos de CPU, X GB de memória, X GB de disco</td></tr>
+  <tr><th>Política de suporte:</th><td>Cada versão secundária recebe correções de segurança durante X MESES</td></tr>
+ </table>
+
+ </div> <!-- /systemrequirements -->
+
+
+
+ <div id="installation">
+ <h3>Instalação</h3>
+
+ <div class="todo">
+  A FAZER: Deem instruções de instalação detalhadas.  Certifiquem-se
+  de que testam estas instruções numa máquina ou num contentor limpos,
+  de preferência de forma automática na CI, para que não fiquem
+  desatualizadas sem que ninguém repare.
+ </div>
+
+ <div class="tip">
+  DICA: Para versões para programadores, ou produtos que são
+  componentes reutilizáveis e não aplicações para o utilizador final,
+  incluam as versões necessárias do SDK, do gestor de pacotes e da
+  ferramenta de compilação, e como acrescentar o componente como
+  dependência.
+ </div>
+ <dl>
+  <dt>Que outro software tem de ser instalado primeiro?</dt>
+
+  <dd class="sample1">Antes de poder instalar este produto, tem de instalar os
+  seguintes pacotes:
+   <ul>
+    <li>AMBIENTE-DE-EXECUCAO VERSAO (por exemplo, o ambiente de execução ou o SDK de uma linguagem)</li>
+    <li>BASE-DE-DADOS VERSAO</li>
+    <li>OUTROS PACOTES</li>
+   </ul>
+  </dd>
+
+  <dd class="sample2">Nada: a imagem de contentor e o instalador incluem tudo o que é necessário.</dd>
+
+
+  <dt>Como verifico que a minha transferência é genuína?</dt>
+
+  <dd class="sample1">Compare a soma de verificação SHA-256 com a publicada
+  na página da versão e verifique a assinatura com COMANDO.  A lista de
+  materiais de software (SBOM) é publicada junto de cada artefacto.</dd>
+
+
+  <dt>Como instalo o NOME-DO-PRODUTO?</dt>
+
+  <dd class="sample1">
+   Com um gestor de pacotes:
+   <ul>
+    <li>Windows: <code>winget install EDITOR.NOME-DO-PRODUTO</code></li>
+    <li>macOS: <code>brew install NOME-DO-PRODUTO</code></li>
+    <li>Linux: <code>GESTOR-DE-PACOTES install NOME-DO-PRODUTO</code></li>
+    <li>Como biblioteca: <code>GESTOR-DE-PACOTES add NOME-DO-PRODUTO@X.Y.Z</code></li>
+   </ul>
+  </dd>
+
+  <dd class="sample2">
+   Como contentor:
+   <ol>
+    <li><code>docker pull REGISTO/NOME-DO-PRODUTO:X.Y.Z</code> (em produção, fixe uma versão ou um digest, nunca <code>latest</code>)</li>
+    <li><code>docker run -p 8080:8080 --env-file NOME-DO-PRODUTO.env REGISTO/NOME-DO-PRODUTO:X.Y.Z</code></li>
+    <li>Para Kubernetes, instale o chart ou os manifestos a partir de LOCAL</li>
+   </ol>
+  </dd>
+
+  <dd class="sample3">
+   Na nuvem:
+   <ol>
+    <li>Aplique o módulo de infraestrutura como código a partir de LOCAL, ou use a entrada no marketplace de FORNECEDOR-DE-NUVEM</li>
+    <li>PASSO
+     <ul>
+      <li>SUBPASSO</li>
+     </ul>
+    </li>
+    <li>PASSO</li>
+   </ol>
+  </dd>
+
+  <dd class="sample4">
+   Siga estes passos:
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </dd>
+
+
+  <dt id="configuration">Como configuro o NOME-DO-PRODUTO?</dt>
+
+  <dd class="sample1">A configuração é lida de variáveis de ambiente,
+  que se sobrepõem aos valores por omissão de FICHEIRO-DE-CONFIGURACAO:
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+    <tr><th>NOME-DO-PRODUTO_DEFINICAO:</th><td>DESCRICAO. Valor por omissão: VALOR</td></tr>
+    <tr><th>NOME-DO-PRODUTO_DATABASE_URL:</th><td>Cadeia de ligação. Obrigatória. Segredo.</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample2">Nunca coloque segredos (palavras-passe, chaves de API,
+  certificados) em ficheiros de configuração ou em imagens.  Forneça-os
+  através do armazém de segredos da sua plataforma (por exemplo, os
+  segredos do Kubernetes, um gestor de segredos na nuvem ou um cofre) e
+  renove-os como descrito nas
+  <a href="../implementation-notes.html">notas de implementação</a>.</dd>
+
+
+  <dt id="upgrade">Como atualizo a partir de uma versão anterior?</dt>
+
+  <dd class="sample1">
+   <ol>
+    <li>Leia as alterações incompatíveis nas <a href="../release-notes.html">notas de versão</a></li>
+    <li>Faça uma cópia de segurança dos seus dados e da configuração</li>
+    <li>Instale a nova versão como acima; as migrações da base de dados correm automaticamente no primeiro arranque</li>
+    <li>Para reverter, reinstale a versão anterior e restaure a cópia de segurança se as migrações tiverem sido executadas</li>
+   </ol>
+  </dd>
+
+
+  <dt>Como posso desinstalar o NOME-DO-PRODUTO?</dt>
+
+  <dd class="sample1">
+   <ol>
+    <li>Desinstale com o mesmo gestor de pacotes, ou remova o contentor e os respetivos volumes</li>
+    <li>PASSO
+     <ul>
+      <li>SUBPASSO</li>
+     </ul>
+    </li>
+    <li>Os dados do utilizador em LOCAL são mantidos; apague-os manualmente para remover tudo</li>
+   </ol>
+  </dd>
+
+
+  <dt>E se tiver problemas?</dt>
+
+  <dd class="sample1">
+   Consulte a secção de resolução de problemas nas <a href="../faq.html">perguntas frequentes (FAQ)</a>,
+   ou execute <code>NOME-DO-PRODUTO diagnose</code> e anexe o resultado a um pedido de apoio.
+  </dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="gettingstarted">
+ <h3>Primeiros passos</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam brevemente como o utilizador realizaria um ou dois
+  dos principais casos de uso para novos utilizadores.  Para versões
+  para programadores ou componentes reutilizáveis, incluam instruções
+  para executar os testes e um exemplo de código mínimo.
+ </div>
+
+ <dl>
+
+ <dt>Como posso verificar que a instalação funciona?</dt>
+
+ <dd>
+ <ol class="sample1">
+  <li>Execute <code>NOME-DO-PRODUTO --version</code>; deve imprimir X.Y.Z</li>
+  <li>Abra o endpoint de estado de funcionamento, por exemplo <code>https://HOST/healthz</code>; deve indicar que está saudável</li>
+  <li>Em compilações a partir do código-fonte, execute o conjunto de testes com <code>FERRAMENTA-DE-COMPILACAO test</code>
+   <ul>
+    <li>Será apresentado na consola um breve relatório</li>
+    <li>Um relatório detalhado dos testes que falharem ficará em PASTA-DE-SAIDA</li>
+   </ul>
+  </li>
+ </ol>
+ </dd>
+
+
+ <dt>Como posso começar rapidamente a usar o NOME-DO-PRODUTO?</dt>
+
+ <dd>
+ <ol class="sample1">
+  <li>PASSO</li>
+  <li>PASSO
+   <ul>
+    <li>SUBPASSO</li>
+   </ul>
+  </li>
+  <li>PASSO</li>
+  <li>PASSO</li>
+ </ol>
+ </dd>
+
+ </dl>
+ </div> <!-- /gettingstarted -->
+
+
+</div>
+
+
+<div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/install.html">words
+  of wisdom</a> and discuss ways to improve this template.
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

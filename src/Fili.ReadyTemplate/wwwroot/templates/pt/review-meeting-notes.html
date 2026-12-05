@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Notas de reunião de revisão</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../qa-plan.html">Plano de QA</a> &gt; Notas de reunião de revisão</h2>
+
+ <div id="meetinginfo">
+ <h3>Informação da reunião de revisão</h3>
+
+ <div class="tip">
+  DICA: A maior parte do código é revista de forma assíncrona em pull
+  requests, e os comentários de revisão são o registo.  Usem esta página
+  para as revisões que precisam de conversa: desenhos, decisões de
+  arquitetura, modelos de ameaças, requisitos, documentação ou uma
+  apresentação passo a passo de uma alteração grande ou arriscada.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Produto:</th> 
+   <td><a href="../index.html">NOME-DO-PRODUTO</a></td> 
+  </tr>
+  <tr>
+   <th>Número da versão:</th> 
+   <td>
+     X.Y.Z
+   </td> 
+  </tr>
+  <tr>
+   <th>Tipo de revisão:</th> 
+   <td>
+    <div class="sample1">Revisão do desenho</div>
+    <div class="sample2">Revisão do modelo de ameaças</div>
+    <div class="sample3">Revisão de requisitos ou de documentos</div>
+    <div class="sample4">Apresentação passo a passo do código de um pull request</div>
+   </td> 
+  </tr>
+  <tr>
+   <th>Local da reunião:</th> 
+   <td>
+     LOCAL, SALA | LIGACAO-DA-VIDEOCHAMADA | ASSINCRONA (período de comentários de ANO-MES-DIA a ANO-MES-DIA)
+   </td> 
+  </tr>
+  <tr>
+   <th>Data e hora da reunião:</th> 
+   <td>
+     ANO-MES-DIA  HH:MM FUSO-HORARIO
+   </td> 
+  </tr>
+  <tr>
+   <th>Participantes e funções:</th> 
+   <td>
+    <div>NOME-DA-PESSOA, moderador</div>
+    <div>NOME-DA-PESSOA, autor</div>
+    <div>NOME-DA-PESSOA, revisor (segurança)</div>
+    <div>NOME-DA-PESSOA, revisor (acessibilidade)</div>
+    <div>NOME-DA-PESSOA, secretário</div>
+   </td> 
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th> 
+   <td>
+    <div><a href="../review-meeting-checklists.html">Listas de verificação de reunião de revisão</a></div>
+    <div><a href="../qa-plan.html">Plano de QA</a></div>
+   </td> 
+  </tr>
+ </table>
+ </div> <!-- /meetinginfo -->
+
+
+ <div id="documents">
+ <h3>Documentos e código revistos nesta reunião</h3>
+
+ <ul class="sample1">
+    <li><a href="../srs.html">Secção multiutilizador dos requisitos</a>, versão ou commit SHA-DO-COMMIT</li>
+    <li><a href="../design-architecture.html">Arquitetura</a> e ADR-0007 "Usar uma fila de mensagens para os pedidos de inscrição"</li>
+    <li>Modelo de ameaças do serviço de inscrição (diagrama de fluxo de dados e tabela STRIDE)</li>
+    <li>Pull request #123: src/enrolment/EnrolmentService.cs, src/enrolment/EnrolmentQueue.cs</li>
+ </ul>
+ </div> <!-- /documents -->
+
+
+ <div id="meetingminutes">
+ <h3>Ata da reunião</h3>
+
+ <div class="todo">
+  A FAZER: Preencham a informação acima e escrevam um breve resumo do que se passou na reunião.
+  O texto abaixo é apenas um exemplo.
+ </div>
+
+ <div class="sample1">
+ <p>Os revisores leram o material e deixaram comentários no pull request
+ e no documento de desenho durante os dois dias anteriores à reunião.  Os
+ 45 minutos da reunião foram gastos apenas nos comentários que precisavam
+ de discussão.</p>
+
+ <p>A maioria dos comentários dizia respeito ao tratamento de erros
+ quando a fila está indisponível e à possibilidade de um estudante ficar
+ inscrito duas vezes se uma mensagem for entregue duas vezes.  A lista
+ de verificação levou-nos a perguntar como é que uma pessoa de piquete
+ daria conta de uma fila bloqueada: ainda não existe métrica nem alerta.
+ A revisão do modelo de ameaças concluiu que os pedidos de inscrição não
+ são autorizados por curso; foi classificado como de gravidade alta.  O
+ revisor de acessibilidade observou que o novo aviso de erro não é
+ anunciado aos leitores de ecrã.</p>
+
+ <p>Grandes partes do EnrolmentService foram geradas com um assistente de
+ programação com IA.  O autor apresentou-as passo a passo; os revisores
+ pediram testes da lógica de repetição, que não tinha nenhum, e
+ encontraram uma chamada a um método de biblioteca que não existe na
+ versão que usamos.</p>
+ </div>
+
+ </div> <!-- /meetingminutes -->
+
+
+ <div id="outcome">
+ <h3>Resultado e decisões</h3>
+
+ <dl>
+  <dt>Qual é o resultado da revisão?</dt>
+  <dd class="sample1">Aceite.</dd>
+  <dd class="sample2">Aceite depois de resolvidas as ações a tomar; não é
+  necessária mais nenhuma reunião.</dd>
+  <dd class="sample3">É necessária nova revisão depois de alterações importantes.</dd>
+
+  <dt>Que decisões foram tomadas?</dt>
+  <dd class="sample1">As mensagens de inscrição passarão a levar uma chave de idempotência.
+  Registado no ADR-0008.</dd>
+ </dl>
+ </div> <!-- /outcome -->
+
+
+ <div id="actionitems">
+ <h3>Ações a tomar</h3>
+
+ <p>Todos os defeitos e tarefas identificados nesta revisão estão a ser
+ acompanhados no <a class="def" href="../glossary-std.html#issuetracker">issue
+ tracker (sistema de gestão de pedidos)</a> com a etiqueta "review" e uma ligação para estas notas.</p> <!-- Se começarem a escrever outra
+ ação a tomar, porque não a colocar antes no issue tracker?  -->
+
+ </div> <!-- /actionitems -->
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/review-meeting-notes.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

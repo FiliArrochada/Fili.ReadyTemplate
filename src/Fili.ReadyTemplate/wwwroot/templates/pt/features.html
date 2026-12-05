@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Funcionalidades</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+
+<h2><a href="../srs.html">ERS</a> &gt;
+    <a href="../feature-set.html">Conjunto de funcionalidades</a> &gt; Funcionalidades</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th> 
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td> 
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th> 
+   <td>X.Y.Z</td> 
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th> 
+   <td>
+    <div><a href="../proposal.html">Proposta de projeto</a> &gt;
+         <a href="../user-needs.html">Necessidades dos utilizadores</a></div>
+    <div><a href="../srs.html">ERS</a> &gt;
+         <a href="../use-case-suite.html">Conjunto de casos de uso</a></div>
+    <div><a href="../feature-format.html">Formato de funcionalidade</a></div>
+    <div>LIGACOES PARA NORMAS RELEVANTES</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="processimpact">
+  <b>Impacto no processo:</b> Este é um conjunto de descrições
+  detalhadas de funcionalidades.  Cada funcionalidade é uma <a class="def" href="../glossary-std.html#userstory">história de utilizador</a> com critérios de
+  aceitação; os critérios de aceitação são os requisitos funcionais
+  testáveis da <a href="../srs.html#functional">ERS</a> e a base dos
+  seus <a href="../test-cases.html">casos de teste</a>.  Se a equipa
+  mantiver o backlog num issue tracker (sistema de gestão de pedidos),
+  esta página pode, em alternativa, ligar o id de cada funcionalidade
+  ao respetivo item no issue tracker, desde que os mesmos atributos
+  sejam aí registados.
+ </div> <!-- /processimpact -->
+
+<div class="todo">
+ A FAZER: Para cada funcionalidade listada no <a
+ href="../feature-set.html">conjunto de funcionalidades</a>, deem aqui
+ uma descrição detalhada da funcionalidade, no formato indicado no <a
+ href="../feature-format.html">formato de funcionalidade</a>.  Descrevam
+ cada funcionalidade com pormenor suficiente para que qualquer membro
+ da equipa a possa implementar e testar (e não apenas quem já sabe
+ informalmente o que fazer).  Mantenham atualizadas a prioridade e o
+ estado de cada funcionalidade.
+</div>
+
+<div class="tip">
+ DICA: Comecem pela história de utilizador e por uma breve descrição
+ textual de cada funcionalidade.  Depois, acrescentem critérios de
+ aceitação e informação mais formal, conforme necessário, para tornar
+ cada descrição precisa e inequívoca.  Por exemplo,
+    <ul>
+     <li>Definam com precisão os dados de entrada válidos e o tratamento de erros</li>
+     <li>Especifiquem as estruturas de dados com um diagrama ou um esquema lógico</li>
+     <li>Especifiquem os aspetos de interface das funcionalidades com pequenos
+     wireframes ou ligações para o protótipo do desenho</li>
+     <li>Especifiquem as decisões importantes com árvores ou tabelas de decisão</li>
+     <li>Especifiquem os algoritmos importantes com pseudocódigo ou fluxogramas</li>
+     <li>Especifiquem o comportamento baseado em estados com máquinas de estados ou tabelas</li>
+     <li>Especifiquem sequências de eventos com diagramas de cenários</li>
+    </ul>
+</div>
+
+
+
+
+
+<div class="sample1">
+<div id="F-00"> 
+<h3>F-00: Configuração do site</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Aprovada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>S</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>Administração</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-00">UC-00</a> <a href="../use-cases.html#UC-11">UC-11</a> </td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como administrador do site, quero alterar as definições globais
+  do site sem uma nova versão, para poder responder rapidamente à
+  comunidade.</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   Os administradores do site poderão configurar:
+   <ul>
+    <li>O aspeto do site, escolhendo um dos temas predefinidos
+    (cada um cumprindo os requisitos de contraste da ERS)</li>
+    <li>Se o site torna os novos clãs públicos ou privados por predefinição</li>
+    <li>O canal (por exemplo, um serviço de alertas de piquete ou uma caixa
+    de correio da equipa) que recebe os alertas de erros críticos</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado que sou administrador, quando guardo uma definição,
+    então esta entra em vigor para todos os visitantes no prazo de um
+    minuto.</li>
+    <li>CA-2: Os utilizadores que não são administradores não podem ver
+    nem alterar as definições.</li>
+    <li>CA-3: Cada alteração das definições fica registada no registo de
+    auditoria.</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+</div>
+
+
+<div class="sample1">
+<div id="F-01"> 
+<h3>F-01: Registo de utilizadores</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Em curso</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>M</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>1 risco (entrega das mensagens de verificação)</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>Administração</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como jogador que foi convidado para um clã, quero criar uma
+  conta em menos de um minuto, para poder juntar-me ao próximo jogo
+  dos meus amigos.  (Necessidade: <a href="../user-needs.html#J-02">J-02</a>, história <a
+  href="../user-needs.html#invited-to-join">invited-to-join</a>)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   Os visitantes podem aceder ao site e registar-se, quer com uma conta
+   existente de uma plataforma de jogos, quer indicando:
+   <ul>
+    <li>nome de utilizador (etiqueta de jogador pública)</li>
+    <li>endereço de email (privado, nunca mostrado a outros utilizadores)</li>
+    <li>palavra-passe, ou uma passkey nos dispositivos que a suportem</li>
+   </ul>
+
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>o nome de utilizador tem de ser único, comparado sem distinção
+    entre maiúsculas e minúsculas</li>
+    <li>o nome de utilizador tem 3-32 carateres: letras Unicode, dígitos,
+    "_" e "-"; os nomes que se façam passar por funcionários são
+    recusados</li>
+    <li>o endereço de email só é validado de forma superficial no
+    formulário e depois confirmado por uma ligação de utilização única
+    que expira ao fim de 24 horas; nunca é enviada uma palavra-passe
+    por email</li>
+    <li>o nome verdadeiro não é recolhido</li>
+    <li>os espaços iniciais e finais são removidos de todos os campos</li>
+    <li>os jogadores com menos da idade mínima definida na revisão <a
+    href="../legal.html">jurídica</a> não podem registar-se sem o
+    consentimento parental exigido</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado que nenhuma conta usa "RedFox", quando me registo como
+    "redfox" com um email válido, então a minha conta é criada como não
+    verificada e é enviada uma ligação de confirmação para esse
+    endereço.</li>
+    <li>CA-2: Dado que existe uma conta "RedFox", quando tento registar-me
+    como "REDFOX", então sou informado de que o nome já está em uso e
+    são-me propostas alternativas, e o formulário mantém o que escrevi.</li>
+    <li>CA-3: Dada uma conta não verificada, quando abro a ligação de
+    confirmação nas 24 horas seguintes, então a conta passa a verificada;
+    passadas 24 horas, a ligação é recusada e posso pedir uma nova.</li>
+    <li>CA-4: O formulário pode ser preenchido apenas com o teclado e com
+    um leitor de ecrã, e cada erro é anunciado e associado ao seu
+    campo.</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+</div>
+
+
+<div id="F-02"> 
+<h3>F-02: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-03"> 
+<h3>F-03: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-10"> 
+<h3>F-10: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-11"> 
+<h3>F-11: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-12"> 
+<h3>F-12: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-13"> 
+<h3>F-13: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="F-20"> 
+<h3>F-20: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-21"> 
+<h3>F-21: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-22"> 
+<h3>F-22: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-23"> 
+<h3>F-23: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="F-30"> 
+<h3>F-30: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-31"> 
+<h3>F-31: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-32"> 
+<h3>F-32: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="F-33"> 
+<h3>F-33: NOME DA FUNCIONALIDADE</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Prioridade:</th>
+  <td>Must | Should | Could | Won't (esta versão)</td>
+ </tr>
+ <tr>
+  <th>Estado:</th>
+  <td>Proposta | Aprovada | Em curso | Concluída | Verificada | Adiada | Rejeitada</td>
+ </tr>
+ <tr>
+  <th>Esforço:</th>
+  <td>XL | L | M | S | XS</td>
+ </tr>
+ <tr>
+  <th>Risco:</th>
+  <td>Perigosa | 3 riscos | 2 riscos | 1 risco | Segura</td>
+ </tr>
+ <tr>
+  <th>Área(s) funcional(ais):</th>
+  <td>PALAVRA, PALAVRA, PALAVRA</td>
+ </tr>
+ <tr>
+  <th>Caso(s) de uso:</th>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+ </tr>
+ <tr>
+  <th>História de utilizador:</th>
+  <td>Como FUNCAO, quero OBJETIVO, para que BENEFICIO.  (Necessidade: ID DA TAREFA OU NECESSIDADE)</td>
+ </tr>
+ <tr>
+  <th>Descrição:</th>
+  <td>
+   <p>1-4 PARAGRAFOS.  USEM MARCAS OU TABELAS PARA ORGANIZAR A
+   INFORMACAO.  LIGUEM A FOLHAS DE TRABALHO OU A INFORMACAO
+   ADICIONAL.</p>
+   
+   <p>Pormenores precisos:</p>
+   <ul>
+    <li>RESTRICAO LOGICA</li>
+    <li>RESTRICAO LOGICA</li>
+   </ul>
+
+  </td>
+ </tr>
+ <tr>
+  <th>Critérios de aceitação:</th>
+  <td>
+   <ul>
+    <li>CA-1: Dado CONTEXTO, quando ACAO, então RESULTADO.</li>
+    <li>CA-2: REGRA</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+
+
+
+
+</div>
+
+  <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/features.html">words
+  of wisdom</a> and discuss ways to improve this template.
+  </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+
+</html>

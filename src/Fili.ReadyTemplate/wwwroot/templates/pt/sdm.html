@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Metodologia de desenvolvimento de software</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Metodologia de desenvolvimento de software</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação do projeto</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>AAAA-MM-DD, na retrospetiva da ITERACAO</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../plan.html">Plano de projeto</a> &gt; <a href="../resource-needs.html">Necessidades de recursos</a></div>
+    <div><a href="../qa-plan.html">Plano de QA</a></div>
+    <div><a href="../release-checklist.html">Lista de verificação de lançamento</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este documento regista como esta
+  equipa constrói, revê, testa, lança e opera software.  Uma
+  metodologia é sempre específica de uma equipa, por isso descrevam o
+  que fazem realmente, não um ideal.  Os novos membros da equipa devem
+  conseguir lê-lo de uma só vez.  Revejam-no nas retrospetivas e
+  alterem-no quando a equipa mudar a forma como trabalha.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Respondam a cada pergunta para a vossa equipa.  Eliminem as
+  respostas de exemplo que não se aplicam.  Quando uma prática for
+  imposta por ferramentas, indiquem-no e liguem à configuração em vez
+  de a repetirem.
+ </div>
+
+
+
+ <div id="lifecycle">
+ <h3>Ciclo de vida e planeamento</h3>
+
+ <dl>
+  <dt>Que ciclo de vida global seguimos?</dt>
+
+  <dd class="sample1">Iterativo e incremental (ágil): entregamos um
+  incremento funcional e testado pelo menos a cada DURACAO-DA-ITERACAO
+  e ajustamos os planos com base nos comentários recebidos.</dd>
+
+  <dd class="sample2">Fases orientadas por planos, com pontos de passagem
+  definidos, por MOTIVO REGULAMENTAR OU CONTRATUAL; dentro de cada fase
+  continuamos a integrar e a testar continuamente.</dd>
+
+
+  <dt>Como organizamos o trabalho?</dt>
+
+  <dd class="sample1">Scrum: sprints de duas semanas, com planeamento do
+  sprint, reunião diária (daily stand-up), revisão do sprint e <a
+  href="../postmortem.html#retrospective">retrospetiva</a>.  Um product
+  owner ordena o backlog.</dd>
+
+  <dd class="sample2">Kanban: um quadro de fluxo contínuo com limites
+  explícitos de trabalho em curso; medimos o tempo de ciclo e
+  reabastecemos a coluna "Pronto" semanalmente.</dd>
+
+  <dd class="sample3">Uma mistura: fluxo Kanban com uma cadência fixa
+  para o planeamento, a revisão e a retrospetiva.</dd>
+
+
+  <dt>Como são recolhidos e priorizados os requisitos?</dt>
+
+  <dd class="sample1">Como histórias de utilizador ou <a
+  href="../feature-set.html">funcionalidades</a> no backlog, cada uma
+  com critérios de aceitação, ordenadas por valor, risco e custo do
+  atraso.  As alterações maiores começam com uma <a
+  href="../proposal.html">proposta</a> e um documento de <a
+  href="../srs.html">requisitos</a>.</dd>
+ </dl>
+ </div> <!-- /lifecycle -->
+
+
+
+ <div id="versioncontrol">
+ <h3>Controlo de versões e ramos</h3>
+
+ <dl>
+  <dt>Como usamos o <a class="def" href="../glossary-std.html#vc">sistema de controlo de versões</a>?</dt>
+
+  <dd class="sample1">Desenvolvimento baseado em trunk: ramos de curta
+  duração (um ou dois dias) integrados em <code>main</code> através de
+  pull requests.  O <code>main</code> está sempre pronto para lançamento;
+  o trabalho inacabado fica escondido atrás de feature flags.</dd>
+
+  <dd class="sample2">Os ramos de versão são criados a partir de
+  <code>main</code> para produtos versionados; as correções entram
+  primeiro em <code>main</code> e são depois aplicadas por
+  cherry-pick.</dd>
+
+
+  <dt>Quais são as regras para commits e pull requests?</dt>
+
+  <dd class="sample1">Alterações pequenas e focadas, com uma <a
+  class="def" href="../glossary-std.html#logmessage">mensagem de commit</a>
+  descritiva (por exemplo, seguindo as Conventional Commits).  Cada pull
+  request é revisto por, pelo menos, outra pessoa e tem de passar todas
+  as verificações obrigatórias.  Os envios diretos para <code>main</code>
+  estão bloqueados.</dd>
+ </dl>
+ </div> <!-- /versioncontrol -->
+
+
+
+ <div id="issuetracking">
+ <h3>Gestão de pedidos (issue tracking)</h3>
+
+ <dl>
+  <dt>Como usamos o <a class="def" href="../glossary-std.html#issuetracker">issue tracker</a> (sistema de gestão de pedidos)?</dt>
+
+  <dd class="sample1">Cada alteração parte de um pedido (issue): defeito,
+  história, tarefa ou spike.  Cada pedido tem um tipo, uma prioridade,
+  um responsável e um marco de destino.  Os pull requests referenciam o
+  respetivo pedido, para que o histórico seja rastreável.</dd>
+
+
+  <dt>Como são triados os <a class="def" href="../glossary-std.html#defect">defeitos</a>?</dt>
+
+  <dd class="sample1">Os novos defeitos são triados no prazo de dois
+  dias úteis: definem-se a gravidade e a prioridade, fecham-se os
+  duplicados e atribui-se um responsável.  As comunicações de segurança
+  seguem o processo de divulgação coordenada da <a
+  href="../security-policy.html">política de segurança</a>.</dd>
+ </dl>
+ </div> <!-- /issuetracking -->
+
+
+
+ <div id="cicd">
+ <h3>Integração e entrega contínuas</h3>
+
+ <dl>
+  <dt>O que acontece em cada alteração?</dt>
+
+  <dd class="sample1">O pipeline de CI executa uma <a class="def"
+  href="../glossary-std.html#autobuild">compilação automatizada</a>, <a
+  class="def" href="../glossary-std.html#unittestauto">testes unitários</a>,
+  testes de integração, <a class="def"
+  href="../glossary-std.html#codeanalysis">análise estática</a>,
+  verificação de dependências e de segredos, e gera a documentação.  Uma
+  compilação falhada de <code>main</code> é corrigida ou revertida antes
+  de qualquer outra coisa.</dd>
+
+
+  <dt>Como chega uma alteração aos utilizadores?</dt>
+
+  <dd class="sample1">Implantação contínua: cada integração em
+  <code>main</code> é implantada em pré-produção (staging) e depois em
+  produção, através de uma fase canary que faz reversão automática se o
+  SLO for violado.</dd>
+
+  <dd class="sample2">Entrega contínua: cada integração produz um
+  artefacto assinado e pronto para lançamento; um responsável pela
+  versão promove-o de forma regular, usando a <a
+  href="../release-checklist.html">lista de verificação de
+  lançamento</a>.</dd>
+
+
+  <dt>Como versionamos as versões?</dt>
+
+  <dd class="sample1">Versionamento Semântico (Semantic Versioning).  O
+  registo de alterações segue o formato Keep a Changelog e é atualizado
+  em cada pull request; as <a href="../release-notes.html">notas de
+  versão</a> são escritas a partir dele.</dd>
+
+
+  <dt>Como medimos a entrega?</dt>
+
+  <dd class="sample1">As <a class="def"
+  href="../glossary-std.html#dorametrics">métricas DORA</a> (tempo de
+  execução das alterações, frequência de implantação, tempo de
+  recuperação de implantações falhadas, taxa de falha das alterações,
+  taxa de retrabalho das implantações), revistas mensalmente como
+  tendências, nunca usadas para comparar pessoas.</dd>
+ </dl>
+ </div> <!-- /cicd -->
+
+
+
+ <div id="dod">
+ <h3>Definição de concluído</h3>
+
+ <div class="tip">
+  DICA: Uma <a class="def" href="../glossary-std.html#definitionofdone">definição de concluído</a> partilhada evita que "concluído" signifique "funciona na
+  minha máquina".  Mantenham-na curta o suficiente para ser verificada em
+  cada item e guardem-na num só lugar: aqui ou no <a
+  href="../plan.html#definitionofdone">plano de projeto</a>, com a outra
+  página a ligar para ela.
+ </div>
+
+ <ul class="sample1">
+  <li>Os critérios de aceitação estão cumpridos e foram demonstrados</li>
+  <li>O código foi revisto e integrado em <code>main</code>; todas as verificações obrigatórias passam</li>
+  <li>Testes automatizados cobrem a alteração; ver o <a href="../qa-plan.html">Plano de QA</a></li>
+  <li>As verificações de acessibilidade (WCAG 2.2 AA) e de segurança passam para alterações visíveis aos utilizadores</li>
+  <li>A documentação de utilizador, de programação e de operações é atualizada no mesmo pull request</li>
+  <li>Os textos visíveis para o utilizador estão prontos para tradução</li>
+  <li>Existem telemetria e alertas para o novo comportamento que pode falhar em produção</li>
+  <li>O registo de alterações tem uma entrada</li>
+  <li>Implantado pelo menos em PRE-PRODUCAO, atrás de uma flag se ainda não tiver sido lançado</li>
+ </ul>
+ </div> <!-- /dod -->
+
+
+
+ <div id="quality">
+ <h3>Revisões, testes e operações</h3>
+
+ <dl>
+  <dt>Que revisões realizamos?</dt>
+
+  <dd class="sample1">Revisão de código em cada pull request; revisão de
+  desenho para alterações registadas como registos de decisões de
+  arquitetura; ver as <a
+  href="../review-meeting-checklists.html">listas de verificação de
+  reunião de revisão</a>.</dd>
+
+
+  <dt>Quem opera o software em produção?</dt>
+
+  <dd class="sample1">A equipa que o constrói ("you build it, you run
+  it"): os programadores entram na rotação de piquete e cada incidente
+  termina numa <a href="../postmortem.html#incident">revisão de incidente</a> sem
+  atribuição de culpa (blameless).  Ver as <a href="../implementation-notes.html">notas de
+  implementação</a>.</dd>
+ </dl>
+ </div> <!-- /quality -->
+
+
+
+ <div id="communication">
+ <h3>Comunicação e ferramentas</h3>
+
+ <dl>
+  <dt>Como comunica a equipa?</dt>
+
+  <dd class="sample1">As decisões ficam escritas: em pedidos, pull
+  requests e registos de decisões, e não apenas no chat ou em reuniões.
+  Chat em CANAL para as dúvidas do dia a dia e um <a
+  href="../status-report.html">relatório de estado</a> semanal para as
+  partes interessadas.</dd>
+
+
+  <dt>Que ferramentas usamos?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial sample1">
+    <tr><th>Controlo de versões e revisão de código:</th><td>FERRAMENTA</td></tr>
+    <tr><th>Gestão de pedidos e backlog:</th><td>FERRAMENTA</td></tr>
+    <tr><th>CI/CD:</th><td>FERRAMENTA</td></tr>
+    <tr><th>Documentação:</th><td>Este conjunto de modelos, no repositório</td></tr>
+    <tr><th>Chat e vídeo:</th><td>FERRAMENTA</td></tr>
+    <tr><th>Monitorização e alertas de piquete:</th><td>FERRAMENTA</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /communication -->
+
+
+
+ <div id="docsascode">
+ <h3>Documentação como código</h3>
+
+ <dl>
+  <dt>Como se integram estes modelos no nosso fluxo de trabalho?</dt>
+
+  <dd class="sample1">Os documentos do projeto (proposta, requisitos,
+  desenho, planos, listas de verificação, notas de versão) são copiados
+  destes modelos para o repositório, por exemplo para uma pasta
+  <code>docs/</code>.  São editados nos mesmos pull requests que o código
+  que descrevem, revistos como código e publicados pelo pipeline de CI
+  no sítio web do projeto.</dd>
+
+  <dd class="sample2">Uma alteração que mude o comportamento, a
+  configuração ou as operações só está concluída quando o documento
+  correspondente for atualizado.  Os revisores verificam-no como parte
+  da <a href="#dod">definição de concluído</a>.</dd>
+
+  <dd class="sample3">Os documentos desatualizados são eliminados ou
+  marcados como históricos, em vez de ficarem a induzir em erro.  Cada
+  documento indica um responsável e uma data da última revisão.</dd>
+ </dl>
+ </div> <!-- /docsascode -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/sdm.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

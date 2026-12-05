@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Conjunto de funcionalidades</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+
+<h2><a href="../srs.html">ERS</a> &gt; Conjunto de funcionalidades</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th> 
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td> 
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th> 
+   <td>X.Y.Z</td> 
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th> 
+   <td>
+    <div><a href="../proposal.html">Proposta de projeto</a> &gt;
+         <a href="../user-needs.html">Necessidades dos utilizadores</a></div>
+    <div><a href="../srs.html">ERS</a> &gt;
+         <a href="../use-case-suite.html">Conjunto de casos de uso</a></div>
+    <div><a href="../feature-format.html">Formato de funcionalidade</a></div>
+    <div><a href="LIGACAO-PARA-DIAGRAMA">Mapa de histórias de utilizador ou diagrama de casos de uso</a></div>
+    <div><a href="LIGACAO-PARA-GESTOR">Backlog do produto no issue tracker (sistema de gestão de pedidos)</a></div>
+    <div>LIGACOES PARA NORMAS RELEVANTES</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+
+ <div id="processimpact">
+  <b>Impacto no processo:</b> Um conjunto de funcionalidades é
+  simplesmente um índice das descrições individuais das
+  funcionalidades: uma vista do backlog do produto.  Tal como um
+  conjunto de testes, organizar o conjunto de funcionalidades por
+  prioridade, risco, atividade do utilizador, ator, objeto de negócio
+  ou versão pode ajudar a identificar cedo funcionalidades em falta,
+  supérfluas ou mal justificadas.
+ </div> <!-- /processimpact -->
+
+<div class="todo"> A FAZER: Antes de escreverem as descrições
+  individuais das funcionalidades, listem todas as que acham que vão
+  precisar.  Organizem-nas de modo a que as funcionalidades em falta
+  apareçam como espaços em branco nesta página, e as supérfluas
+  apareçam como excedentes que não se encaixam em lado nenhum.  Vejam o
+  documento de <a href="../feature-format.html">formato de
+  funcionalidade</a> para o significado de prioridade, estado, esforço
+  e risco.  Se o backlog estiver num issue tracker (sistema de gestão
+  de pedidos), mantenham lá os mesmos ids das funcionalidades e liguem-nos
+  a partir daqui.
+</div>
+
+<div class="tip">
+ DICA: Consultem de novo as tarefas, histórias de utilizador e
+ necessidades de acessibilidade e de privacidade no vosso documento de
+ <a href="../user-needs.html">necessidades dos utilizadores</a> e o <a
+ href="../use-case-suite.html">conjunto de casos de uso</a>.  Cada
+ funcionalidade deve servir pelo menos uma delas, e cada necessidade
+ deve ser servida por pelo menos uma funcionalidade.
+</div>
+
+
+
+<div id="bypriority">
+<h3>Funcionalidades por versão e prioridade</h3>
+
+<div class="todo"> 
+ A FAZER: Selecionem o subconjunto de funcionalidades que podem ser
+ implementadas numa determinada versão.  Quando as funcionalidades
+ estão listadas por ordem de prioridade, escolher as que se implementam
+ numa versão torna-se simplesmente "traçar uma linha": as
+ funcionalidades abaixo da linha esperam por uma versão posterior.
+ Considerem também o esforço estimado, o risco e as dependências, e
+ mantenham as funcionalidades Must bem dentro da capacidade.  Registem
+ também o que foi acordado como Won't nesta versão.
+</div>
+
+
+<ul>
+ <li class="drawtheline">Versão 1.0
+ <ul>
+ <li>Must have
+  <ul>
+   <li><a href="../features.html#F-00">F-00</a> Configuração do site</li>
+   <li><a href="../features.html#F-01">F-01</a> Registo de utilizadores</li>
+   <li><a href="../features.html#F-21">F-21</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-31">F-31</a> NOME DA FUNCIONALIDADE</li>
+  </ul>
+ </li>
+
+ <li>Should have
+  <ul>
+   <li><a href="../features.html#F-02">F-02</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-03">F-03</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-20">F-20</a> NOME DA FUNCIONALIDADE</li>
+  </ul>
+ </li>
+ </ul>
+ </li>
+
+ <li class="drawtheline">Versão 1.1
+ <ul>
+ <li>Should have
+  <ul>
+   <li><a href="../features.html#F-22">F-22</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-23">F-23</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-33">F-33</a> NOME DA FUNCIONALIDADE</li>
+  </ul>
+ </li>
+
+ <li>Could have
+  <ul>
+   <li><a href="../features.html#F-10">F-10</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-11">F-11</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-12">F-12</a> NOME DA FUNCIONALIDADE</li>
+  </ul>
+ </li>
+ </ul>
+ </li>
+
+ <li>Versões posteriores
+ <ul>
+ <li>Won't have nas versões 1.x
+  <ul>
+   <li><a href="../features.html#F-30">F-30</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-32">F-32</a> NOME DA FUNCIONALIDADE</li>
+  </ul>
+ </li>
+ </ul>
+ </li>
+
+</ul>
+ </div> <!-- /bypriority -->
+
+
+
+
+<div id="byrisk">
+<h3>Funcionalidades por versão e risco</h3>
+
+<ul>
+ <li class="drawtheline">Versão 1.0
+ <ul>
+   <li><a href="../features.html#F-00">F-00</a> Segura : Configuração do site</li>
+   <li><a href="../features.html#F-01">F-01</a> Segura : Registo de utilizadores</li>
+   <li><a href="../features.html#F-21">F-21</a> Segura : NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-31">F-31</a> 1 risco : NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-02">F-02</a> 1 risco : NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-03">F-03</a> 2 riscos : NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-20">F-20</a> 2 riscos : NOME DA FUNCIONALIDADE</li>
+   <li>Total de fatores de risco únicos: 4</li>
+ </ul>
+ </li>
+
+ <li class="drawtheline">Versão 1.1
+ <ul>
+   <li><a href="../features.html#F-22">F-22</a> Segura : NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-23">F-23</a> Segura : NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-33">F-33</a> Segura : NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-10">F-10</a> 2 riscos : NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-11">F-11</a> 2 riscos : NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-12">F-12</a> 3 riscos : NOME DA FUNCIONALIDADE</li>
+   <li>Total de fatores de risco únicos: 5</li>
+ </ul>
+ </li>
+
+ <li>Versões posteriores
+ <ul>
+   <li><a href="../features.html#F-30">F-30</a> Segura : NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-32">F-32</a> 2 riscos : NOME DA FUNCIONALIDADE</li>
+   <li>Total de fatores de risco únicos: 2</li>
+ </ul>
+ </li>
+
+</ul>
+ </div> <!-- /byrisk -->
+
+
+
+<div id="byfunction">
+<h3>Funcionalidades por área funcional</h3>
+
+<div class="tip">
+ DICA: Para transformar esta lista num mapa de histórias de utilizador,
+ deem a cada área funcional o nome de uma atividade do utilizador (por
+ exemplo, "Encontrar um jogo", "Juntar-se a um clã") e ordenem as áreas
+ pela sequência em que o utilizador passa por elas.  A primeira versão
+ passa então a ser uma fatia fina que atravessa todas as atividades, e
+ não uma área concluída por inteiro.
+</div>
+
+<ul>
+ <li>ÁREA FUNCIONAL UM
+  <ul>
+   <li><a href="../features.html#F-00">F-00</a> Configuração do site</li>
+   <li><a href="../features.html#F-01">F-01</a> Registo de utilizadores</li>
+   <li><a href="../features.html#F-02">F-02</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-03">F-03</a> NOME DA FUNCIONALIDADE</li>
+  </ul>
+ </li>
+
+ <li>ÁREA FUNCIONAL DOIS
+  <ul>
+   <li><a href="../features.html#F-10">F-10</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-11">F-11</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-12">F-12</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-13">F-13</a> NOME DA FUNCIONALIDADE</li>
+  </ul>
+ </li>
+
+ <li>ÁREA FUNCIONAL TRÊS
+  <ul>
+   <li><a href="../features.html#F-20">F-20</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-21">F-21</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-22">F-22</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-23">F-23</a> NOME DA FUNCIONALIDADE</li>
+  </ul>
+ </li>
+
+ <li>ÁREA FUNCIONAL QUATRO
+  <ul>
+   <li>N/A: Estas funcionalidades são totalmente automáticas e internas;
+   os utilizadores nunca interagem com elas</li>
+  </ul>
+ </li>
+
+ <li>ÁREA FUNCIONAL CINCO
+  <ul>
+   <li>A FAZER: é preciso escrever aqui casos de uso</li>
+  </ul>
+ </li>
+
+ <li>Outras áreas funcionais
+  <ul>
+   <li><a href="../features.html#F-30">F-30</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-31">F-31</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-32">F-32</a> NOME DA FUNCIONALIDADE</li>
+   <li><a href="../features.html#F-33">F-33</a> NOME DA FUNCIONALIDADE</li>
+  </ul>
+ </li>
+
+</ul>
+ </div> <!-- /byfunction -->
+
+
+
+</div>
+
+  <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/feature-set.html">words
+  of wisdom</a> and discuss ways to improve this template.
+  </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

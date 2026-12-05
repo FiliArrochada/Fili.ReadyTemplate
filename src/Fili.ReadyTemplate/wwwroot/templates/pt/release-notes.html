@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>NOME-DO-PRODUTO X.Y.Z: Notas de versão</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>NOME-DO-PRODUTO X.Y.Z: Notas de versão</h2>
+
+<div class="app">
+<div class="readyset">
+
+ <div class="todo">
+  A FAZER: Para cada versão, copiem este ficheiro e preencham a
+  informação necessária.  Escrevam para as pessoas que vão instalar a
+  versão, não para a equipa que a construiu.
+ </div>
+
+ <div class="todo">
+  A FAZER: Certifiquem-se de que usam o nome do <strong>produto</strong>
+  e o número de versão <strong>externo</strong>, e não informação interna.
+ </div>
+
+ <div class="tip">
+  DICA: Mantenham um registo de alterações (changelog) contínuo no
+  repositório (por exemplo, um ficheiro CHANGELOG no formato Keep a
+  Changelog, com uma secção "Unreleased" a que cada pull request
+  acrescenta).  Estas notas de versão são então o resumo orientado para
+  os utilizadores e cuidado desse registo, e não um despejo de mensagens
+  de commit.
+ </div>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão do produto</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Produto:</th>
+   <td><a href="https://COMPANY.example/products/PRODUCTNAME/">NOME-DO-PRODUTO</a></td>
+  </tr>
+  <tr>
+   <th>Número da versão:</th>
+   <td>
+     X.Y.Z (versionamento semântico)
+   </td>
+  </tr>
+  <tr>
+   <th>Data da versão:</th>
+   <td>
+     AAAA-MM-DD
+   </td>
+  </tr>
+  <tr>
+   <th>Versão anterior:</th>
+   <td>
+     X.Y.Z, AAAA-MM-DD
+   </td>
+  </tr>
+  <tr>
+   <th>Transferências e verificação:</th>
+   <td class="sample1">Os pacotes, as imagens de contentor, as somas de
+     verificação, as assinaturas e a SBOM estão na <a href="https://COMPANY.example/releases/X.Y.Z/">página da versão</a>.
+   </td>
+  </tr>
+  <tr>
+   <th>Apoio ao cliente:</th>
+   <td class="sample1">Para mais informação ou para obter apoio, visite o
+      nosso <a href="https://COMPANY.example/products/PRODUCTNAME/">sítio web</a>
+       ou abra um pedido no nosso <a href="https://COMPANY.example/support/">portal de apoio</a>.
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="introduction">
+ <h3>Introdução</h3>
+
+ <p>Este documento contém as notas de versão da versão X.Y.Z do
+ NOME-DO-PRODUTO.  As secções seguintes descrevem a versão em
+ pormenor e fornecem informação de última hora ou outra que
+ complementa a documentação principal.</p>
+
+ <div class="todo">
+  A FAZER: Considerem usar um dos parágrafos de exemplo seguintes.
+ </div>
+
+ <p class="sample1">Esta é uma versão para programadores, apenas para avaliação
+ interna.  Comunique quaisquer problemas através do issue tracker interno.</p>
+
+ <p class="sample2">Esta é uma versão de pré-visualização (X.Y.Z-beta.N) para
+ avaliação por parceiros selecionados.  Não é suportada em produção.  O
+ seu comentário é importante para nós.</p>
+
+ <p class="sample3">Esta é a primeira versão de disponibilidade geral deste produto.
+ Consulte o sítio web do produto para uma descrição completa.</p>
+
+ <p class="sample1">(QUANDO A VERSAO PRINCIPAL X MUDA) Esta é uma versão principal
+ que contém alterações incompatíveis.  Leia a secção "Alterações incompatíveis e
+ descontinuações" e as notas de atualização antes de atualizar.</p>
+
+ <p class="sample2">(QUANDO A VERSAO SECUNDARIA Y MUDA) Esta versão acrescenta
+ funcionalidades de forma retrocompatível.  Aconselhamos os utilizadores das
+ versões X.* anteriores a atualizarem.</p>
+
+ <p class="sample3">(QUANDO A VERSAO DE CORRECAO Z MUDA) Esta é uma versão de
+ manutenção apenas com correções retrocompatíveis.  Todos os utilizadores das
+ versões X.Y anteriores devem atualizar.</p>
+
+ <p class="sample4">(QUANDO A VERSAO CORRIGE VULNERABILIDADES DE SEGURANCA) Esta é
+ uma versão de segurança.  Todos os utilizadores das versões X.Y devem
+ atualizar de imediato.  Consulte a secção "Segurança" abaixo.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="whatsnew">
+ <h3>Destaques</h3>
+
+ <div class="todo">
+  A FAZER: Listem de forma breve, em linguagem simples, as poucas
+  alterações que mais interessam aos utilizadores.  Ou indiquem que não
+  foi acrescentado nada de importante.  Liguem à documentação, a capturas
+  de ecrã ou a um vídeo curto, quando ajudar.
+ </div>
+
+ <ul class="sample1">
+  <li>Novo modo offline: o seu trabalho é guardado localmente e sincronizado quando voltar a ligar-se</li>
+
+  <li>Os relatórios abrem até 30% mais depressa</li>
+
+  <li>Navegação completa por teclado e suporte para leitores de ecrã no editor</li>
+
+  <li>(APENAS PARA COMPONENTES REUTILIZAVEIS) Passa a suportar VERSAO DO AMBIENTE DE EXECUCAO</li>
+ </ul>
+
+
+ </div> <!-- /whatsnew -->
+
+
+ <div id="breaking">
+ <h3>Alterações incompatíveis e descontinuações</h3>
+
+ <div class="todo">
+  A FAZER: Listem todas as alterações que possam exigir uma ação dos
+  utilizadores, dos administradores ou dos integradores, com o que fazer
+  em alternativa.  Escrevam "Nenhuma" se não houver.  Anunciem as
+  descontinuações pelo menos uma versão antes da remoção, com a versão
+  prevista para a remoção.
+ </div>
+
+ <ul class="sample1">
+  <li>INCOMPATÍVEL: O endpoint de API <code>/v1/reports</code> foi removido.  Utilize <code>/v2/reports</code>; consulte o guia de migração.</li>
+  <li>INCOMPATÍVEL: O ambiente de execução mínimo suportado passa a ser a VERSAO.</li>
+  <li>DESCONTINUADO: A definição <code>NOME-DO-PRODUTO_LEGACY_AUTH</code> será removida na versão X+1.0.0.  Mude para o início de sessão único (single sign-on).</li>
+ </ul>
+
+ </div> <!-- /breaking -->
+
+
+ <div id="installation">
+ <h3>Notas de instalação e de atualização</h3>
+
+ <div class="todo">
+  A FAZER: Preencham estas secções.  O texto aqui é apenas um exemplo.
+ </div>
+
+ <dl class="sample1">
+
+ <dt>Instalação</dt>
+
+ <dd>Consulte as <a href="../install.html">instruções de instalação</a> para
+ todos os pormenores.  Note que, nesta versão, ...</dd>
+
+ <dt>Atualização</dt>
+
+ <dd>Faça primeiro uma cópia de segurança dos seus dados.  As migrações da
+ base de dados correm automaticamente no primeiro arranque e não podem ser
+ revertidas; para reverter, restaure a cópia de segurança e reinstale a
+ versão X.Y.Z.  As atualizações a partir de versões anteriores à
+ X.Y.0 têm de passar primeiro pela X.Y.0.</dd>
+
+ <dt>Artefactos</dt>
+
+ <dd>Esta versão é composta pelos seguintes itens:
+ <ul>
+  <li>Notas de versão (este ficheiro) e registo de alterações</li>
+  <li>Instruções de instalação / guia de início rápido</li>
+  <li>Pacotes para cada plataforma suportada e uma imagem de contentor (REGISTO/NOME-DO-PRODUTO:X.Y.Z)</li>
+  <li>Somas de verificação, assinaturas, SBOM e proveniência da compilação</li>
+  <li>Guia do utilizador e referência da API</li>
+  <li>Código-fonte e instruções de compilação</li>
+ </ul>
+ </dd>
+
+ <dt>Plataformas suportadas</dt>
+
+ <dd>
+  <table border="1" cellpadding="3" cellspacing="2" class="axial">
+   <tr><th>Sistema operativo:</th><td>Windows 11, macOS VERSAO e posteriores, Linux (x64, arm64)</td></tr>
+   <tr><th>Navegadores:</th><td>Versão principal atual e anterior do Chrome, do Edge, do Firefox e do Safari</td></tr>
+   <tr><th>Móvel:</th><td>iOS VERSAO e posteriores, Android VERSAO e posteriores</td></tr>
+   <tr><th>Memória / disco:</th><td>X GB de memória, X GB de espaço livre em disco</td></tr>
+   <tr><th>Rede:</th><td>Acesso à Internet para sincronização; funciona offline nos restantes casos</td></tr>
+   <tr>
+    <th>Software existente:</th>
+    <td>
+     <div>AMBIENTE-DE-EXECUCAO VERSAO (para instalações autoalojadas)</div>
+     <div>BASE-DE-DADOS VERSAO</div>
+    </td>
+   </tr>
+  </table>
+ </dd>
+
+ <dt>Compatibilidade de versões</dt>
+
+ <dd>Os ficheiros e os dados guardados por versões anteriores deste
+ produto podem ser usados com esta versão.  Os ficheiros guardados por
+ esta versão não podem ser abertos por versões anteriores à X.Y.0.  Os
+ clientes X.Y.* funcionam com os servidores X.Y.* e X.(Y+1).*.</dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="recentchanges">
+ <h3>Alterações nesta versão</h3>
+
+ <div class="todo">
+  A FAZER: Agrupem as alterações pelas categorias do Keep a Changelog:
+  Adicionado, Alterado, Descontinuado, Removido, Corrigido, Segurança.
+  Incluam o número do issue ou do pull request e um resumo de uma linha
+  escrito para os utilizadores.  Omitam as categorias vazias.  Podem
+  excluir ou resumir as alterações que possam revelar informação
+  proprietária valiosa.
+ </div>
+
+ <dl class="sample1">
+  <dt>Adicionado</dt>
+  <dd><a href="#">#1234</a> Modo offline com sincronização automática</dd>
+  <dd><a href="#">#1240</a> Exportação de relatórios para CSV</dd>
+  <dt>Alterado</dt>
+  <dd><a href="#">#1251</a> Os relatórios são gerados em segundo plano e abrem mais depressa</dd>
+  <dt>Descontinuado</dt>
+  <dd><a href="#">#1260</a> Definição de autenticação legada (remoção prevista na versão X+1.0.0)</dd>
+  <dt>Removido</dt>
+  <dd><a href="#">#1199</a> Endpoint de API <code>/v1/reports</code></dd>
+  <dt>Corrigido</dt>
+  <dd><a href="#">#1212</a> O ecrã bloqueava quando o Caps Lock estava ativo</dd>
+  <dd><a href="#">#1219</a> O modo de repetição parava após 99 repetições</dd>
+  <dt id="security">Segurança</dt>
+  <dd>CVE-AAAA-NNNNN (gravidade ALTA): DESCRICAO DO IMPACTO, não da exploração.  Consulte o aviso <a href="#">ID-DO-AVISO</a>.  Agradecemos a QUEM-REPORTOU a divulgação responsável ao abrigo da nossa <a href="../security-policy.html">política de segurança</a>.</dd>
+  <dd>Atualizados componentes de terceiros com vulnerabilidades conhecidas: COMPONENTE X.Y.Z</dd>
+ </dl>
+
+ </div> <!-- /recentchanges -->
+
+
+ <div id="knownproblems">
+ <h3>Problemas conhecidos e soluções alternativas</h3>
+
+ <div class="todo">
+  A FAZER: Consultem o vosso issue tracker (sistema de gestão de pedidos)
+  para encontrar os defeitos descobertos nesta versão, ou em versões
+  anteriores, que ainda não estão resolvidos.  Incluam as soluções
+  alternativas e a versão em que se espera a correção.  No resto, como
+  acima.
+ </div>
+
+ <ul class="sample1">
+  <li><a href="#">#1188</a> A sincronização pode ser lenta em projetos muito grandes.
+   <ul>
+    <li>SOLUÇÃO ALTERNATIVA: Divida o projeto ou sincronize através de uma ligação com fios.  Correção prevista para a versão X.Y.Z.</li>
+   </ul>
+  </li>
+  <li><a href="#">#1203</a> Não é possível passar diretamente do modo offline para um espaço de
+  trabalho partilhado.
+   <ul>
+    <li>SOLUÇÃO ALTERNATIVA: Volte a ligar-se primeiro.  Consulte as <a
+   href="../faq.html#troubleshooting">perguntas frequentes (FAQ)</a> para instruções pormenorizadas.</li>
+   </ul>
+  </li>
+  <li><a href="#">#1230</a> O leitor de ecrã anuncia duas vezes os títulos dos gráficos</li>
+ </ul>
+
+ </div> <!-- /knownproblems -->
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/release-notes.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

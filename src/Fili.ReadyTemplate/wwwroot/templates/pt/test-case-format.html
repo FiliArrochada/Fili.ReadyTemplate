@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Formato de caso de teste</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+<h2><a href="../qa-plan.html">Plano de QA</a> &gt;
+    <a href="../test-suite.html">Conjunto de testes</a> &gt; Formato de caso de teste</h2>
+
+
+ <div id="processimpact"> 
+  <b>Impacto no processo:</b> Esta página de referência documenta o
+  formato dos casos de teste e dá dicas para os escrever.  Podem copiar
+  e colar o caso de teste de exemplo no vosso ficheiro test-cases.html.
+  Este ficheiro não deve ser editado para conter casos de teste
+  concretos.
+
+  <p>Este formato serve para casos de teste ao nível do sistema, sejam
+  executados por uma pessoa ou automatizados.  Os mesmos campos
+  funcionam num ficheiro Markdown guardado junto do código, numa
+  ferramenta de gestão de testes ou na descrição de um teste
+  automatizado.  Os <a class="def" href="../glossary-std.html#exploratorytest">testes exploratórios</a>
+  usam o <a href="#charter">formato de carta de teste (charter)</a>, mais leve, descrito abaixo.</p>
+
+  Os casos de teste devem ser escritos com detalhe suficiente para que
+  possam ser entregues a um novo membro da equipa, que deverá conseguir
+  começar rapidamente a executar os testes e a encontrar defeitos, e com
+  precisão suficiente para que o resultado esperado possa ser
+  automatizado sem adivinhar.
+ </div> <!-- /processimpact -->
+
+<div id="unique-test-case-id">
+<h3>unique-test-case-id: Título do caso de teste</h3>
+
+<table border="0" cellspacing="2" cellpadding="3" width="100%" class="axial">
+ <tr>
+  <th>Objetivo:</th>
+  <td>
+   Uma ou duas frases curtas sobre o aspeto do sistema que está a ser
+   testado. Se ficar demasiado longo, dividam o caso de teste ou passem
+   mais informação para as descrições das funcionalidades.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Verifica:</th>
+  <td>
+   Ligações para os requisitos, <a class="def"
+   href="../glossary-std.html#usecase">casos de uso</a> ou <a class="def"
+   href="../glossary-std.html#featurespec">especificações de funcionalidade</a> que este caso
+   de teste verifica, por exemplo, <a href="../use-cases.html">UC-01</a>,
+   <a href="../features.html">F-01</a>.  Um teste que não verifica nada
+   especificado está a testar um requisito em falta ou não é necessário.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Prioridade e nível:</th>
+  <td>
+   Essencial | Esperado | Desejável, conforme o risco da funcionalidade.
+   Ponta a ponta | Sistema | Acessibilidade | Desempenho | Segurança.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Automatização:</th>
+  <td>
+   Automatizado: CAMINHO-OU-NOME-DO-TESTE | Manual: MOTIVO | Candidato a automatização
+  </td>
+ </tr>
+
+ <tr>
+  <th>Pré-requisitos:</th>
+  <td>
+   Pressupostos que têm de estar cumpridos antes de o caso de teste
+   poder ser executado. Por exemplo, &quot;sessão iniciada&quot;,
+   &quot;início de sessão como convidado permitido&quot;, &quot;o
+   utilizador testuser existe&quot;.  Prefiram o estado que o próprio
+   teste cria através de uma API ou de uma fixture, para que possa
+   correr por qualquer ordem e em paralelo.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Dados de teste:</th>
+  <td>
+   Lista das variáveis e dos respetivos valores possíveis usados no
+   caso de teste. Podem indicar valores concretos ou descrever
+   intervalos de valores, usando classes de equivalência e valores-limite.
+   Quando as combinações se multiplicam, escolham-nas com testes
+   combinatórios (pairwise) em vez de testarem todas as
+   <em>combinações</em>.  Estes valores são escritos em notação de
+   conjunto, um por linha.  Usem dados sintéticos, nunca dados pessoais
+   reais. Por exemplo:
+   <div>loginID = {loginID válido, loginID inválido, email válido, email inválido, vazio, 255 carateres}</div>
+   <div>password = {válida, inválida, vazia}</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Passos:</th>
+  <td>
+   Passos para executar o teste. Vejam abaixo as regras de formatação dos passos.
+   <ol>
+    <li>ir para LoginPage</li>
+    <li>introduzir userID</li>
+    <li>introduzir password</li>
+    <li>clicar em login</li>
+    <li>ver a página dos termos de utilização</li>
+    <li>clicar no botão de opção agree no fundo da página</li>
+    <li>clicar no botão submit</li>
+    <li>ver PersonalPage</li>
+    <li>verificar que a mensagem de boas-vindas mostra o nome de utilizador correto</li>
+   </ol>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+
+</table>
+</div>
+
+
+
+<div id="steps">
+<h3>Formato dos passos de teste</h3>
+
+<p>Cada passo pode ser escrito de forma muito concisa com as seguintes palavras-chave:</p>
+
+<dl>
+ <dt>iniciar sessão [como FUNCAO-OU-UTILIZADOR]</dt>
+
+ <dd>Iniciar sessão no sistema com um dado utilizador ou com um
+ utilizador de um dado tipo. Normalmente só se indica de forma
+ explícita quando o caso de teste depende das permissões de uma
+ função em particular ou envolve um fluxo de trabalho entre
+ utilizadores diferentes.</dd>
+
+ <dt>ir para LOCAL</dt>
+
+ <dd>Ir para uma página ou ecrã. Nas aplicações web, LOCAL pode ser uma
+ hiperligação. O local deve ser um ponto de partida bem conhecido (por
+ exemplo, o ecrã de início de sessão); chegar às páginas específicas
+ deve fazer parte do teste.</dd>
+
+ <dt>introduzir NOME-DO-CAMPO [como VALOR] [em LOCAL-NO-ECRA]</dt>
+
+ <dd>Preencher um campo nomeado de um formulário.  VALOR pode ser um
+ valor literal ou o nome de uma variável definida na secção &quot;Dados
+ de teste&quot;.  O próprio NOME-DO-CAMPO pode ser o nome de uma variável
+ quando o campo da interface para esse valor é claro pelo contexto, por
+ exemplo, &quot;introduzir password&quot;. </dd>
+
+ <dt>introduzir CAMPOS</dt>
+
+ <dd>Preencher todos os campos de um formulário quando os valores são
+ claros pelo contexto ou quando os valores concretos não são
+ importantes neste caso de teste.</dd>
+
+ <dt>clicar em &quot;ETIQUETA-DA-LIGACAO&quot; [em LOCAL-NO-ECRA]</dt>
+
+ <dd>Seguir uma ligação com etiqueta ou premir um botão.  O local no
+ ecrã pode ser o nome de um painel predefinido ou uma expressão em
+ português. Os nomes de painel predefinidos baseiam-se em nomes de
+ classes da interface gráfica, em nomes de modelos principais (master
+ templates) ou em títulos de caixas da página.</dd>
+
+ <dt>clicar em NOME-DO-BOTAO [em LOCAL-NO-ECRA]</dt>
+
+ <dd>Premir um botão nomeado. Este passo deve ser sempre seguido de um
+ passo &quot;ver&quot; para verificar os resultados.</dd>
+
+ <dt>ver ECRA-OU-PAGINA</dt>
+
+ <dd>O testador deve ver o ecrã da interface gráfica ou a página web
+ indicados.  A correção geral da página deve poder ser testada com base
+ na descrição da funcionalidade.</dd>
+
+ <dt>verificar CONDICAO</dt>
+
+ <dd>O testador deve ver que a condição foi satisfeita. Este tipo de
+ passo costuma seguir-se a um passo &quot;ver&quot; no fim do caso de
+ teste.</dd>
+
+ <dt>verificar CONTEUDO [é VALOR]</dt>
+
+ <dd>O testador deve ver o conteúdo indicado na página atual; os
+ valores corretos devem ser claros pelos dados de teste ou estar
+ indicados explicitamente. Este tipo de passo costuma seguir-se a um
+ passo &quot;ver&quot; no fim do caso de teste.</dd>
+
+ <dt>executar NOME-DO-CASO-DE-TESTE</dt>
+
+ <dd>É como uma chamada a uma sub-rotina.  O testador deve executar
+ todos os passos do caso de teste indicado e depois continuar no passo
+ seguinte deste caso de teste.</dd>
+</dl>
+
+
+<p>Todos os casos de teste têm de incluir um passo de verificação no fim,
+para que o resultado esperado fique muito claro.  Um caso de teste pode
+ter vários passos de verificação a meio ou no fim.  Ter vários passos de
+verificação pode ser útil se preferirem um número menor de testes longos
+a um número grande de testes curtos.</p>
+
+<p>Designem os elementos da interface pela sua etiqueta visível ou pela
+sua função acessível (por exemplo, &quot;clicar no botão Submit&quot;),
+e não pela posição ou pela cor.  Os testes escritos assim lêem-se bem,
+sobrevivem a alterações de disposição, são fáceis de automatizar com
+localizadores baseados em função e falham quando um controlo perde o seu
+nome acessível.</p>
+
+<p>As equipas que usam desenvolvimento orientado pelo comportamento
+(behaviour-driven development) podem escrever os passos como cenários
+Dado / Quando / Então (Given / When / Then).  O significado é o mesmo:
+&quot;Dado&quot; contém os pré-requisitos e os dados, &quot;Quando&quot;
+as ações e &quot;Então&quot; os passos de verificação.</p>
+
+<div class="sample1">
+ <div>Dado que o utilizador testuser existe e não tem sessão iniciada</div>
+ <div>Quando inicia sessão com uma palavra-passe válida</div>
+ <div>Então vê a sua página pessoal com uma mensagem de boas-vindas com o seu nome</div>
+</div>
+
+</div> <!-- /steps -->
+
+
+
+<div id="charter">
+<h3>Carta de teste exploratório (charter)</h3>
+
+<p>Os testes exploratórios são planeados com uma carta (charter) em vez
+de passos, executados numa sessão com tempo limitado e registados em
+notas breves.</p>
+
+<table border="0" cellspacing="2" cellpadding="3" width="100%" class="axial">
+ <tr>
+  <th>Carta:</th>
+  <td>Explorar ALVO com RECURSOS para descobrir INFORMACAO, por exemplo,
+  &quot;Explorar a inscrição em cursos com dois navegadores abertos
+  como o mesmo estudante para descobrir defeitos de concorrência&quot;.</td>
+ </tr>
+ <tr>
+  <th>Tempo limite:</th>
+  <td>60-90 MINUTOS</td>
+ </tr>
+ <tr>
+  <th>Testador e data:</th>
+  <td>NOME-DA-PESSOA, ANO-MES-DIA</td>
+ </tr>
+ <tr>
+  <th>Notas:</th>
+  <td>O que foi experimentado, o que foi aprendido, lacunas de cobertura detetadas.</td>
+ </tr>
+ <tr>
+  <th>Problemas e novas ideias de teste:</th>
+  <td>Ligações para os defeitos registados; ideias que valha a pena transformar em testes automatizados.</td>
+ </tr>
+</table>
+</div> <!-- /charter -->
+
+
+
+<div id="furtherinfo">
+<h3>Mais informação</h3>
+
+<p>Para mais informação e conselhos, consultem:</p>
+
+<ul>
+ <li>As palavras de sabedoria (words of wisdom) sobre <a
+ href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/test-case-suites.html">conjuntos
+ de casos de teste</a>.</li>
+
+ <li>As palavras de sabedoria (words of wisdom) sobre <a
+ href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/test-cases.html">casos
+ de teste</a>.</li>
+ 
+</ul>
+
+</div> <!-- /furtherinfo -->
+
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</div>
+</body>
+</html>

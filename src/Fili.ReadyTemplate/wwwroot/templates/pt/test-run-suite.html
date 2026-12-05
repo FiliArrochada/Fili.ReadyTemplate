@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Conjunto de execuções de teste</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+
+<h2><a href="../qa-plan.html">Plano de QA</a> &gt; Conjunto de execuções de teste</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th> 
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td> 
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th> 
+   <td>X.Y.Z</td> 
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th> 
+   <td>
+    <div><a href="../test-suite.html">Conjunto de testes</a></div>
+    <div>LIGACOES PARA NORMAS RELEVANTES</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+<div id="processimpact">
+ <b>Impacto no processo:</b> Esta é a visão geral das execuções de
+ teste para os testes de sistema: execuções automatizadas de ponta a
+ ponta na matriz de navegadores e dispositivos da pipeline de CI, e
+ execuções manuais, como sessões exploratórias e auditorias de
+ acessibilidade.  A visão geral ajuda a visualizar o conjunto de
+ configurações do sistema que foram testadas e as que não foram.
+ Perceber com clareza em que medida o sistema foi testado ajuda a
+ avaliar o progresso, a avaliar o risco e a orientar o esforço de teste
+ em curso.
+</div> <!-- /processimpact -->
+
+<div class="todo"> 
+  A FAZER:
+  <ul>
+  
+   <li>Revejam o <a href="../target-and-benefits.html">público-alvo</a>, os <a
+       href="../srs.html#environmental">requisitos ambientais</a> e as <a
+       href="../design-architecture.html#deployment">possíveis
+       implantações</a> para perceberem o conjunto de configurações do
+       sistema que poderiam ser testadas.  Usem a análise de utilização
+       do produto, quando a tiverem, para ver que configurações os
+       utilizadores realmente têm.</li>
+  
+   <li>Usem uma tabela ou uma lista para descrever esse conjunto de
+       configurações possíveis.  Marquem cada possibilidade com
+       Pendente, N/A ou Dispensado (com o motivo).</li>
+
+   <li>Liguem cada célula à execução de CI ou a um item do documento de
+       <a href="../test-runs.html">execuções de teste</a>.  As execuções
+       automatizadas da matriz só precisam de uma ligação para o
+       resultado mais recente da versão candidata.</li>
+       
+   <li>Revejam periodicamente o conjunto de configurações possíveis do
+       sistema para identificarem execuções de teste adicionais que
+       sejam necessárias, e deixem de fora as configurações que já
+       ninguém usa.</li>
+  </ul>
+</div>
+
+
+
+<div id="byosbrowser">
+<h3>Execuções de teste por sistema operativo e navegador</h3>
+
+<div class="sample1">
+<table border="1" cellpadding="3" cellspacing="2">	
+ <tr>
+  <th>SO \ Navegador</th>
+  <th>Chromium (Chrome, Edge)</th>
+  <th>Firefox</th>
+  <th>Safari (WebKit)</th>
+  <th>outro</th>
+ </tr>
+	
+ <tr>
+  <th>Windows 11</th>
+  <td><a href="../test-runs.html#TR-01">Passou</a></td>
+  <td><a href="../test-runs.html#TR-02">Passou</a></td>
+  <td>N/A</td>
+  <td>N/A</td>
+ </tr>
+
+ <tr>
+  <th>macOS</th>
+  <td><a href="../test-runs.html#TR-10">FALHOU</a></td>
+  <td>Pendente</td>
+  <td><a href="../test-runs.html#TR-11">Passou</a></td>
+  <td>N/A</td>
+ </tr>
+
+ <tr>
+  <th>Linux</th>
+  <td><a href="../test-runs.html#TR-03">Passou</a></td>
+  <td>Pendente</td>
+  <td>N/A</td>
+  <td>N/A</td>
+ </tr>
+
+ <tr>
+  <th>Android</th>
+  <td><a href="../test-runs.html#TR-12">Passou</a></td>
+  <td>Dispensado, pouca utilização</td>
+  <td>N/A</td>
+  <td>Samsung Internet: Pendente</td>
+ </tr>
+
+ <tr>
+  <th>iOS e iPadOS</th>
+  <td>N/A (usa WebKit)</td>
+  <td>N/A (usa WebKit)</td>
+  <td><a href="../test-runs.html#TR-13">Passou</a></td>
+  <td>N/A</td>
+ </tr>
+
+</table>
+
+</div>
+</div> <!-- /byosbrowser -->
+
+
+
+<div id="byassistive">
+<h3>Execuções de teste por tecnologia de apoio</h3>
+
+<div class="tip">
+ DICA: As verificações automáticas de acessibilidade correm com a matriz
+ de navegadores acima.  As execuções manuais com tecnologias de apoio
+ estão listadas aqui.  Testem as combinações em que os vossos
+ utilizadores realmente confiam.
+</div>
+
+<div class="sample1">
+<ul>
+ <li>Apenas teclado, todos os navegadores:      <a href="../test-runs.html#TR-20">Passou</a></li>
+ <li>NVDA com Firefox ou Chrome no Windows:  <a href="../test-runs.html#TR-21">FALHOU</a></li>
+ <li>JAWS com Chrome no Windows:      Pendente</li>
+ <li>VoiceOver com Safari no macOS e no iOS:  Pendente</li>
+ <li>TalkBack com Chrome no Android:  Pendente</li>
+ <li>Ampliação de 200% e reflow a 320 px:      Pendente</li>
+ <li>Temas de contraste do Windows / cores forçadas:  Pendente</li>
+</ul>
+</div>
+</div> <!-- /byassistive -->
+
+
+
+<div id="bylocale">
+<h3>Execuções de teste por região (locale)</h3>
+
+<div class="tip">
+ DICA: Usem este esquema para orientar o teste de aplicações
+ internacionalizadas.  Cada região (locale) indica uma língua nativa e
+ os formatos de apresentação de valores monetários, datas, horas, etc.
+ Uma versão com pseudolocalização (cadeias acentuadas e alongadas)
+ executada na CI deteta texto fixo no código e texto truncado antes de
+ chegarem as traduções.  Incluam pelo menos uma língua escrita da
+ direita para a esquerda, se suportarem alguma.
+</div>
+
+<div class="sample1">
+<ul>
+ <li>Pseudolocale:  <a href="../test-runs.html#TR-00">Passou</a></li>
+ <li>Inglês (EUA):  <a href="../test-runs.html#TR-00">Passou</a></li>
+ <li>Inglês (Reino Unido):  <a href="../test-runs.html#TR-01">Passou</a></li>
+ <li>Inglês (Canadá):  <a href="../test-runs.html#TR-02">Passou</a></li>
+ <li>Japonês:    <a href="../test-runs.html#TR-10">Passou</a></li>
+ <li>Árabe (da direita para a esquerda):  Pendente</li>
+ <li>Espanhol:     Pendente</li>
+ <li>Alemão:      Pendente</li>
+ <li>Francês:      Pendente</li>
+ <li>Francês (Canadá):   Dispensado, francês + inglês do Canadá é suficiente</li>
+</ul>
+</div>
+</div> <!-- /bylocale -->
+
+
+
+
+<div id="byhardware">
+<h3>Execuções de teste por configuração de hardware</h3>
+
+<div class="tip">
+ DICA: Usem este esquema para produtos que dependem de hardware
+ específico ou da capacidade do dispositivo.  Por exemplo, um produto de
+ cópia de segurança depende do tipo de armazenamento, um jogo do CPU e
+ do GPU, uma aplicação móvel de dispositivos de gama baixa com pouca
+ memória e redes lentas.
+</div>
+
+<div class="sample1">
+<ul>
+ <li>Computador
+  <ul>
+   <li>x64, 8 GB de RAM:     <a href="../test-runs.html#TR-00">Passou</a></li>
+   <li>ARM64:             <a href="../test-runs.html#TR-01">Passou</a></li>
+   <li>SSD NVMe:          <a href="../test-runs.html#TR-02">Passou</a></li>
+   <li>Disco externo USB:  <a href="../test-runs.html#TR-03">FALHOU</a></li>
+   <li>Unidade de rede (SMB):  Pendente</li>
+  </ul>
+ </li>
+
+ <li>Móvel
+  <ul>
+   <li>Android de gama baixa, 3 GB de RAM, rede 3G limitada:  <a href="../test-runs.html#TR-10">Passou</a></li>
+   <li>iPhone atual:        <a href="../test-runs.html#TR-11">Passou</a></li>
+   <li>Tablet, na horizontal:     Pendente</li>
+   <li>Sem ligação e com ligação instável:  <a href="../test-runs.html#TR-12">FALHOU</a></li>
+  </ul>
+ </li>
+
+</ul>
+</div>
+</div> <!-- /byhardware -->
+
+
+
+</div>
+
+<div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/test-runs.html">words
+  of wisdom</a> and discuss ways to improve this template.
+</div> <!-- /todo -->
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

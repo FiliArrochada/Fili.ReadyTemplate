@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Guião de demonstração</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Guião de demonstração</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th> 
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td> 
+  </tr>
+  <tr>
+   <th>Número de versão interno:</th> 
+   <td>X.Y.Z</td> 
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th> 
+   <td>
+    <div><a href="../proposal.html">Proposta de projeto</a> &gt;
+        <a href="../target-and-benefits.html">Mercado-alvo e benefícios</a></div>
+    <div><a href="../srs.html">ERS</a> &gt;
+         <a href="../use-case-suite.html">Conjunto de casos de uso</a></div>
+    <div>LIGACOES PARA NORMAS RELEVANTES</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+
+ <div id="planning">
+ <h3>Planeamento da demonstração</h3>
+
+ <div class="todo">
+  A FAZER: Pensem nos vossos objetivos para esta demonstração.  
+ </div>
+
+ <dl>
+  <dt>Quem é o público-alvo desta demonstração?</dt>
+
+  <dd class="sample1">Investidores e potenciais investidores</dd>
+
+  <dd class="sample2">Potenciais clientes</dd>
+
+  <dd class="sample3">Gestão, outros programadores ou parceiros</dd>
+
+  <dd class="sample4">Utilizadores finais, como parte de uma formação ou de uma integração</dd>
+
+  <dd class="sample1">Partes interessadas numa revisão de iteração (sprint review)</dd>
+
+
+  <dt>Qual é o formato desta demonstração?</dt>
+
+  <dd class="sample1">Ao vivo, presencial</dd>
+
+  <dd class="sample2">Ao vivo, à distância numa videochamada, possivelmente gravada</dd>
+
+  <dd class="sample3">Vídeo pré-gravado, publicado para as pessoas verem por si próprias</dd>
+
+  <dd class="sample4">Autoguiada: um ambiente de testes (sandbox) ou um guia interativo que o público conduz</dd>
+
+
+  <dt>Qual é o vosso objetivo principal com esta demonstração?</dt>
+
+  <dd class="sample1">Convencer o público a tomar uma decisão e a
+  agir.  Por exemplo, uma chamada de vendas.</dd>
+
+  <dd class="sample2">Informar o público sobre o produto e
+  incentivar novas conversas.  Por exemplo, mostrar a outra equipa onde
+  o produto dela teria de se integrar com o vosso.</dd>
+
+  <dd class="sample3">Dar provas de progresso e obter comentários.
+  Por exemplo, mostrar às partes interessadas o incremento concluído nesta iteração.</dd>
+
+
+  <dt>Que pontos principais vão usar para alcançar o vosso objetivo?</dt>
+
+  <dd class="sample1">
+   <ul>
+    <li>Este produto automatiza grande parte da tarefa do utilizador,
+    aumentando assim a produtividade e reduzindo custos.</li>
+
+    <li>Este produto é muito fácil de usar, o que incentivará uma
+    adoção rápida.</li>
+
+    <li>Este produto suporta casos de uso que são essenciais para o
+    processo de negócio global do cliente ou que permitem novas
+    oportunidades de negócio.</li>
+   </ul>
+  </dd>
+
+  <dd class="sample2">
+   <ul>
+    <li>Construímos apenas 4 de 10 ecrãs, mas os restantes ecrãs são
+    muito mais fáceis de construir.</li>
+
+    <li>Construímos 7 de 10 funcionalidades e, afinal, uma das
+    restantes funcionalidades não pode de modo algum funcionar como as
+    outras.</li>
+   </ul>
+  </dd>
+
+
+  <dt>De quanto tempo dispõem para apresentar a demonstração?</dt>
+
+  <dd class="sample1">10 minutos, sem perguntas</dd>
+  <dd class="sample2">10 minutos, mais perguntas</dd>
+  <dd class="sample3">30 minutos, incluindo perguntas</dd>
+
+
+  <dt>Que equipamento e preparação são necessários para fazer a demonstração?</dt>
+
+  <dd class="sample1">Uma pessoa. Qualquer computador com um navegador web e
+  acesso ao ambiente de demonstração.</dd>
+
+  <dd class="sample2">Duas pessoas: um apresentador e um "condutor" que
+  opera o produto e acompanha o chat.  Um ambiente de demonstração
+  dedicado e um telemóvel com dados móveis como alternativa de rede.</dd>
+
+  <dd class="sample3">Duas pessoas.  Portáteis com software e dados
+  específicos pré-instalados, um dispositivo móvel espelhado no ecrã e
+  um vídeo de reserva gravado de cada passo.</dd>
+ </dl>
+ </div> <!-- /planning -->
+
+
+
+ <div id="setup">
+ <h3>Ambiente, dados e acessibilidade</h3>
+
+ <div class="todo">
+  A FAZER: Decidam onde a demonstração decorre e o que mostra.  Uma
+  demonstração que falha ou que expõe dados reais faz mais mal do que
+  nenhuma demonstração.
+ </div>
+
+ <dl>
+  <dt>Que ambiente e que compilação vão usar?</dt>
+
+  <dd class="sample1">O ambiente de pré-produção (staging), congelado na
+  compilação X.Y.Z de DATA.  Sem implantações nele depois de DATA.</dd>
+
+  <dd class="sample2">Um ambiente descartável, criado a partir de um
+  script pouco antes da demonstração, para que comece num estado
+  conhecido.</dd>
+
+  <dd class="sample3">Produção, com as funcionalidades inacabadas
+  mostradas apenas à conta de demonstração através de feature flags.</dd>
+
+
+  <dt>Que dados de demonstração vão usar?</dt>
+
+  <dd class="sample1">Dados sintéticos realistas, do script de carga
+  inicial NOME-DO-SCRIPT.  Nunca dados reais de clientes ou dados
+  pessoais, e nenhum nome, morada ou credencial reais no ecrã.</dd>
+
+  <dd class="sample2">Os dados de exemplo do próprio potencial cliente,
+  fornecidos com antecedência e eliminados após a demonstração, ao
+  abrigo do nosso acordo de tratamento de dados.</dd>
+
+
+  <dt>Como vão preparar o ecrã para uma demonstração remota ou gravada?</dt>
+
+  <dd class="sample1">Partilhem uma janela da aplicação, não todo o
+  ambiente de trabalho.  Desativem as notificações, fechem o chat e o
+  correio eletrónico, ocultem os marcadores e o histórico do navegador,
+  usem um perfil de utilizador limpo e ampliem o ecrã para que o texto
+  seja legível num ecrã pequeno.</dd>
+
+
+  <dt>Como vão tornar a demonstração acessível?</dt>
+
+  <dd class="sample1">Descrevam em voz alta o que clicam e o que muda
+  no ecrã, para que quem só ouve consiga acompanhar.  Usem tipos de
+  letra grandes e bom contraste, evitem depender apenas da cor, ativem as
+  legendas em direto e partilhem os diapositivos e as ligações com
+  antecedência.  As demonstrações gravadas são publicadas com legendas
+  revistas e uma transcrição.</dd>
+
+
+  <dt>Qual é a alternativa se algo falhar?</dt>
+
+  <dd class="sample1">Um vídeo gravado de cada passo-chave, pronto a
+  reproduzir.  Um segundo ambiente.  Capturas de ecrã na apresentação.</dd>
+ </dl>
+ </div> <!-- /setup -->
+
+
+
+ <div id="script">
+ <h3>Guião da demonstração</h3>
+
+ <div class="todo">
+  A FAZER: Esbocem os passos da demonstração.  Planeiem o que vão fazer
+  e dizer.  Ensaiem três vezes, pelo menos uma no formato real (o mesmo
+  software de chamada, o mesmo ambiente), para garantir que todas as
+  funcionalidades do sistema funcionam como necessário e que há tempo
+  suficiente.  Contem uma história do ponto de vista do utilizador, não
+  uma visita guiada aos menus.
+ </div>
+
+ <div class="tip">
+  DICA: Imaginem que estão no público.  Percebem o que está a ser
+  mostrado em cada passo? A demonstração é rápida demais? Lenta demais?
+  Longa demais?  Estão interessados?  Quais são as vossas perguntas
+  ou preocupações?  Discordam fortemente de algum ponto?
+ </div>
+
+ <dl>
+
+ <dt>Início</dt>
+
+ <dd class="sample1">
+  <ul>
+   <li>DEFINIR EXPETATIVAS</li>
+   <li>PREPARAR O CENARIO</li>
+   <li>PONTO-CHAVE
+    <ul>
+     <li>PASSO DA DEMONSTRACAO</li>
+     <li>PASSO DA DEMONSTRACAO</li>
+    </ul>
+   </li>
+  </ul>
+ </dd>
+
+ <dt>Meio</dt>
+
+ <dd class="sample1">
+  <ul>
+   <li>PONTO-CHAVE
+    <ul>
+     <li>PASSO DA DEMONSTRACAO</li>
+     <li>PASSO DA DEMONSTRACAO</li>
+    </ul>
+   </li>
+   <li>PONTO-CHAVE
+    <ul>
+     <li>PASSO DA DEMONSTRACAO</li>
+     <li>PASSO DA DEMONSTRACAO</li>
+    </ul>
+   </li>
+   <li>PONTO-CHAVE (se houver tempo)
+    <ul>
+     <li>PASSO DA DEMONSTRACAO</li>
+     <li>PASSO DA DEMONSTRACAO</li>
+    </ul>
+   </li>
+  </ul>
+ </dd>
+
+ <dt>Fim</dt>
+
+ <dd class="sample1">
+  <ul>
+   <li>PONTO FINAL
+    <ul>
+     <li>PASSO DA DEMONSTRACAO</li>
+     <li>PASSO DA DEMONSTRACAO</li>
+    </ul>
+   </li>
+   <li>CONCLUSAO OU RESUMO</li>
+   <li>CHAMADA A ACAO OU PROXIMOS PASSOS</li>
+  </ul>
+ </dd>
+
+
+ </dl>
+ </div> <!-- /script -->
+
+
+
+
+ <div id="questions">
+ <h3>Perguntas previstas</h3>
+ 
+ <div class="todo">
+  A FAZER: Escrevam algumas perguntas comuns que esperam que sejam
+  feitas, e boas respostas.
+ </div>
+
+ <div class="tip">
+  DICA: Podem deixar de fora da demonstração alguns pontos menos
+  críticos e usá-los apenas se alguém fizer uma pergunta.
+ </div>
+
+ <dl>
+   <dt>Como se compara com OUTRO-PRODUTO?</dt>
+
+   <dd class="sample1">RESPOSTA</dd>
+
+
+   <dt>O que acontece se fizerem X ou Y?</dt>
+
+   <dd class="sample1">Faria Z.</dd>
+
+   <dt>Quando estará pronto o vosso produto?</dt>
+
+   <dd class="sample1">Já está disponível para todos.</dd>
+   <dd class="sample2">Está disponível como pré-visualização; a
+   disponibilidade geral está prevista para TRIMESTRE, mas ainda não foi
+   definida nenhuma data concreta.</dd>
+   <dd class="sample3">Ainda não anunciámos uma data de lançamento.</dd>
+
+   <dt>Como são protegidos os nossos dados?</dt>
+
+   <dd class="sample1">Indiquem as páginas de segurança e privacidade e
+   ofereçam um seguimento com o especialista certo, em vez de
+   improvisarem.</dd>
+
+ </dl>
+ </div> <!-- /questions -->
+
+
+
+
+ <div id="checklist">
+ <h3>Lista de verificação da demonstração</h3>
+
+ <div class="todo">
+  A FAZER: Usem as perguntas seguintes para ajudar a avaliar a vossa
+  demonstração.
+ </div>
+
+ <dl>
+   <dt>Estão a apresentar os pontos certos pela ordem certa?</dt>
+
+   <dd class="sample1">Sim, sentimos que vamos alcançar os nossos objetivos.</dd>
+
+   <dd class="sample2">Não, precisamos de dar melhor prioridade aos nossos pontos.</dd>
+
+
+   <dt>Pode ser apresentada no tempo disponível?</dt>
+
+   <dd class="sample1">Sim, poderíamos até acrescentar mais ou acabar mais cedo.</dd>
+
+   <dd class="sample2">Sim, temos secções opcionais que podem ser
+   saltadas para poupar tempo, se necessário.</dd>
+
+   <dd class="sample3">Não, precisamos de apresentar os mesmos pontos
+   mais depressa ou de apresentar menos pontos.</dd>
+
+   <dd class="sample4">Não, precisamos de alterar o tempo disponível.</dd>
+
+
+   <dt>Todas as funcionalidades do sistema funcionam como necessário?</dt>
+
+   <dd class="sample1">Sim, tudo está concluído e a funcionar.</dd>
+
+   <dd class="sample2">Sim, há defeitos, mas não vão ter importância
+   nesta demonstração.</dd>
+
+   <dd class="sample3">Não sabemos, precisamos de planear passos
+   alternativos para a demonstração, caso algo falhe.</dd>
+
+   <dd class="sample4">Não, precisamos de corrigir rapidamente o sistema
+   e/ou de alterar a demonstração para apresentar os nossos pontos sem
+   expor defeitos.</dd>
+
+
+   <dt>É seguro mostrar e gravar a demonstração?</dt>
+
+   <dd class="sample1">Sim, só há dados sintéticos e contas de
+   demonstração no ecrã, e nada confidencial aparece em separadores,
+   notificações ou registos.</dd>
+
+   <dd class="sample2">Não, precisamos primeiro de limpar os dados ou o ecrã.</dd>
+
+
+   <dt>Todos no público conseguem acompanhá-la?</dt>
+
+   <dd class="sample1">Sim, a narração descreve todas as ações, as
+   legendas estão ativadas e o texto é legível quando partilhado à
+   distância.</dd>
+
+   <dd class="sample2">Não, precisamos de abrandar ou de ampliar a imagem.</dd>
+
+
+   <dt>A demonstração termina de forma eficaz?</dt>
+
+   <dd class="sample1">Sim, os espectadores ficarão satisfeitos e convencidos.</dd>
+
+   <dd class="sample2">Não, precisamos de garantir que a demonstração
+   termina no fim natural de uma história pequena mas completa, e que os
+   membros do público percebem os nossos pontos-chave.</dd>
+
+
+   <dt>A demonstração levanta perguntas a que não responde?</dt>
+
+   <dd class="sample1">Não, a demonstração é muito completa.</dd>
+
+   <dd class="sample2">Sim, mas antecipamos essas perguntas e podemos
+   tratá-las no período de perguntas e respostas.</dd>
+
+   <dd class="sample3">Sim, o objetivo desta demonstração é levantar
+   perguntas e questões que depois trabalharemos para resolver.</dd>
+   
+
+ </dl>
+ </div> <!-- /checklist -->
+
+
+</div>
+
+
+
+ <div class="todo">
+  TODO: Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/demo-script.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a
+ href="../readyset-license.html">License terms</a>.  Retain this
+ copyright statement whenever this file is used as a template.
+</div>
+
+</div>
+</body>
+</html>

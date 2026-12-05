@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Necessidades dos utilizadores</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+ <h2>Necessidades dos utilizadores</h2>
+
+ <div id="projectinfo">
+ <h3>Informação do projeto</h3>
+ <div class="axial">
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr>
+   <th>Projeto:</th> 
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Folhas de trabalho anexas:</th> 
+   <td>
+    <div>Necessidades dos utilizadores &gt; <a href="../interview-notes.html">Notas de entrevista</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th> 
+   <td>
+    <div><a href="../proposal.html">Proposta de projeto</a> &gt;
+         <a href="../target-and-benefits.html">Público-alvo e benefícios</a></div>
+    <div><a href="../srs.html">Especificação de requisitos de software</a></div>
+    <div><a href="../glossary.html">Glossário</a></div>
+   </td>
+  </tr>
+ </table>
+ </div>
+ </div> <!-- /projectinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> A declaração das necessidades
+  dos utilizadores documenta e explica os desejos reais das partes
+  interessadas, mais ou menos nas suas próprias palavras: quem são,
+  que tarefas tentam concluir e o que as atrapalha.  Aquilo que
+  <i>desejam</i> nunca é exatamente aquilo que o produto
+  <i>oferece</i>.  Documentar aqui as necessidades dos utilizadores,
+  de forma independente da <a href="../srs.html">ERS</a>, mantém a ERS
+  precisa e dá à validação algo contra o qual verificar
+  ("construímos a coisa certa?").  Nos termos da norma ISO/IEC/IEEE 29148,
+  esta é a vista das necessidades e requisitos das partes interessadas;
+  cada requisito da ERS deve poder ser rastreado até uma necessidade
+  desta página.  Este documento <em>não</em> é um rascunho informal da
+  ERS: é um documento diferente, com uma finalidade complementar.
+ </div> <!-- /processimpact -->
+
+ <div id="agreedgoals">
+ <h3>Objetivos acordados</h3>
+
+ <div class="todo">
+  A FAZER: Existe uma declaração clara do objetivo geral deste projeto
+  com a qual as partes interessadas concordem?  Se existir, colem-na
+  aqui ou acrescentem uma ligação.  Se não existir, resumam num texto
+  breve o vosso entendimento dos objetivos do projeto e procurem que as
+  partes interessadas o aprovem.  O texto abaixo dá três exemplos
+  alternativos; escolham um ou escrevam o vosso.
+ </div>
+
+ <p class="sample1">Recebemos uma <a href="LIGACAO">descrição inicial
+ do projeto</a> com a qual todas as partes interessadas concordam.</p>
+
+ <p class="sample2">Depois de várias entrevistas e sessões de
+ brainstorming, temos uma <a href="LIGACAO">descrição revista do
+ projeto</a> com a qual todas as partes interessadas concordam.</p>
+
+ <p class="sample3">Ainda existem algumas visões diferentes (mas
+ sobrepostas) do que este projeto precisa de alcançar.  Quando for
+ acordada uma visão conjunta, terá aqui uma hiperligação.</p>
+
+ <p>Como saberemos que o objetivo foi atingido?  Indiquem de um a três
+ resultados observáveis, cada um com um valor de partida e uma meta:</p>
+
+ <ul class="sample1">
+  <li>Os novos membros encontram o próximo jogo do seu clã sem pedir
+  ajuda a ninguém: de cerca de 40% hoje (inquérito ao chat de suporte)
+  para 90% nos seis meses seguintes ao lançamento.</li>
+  <li>RESULTADO: de VALOR-DE-PARTIDA para META até DATA (medido por METODO)</li>
+ </ul>
+
+ </div> <!-- /agreedgoals -->
+
+ <div id="environment">
+ <h3>Ambiente</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam brevemente vários aspetos do ambiente onde o
+  software será utilizado.  Descrevam o ambiente como ele <i>é</i> ou
+  <i>será</i>, não como gostariam que viesse a ser.  O texto abaixo dá
+  alguns exemplos.
+ </div>
+
+ <dl>
+
+  <dt>Qual é o ambiente de negócio do sistema?</dt>
+
+  <dd class="sample1">Cada agente imobiliário trabalha com um conjunto
+  de potenciais compradores e vendedores.  Os agentes imobiliários não
+  partilham dados de clientes com outros agentes, porque não querem
+  partilhar comissões.  A informação sobre as casas disponíveis muda
+  todos os dias, e esta ferramenta tem de os ajudar a acompanhá-la.</dd>
+
+  <dd class="sample2">Os jogadores já utilizam vários sites gratuitos,
+  servidores de chat e feeds sociais para acompanhar equipas ou
+  "clãs".  Normalmente há mais informação disponível do que a que
+  escolheriam ler; o desafio é divertirem-se o mais possível com o
+  menor esforço.  Este site tem de parecer familiar aos jogadores que
+  usam essas ferramentas, mas também tem de ser melhor em algo que lhes
+  interesse.</dd>
+
+
+  <dt>Qual é o ambiente físico e social do sistema?</dt>
+
+  <dd class="sample1">Os jogadores visitam o site sobretudo no
+  telemóvel, muitas vezes em sessões curtas entre jogos ou durante as
+  deslocações, e por vezes num computador partilhado ou emprestado.
+  Muitos jogam até tarde e a partir de vários fusos horários.</dd>
+
+  <dd class="sample2">Esta aplicação corre em dispositivos portáteis
+  que serão muitas vezes usados enquanto o utilizador caminha de uma
+  secção do armazém para outra, por vezes com luvas.  A iluminação
+  nesse ambiente é boa, mas há muitos ruídos e distrações, e a
+  cobertura de rede falha em alguns corredores.</dd>
+
+
+  <dt>Qual é o ambiente tecnológico do sistema (dispositivos,
+  plataformas, conectividade)?</dt>
+
+  <dd class="sample1">Segundo as nossas análises, 70% das visitas vêm
+  de telemóveis (sobretudo versões recentes de Android e iOS), 25% de
+  browsers de computador e 5% de tablets.  A largura dos ecrãs vai de
+  320 píxeis CSS a grandes monitores de secretária.  Cerca de 15% das
+  visitas são feitas em ligações móveis lentas ou com tráfego
+  limitado.</dd>
+
+  <dd class="sample2">Os jogadores usam a versão atual e a anterior dos
+  browsers evergreen mais comuns.  Alguns usam leitores de ecrã, zoom
+  do browser a 200% ou mais, ou definições de alto contraste e de
+  movimento reduzido.</dd>
+
+
+  <dt>Que leis, políticas ou contratos condicionam o ambiente?</dt>
+
+  <dd class="sample1">Os jogadores vivem na UE, no Reino Unido e na
+  América do Norte, pelo que se aplica a lei da privacidade (por
+  exemplo, o RGPD); alguns jogadores têm menos de 16 anos.  A política
+  de sites de fãs do editor do jogo limita a forma como podemos usar os
+  seus logótipos e recursos gráficos.</dd>
+
+
+ </dl>
+ </div> <!-- /environment -->
+
+ <div id="actors">
+ <h3>Partes interessadas, atores e personas</h3>
+
+ <div class="todo">
+  A FAZER: Listem e descrevam as partes interessadas deste produto.
+  Podem ser pessoas concretas ou funções que as pessoas desempenham,
+  incluindo quem nunca toca no sistema mas é afetado por ele
+  (moderadores, pais, pessoal de suporte, entidades reguladoras).  Para
+  cada parte interessada, listem e ordenem as suas principais
+  necessidades.  Considerem a sua perícia técnica, a frequência com que
+  usarão o sistema, o seu contexto de utilização e quaisquer
+  necessidades de acesso (deficiência, língua, dispositivo, largura de
+  banda).  Quando ajudar, descrevam um <a href="../glossary-std.html#actor"
+  class="def">ator</a> principal como uma persona: um retrato curto,
+  baseado em investigação, de um utilizador típico.  Usem o sinal de
+  maior que para indicar a herança entre tipos de atores.
+ </div>
+
+ <div class="tip">
+  DICA: Baseiem as personas em evidências (entrevistas, pedidos de
+  suporte, análises de utilização) e não em suposições, e indiquem a
+  fonte de cada afirmação.  Falem primeiro com utilizadores reais.  Os
+  substitutos de utilizadores (especialistas do domínio, formadores,
+  pessoal de suporte, redatores técnicos, supervisores de utilizadores,
+  vendas e marketing) dão contexto, mas não os substituem.  Incluam
+  utilizadores com deficiência na vossa investigação, em vez de
+  imaginarem as suas necessidades.
+ </div>
+
+ <dl class="sample1">
+  <dt id="all">Todos</dt>
+
+  <dd>Todas as partes interessadas partilham as seguintes necessidades
+  principais:  
+   <ol>
+    <li>Proteção contra assédio, spam e apropriação de contas por parte
+    de outros visitantes</li>
+    <li>Acesso conveniente a qualquer momento, a partir de qualquer
+    dispositivo comum, incluindo com tecnologia de apoio</li>
+    <li>Controlo sobre os dados pessoais que são mostrados, guardados e
+    partilhados</li>
+   </ol>
+  </dd>
+
+
+  <dt id="player">Jogador</dt>
+
+  <dd>Os jogadores querem divertir-se.  Isso significa sentido de
+  descoberta, desafio, satisfação e comunidade.  Alguns jogadores que
+  se envolvem em clãs dedicam algumas horas por semana, enquanto
+  outros dedicam mais de 20 horas por semana.  Por isso, precisam de
+  conteúdo novo publicado com frequência para se manterem interessados.
+  Os jogadores envolvidos em clãs são muitas vezes utilizadores
+  avançados e têm expectativas elevadas quanto à funcionalidade e à
+  qualidade do site, mas podem não ter grandes conhecimentos de
+  informática.
+
+   <p>Persona (exemplo): <i>Sam, 19 anos, estudante, joga cerca de 15
+   horas por semana, sobretudo no telemóvel entre aulas; tem daltonismo,
+   por isso não consegue distinguir as cores das equipas nos gráficos
+   pequenos dos jogos.</i>  (Fonte: entrevistas 1-4, pedidos de
+   suporte.)</p>
+
+   <p>Necessidades principais:</p>
+   <ol>
+    <li>Encontrar facilmente informação sobre clãs</li>
+    <li>Manter o contacto com os membros do seu próprio clã</li>
+    <li>Perceber a data e a hora dos torneios no seu próprio fuso
+    horário</li>
+    <li>Denunciar facilmente batoteiros e jogadores abusivos</li>
+   </ol>
+  </dd>
+
+
+  <dt id="advplayer">Jogador &gt; Jogador avançado</dt>
+
+  <dd>Os jogadores avançados procuram mais desafios para manter o
+  sentido de descoberta.  Tendem a jogar mais de 20 horas por semana.
+  Já viram mais pormenores do jogo e agora precisam de ver o "quadro
+  geral".
+
+   <p>Necessidades principais:</p>
+   <ol>
+    <li>Ver métricas que comparam vários clãs</li>
+    <li>Perceber as relações entre clãs</li>
+    <li>Perceber o calendário geral dos torneios</li>
+   </ol>
+  </dd>
+
+
+  <dt id="STAKEHOLDER1">PARTE-INTERESSADA1</dt>
+
+  <dd>PARAGRAFO</dd>
+
+
+  <dt id="STAKEHOLDER2">PARTE-INTERESSADA2</dt>
+
+  <dd>PARAGRAFO</dd>
+
+
+  <dt id="STAKEHOLDER3">PARTE-INTERESSADA3</dt>
+
+  <dd>PARAGRAFO</dd>
+ </dl>
+ </div> <!-- /actors -->
+
+ <div id="jobs">
+ <h3>Tarefas a realizar (jobs to be done)</h3>
+
+ <div class="todo">
+  A FAZER: Para cada parte interessada principal, indiquem as tarefas
+  que procura concluir, independentemente de qualquer produto (incluindo
+  o nosso).  Escrevam cada tarefa como "Quando SITUACAO, quero
+  MOTIVACAO, para poder RESULTADO-ESPERADO."  Registem como a tarefa é
+  feita hoje, o que a frustra e como avaliaria uma forma melhor.  Deem
+  a cada tarefa um id, para que as funcionalidades e os requisitos
+  possam ser rastreados até ela.
+ </div>
+
+ <dl class="sample1">
+  <dt id="J-01">J-01 (Jogador)</dt>
+  <dd>Quando um jogo do clã está prestes a começar, quero saber
+  exatamente onde e quando entrar, para poder aparecer a horas sem
+  andar a perguntar.  <i>Hoje:</i> percorre o histórico do chat de
+  grupo; engana-se muitas vezes no fuso horário.  <i>Melhor forma:</i>
+  menos jogos falhados, menos de um minuto para encontrar os
+  detalhes.</dd>
+
+  <dt id="J-02">J-02 (Líder de clã)</dt>
+  <dd>Quando um novo jogador mostra potencial, quero convidá-lo e ver
+  se se adequa, para poder manter a minha equipa forte.</dd>
+
+  <dt id="JOB1">J-NN (PARTE-INTERESSADA)</dt>
+  <dd>Quando SITUACAO, quero MOTIVACAO, para poder RESULTADO.
+  <i>Hoje:</i> SOLUCAO-ALTERNATIVA-ATUAL.  <i>Melhor forma:</i> MEDIDA.</dd>
+ </dl>
+ </div> <!-- /jobs -->
+
+ <div id="notes">
+ <h3>Notas de entrevistas e de brainstorming</h3>
+
+ <div class="todo">
+  A FAZER: Mantenham um registo da vossa investigação de descoberta.
+  Liguem cada página de <a href="../interview-notes.html">notas de
+  entrevista</a> e acrescentem notas de workshops, inquéritos, testes
+  de usabilidade, revisões de pedidos de suporte e análises de
+  utilização.  Registem a origem de cada conclusão, para que possa ser
+  rastreada mais tarde.  Guardem gravações e notas em bruto apenas onde
+  as vossas regras de consentimento e de conservação o permitirem, e
+  liguem-nas em vez de colarem aqui dados pessoais.
+ </div>
+
+ <dl class="sample1">
+  <dt>DATA, ENTREVISTADO</dt>
+
+  <dd><a href="../interview-notes.html">entrevista com ENTREVISTADO</a></dd>
+
+  <dt>DATA, ENTREVISTADO</dt>
+
+  <dd>NOTAS DA ENTREVISTA...(coladas aqui)</dd>
+
+  <dt>DATA, ENTREVISTADO</dt>
+
+  <dd>NOTAS DA ENTREVISTA...(coladas aqui)</dd>
+
+  <dt>DATA, PARTICIPANTES</dt>
+
+  <dd>NOTAS DO WORKSHOP OU DA SESSÃO DE BRAINSTORMING...(coladas aqui)</dd>
+
+  <dt>DATA, FONTE</dt>
+
+  <dd><a href="LIGACAO-PARA-ARQUIVO">resultados de inquérito, revisão de
+  pedidos ou troca de mensagens</a>: PRINCIPAIS CONCLUSOES</dd>
+
+ </dl>
+
+ <p>Síntese: os temas recorrentes nas fontes até agora, cada um com o
+ número de fontes que o apoiam:</p>
+ <ul class="sample1">
+  <li>Os fusos horários causam a maioria dos jogos falhados (7 de 9
+  entrevistas, 30% dos pedidos de suporte)</li>
+  <li>TEMA (EVIDENCIA)</li>
+ </ul>
+ </div> <!-- /notes -->
+
+ <div id="userstories">
+ <h3>Histórias de utilizador</h3>
+
+ <div class="todo">
+  A FAZER: Escrevam histórias de utilizador (cenários) breves para
+  explicar como os vários atores interagiriam com o sistema, direta e
+  indiretamente, para atingir um objetivo do mundo real.  Aqui, uma
+  história é uma narrativa breve (3-5 frases) de uma situação
+  específica em termos concretos; <em>não</em> é um <a
+  href="../glossary-std.html#usecase" class="def">caso de uso</a> e
+  ainda não é um item do backlog.  Não façam suposições sobre os
+  pormenores do sistema; concentrem-se nos utilizadores.  Indiquem a
+  fonte de cada história e a tarefa que ilustra.  A forma curta "Como
+  FUNCAO, quero OBJETIVO, para que BENEFICIO" pertence a cada
+  funcionalidade no documento de <a href="../features.html">funcionalidades</a>.
+ </div>
+
+
+
+ <dl class="sample1">
+  
+  <dt id="invited-to-join">invited-to-join</dt>
+
+  <dd>O John tornou-se bastante bom no SuperShooter, jogando em
+  servidores públicos cerca de 8 horas por semana nas últimas 3
+  semanas.  O John trocou ideias sobre estratégias com o Bob e
+  divertiram-se em alguns duelos.  O Bob é membro do clã RedDawn.  Esse
+  clã joga um torneio num servidor privado às sextas-feiras à noite.  O
+  Bob convida o John a visitar o site do RedDawn e a juntar-se.  (Fonte:
+  <a href="../interview-notes.html">ENTREVISTADO</a>; tarefa <a
+  href="#J-02">J-02</a>)</dd>
+
+
+
+  <dt id="finding-the-tournament">finding-the-tournament</dt>
+
+  <dd>O Bob está em casa de um amigo.  Tenta usar o computador do amigo
+  para entrar no torneio SuperShooter do RedDawn.  Mas não se lembra do
+  nome exato do servidor e não quer iniciar sessão na sua conta na
+  máquina de outra pessoa.  Então, abre a página do clã RedDawn para
+  encontrar essa informação.  (Fonte: NOME-DA-PESSOA; tarefa <a
+  href="#J-01">J-01</a>)</dd>
+
+  
+  <dt id="STORYNAME1">NOME-DA-HISTORIA1</dt>
+
+  <dd>PARAGRAFO</dd>
+
+  
+  <dt id="STORYNAME2">NOME-DA-HISTORIA2</dt>
+
+  <dd>PARAGRAFO</dd>
+
+  
+  <dt id="STORYNAME3">NOME-DA-HISTORIA3</dt>
+
+  <dd>PARAGRAFO</dd>
+ </dl>
+ </div> <!-- /userstories -->
+
+
+ <div id="capacity">
+ <h3>Necessidades de desempenho e de capacidade</h3>
+
+ <div class="todo">
+  A FAZER: Listem brevemente as expectativas das partes interessadas
+  quanto à capacidade e à capacidade de resposta, nos seus termos.  Se
+  tiverem uma boa ideia das médias, dos picos ou das taxas de
+  crescimento, registem-na também.  A <a
+  href="../srs.html#nonfunctional">ERS</a> transforma estas
+  expectativas em requisitos mensuráveis.
+ </div>
+
+ <p>No final do primeiro ano de serviço, esperamos atingir o
+ seguinte:</p>
+
+ <ul class="sample1">
+  <li>50 000 jogadores registados (ritmo: 50-500 novos registos por
+  dia)</li>
+  <li>1000 jogadores a usar o site em simultâneo, com picos de 5000 na
+  hora anterior aos grandes torneios</li>
+  <li>1000 clãs de jogadores; até 1000 membros num único clã (média:
+  8)</li>
+  <li>As páginas "parecem instantâneas" num telemóvel de gama média
+  através de uma ligação móvel</li>
+ </ul>
+ </div> <!-- /capacity -->
+
+ <div id="accessibility">
+ <h3>Necessidades de acessibilidade e de inclusão</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam quem pode ser excluído pelo produto e o que
+  precisa: pessoas com deficiência visual, auditiva, motora, cognitiva
+  ou da fala, utilizadores mais velhos, falantes não nativos, pessoas
+  com dispositivos de gama baixa ou ligações fracas.  Registem qualquer
+  obrigação legal ou contratual (por exemplo, a Lei Europeia da
+  Acessibilidade, as regras de contratação pública) e o nível de
+  conformidade que as partes interessadas esperam, normalmente as <a
+  href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> nível AA.
+ </div>
+
+ <ul class="sample1">
+  <li>Os jogadores que usam leitores de ecrã têm de conseguir
+  encontrar um jogo e juntar-se a ele sem ajuda de quem vê.</li>
+  <li>A informação transmitida pela cor da equipa tem de ser também
+  transmitida por texto ou forma (jogadores daltónicos, ver a persona
+  Sam).</li>
+  <li>Tudo tem de funcionar apenas com o teclado e com zoom a 200%.</li>
+  <li>NECESSIDADE (QUEM, FONTE)</li>
+ </ul>
+ </div> <!-- /accessibility -->
+
+ <div id="privacy">
+ <h3>Necessidades de privacidade e de confiança</h3>
+
+ <div class="todo">
+  A FAZER: Descrevam que dados pessoais as partes interessadas esperam
+  partilhar, com quem, e o que esperam que nunca aconteça com eles.
+  Registem os grupos que precisam de proteção adicional (crianças,
+  pessoas em risco de assédio), as leis que se aplicam (por exemplo, o
+  RGPD) e as expectativas das partes interessadas quanto ao
+  consentimento, à exportação e eliminação de dados, ao rastreamento e
+  às decisões automatizadas.  Estas necessidades alimentam os
+  requisitos de segurança e de privacidade na <a
+  href="../srs.html#nonfunctional">ERS</a>.
+ </div>
+
+ <ul class="sample1">
+  <li>Os jogadores querem usar uma etiqueta de jogador (gamer tag), nunca
+  o seu nome verdadeiro, em público.</li>
+  <li>Os jogadores esperam poder eliminar a sua conta e tudo o que
+  publicaram, sem contactar o suporte.</li>
+  <li>Os pais de jogadores com menos de 16 anos esperam que não seja
+  mostrada publicidade comportamental aos seus filhos.</li>
+  <li>NECESSIDADE (QUEM, FONTE)</li>
+ </ul>
+ </div> <!-- /privacy -->
+
+
+</div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/user-needs.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a
+ href="../readyset-license.html">License terms</a>.  Retain this
+ copyright statement whenever this file is used as a template.
+</div>
+
+</div>
+</body>
+</html>

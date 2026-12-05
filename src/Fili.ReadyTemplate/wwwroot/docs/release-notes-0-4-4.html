@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../templates/css/inst.css" />
+ <link rel="stylesheet" href="../templates/css/print.css" media="print" />
+ <title>Fili.ReadyTemplate 0.4.4: Release Notes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.4</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Fili.ReadyTemplate 0.4.4: Release Notes</h2>
+
+<div class="app">
+<div class="readyset">
+
+ <div id="releaseinfo">
+ <h3>Product Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="../index.html">Fili.ReadyTemplate</a>, a continuation of ReadySET</td>
+  </tr>
+  <tr>
+   <th>Release Number:</th>
+   <td>0.4.4</td>
+  </tr>
+  <tr>
+   <th>Release Date:</th>
+   <td>2026/12/05</td>
+  </tr>
+  <tr>
+   <th>Previous Release:</th>
+   <td><a href="release-notes-0-4-3.html">0.4.3</a></td>
+  </tr>
+  <tr>
+   <th>Customer Support:</th>
+   <td>Questions and problem reports go to the
+       <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">issue tracker</a>.</td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="introduction">
+ <h3>Introduction</h3>
+
+ <p>This release adds three templates, an <strong>opportunity assessment</strong>, a <strong>system
+ context worksheet</strong> and an <strong>interview consent form</strong>, each with a European
+ Portuguese copy.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="whatsnew">
+ <h3>What's New?</h3>
+
+ <ul>
+  <li><strong>New template: opportunity assessment.</strong> The
+  <a href="../templates/opportunity.html">opportunity assessment</a> comes before the project
+  proposal: the idea in a few lines, what must be true for it to succeed (value, usability,
+  feasibility and viability), the cheapest tests of the riskiest of those, and a decision to go
+  ahead, change direction or stop. The proposal links to it.</li>
+
+  <li><strong>New template: system context.</strong> The
+  <a href="../templates/design-context.html">system context worksheet</a> shows the system as one
+  box: its scope, the people who use it and the external systems it exchanges data with, including
+  what happens when one is unavailable and which receive personal data. A sample diagram is written
+  in Mermaid, so it can live in the repository. The design page and the proposal link to it in
+  place of their context-diagram placeholders.</li>
+
+  <li><strong>New template: interview consent form.</strong> The
+  <a href="../templates/interview-consent.html">consent form</a> is addressed to the participant
+  in an interview or usability test: what the study is for, what will happen, what is recorded,
+  who sees it, how long it is kept, their rights, and a separate yes or no for each use of their
+  information. The interview checklist, the interview notes and the usability test link to it.</li>
+ </ul>
+
+ </div> <!-- /whatsnew -->
+
+
+ <div id="installation">
+ <h3>Installation and Upgrade Notes</h3>
+
+ <dl>
+
+ <dt>Installation</dt>
+
+ <dd>Unchanged: download the
+ <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">archive</a>
+ or clone the repository and copy <code>src/Fili.ReadyTemplate/wwwroot/templates</code> into
+ your project. For Portuguese, copy the <code>templates/pt</code> folder as well. To work in
+ Markdown instead, download each page's Markdown copy from the site.</dd>
+
+
+ <dt>Upgrading from 0.4.3</dt>
+
+ <dd>Copy <code>opportunity.html</code>, <code>design-context.html</code> and
+ <code>interview-consent.html</code> into your project, and their copies in
+ <code>templates/pt</code> if you use the Portuguese pages. The
+ <a href="HOWTO-upgrade.html">upgrade guide</a> describes merging new template versions with a
+ vendor branch in git.</dd>
+
+
+ <dt>Version Compatibility</dt>
+
+ <dd>No element ids or anchors were removed or renamed.</dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="recentchanges">
+ <h3>Recent Changes</h3>
+
+ <table>
+  <tr class="a"><th>Type</th><th>Summary</th></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: opportunity assessment</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: system context worksheet</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: interview consent form</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>The design page and the proposal link to the system context instead of placeholders</td></tr>
+ </table>
+
+ </div> <!-- /recentchanges -->
+
+
+ <div id="knownproblems">
+ <h3>Known Problems and Workarounds</h3>
+
+ <ul>
+  <li>The regulatory sections reflect the law as of December 2026 and are not legal advice; nor is
+  the consent form, which a data protection officer should review before use.</li>
+  <li>The Portuguese copies have not yet been read by a native speaker; report wording problems on
+  the issue tracker.</li>
+  <li>A Portuguese copy is a translation of the English page as of this release; a later change to
+  the English page reaches the copy only when the copy is updated.</li>
+  <li>The Markdown copies exist only on the published site, not in the repository.</li>
+ </ul>
+
+ </div> <!-- /knownproblems -->
+
+
+</div>
+</div>
+</body>
+</html>

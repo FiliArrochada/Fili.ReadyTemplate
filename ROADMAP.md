@@ -25,7 +25,9 @@ procedures that used to sit in the implementation notes, and the changelog (`cha
 under the release notes) gives the Keep a Changelog file its conventions and a sample whose
 Markdown copy can start a `CHANGELOG.md`; the pull request template (`pull-request.html`, under
 Implementation) does the same for the repository's pull request template, carrying the author's
-half of the review checklist. The rest is ranked by risk and urgency
+half of the review checklist. The content and UI copy style guide (`content-style.html`, under
+Design) sets voice, words, messages, accessible writing and the checks behind the definition of
+done's "ready for translation". The rest is ranked by risk and urgency
 first, then by how many reviews asked.
 
 1. **Split the incident review and the retrospective** [1], if either part grows past the page
@@ -35,7 +37,7 @@ first, then by how many reviews asked.
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
 3. Smaller worksheets, one request each: lean canvas or opportunity assessment (discovery before the proposal), context diagram, interview
    consent form, research synthesis (affinity mapping), usability test plan and findings, design
-   system or component inventory, content and UI-copy style guide, OKR tracking page, and an
+   system or component inventory, OKR tracking page, and an
    optional privacy threat worksheet (LINDDUN) for data-heavy systems.
 
 ## Site and tooling

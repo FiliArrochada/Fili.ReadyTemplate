@@ -120,6 +120,7 @@
   <data name="Tpl_DemoScript" xml:space="preserve"><value>Guião de demonstração</value></data>
   <data name="Tpl_Faq" xml:space="preserve"><value>FAQ / guia de resolução de problemas</value></data>
   <data name="Tpl_SecurityPolicy" xml:space="preserve"><value>Política de segurança</value></data>
+  <data name="Tpl_Accessibility" xml:space="preserve"><value>Declaração de acessibilidade</value></data>
   <data name="Tpl_Postmortem" xml:space="preserve"><value>Revisão de incidentes e retrospetiva</value></data>
   <data name="Tpl_ImplementationNotes" xml:space="preserve"><value>Notas de implementação</value></data>
   <data name="Tpl_Glossary" xml:space="preserve"><value>Glossário</value></data>

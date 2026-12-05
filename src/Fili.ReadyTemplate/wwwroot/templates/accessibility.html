@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Accessibility Statement and Conformance Report</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.3.2</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Accessibility Statement and Conformance Report</h2>
+
+ <div id="releaseinfo">
+ <h3>Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Last Reviewed:</th>
+   <td>YEAR/MONTH/DAY by PERSONNAME</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="design-ui.html#accessibility">UI Design &gt; Accessibility</a>,
+         <a href="legal.html">Legal Issues</a>,
+         <a href="qa-plan.html">QA Plan</a>,
+         <a href="release-checklist.html">Release Checklist</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>References:</th>
+   <td>
+    <div><a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a> (also published as ISO/IEC 40500:2025)</div>
+    <div><a href="https://www.w3.org/WAI/planning/statements/">W3C WAI: Developing an Accessibility Statement</a></div>
+    <div><a href="https://eur-lex.europa.eu/eli/dec_impl/2018/1523/oj">Commission Implementing Decision (EU) 2018/1523: model accessibility statement</a></div>
+    <div><a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng">European Accessibility Act, Directive (EU) 2019/882</a></div>
+    <div><a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/">ETSI EN 301 549: Accessibility requirements for ICT products and services</a></div>
+    <div><a href="https://www.itic.org/policy/accessibility/vpat">ITI: Voluntary Product Accessibility Template (VPAT)</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> This page tells users how
+  <a class="def" href="glossary-std.html#accessibility">accessible</a> the
+  product is, what does not work yet, and how to report a barrier.
+  <a href="#statement">Part 1</a> is the public <a class="def"
+  href="glossary-std.html#accessibilitystatement">accessibility statement</a>,
+  published on the product's own site.  <a href="#report">Part 2</a> is
+  the conformance report that supports it, kept as evidence and shared
+  with customers who ask for it.  The <a href="design-ui.html#accessibility">UI
+  design</a> sets the target; the <a href="qa-plan.html">QA plan</a> says
+  how it is tested.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Fill in Part 2 first: the statement can only say what the
+  evaluation found.  Publish Part 1 where users can find it from every
+  page (e.g., a footer link) and keep it in an accessible format.  Only
+  claim what was really tested, and give a date for every known problem
+  you plan to fix.
+ </div>
+
+
+ <div id="statement">
+ <h3>Part 1: Accessibility Statement</h3>
+
+ <dl>
+  <dt>Which product, version and platforms does this statement cover?</dt>
+
+  <dd class="sample1">PRODUCTNAME version N.N: the website at
+  PRODUCT-URL and the mobile apps for PLATFORMS.</dd>
+ </dl>
+
+ <div id="status">
+ <dl>
+  <dt>What is the conformance status, against which standard and
+  level?</dt>
+
+  <dd class="sample1">PRODUCTNAME is <strong>partially conformant</strong>
+  with <a class="def" href="glossary-std.html#wcag">WCAG</a> 2.2 level AA
+  (and, for the EU, the web requirements of <a class="def"
+  href="glossary-std.html#en301549">EN 301 549</a>): some parts do not fully
+  conform, listed below.</dd>
+
+  <dd class="sample2">Fully conformant: every success criterion is met,
+  without exceptions.  Not conformant: most criteria are not met yet.</dd>
+ </dl>
+ </div> <!-- /status -->
+
+ <div id="exceptions">
+ <dl>
+  <dt>Which content is not accessible, why, and when will it be
+  fixed?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Content</th><th>Reason</th><th>Problem and workaround</th><th>Planned fix</th></tr>
+    <tr><td>Charts on the reports page</td><td>Does not conform (1.1.1)</td><td>No text alternative; the data is also offered as a table</td><td>Release N.N, DATE</td></tr>
+    <tr><td>Legacy invoices before YEAR (PDF)</td><td>Disproportionate burden</td><td>Not tagged; an accessible copy is sent on request</td><td>Not planned; reassessed DATE</td></tr>
+    <tr><td>Third-party map widget</td><td>Out of scope (not under our control)</td><td>Address is also given as text</td><td>Supplier asked; review DATE</td></tr>
+   </table>
+  </dd>
+ </dl>
+
+ <div class="tip">
+  TIP: Where a law allows "disproportionate burden" as a reason, it must
+  be argued, not just claimed: record the cost and benefit assessment
+  behind it and review it periodically.
+ </div>
+ </div> <!-- /exceptions -->
+
+ <div id="preparation">
+ <dl>
+  <dt>How and when was this statement prepared, and when is it next
+  reviewed?</dt>
+
+  <dd class="sample1">Prepared on DATE from a self-assessment by the
+  team (see Part 2); last reviewed on DATE; next review by DATE or at the
+  next major release, whichever comes first.</dd>
+
+  <dd class="sample2">Prepared on DATE from an evaluation by an
+  independent THIRD-PARTY-EVALUATOR, report dated DATE.</dd>
+ </dl>
+ </div> <!-- /preparation -->
+
+ <div id="feedback">
+ <dl>
+  <dt>How can users report a barrier or ask for content in another
+  format, and how quickly will they get an answer?</dt>
+
+  <dd class="sample1">Use the accessibility feedback form at
+  FEEDBACK-FORM-URL, or CONTACT-CHANNEL (e.g., a phone line or chat).
+  We reply within N BUSINESS DAYS and tell you what we will do and
+  when.  Requests are handled by ROLE.</dd>
+ </dl>
+ </div> <!-- /feedback -->
+
+ <div id="enforcement">
+ <dl>
+  <dt>Where a law requires it: what can users do if our answer does not
+  satisfy them?</dt>
+
+  <dd class="sample1">You can complain to ENFORCEMENT-BODY, the authority
+  responsible in COUNTRY, at ENFORCEMENT-BODY-URL.</dd>
+
+  <dd class="sample2">No legal enforcement procedure applies to us; you
+  can escalate to ROLE through CONTACT-CHANNEL.</dd>
+ </dl>
+ </div> <!-- /enforcement -->
+ </div> <!-- /statement -->
+
+
+ <div id="report">
+ <h3>Part 2: Conformance Report</h3>
+
+ <div class="tip">
+  TIP: If customers ask for an <a class="def"
+  href="glossary-std.html#acr">Accessibility Conformance Report (ACR)</a>,
+  common in public procurement, copy this part into the VPAT template
+  edition they name (WCAG, Section 508, EN 301 549 or International).  An ACR
+  describes; it is not a certificate.
+ </div>
+
+ <dl>
+  <dt>What was evaluated (scope), when, and by whom?</dt>
+
+  <dd class="sample1">PRODUCTNAME N.N, evaluated DATE by ROLE: the N most
+  used user journeys (sign up, sign in, search, checkout, account
+  settings), on BROWSERS-AND-DEVICES.  Admin screens were not
+  evaluated.</dd>
+
+
+  <dt>Which methods were used?</dt>
+
+  <dd class="sample1">The methods in the <a href="qa-plan.html">QA
+  plan</a>: automated checks in CI (they find only part of the
+  problems), manual keyboard, zoom and screen-reader tests.</dd>
+
+
+  <dt>What is the result for each success criterion?</dt>
+
+  <dd>Record a result for every level A and AA criterion in the VPAT
+  template (it already lists them) or a spreadsheet, and link it here.
+  In this table, show only the criteria that are not fully supported,
+  plus any worth a remark.</dd>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Criterion</th><th>Level</th><th>Result</th><th>Remarks</th></tr>
+    <tr><td>1.1.1 Non-text Content</td><td>A</td><td>Partially Supports</td><td>Report charts lack text alternatives</td></tr>
+    <tr><td>1.4.3 Contrast (Minimum)</td><td>AA</td><td>Supports</td><td>Checked for every theme</td></tr>
+    <tr><td>2.4.11 Focus Not Obscured (Minimum)</td><td>AA</td><td>Partially Supports</td><td>Cookie banner can cover the focused field</td></tr>
+    <tr><td>CRITERION</td><td>LEVEL</td><td>Supports / Partially Supports / Does Not Support / Not Applicable</td><td>REMARKS</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample1">Each failure is also an issue in ISSUE-TRACKER-LINK,
+  with the criterion, the steps and the planned release.</dd>
+ </dl>
+ </div> <!-- /report -->
+
+
+ <div id="regulatory">
+ <h3>Which Laws Ask for a Statement</h3>
+
+ <div class="todo">
+  TODO: This list is a starting point as of December 2026, not legal
+  advice.  Record which rules apply in
+  <a href="legal.html#compliance">Regulatory Compliance</a>, checked by a
+  legal adviser.
+ </div>
+
+ <dl>
+  <dt>Which of these apply to the product?</dt>
+
+  <dd>
+   <ul>
+    <li><strong>EU public-sector bodies only:</strong> the Web
+    Accessibility Directive (EU) 2016/2102 requires a statement for each
+    website and mobile app, with a feedback mechanism and a link to the
+    enforcement procedure.  Part 1 follows its model statement
+    (Implementing Decision (EU) 2018/1523).</li>
+    <li><strong>Products and services sold to consumers in the EU:</strong>
+    the European Accessibility Act, Directive (EU) 2019/882, applies
+    from 28 June 2025 through national law.  Service providers must
+    explain, in an accessible format, how the service meets its
+    requirements (Annex V), e.g., in the terms and conditions.
+    Microenterprises providing services are exempt.</li>
+    <li><strong>EN 301 549</strong> is the European ICT accessibility
+    standard that EU rules point to.  Version 4.1.1 (September 2026)
+    moves its web requirements to WCAG 2.2, but a version gives a
+    presumption of conformity only once it is cited in the EU Official
+    Journal; check which version the law that applies to you cites before
+    claiming conformance with it.</li>
+    <li><strong>US federal procurement:</strong> Section 508 requires WCAG
+    2.0 level A and AA for covered ICT; buyers usually ask for an ACR on
+    the VPAT 508 or International edition.</li>
+    <li><strong>Other markets:</strong> LAWS-IN-OTHER-MARKETS.</li>
+   </ul>
+  </dd>
+ </dl>
+ </div> <!-- /regulatory -->
+
+
+ <div id="roles">
+ <h3>Ownership and Review</h3>
+
+ <dl>
+  <dt>Who owns the statement and the report, and when are they
+  reviewed?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Role</th><th>Responsibility</th><th>Person</th></tr>
+    <tr><td>Owner</td><td>Keeps both parts current; signs off each version</td><td>PERSONNAME</td></tr>
+    <tr><td>Evaluator</td><td>Runs the evaluation in Part 2</td><td>ROLE or THIRD-PARTY-EVALUATOR</td></tr>
+    <tr><td>Feedback handler</td><td>Answers user reports within the promised time; opens issues</td><td>ROLE, backup ROLE</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample1">Both parts are reviewed at each major release, after
+  a significant redesign, and at least once a year.  The review is a
+  line in the <a href="release-checklist.html">release checklist</a>.</dd>
+ </dl>
+ </div> <!-- /roles -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

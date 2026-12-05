@@ -66,6 +66,7 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo DemoScript = new("demo-script.html", "Tpl_DemoScript");
     public static readonly TemplateInfo Faq = new("faq.html", "Tpl_Faq");
     public static readonly TemplateInfo SecurityPolicy = new("security-policy.html", "Tpl_SecurityPolicy");
+    public static readonly TemplateInfo Accessibility = new("accessibility.html", "Tpl_Accessibility");
     public static readonly TemplateInfo ImplementationNotes = new("implementation-notes.html", "Tpl_ImplementationNotes");
     public static readonly TemplateInfo Glossary = new("glossary.html", "Tpl_Glossary");
     public static readonly TemplateInfo GlossaryStd = new("glossary-std.html", "Tpl_GlossaryStd");
@@ -84,7 +85,7 @@ public sealed class TemplateCatalog
         FeatureSet, Features, FeatureFormat, Design, DesignArchitecture, DesignComponents, DesignSrcOrg,
         DesignUi, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes,
-        DemoScript, Faq, SecurityPolicy, ImplementationNotes, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
+        DemoScript, Faq, SecurityPolicy, Accessibility, ImplementationNotes, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
         ReviewMeetingChecklists, Postmortem, Sdm, License,
     ];
 
@@ -125,7 +126,7 @@ public sealed class TemplateCatalog
         ]),
         new("Group_Operations",
         [
-            new(Faq), new(SecurityPolicy), new(ImplementationNotes),
+            new(Faq), new(SecurityPolicy), new(Accessibility), new(ImplementationNotes),
         ]),
         new("Group_Continuous",
         [
@@ -169,7 +170,7 @@ public sealed class TemplateCatalog
         new(7,
         [
             new(Install), new(ReleaseNotes), new(UserGuide), new(DemoScript), new(Faq), new(SecurityPolicy),
-            new(ImplementationNotes),
+            new(Accessibility), new(ImplementationNotes),
         ]),
         new(null, [new(StatusReport), new(Postmortem)]),
     ];

@@ -69,6 +69,22 @@ public sealed class MarkdownExportTests
     }
 
     [Fact]
+    public void A_changelog_sample_becomes_headings_and_bullets_with_issue_numbers_as_text()
+    {
+        const string html = """
+            <h4><a href="https://REPOSITORY.example/compare/v1.3.1...v1.4.0">1.4.0</a>: YYYY-MM-DD</h4>
+            <h5>Added</h5>
+            <ul>
+             <li><a href="#">#1234</a> Offline mode</li>
+            </ul>
+            """;
+
+        var md = MarkdownExport.Convert(html, Page);
+
+        Assert.Contains("### [1.4.0](https://REPOSITORY.example/compare/v1.3.1...v1.4.0): YYYY-MM-DD\n\n#### Added\n\n- #1234 Offline mode", md);
+    }
+
+    [Fact]
     public void Text_and_inline_tags_in_a_box_stay_one_paragraph()
     {
         const string html = """

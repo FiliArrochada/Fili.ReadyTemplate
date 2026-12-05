@@ -269,6 +269,8 @@ internal static class MarkdownExport
             var inner = Norm(string.Concat(e.ChildNodes.Select(InlineNode))).Trim();
             return e.LocalName switch
             {
+                // href="#" marks a link the team fills in (an issue number): keep the text, not a link to this page.
+                "a" when e.GetAttribute("href") == "#" => inner,
                 "a" when e.GetAttribute("href") is string href => $"[{inner}]({Href(href)})",
                 "strong" or "b" when inner.Length > 0 => $"**{inner}**",
                 "em" or "i" when inner.Length > 0 => $"*{inner}*",

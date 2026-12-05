@@ -189,6 +189,215 @@
 </div>
 
 
+<div class="sample1">
+<div id="enroll-1">
+<h3>enroll-1: Enroll in a Section with Free Seats</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Purpose:</th>
+  <td>
+   Test that a student who meets the prerequisites can enroll in a
+   section that has free seats, and that the SIS record matches.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Verifies:</th>
+  <td><a href="use-cases.html#UC-20">UC-20</a> (basic flow)</td>
+ </tr>
+
+ <tr>
+  <th>Automation:</th>
+  <td>Automated: tests/e2e/enroll.spec.ts, every pull request</td>
+ </tr>
+
+ <tr>
+  <th>Prereq:</th>
+  <td>
+   <div>Student teststudent is signed in, and their enrollment window is open.</div>
+   <div>teststudent has passed every prerequisite of CS 101 and has no
+   timetable clash with section 101-A.</div>
+   <div>Section 101-A has at least one free seat.</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Test Data:</th>
+  <td>
+   <div>search = {CS 101, programming}</div>
+   <div>section = {101-A}</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Steps:</th>
+  <td>
+   <ol>
+    <li>perform Find course with search</li>
+    <li>see the sections of CS 101 with their free seats</li>
+    <li>choose section</li>
+    <li>click Confirm</li>
+    <li>see the updated timetable</li>
+    <li>verify section 101-A is in the timetable and has one free seat fewer</li>
+    <li>verify the SIS record shows the enrollment</li>
+    <li>verify a confirmation notification was sent</li>
+   </ol>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Notes and Questions:</th>
+  <td>
+   <ul>
+    <li>Clicking Confirm twice must not enroll the student twice.</li>
+    <li>Extension 4a (missing prerequisite) needs its own test case.</li>
+   </ul>
+  </td>
+ </tr>
+
+</table>
+</div>
+</div>
+
+
+<div class="sample1">
+<div id="enroll-2">
+<h3>enroll-2: Section Is Full</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Purpose:</th>
+  <td>
+   Test that a student who chooses a full section is offered a place
+   on the wait-list, and that no enrollment is recorded.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Verifies:</th>
+  <td><a href="use-cases.html#UC-20">UC-20</a> (extension 3a)</td>
+ </tr>
+
+ <tr>
+  <th>Automation:</th>
+  <td>Automated: tests/e2e/enroll.spec.ts, every pull request</td>
+ </tr>
+
+ <tr>
+  <th>Prereq:</th>
+  <td>
+   <div>Student teststudent is signed in, and their enrollment window is open.</div>
+   <div>Section 101-A has no free seats and 3 students on its wait-list.</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Test Data:</th>
+  <td>
+   <div>section = {101-A}</div>
+   <div>answer = {join wait-list, cancel}</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Steps:</th>
+  <td>
+   <ol>
+    <li>perform Find course with CS 101</li>
+    <li>see section 101-A shown as full, with its capacity and wait-list length</li>
+    <li>choose section</li>
+    <li>see the offer of a place on the wait-list</li>
+    <li>give answer</li>
+    <li>verify the timetable and the SIS record show no enrollment in 101-A</li>
+    <li>verify the student is fourth on the wait-list only if they joined it</li>
+   </ol>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Notes and Questions:</th>
+  <td>
+   <ul>
+    <li>This is the acceptance test written as a scenario in UC-20.</li>
+    <li>Is "full" announced to screen-reader users, not only shown in color?</li>
+   </ul>
+  </td>
+ </tr>
+
+</table>
+</div>
+</div>
+
+
+<div class="sample1">
+<div id="enroll-3">
+<h3>enroll-3: SIS Does Not Answer</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Purpose:</th>
+  <td>
+   Test that when the SIS does not answer, the seat is held for 15
+   minutes, the student is told the request is pending, and is later
+   notified of the result.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Verifies:</th>
+  <td><a href="use-cases.html#UC-20">UC-20</a> (extension *a)</td>
+ </tr>
+
+ <tr>
+  <th>Automation:</th>
+  <td>Automated: tests/e2e/enroll.spec.ts with a stubbed SIS, nightly</td>
+ </tr>
+
+ <tr>
+  <th>Prereq:</th>
+  <td>
+   <div>Student teststudent is signed in, and their enrollment window is open.</div>
+   <div>Section 101-A has free seats.</div>
+   <div>The SIS stub is set to not answer until the test releases it.</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Test Data:</th>
+  <td>
+   <div>section = {101-A}</div>
+   <div>sisAnswerAfter = {1 minute, 20 minutes}</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Steps:</th>
+  <td>
+   <ol>
+    <li>perform Find course with CS 101</li>
+    <li>choose section</li>
+    <li>click Confirm</li>
+    <li>see that the request is pending</li>
+    <li>verify the seat is held and section 101-A has one free seat fewer</li>
+    <li>release the SIS stub after sisAnswerAfter</li>
+    <li>verify the student is notified of the result, and the timetable matches the SIS record</li>
+   </ol>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Notes and Questions:</th>
+  <td>
+   <ul>
+    <li>With 20 minutes the hold has expired: is the seat released before the SIS answers?</li>
+    <li>Planned for release 1.1; see the use case slices.</li>
+   </ul>
+  </td>
+ </tr>
+
+</table>
+</div>
+</div>
+
+
 <div id="unique-test-case-id1">
 <h3>unique-test-case-id1: Test Case Title</h3>
 

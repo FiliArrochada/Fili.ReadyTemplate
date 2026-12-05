@@ -18,14 +18,14 @@
     <a href="../test-suite.html">Conjunto de testes</a> &gt; Casos de teste</h2>
 
  <div id="releaseinfo">
- <h3>InformaÃ§Ã£o da versÃ£o</h3>
+ <h3>Informação da versão</h3>
   <table border="1" cellpadding="3" cellspacing="2" class="axial">
   <tr>
    <th>Projeto:</th> 
    <td><a href="../index.html">NOME-DO-PROJETO</a></td> 
   </tr>
   <tr>
-   <th>NÃºmero interno da versÃ£o:</th> 
+   <th>Número interno da versão:</th> 
    <td>X.Y.Z</td> 
   </tr>
   <tr>
@@ -43,20 +43,20 @@
  A FAZER: Escrevam um caso de teste por bloco, usando o <a
  href="../test-case-format.html">formato de caso de teste</a>, e listem cada um
  no <a href="../test-suite.html">conjunto de testes</a>.  Nos testes automatizados,
- mantenham os passos curtos e deixem que o cÃ³digo de teste seja a especificaÃ§Ã£o
+ mantenham os passos curtos e deixem que o código de teste seja a especificação
  detalhada; usem o mesmo id no nome ou na etiqueta (tag) do teste.
 </div>
 
 
 <div class="sample1">
 <div id="login-1">
-<h3>login-1: InÃ­cio de sessÃ£o de um utilizador normal</h3>
+<h3>login-1: Início de sessão de um utilizador normal</h3>
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Objetivo:</th>
   <td>
-   Testar que os utilizadores conseguem iniciar sessÃ£o com o nome de utilizador ou o
-   endereÃ§o de email corretos e a sua palavra-passe.
+   Testar que os utilizadores conseguem iniciar sessão com o nome de utilizador ou o
+   endereço de email corretos e a sua palavra-passe.
   </td>
  </tr>
 
@@ -66,16 +66,16 @@
  </tr>
 
  <tr>
-  <th>AutomatizaÃ§Ã£o:</th>
+  <th>Automatização:</th>
   <td>Automatizado: tests/e2e/login.spec.ts, em cada pull request</td>
  </tr>
 
  <tr>
-  <th>PrÃ©-requisitos:</th>
+  <th>Pré-requisitos:</th>
   <td>
-   <div>O utilizador ainda nÃ£o tem sessÃ£o iniciada.</div>
-   <div>O utilizador testuser existe, Ã© criado pela fixture de teste, e a
-   conta estÃ¡ em situaÃ§Ã£o regular.</div>
+   <div>O utilizador ainda não tem sessão iniciada.</div>
+   <div>O utilizador testuser existe, é criado pela fixture de teste, e a
+   conta está em situação regular.</div>
   </td>
  </tr>
 
@@ -83,7 +83,7 @@
   <th>Dados de teste:</th>
   <td>
    <div>usernameOrEmail = {testuser, bogususer, testuser@example.com, test@user@example.com, vazio}</div>
-   <div>password = {vÃ¡lida, invÃ¡lida, vazia}</div>
+   <div>password = {válida, inválida, vazia}</div>
   </td>
  </tr>
 
@@ -95,8 +95,8 @@
     <li>introduzir usernameOrEmail</li>
     <li>introduzir password</li>
     <li>clicar em Login</li>
-    <li>ver a pÃ¡gina dos termos de utilizaÃ§Ã£o</li>
-    <li>clicar em Agree no fundo da pÃ¡gina</li>
+    <li>ver a página dos termos de utilização</li>
+    <li>clicar em Agree no fundo da página</li>
     <li>clicar em Submit</li>
     <li>ver PersonalPage</li>
     <li>verificar que a mensagem de boas-vindas mostra o nome de utilizador correto</li>
@@ -108,11 +108,11 @@
   <th>Notas e perguntas:</th>
   <td>
    <ul>
-    <li>Assume-se que o utilizador ainda nÃ£o aceitou os termos de utilizaÃ§Ã£o.</li>
-    <li>Um nome de utilizador invÃ¡lido e uma palavra-passe invÃ¡lida tÃªm de dar a mesma
-    mensagem, para que nÃ£o seja possÃ­vel enumerar contas.</li>
-    <li>O cookie de sessÃ£o estÃ¡ marcado como Secure, HttpOnly e SameSite?</li>
-    <li>Ã‰ possÃ­vel concluir todo o fluxo apenas com o teclado?</li>
+    <li>Assume-se que o utilizador ainda não aceitou os termos de utilização.</li>
+    <li>Um nome de utilizador inválido e uma palavra-passe inválida têm de dar a mesma
+    mensagem, para que não seja possível enumerar contas.</li>
+    <li>O cookie de sessão está marcado como Secure, HttpOnly e SameSite?</li>
+    <li>É possível concluir todo o fluxo apenas com o teclado?</li>
    </ul>
   </td>
  </tr>
@@ -124,13 +124,13 @@
 
 <div class="sample1">
 <div id="login-2">
-<h3>login-2: InÃ­cio de sessÃ£o de um utilizador bloqueado</h3>
+<h3>login-2: Início de sessão de um utilizador bloqueado</h3>
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
   <th>Objetivo:</th>
   <td>
-   Testar que um utilizador bloqueado por um moderador nÃ£o consegue
-   iniciar sessÃ£o.  Deve ver uma mensagem a indicar que foi bloqueado.
+   Testar que um utilizador bloqueado por um moderador não consegue
+   iniciar sessão.  Deve ver uma mensagem a indicar que foi bloqueado.
   </td>
  </tr>
 
@@ -140,14 +140,14 @@
  </tr>
 
  <tr>
-  <th>AutomatizaÃ§Ã£o:</th>
+  <th>Automatização:</th>
   <td>Automatizado: tests/e2e/login.spec.ts, todas as noites</td>
  </tr>
 
  <tr>
-  <th>PrÃ©-requisitos:</th>
+  <th>Pré-requisitos:</th>
   <td>
-   <div>O utilizador ainda nÃ£o tem sessÃ£o iniciada.</div>
+   <div>O utilizador ainda não tem sessão iniciada.</div>
    <div>O utilizador testuser2 existe e foi bloqueado</div>
   </td>
  </tr>
@@ -156,7 +156,7 @@
   <th>Dados de teste:</th>
   <td>
    <div>usernameOrEmail = {testuser2, testuser2@example.com}</div>
-   <div>password = {vÃ¡lida}</div>
+   <div>password = {válida}</div>
   </td>
  </tr>
 
@@ -169,7 +169,7 @@
     <li>introduzir password</li>
     <li>clicar em Login</li>
     <li>ver LoginPage</li>
-    <li>verificar que a mensagem de aviso Ã© a mensagem de conta bloqueada</li>
+    <li>verificar que a mensagem de aviso é a mensagem de conta bloqueada</li>
    </ol>
   </td>
  </tr>
@@ -178,7 +178,7 @@
   <th>Notas e perguntas:</th>
   <td>
    <ul>
-    <li>A mensagem de conta bloqueada Ã© anunciada aos utilizadores de leitores de ecrÃ£?</li>
+    <li>A mensagem de conta bloqueada é anunciada aos utilizadores de leitores de ecrã?</li>
     <li>A tentativa de acesso de uma conta bloqueada fica registada no registo de auditoria?</li>
    </ul>
   </td>
@@ -189,8 +189,217 @@
 </div>
 
 
+<div class="sample1">
+<div id="enroll-1">
+<h3>enroll-1: Inscrição numa turma com vagas livres</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Objetivo:</th>
+  <td>
+   Testar que um estudante que cumpre as precedências consegue
+   inscrever-se numa turma com vagas livres, e que o registo do SIE coincide.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Verifica:</th>
+  <td><a href="../use-cases.html#UC-20">UC-20</a> (fluxo básico)</td>
+ </tr>
+
+ <tr>
+  <th>Automatização:</th>
+  <td>Automatizado: tests/e2e/enroll.spec.ts, em cada pull request</td>
+ </tr>
+
+ <tr>
+  <th>Pré-requisitos:</th>
+  <td>
+   <div>O estudante teststudent tem sessão iniciada e o seu período de inscrição está aberto.</div>
+   <div>O teststudent cumpre todas as precedências do curso CS 101 e não tem
+   sobreposição de horário com a turma 101-A.</div>
+   <div>A turma 101-A tem pelo menos uma vaga livre.</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Dados de teste:</th>
+  <td>
+   <div>search = {CS 101, programação}</div>
+   <div>section = {101-A}</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Passos:</th>
+  <td>
+   <ol>
+    <li>executar Encontrar curso com search</li>
+    <li>ver as turmas do curso CS 101 com as respetivas vagas livres</li>
+    <li>escolher section</li>
+    <li>clicar em Confirm</li>
+    <li>ver o horário atualizado</li>
+    <li>verificar que a turma 101-A está no horário e tem menos uma vaga livre</li>
+    <li>verificar que o registo do SIE mostra a inscrição</li>
+    <li>verificar que foi enviada uma notificação de confirmação</li>
+   </ol>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>Clicar duas vezes em Confirm não pode inscrever o estudante duas vezes.</li>
+    <li>A extensão 4a (falta uma precedência) precisa do seu próprio caso de teste.</li>
+   </ul>
+  </td>
+ </tr>
+
+</table>
+</div>
+</div>
+
+
+<div class="sample1">
+<div id="enroll-2">
+<h3>enroll-2: A turma está cheia</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Objetivo:</th>
+  <td>
+   Testar que a um estudante que escolhe uma turma cheia é oferecido um
+   lugar na lista de espera, e que não é registada nenhuma inscrição.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Verifica:</th>
+  <td><a href="../use-cases.html#UC-20">UC-20</a> (extensão 3a)</td>
+ </tr>
+
+ <tr>
+  <th>Automatização:</th>
+  <td>Automatizado: tests/e2e/enroll.spec.ts, em cada pull request</td>
+ </tr>
+
+ <tr>
+  <th>Pré-requisitos:</th>
+  <td>
+   <div>O estudante teststudent tem sessão iniciada e o seu período de inscrição está aberto.</div>
+   <div>A turma 101-A não tem vagas livres e tem 3 estudantes na lista de espera.</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Dados de teste:</th>
+  <td>
+   <div>section = {101-A}</div>
+   <div>answer = {entrar na lista de espera, cancelar}</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Passos:</th>
+  <td>
+   <ol>
+    <li>executar Encontrar curso com CS 101</li>
+    <li>ver a turma 101-A marcada como cheia, com a capacidade e o tamanho da lista de espera</li>
+    <li>escolher section</li>
+    <li>ver a oferta de um lugar na lista de espera</li>
+    <li>dar answer</li>
+    <li>verificar que o horário e o registo do SIE não mostram nenhuma inscrição na 101-A</li>
+    <li>verificar que o estudante é o quarto na lista de espera apenas se tiver entrado nela</li>
+   </ol>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>É o teste de aceitação escrito como cenário no UC-20.</li>
+    <li>O estado de turma cheia é anunciado aos utilizadores de leitores de ecrã, e não apenas mostrado pela cor?</li>
+   </ul>
+  </td>
+ </tr>
+
+</table>
+</div>
+</div>
+
+
+<div class="sample1">
+<div id="enroll-3">
+<h3>enroll-3: O SIE não responde</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Objetivo:</th>
+  <td>
+   Testar que, quando o SIE não responde, a vaga fica reservada durante 15
+   minutos, o estudante é informado de que o pedido está pendente e é
+   notificado mais tarde do resultado.
+  </td>
+ </tr>
+
+ <tr>
+  <th>Verifica:</th>
+  <td><a href="../use-cases.html#UC-20">UC-20</a> (extensão *a)</td>
+ </tr>
+
+ <tr>
+  <th>Automatização:</th>
+  <td>Automatizado: tests/e2e/enroll.spec.ts com um SIE simulado, todas as noites</td>
+ </tr>
+
+ <tr>
+  <th>Pré-requisitos:</th>
+  <td>
+   <div>O estudante teststudent tem sessão iniciada e o seu período de inscrição está aberto.</div>
+   <div>A turma 101-A tem vagas livres.</div>
+   <div>O SIE simulado está configurado para não responder até o teste o libertar.</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Dados de teste:</th>
+  <td>
+   <div>section = {101-A}</div>
+   <div>sisAnswerAfter = {1 minuto, 20 minutos}</div>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Passos:</th>
+  <td>
+   <ol>
+    <li>executar Encontrar curso com CS 101</li>
+    <li>escolher section</li>
+    <li>clicar em Confirm</li>
+    <li>ver que o pedido está pendente</li>
+    <li>verificar que a vaga está reservada e que a turma 101-A tem menos uma vaga livre</li>
+    <li>libertar o SIE simulado ao fim de sisAnswerAfter</li>
+    <li>verificar que o estudante é notificado do resultado e que o horário coincide com o registo do SIE</li>
+   </ol>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Notas e perguntas:</th>
+  <td>
+   <ul>
+    <li>Com 20 minutos a reserva já expirou: a vaga é libertada antes de o SIE responder?</li>
+    <li>Previsto para a versão 1.1; consultem as fatias do caso de uso.</li>
+   </ul>
+  </td>
+ </tr>
+
+</table>
+</div>
+</div>
+
+
 <div id="unique-test-case-id1">
-<h3>unique-test-case-id1: TÃ­tulo do caso de teste</h3>
+<h3>unique-test-case-id1: Título do caso de teste</h3>
 
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
@@ -206,12 +415,12 @@
  </tr>
 
  <tr>
-  <th>AutomatizaÃ§Ã£o:</th>
+  <th>Automatização:</th>
   <td>Automatizado: CAMINHO-OU-NOME-DO-TESTE | Manual: MOTIVO</td>
  </tr>
 
  <tr>
-  <th>PrÃ©-requisitos:</th>
+  <th>Pré-requisitos:</th>
   <td>
    
   </td>
@@ -253,7 +462,7 @@
 
 
 <div id="unique-test-case-id2">
-<h3>unique-test-case-id2: TÃ­tulo do caso de teste</h3>
+<h3>unique-test-case-id2: Título do caso de teste</h3>
 
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
@@ -269,12 +478,12 @@
  </tr>
 
  <tr>
-  <th>AutomatizaÃ§Ã£o:</th>
+  <th>Automatização:</th>
   <td>Automatizado: CAMINHO-OU-NOME-DO-TESTE | Manual: MOTIVO</td>
  </tr>
 
  <tr>
-  <th>PrÃ©-requisitos:</th>
+  <th>Pré-requisitos:</th>
   <td>
    FRASES
   </td>
@@ -316,7 +525,7 @@
 
 
 <div id="unique-test-case-id3">
-<h3>unique-test-case-id3: TÃ­tulo do caso de teste</h3>
+<h3>unique-test-case-id3: Título do caso de teste</h3>
 
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
@@ -332,12 +541,12 @@
  </tr>
 
  <tr>
-  <th>AutomatizaÃ§Ã£o:</th>
+  <th>Automatização:</th>
   <td>Automatizado: CAMINHO-OU-NOME-DO-TESTE | Manual: MOTIVO</td>
  </tr>
 
  <tr>
-  <th>PrÃ©-requisitos:</th>
+  <th>Pré-requisitos:</th>
   <td>
    FRASES
   </td>
@@ -379,7 +588,7 @@
 
 
 <div id="unique-test-case-id4">
-<h3>unique-test-case-id4: TÃ­tulo do caso de teste</h3>
+<h3>unique-test-case-id4: Título do caso de teste</h3>
 
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
@@ -395,12 +604,12 @@
  </tr>
 
  <tr>
-  <th>AutomatizaÃ§Ã£o:</th>
+  <th>Automatização:</th>
   <td>Automatizado: CAMINHO-OU-NOME-DO-TESTE | Manual: MOTIVO</td>
  </tr>
 
  <tr>
-  <th>PrÃ©-requisitos:</th>
+  <th>Pré-requisitos:</th>
   <td>
    FRASES
   </td>
@@ -442,7 +651,7 @@
 
 
 <div id="unique-test-case-id5">
-<h3>unique-test-case-id5: TÃ­tulo do caso de teste</h3>
+<h3>unique-test-case-id5: Título do caso de teste</h3>
 
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
@@ -458,12 +667,12 @@
  </tr>
 
  <tr>
-  <th>AutomatizaÃ§Ã£o:</th>
+  <th>Automatização:</th>
   <td>Automatizado: CAMINHO-OU-NOME-DO-TESTE | Manual: MOTIVO</td>
  </tr>
 
  <tr>
-  <th>PrÃ©-requisitos:</th>
+  <th>Pré-requisitos:</th>
   <td>
    FRASES
   </td>
@@ -505,7 +714,7 @@
 
 
 <div id="unique-test-case-id6">
-<h3>unique-test-case-id6: TÃ­tulo do caso de teste</h3>
+<h3>unique-test-case-id6: Título do caso de teste</h3>
 
 <table border="1" cellpadding="3" cellspacing="2" class="axial">
  <tr>
@@ -521,12 +730,12 @@
  </tr>
 
  <tr>
-  <th>AutomatizaÃ§Ã£o:</th>
+  <th>Automatização:</th>
   <td>Automatizado: CAMINHO-OU-NOME-DO-TESTE | Manual: MOTIVO</td>
  </tr>
 
  <tr>
-  <th>PrÃ©-requisitos:</th>
+  <th>Pré-requisitos:</th>
   <td>
    FRASES
   </td>

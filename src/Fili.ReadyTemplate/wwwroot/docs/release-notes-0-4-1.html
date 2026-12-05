@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../templates/css/inst.css" />
+ <link rel="stylesheet" href="../templates/css/print.css" media="print" />
+ <title>Fili.ReadyTemplate 0.4.1: Release Notes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Fili.ReadyTemplate 0.4.1: Release Notes</h2>
+
+<div class="app">
+<div class="readyset">
+
+ <div id="releaseinfo">
+ <h3>Product Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="../index.html">Fili.ReadyTemplate</a>, a continuation of ReadySET</td>
+  </tr>
+  <tr>
+   <th>Release Number:</th>
+   <td>0.4.1</td>
+  </tr>
+  <tr>
+   <th>Release Date:</th>
+   <td>2026/12/05</td>
+  </tr>
+  <tr>
+   <th>Previous Release:</th>
+   <td><a href="release-notes-0-4-0.html">0.4.0</a></td>
+  </tr>
+  <tr>
+   <th>Customer Support:</th>
+   <td>Questions and problem reports go to the
+       <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">issue tracker</a>.</td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="introduction">
+ <h3>Introduction</h3>
+
+ <p>This release adds an <strong>operations runbook and on-call</strong> template, links the
+ runbook, privacy notice and traceability matrix from the pages that talk about them, and grows
+ the <strong>Portuguese content</strong> from 7 to 34 templates: both glossaries, the proposal,
+ requirements, plan, design and its worksheets, the use case and test pages, the release checklist
+ and the project-management pages.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="whatsnew">
+ <h3>What's New?</h3>
+
+ <ul>
+  <li><strong>New template: operations runbook and on-call.</strong> The
+  <a href="../templates/runbook.html">runbook</a> holds the on-call rota and escalation, a page
+  per alert (what it means, first checks, likely causes, mitigation, when to escalate), routine
+  procedures such as deploying, rolling back, scaling and restoring from backup, and how incidents
+  are declared, run and reviewed. These procedures used to sit in the implementation notes, which
+  now summarise them and link to the runbook.</li>
+
+  <li><strong>Links.</strong> The runbook is linked from the security design, the release
+  checklist, the plan and status report, resource needs, the risk list and the incident review;
+  the privacy notice from the FAQ and the persistence design; the traceability matrix from the
+  use case format, the test suite and the release checklist.</li>
+
+  <li><strong>Consistency.</strong> The implementation notes now give the same recovery point
+  objective and latency target as the design pages; the scalability page says an alert either
+  pages the person on call or opens a ticket, as the runbook does; and the runbook names the same
+  roles as the security policy for regulatory notifications.</li>
+
+  <li><strong>Portuguese copies.</strong> With the site set to Portuguese, 34 templates open in
+  European Portuguese: the seven from 0.4.0 plus the project and standard glossaries, the runbook,
+  the proposal, requirements specification, plan, design and its seven worksheets, the use cases,
+  use case format and suite, the QA plan, test suite and test cases, the release checklist, the
+  status report, resource needs, risks, legal issues, FAQ and implementation notes. EU law names
+  follow the official Portuguese texts. The copyright footnote and the "words of wisdom" box stay
+  in English.</li>
+
+  <li><strong>Glossary.</strong> Three new standard terms: runbook, on-call and incident
+  commander.</li>
+ </ul>
+
+ </div> <!-- /whatsnew -->
+
+
+ <div id="installation">
+ <h3>Installation and Upgrade Notes</h3>
+
+ <dl>
+
+ <dt>Installation</dt>
+
+ <dd>Unchanged: download the
+ <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">archive</a>
+ or clone the repository and copy <code>src/Fili.ReadyTemplate/wwwroot/templates</code> into
+ your project. For Portuguese, copy the <code>templates/pt</code> folder as well: the translated
+ pages link to the other templates one folder up.</dd>
+
+
+ <dt>Upgrading from 0.4.0</dt>
+
+ <dd>Copy <code>runbook.html</code> into your project, and <code>templates/pt</code> if you want
+ the Portuguese copies. If your implementation notes already hold your operational procedures,
+ keep them there or move them into the runbook; the
+ <a href="HOWTO-upgrade.html">upgrade guide</a> describes merging new template versions with a
+ vendor branch in git.</dd>
+
+
+ <dt>Version Compatibility</dt>
+
+ <dd>No element ids or anchors were removed or renamed. The implementation notes keep their
+ runbook and on-call section ids, now holding a summary and a link.</dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="recentchanges">
+ <h3>Recent Changes</h3>
+
+ <table>
+  <tr class="a"><th>Type</th><th>Summary</th></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: operations runbook and on-call</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Links to the runbook, privacy notice and traceability matrix from 13 pages</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>European Portuguese copies of 27 more templates, 34 in all</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Glossary terms for runbook, on-call and incident commander</td></tr>
+  <tr class="a"><td>DEFECT</td><td>Implementation notes and design pages gave different recovery and latency targets</td></tr>
+ </table>
+
+ </div> <!-- /recentchanges -->
+
+
+ <div id="knownproblems">
+ <h3>Known Problems and Workarounds</h3>
+
+ <ul>
+  <li>The regulatory sections reflect the law as of December 2026 and are not legal advice. Two EU
+  amendments that would change GDPR record keeping and cookie consent were still under
+  negotiation.</li>
+  <li>20 templates are not translated yet, among them the features, interview, test run, review,
+  install and user guide pages; they open in English with a note. Links from a Portuguese page to
+  one of them show the English page.</li>
+  <li>A Portuguese copy is a translation of the English page as of this release; a later change to
+  the English page reaches the copy only when the copy is updated.</li>
+ </ul>
+
+ </div> <!-- /knownproblems -->
+
+
+</div>
+</div>
+</body>
+</html>

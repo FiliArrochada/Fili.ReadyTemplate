@@ -92,6 +92,10 @@ the `<nav class="sitenav">` line at the top of a copied template; it is the site
 
 ## Release history
 
+- **0.4.1** (2026-12-05): a new operations runbook and on-call template, links to the runbook,
+  privacy notice and traceability matrix from the pages that mention them, and European
+  Portuguese copies of 34 templates. See
+  [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-4-1.html).
 - **0.4.0** (2026-12-05): new privacy notice and records of processing, and traceability matrix
   templates; a Security and compliance group on the browse page; European Portuguese copies of
   the seven templates newer than ReadySET. See

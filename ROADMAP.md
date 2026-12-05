@@ -15,37 +15,26 @@ TODO boxes, added to `TemplateCatalog`, both string tables and the static `brows
 them with `/revise-templates`, naming the new page explicitly; its `--expect` file lets the run pass
 with the new page as an intended addition.
 
-The decision records (`adr.html`) and the threat model worksheet (`threat-model.html`) exist, as
-children of Design, and the security policy (`security-policy.html`: private reporting, response
-times, coordinated disclosure, advisories, `security.txt`, CRA reporting) sits under Operations.
-The incident review and retrospective (`postmortem.html`: blameless incident review and iteration
-retrospective sharing one action-item table) sits under "Continuous or final". The accessibility
-statement and conformance report (`accessibility.html`: the public statement in the shape of the
-EU model statement, plus a criterion-by-criterion report) sits under Operations. The rest is
-ranked by risk and urgency first, then by how many reviews asked.
+Since 0.3.0 the set gained the decision records (`adr.html`, under Design), the traceability
+matrix (`traceability.html`, under the SRS), the incident review and retrospective
+(`postmortem.html`, under "Continuous or final"), and a "Security and compliance" group on the
+browse page holding the legal page, the threat model, the security policy, the privacy notice and
+records of processing (`privacy.html`) and the accessibility statement (`accessibility.html`).
+The rest is ranked by risk and urgency first, then by how many reviews asked.
 
-1. **Privacy notice and records of processing** [3]: personal data inventory, legal basis,
-   processors, retention; GDPR needs a document of its own beyond the legal checklist.
-2. **Traceability matrix** [3]: need to requirement to feature or use case to test to release,
-   so the SRS can stay short and coverage gaps become visible.
-3. **Operations runbook and on-call** [2]: alerts, dashboards, procedures; implementation notes
+1. **Operations runbook and on-call** [2]: alerts, dashboards, procedures; implementation notes
    and the scalability page now refer to one.
-4. **Split the incident review and the retrospective** [1], if either part grows past the page
+2. **Split the incident review and the retrospective** [1], if either part grows past the page
    budget: `postmortem.html` asks teams to delete the part they do not use on every copy.
-5. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
+3. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
    reporting platform and the Annex I duties would then move out of the security policy's
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
-6. Smaller worksheets, one request each: changelog (Keep a Changelog), definition of done, lean
+4. Smaller worksheets, one request each: changelog (Keep a Changelog), definition of done, lean
    canvas or opportunity assessment (discovery before the proposal), context diagram, interview
    consent form, research synthesis (affinity mapping), usability test plan and findings, design
    system or component inventory, content and UI-copy style guide, OKR tracking page, an optional
    privacy threat worksheet (LINDDUN) for data-heavy systems, and a pull-request template derived
    from the review checklist.
-
-A "Security and compliance" activity group on the browse page is probably warranted now that the
-security policy has joined the threat model (it would regroup `design-security.html`,
-`threat-model.html`, `security-policy.html` and `legal.html`); it is a structural change to the
-catalog, so it waits for a decision.
 
 ## Site and tooling
 
@@ -58,8 +47,11 @@ gate every deploy.
    template as a downloadable `.md`, generated at build time from the HTML so there is one source.
 3. **"Reviewed against regulation as of DATE"** [1]: a visible field on the legal and security
    templates, because the regulation they cite changes yearly.
-4. **Portuguese content** [1]: the new and changed text falls back to English; translating the
-   glossary first gives the most reuse, then the most-used templates (proposal, SRS, plan).
+4. **Portuguese content** [1]: the templates newer than ReadySET have Portuguese copies in
+   `templates/pt/` (they link with `../`, which the shell resolves from the culture folder); the
+   rest falls back to English. Translating the glossary next gives the most reuse, then the
+   most-used templates (proposal, SRS, plan). Keep the term list of the first copies (TODO is
+   "A FAZER", TIP is "DICA", plural imperative to the team).
 5. Remove the unused `.sticky` rules from the stylesheets.
 
 ## Content follow-ups
@@ -72,11 +64,14 @@ gate every deploy.
   approximate. Add 2023-named entries and keep the old ids as aliases so no link breaks.
 - **One home for the definition of done**: it is described in both `plan.html` and `sdm.html`;
   a dedicated worksheet (see above) would let both link to it.
-- **Link the accessibility statement from the rest of the set**: a release-checklist row
-  "accessibility statement and conformance report reviewed" (the new page's sample assumes one);
-  the deliverables row of `plan.html`, `proposal.html` and `resource-needs.html` to
-  `accessibility.html`; the `design-ui.html#accessibility` tip ("check which laws apply") to
-  `accessibility.html#regulatory`.
+- **Link the privacy page from the rest of the set**: the `faq.html` LINK-TO-PRIVACY-NOTICE
+  placeholder (as a note, since it stands for the project's own URL) and the data protection
+  mentions in `design-persistence.html` to `privacy.html#records`.
+- **Link the traceability matrix from the rest of the set**: `use-case-format.html#traceability`,
+  `test-suite.html` and the QA section of `release-checklist.html`.
+- **Re-verify the GDPR record-keeping exemption** once the "Omnibus IV" amendment (2025/0130(COD))
+  is in the Official Journal: it would widen Art. 30(5); the privacy page calls it a proposal.
+  Likewise the cookie-consent changes of the Digital Omnibus (2025/0360(COD)).
 - **Re-verify EN 301 549** once V4.1.1 (September 2026) is cited in the EU Official Journal
   (expected around January 2027); the accessibility page keeps a "check which version the law
   cites" qualifier until then.
@@ -84,9 +79,6 @@ gate every deploy.
   security policy itself, so it has no entry.
 - **Re-verify the disclosure standards** when ISO/IEC 29147 and 30111 publish their third
   editions; the security policy names them without a year until then.
-- **Portuguese copies** of `adr.html`, `threat-model.html`, `security-policy.html`,
-  `postmortem.html` and `accessibility.html`: their names are translated in the browse page, the
-  content falls back to English.
 
 Every template newer than ReadySET points its words-of-wisdom box at the archive index, since the
 archive has no page for it.

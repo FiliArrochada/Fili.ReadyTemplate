@@ -72,27 +72,9 @@ gate every deploy.
   approximate. Add 2023-named entries and keep the old ids as aliases so no link breaks.
 - **One home for the definition of done**: it is described in both `plan.html` and `sdm.html`;
   a dedicated worksheet (see above) would let both link to it.
-- **Link the new templates from the rest of the set**: `design-architecture.html` and
-  `design-src-org.html` (where decisions and `docs/adr/` are mentioned) to `adr.html`;
-  `release-checklist.html` (security gate) and `risks.html` (security risks, accepted risks) to
-  `threat-model.html`; `qa-plan.html` and `review-meeting-checklists.html` to the new
-  `glossary-std.html#trustboundary` entry.
-- **ADR details**: offer MADR's "Rejected" status in `adr.html`, `design.html` and
-  `all-in-one.html` together, and use one name for the log's first column ("Title" in `adr.html`,
-  "Decision" in `design.html`).
 - **Words-of-wisdom boxes on templates newer than ReadySET**: the archive has no page for them,
   so `adr.html` points at the index and `threat-model.html` at the security page. Pick one rule
   (probably the index) for every new template.
-- **Link the security policy from the rest of the set**: `release-checklist.html` (advisory
-  step), `release-notes.html` (security section), `implementation-notes.html` (patching) and
-  `qa-plan.html` (vulnerability handling) to `security-policy.html#advisories` or the page;
-  `legal.html#compliance` gets a CRA row linking to `security-policy.html#regulatory`.
-- **Link the incident review from the rest of the set**: the `release-checklist.html` tip and the
-  `design-scalability.html` error budget policy to `postmortem.html#incident`; the "Retrospectives"
-  rows (WBS 6.1) of `plan.html` and `status-report.html` to `postmortem.html#retrospective`.
-- **DORA metric names** [1]: the glossary and the methodology now follow dora.dev (five metrics,
-  "change fail rate", "failed deployment recovery time"); `status-report.html`, `qa-plan.html` and
-  `release-checklist.html` still use the older four-metric list or "change failure rate".
 - **Glossary**: a VEX entry once a second page uses the term. `security.txt` is defined in the
   security policy itself, so it has no entry.
 - **Re-verify the disclosure standards** when ISO/IEC 29147 and 30111 publish their third

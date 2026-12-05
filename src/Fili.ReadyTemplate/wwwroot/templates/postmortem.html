@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Incident Review and Retrospective</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.3.1</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Incident Review and Retrospective</h2>
+
+ <div id="releaseinfo">
+ <h3>Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Last Reviewed:</th>
+   <td>YEAR/MONTH/DAY by PERSONNAME</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="implementation-notes.html#incidents">Implementation Notes &gt; On-call and Incident Response</a>,
+         <a href="design-scalability.html#slos">Service level objectives</a>,
+         <a href="security-policy.html">Security Policy</a>,
+         <a href="plan.html#wbs">Project Plan &gt; Work breakdown</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>References:</th>
+   <td>
+    <div><a href="https://sre.google/sre-book/postmortem-culture/">Site Reliability Engineering, chapter 15: Postmortem Culture: Learning from Failure</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> This page is the team's record of
+  learning from what happened: an <a class="def"
+  href="glossary-std.html#incidentreview">incident review</a> (also
+  called a postmortem or post-incident review) after an incident, and a
+  short <a class="def" href="glossary-std.html#retrospective">retrospective</a>
+  at the end of each iteration.  Both follow the same blameless rules
+  and produce action items in the same format, tracked with the rest of
+  the work.  The <a href="implementation-notes.html#incidents">implementation
+  notes</a> describe how an incident is handled while it happens; this
+  page covers what the team learns afterwards.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Copy this page once per review.  Use <a href="#incident">Part 1</a>
+  after an incident or near miss that meets the criteria below; use <a
+  href="#retrospective">Part 2</a> at the end of every iteration or
+  release.  Delete the part you do not use.  Answer the standing questions
+  (shared rules, when a review is required, who reviews it, when
+  retrospectives happen) once; later copies keep those answers.  Keep
+  each review short: one or two pages are usually enough, and a review
+  finished this week is worth more than a complete one next month.
+ </div>
+
+
+ <div id="principles">
+ <h3>Shared Rules</h3>
+
+ <dl>
+  <dt>What does "blameless" mean for us?</dt>
+
+  <dd class="sample1">We assume everyone acted in good faith with the
+  information, time and tools they had.  We ask what made an action
+  seem reasonable at the time, not who made a mistake.  We do not name
+  people as a cause, and "human error" is never the end of an
+  analysis: we ask what allowed the error to have an impact.  Nothing
+  written here is used in performance reviews.  Reviews are shared with
+  the whole team and ROLES-OR-GROUPS, without personal or customer
+  data.</dd>
+
+
+  <dt>How are action items written and tracked?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Action</th><th>Type</th><th>Owner</th><th>Priority</th><th>Due</th><th>Tracking link</th></tr>
+    <tr><td>Alert when the queue is older than 10 minutes</td><td>Detect</td><td>PERSONNAME</td><td>P1</td><td>YYYY-MM-DD</td><td>ISSUE-LINK</td></tr>
+    <tr><td>Add a canary stage to the deployment pipeline</td><td>Prevent</td><td>PERSONNAME</td><td>P2</td><td>YYYY-MM-DD</td><td>ISSUE-LINK</td></tr>
+    <tr><td>Document the rollback in the runbook</td><td>Mitigate</td><td>PERSONNAME</td><td>P2</td><td>YYYY-MM-DD</td><td>ISSUE-LINK</td></tr>
+   </table>
+  </dd>
+
+  <dd>Every action has one owner, a due date and an entry in the <a
+  class="def" href="glossary-std.html#issuetracker">issue tracker</a>,
+  where it is prioritised with the other work.  Type says whether it
+  makes the problem less likely (prevent), faster to notice (detect)
+  or less harmful (mitigate); a retrospective may also use "process".
+  Prefer a few specific actions that will be done over a long list.</dd>
+ </dl>
+ </div> <!-- /principles -->
+
+
+ <div id="incident">
+ <h3>Part 1: Incident Review</h3>
+
+ <dl>
+  <dt id="required">When is an incident review required?</dt>
+
+  <dd class="sample1">For every SEV-LEVEL incident and above; when an
+  incident burns more than N% of an <a class="def"
+  href="glossary-std.html#errorbudget">error budget</a>; when data is
+  lost or exposed; when detection depended on a user report rather than
+  monitoring; for every security incident; and for a near miss that
+  could have met one of these criteria.  Anyone on the team may ask for
+  a review of any other event.</dd>
+
+
+  <dt id="summary">What happened, in three or four sentences?</dt>
+
+  <dd class="sample1">On YYYY-MM-DD, from HH:MM to HH:MM UTC, about N%
+  of checkout requests failed after a configuration change removed a
+  database connection limit.  Monitoring paged the on-call engineer
+  after 12 minutes; rolling back the change restored service.  No data
+  was lost.</dd>
+
+
+  <dt id="impact">What was the impact?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+    <tr><th>Users affected:</th><td class="sample1">About N users, or N% of requests, in REGION</td></tr>
+    <tr><th>Duration:</th><td class="sample1">N minutes of user impact</td></tr>
+    <tr><th>SLO and error budget:</th><td class="sample1">N% of the monthly budget of the <a class="def" href="glossary-std.html#slo">SLO</a> SLO-NAME used</td></tr>
+    <tr><th>Data:</th><td class="sample1">None lost or exposed, or WHAT, HOW MANY RECORDS, WHOSE</td></tr>
+    <tr><th>Other:</th><td class="sample1">Support tickets, service credits, contractual or regulatory consequences</td></tr>
+   </table>
+  </dd>
+
+
+  <dt id="timeline">What happened when?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Time (UTC)</th><th>Event</th></tr>
+    <tr><td>HH:MM</td><td>Change CHANGE-ID deployed (start of impact)</td></tr>
+    <tr><td>HH:MM</td><td>Error-rate alert pages the on-call engineer (detection)</td></tr>
+    <tr><td>HH:MM</td><td>Incident declared in CHANNEL; incident commander named (response)</td></tr>
+    <tr><td>HH:MM</td><td>Change rolled back; error rate back to normal (mitigation)</td></tr>
+    <tr><td>HH:MM</td><td>Connection limit restored and released (resolution)</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample1">Time to detect: 12 minutes; to mitigate: N minutes (from start of impact).</dd>
+
+
+  <dt id="factors">What contributed to the incident, and to its
+  impact?</dt>
+
+  <dd class="sample1">The configuration schema allowed an empty
+  connection limit; the change was reviewed, but the review did not show
+  the resulting value; the staging load was too small to exhaust
+  connections; the dashboard grouped errors by service, which hid which
+  endpoint failed.</dd>
+
+  <dd>List several factors, technical and organisational, rather than a
+  single root cause: incidents usually need more than one condition.
+  For each factor, ask why it was possible and why it was not caught
+  earlier.</dd>
+
+
+  <dt id="learned">What went well, what went badly, and where did we get
+  lucky?</dt>
+
+  <dd class="sample1">Went well: the alert fired, and the rollback took
+  two minutes.  Went badly: nobody knew who owned the configuration
+  file.  Lucky: the change was deployed outside peak hours.</dd>
+
+
+  <dt id="incidentactions">What actions will we take?</dt>
+
+  <dd>Use the <a href="#principles">action item table</a>.  Include
+  detect and mitigate actions, not only prevent.</dd>
+
+
+  <dt id="security">Was it a security incident?  (if applicable)</dt>
+
+  <dd class="sample1">No.</dd>
+
+  <dd class="sample2">Yes: handled under the <a
+  href="security-policy.html">security policy</a>.  ROLE decided on
+  DATE whether a regulatory notification was required (see <a
+  href="security-policy.html#regulatory">Regulatory Reporting</a>), and
+  whether affected users must be informed.  This review is restricted
+  until the fix and any advisory are published.</dd>
+
+
+  <dt id="followup">Who reviews this, where is it kept, and when are the
+  actions checked?</dt>
+
+  <dd class="sample1">AUTHOR-ROLE (usually the incident commander)
+  drafts it within N WORKING DAYS of resolution; REVIEWER-ROLE reviews
+  it with the people involved.  The final version is stored in
+  LOCATION and summarised at the next TEAM-MEETING.  Open actions are
+  checked at every iteration retrospective until done or explicitly
+  dropped, with the reason recorded.</dd>
+ </dl>
+
+ <div class="tip">
+  TIP: Write the timeline from chat logs, alerts and deployment records
+  while they are fresh.  A review is finished when its actions are in
+  the tracker, not when the document is complete.
+ </div>
+ </div> <!-- /incident -->
+
+
+ <div id="retrospective">
+ <h3>Part 2: Iteration Retrospective</h3>
+
+ <dl>
+  <dt id="cadence">When do we hold retrospectives, and for how
+  long?</dt>
+
+  <dd class="sample1">At the end of every iteration, for at most N
+  MINUTES, with the whole team.  The facilitator rotates.</dd>
+
+
+  <dt id="previous">Were the previous actions done, and did they
+  help?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Action</th><th>Status</th><th>Effect</th></tr>
+    <tr><td>Pair on every database migration</td><td>Done</td><td>No migration rollbacks this iteration; keep</td></tr>
+    <tr><td>Alert when the queue is older than 10 minutes</td><td>Not started</td><td>Still needed; carried over, new due date</td></tr>
+   </table>
+  </dd>
+
+
+  <dt id="format">What went well, what should change, and what will we
+  try?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="axial">
+    <tr><th>Went well:</th><td class="sample1">Small pull requests were reviewed within a day</td></tr>
+    <tr><th>To change:</th><td class="sample1">Stories reached "done" without updated user documentation</td></tr>
+    <tr><th>To try:</th><td class="sample1">Add the user documentation to the definition of done for one iteration, then decide</td></tr>
+   </table>
+  </dd>
+
+
+  <dt id="outcomes">Are we reaching the outcomes we planned?  (if the
+  plan asks for an outcome review)</dt>
+
+  <dd class="sample1">Success metric METRIC-NAME: target TARGET, now
+  VALUE, trend UP-OR-DOWN.  See the <a
+  href="proposal.html#successmetrics">success metrics</a> and the
+  reflection step of the <a href="plan.html#wbs">project plan</a>.
+  Decision: CONTINUE, ADJUST OR STOP.</dd>
+
+
+  <dt id="retroactions">What will we change in the next iteration?</dt>
+
+  <dd>At most N actions, usually one to three, in the action item table
+  format.  An experiment says how we will know whether it worked.</dd>
+ </dl>
+
+ <div class="tip">
+  TIP: If the same problem appears in three retrospectives in a row,
+  the action is not working.  Change the action, make it smaller, or
+  raise the problem with whoever can remove its cause.
+ </div>
+ </div> <!-- /retrospective -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

@@ -72,6 +72,7 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo StatusReport = new("status-report.html", "Tpl_StatusReport");
     public static readonly TemplateInfo ReviewMeetingNotes = new("review-meeting-notes.html", "Tpl_ReviewMeetingNotes");
     public static readonly TemplateInfo ReviewMeetingChecklists = new("review-meeting-checklists.html", "Tpl_ReviewMeetingChecklists");
+    public static readonly TemplateInfo Postmortem = new("postmortem.html", "Tpl_Postmortem");
     public static readonly TemplateInfo Sdm = new("sdm.html", "Tpl_Sdm");
     public static readonly TemplateInfo License = new("readyset-license.html", "Tpl_License");
 
@@ -84,7 +85,7 @@ public sealed class TemplateCatalog
         DesignUi, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes,
         DemoScript, Faq, SecurityPolicy, ImplementationNotes, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
-        ReviewMeetingChecklists, Sdm, License,
+        ReviewMeetingChecklists, Postmortem, Sdm, License,
     ];
 
     public IReadOnlyList<ActivityGroup> ByActivity { get; } =
@@ -131,6 +132,7 @@ public sealed class TemplateCatalog
             new(Glossary, new TemplateNode(GlossaryStd)),
             new(StatusReport),
             new(ReviewMeetingNotes, new TemplateNode(ReviewMeetingChecklists)),
+            new(Postmortem),
             new(Sdm),
         ]),
     ];
@@ -169,7 +171,7 @@ public sealed class TemplateCatalog
             new(Install), new(ReleaseNotes), new(UserGuide), new(DemoScript), new(Faq), new(SecurityPolicy),
             new(ImplementationNotes),
         ]),
-        new(null, [new(StatusReport)]),
+        new(null, [new(StatusReport), new(Postmortem)]),
     ];
 
     /// <summary>Every resource key the catalog expects the string tables to define.</summary>

@@ -123,6 +123,7 @@
   <data name="Tpl_DemoScript" xml:space="preserve"><value>Demo script</value></data>
   <data name="Tpl_Faq" xml:space="preserve"><value>FAQ / troubleshooting guide</value></data>
   <data name="Tpl_SecurityPolicy" xml:space="preserve"><value>Security policy</value></data>
+  <data name="Tpl_Postmortem" xml:space="preserve"><value>Incident review and retrospective</value></data>
   <data name="Tpl_ImplementationNotes" xml:space="preserve"><value>Implementation notes</value></data>
   <data name="Tpl_Glossary" xml:space="preserve"><value>Glossary</value></data>
   <data name="Tpl_GlossaryStd" xml:space="preserve"><value>Glossary: standard terms</value></data>

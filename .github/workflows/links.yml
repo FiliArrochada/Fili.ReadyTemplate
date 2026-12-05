@@ -1,0 +1,26 @@
+# Checks the external links in the templates and docs once a week. A dead link fails the run and is
+# listed in the run summary; sites that refuse automated clients (401, 403, 429) are listed but do not
+# fail it. Not run on push: the web changes on its own schedule, and a slow site must not block a deploy.
+name: External links
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'   # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Check external links
+        run: dotnet run build/check-external-links.cs -- src/Fili.ReadyTemplate/wwwroot "$GITHUB_STEP_SUMMARY"

@@ -34,7 +34,9 @@ idea in a few lines, its assumptions by kind, cheap tests and a go or stop decis
 Lean Canvas as an alternative to its first section rather than reproducing it. The system context
 worksheet (`design-context.html`, first under Design) lists the people and external systems as
 tables, with a Mermaid sample drawn from them; the design page and the proposal link to it in place
-of their context-diagram placeholders. The rest is
+of their context-diagram placeholders. The interview consent form (`interview-consent.html`, under
+the user needs) is addressed to the participant, with a separate yes or no for each use of their
+information; the interview checklist, interview notes and usability test link to it. The rest is
 ranked by risk and urgency
 first, then by how many reviews asked.
 
@@ -43,8 +45,7 @@ first, then by how many reviews asked.
 2. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
    reporting platform and the Annex I duties would then move out of the security policy's
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
-3. Smaller worksheets, one request each: interview
-   consent form, research synthesis (affinity mapping), design
+3. Smaller worksheets, one request each: research synthesis (affinity mapping), design
    system or component inventory, OKR tracking page, and an
    optional privacy threat worksheet (LINDDUN) for data-heavy systems.
 

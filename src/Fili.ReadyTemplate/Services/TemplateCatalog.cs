@@ -38,6 +38,7 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo UserNeeds = new("user-needs.html", "Tpl_UserNeeds");
     public static readonly TemplateInfo InterviewNotes = new("interview-notes.html", "Tpl_InterviewNotes");
     public static readonly TemplateInfo InterviewChecklist = new("interview-checklist.html", "Tpl_InterviewChecklist");
+    public static readonly TemplateInfo InterviewConsent = new("interview-consent.html", "Tpl_InterviewConsent");
     public static readonly TemplateInfo Srs = new("srs.html", "Tpl_Srs");
     public static readonly TemplateInfo UseCaseSuite = new("use-case-suite.html", "Tpl_UseCaseSuite");
     public static readonly TemplateInfo UseCases = new("use-cases.html", "Tpl_UseCases");
@@ -90,7 +91,7 @@ public sealed class TemplateCatalog
     public IReadOnlyList<TemplateInfo> All { get; } =
     [
         AllInOne, Overview, Proposal, Opportunity, TargetAndBenefits, Plan, ResourceNeeds, Risks, Legal, QaPlan,
-        UserNeeds, InterviewNotes, InterviewChecklist, Srs, UseCaseSuite, UseCases, UseCaseFormat,
+        UserNeeds, InterviewNotes, InterviewChecklist, InterviewConsent, Srs, UseCaseSuite, UseCases, UseCaseFormat,
         FeatureSet, Features, FeatureFormat, Design, DesignContext, DesignArchitecture, DesignComponents, DesignSrcOrg,
         DesignUi, ContentStyle, UsabilityTest, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes, Changelog,
@@ -109,7 +110,7 @@ public sealed class TemplateCatalog
         ]),
         new("Group_Requirements",
         [
-            new(UserNeeds, new TemplateNode(InterviewNotes), new TemplateNode(InterviewChecklist)),
+            new(UserNeeds, new TemplateNode(InterviewNotes), new TemplateNode(InterviewChecklist), new TemplateNode(InterviewConsent)),
             new(Srs,
                 new TemplateNode(UseCaseSuite), new TemplateNode(UseCases), new TemplateNode(UseCaseFormat),
                 new TemplateNode(FeatureSet), new TemplateNode(Features), new TemplateNode(FeatureFormat),
@@ -164,7 +165,7 @@ public sealed class TemplateCatalog
         ]),
         new(2,
         [
-            new(UserNeeds, new TemplateNode(InterviewNotes)),
+            new(UserNeeds, new TemplateNode(InterviewNotes), new TemplateNode(InterviewConsent)),
             new(Srs, new TemplateNode(UseCaseSuite), new TemplateNode(FeatureSet), new TemplateNode(Traceability)),
         ]),
         new(3,

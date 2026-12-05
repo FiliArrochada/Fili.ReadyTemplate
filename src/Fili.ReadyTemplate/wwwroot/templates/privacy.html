@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Privacy Notice and Records of Processing</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.3.3</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Privacy Notice and Records of Processing</h2>
+
+ <div id="releaseinfo">
+ <h3>Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Last Reviewed:</th>
+   <td>YEAR/MONTH/DAY by PERSONNAME</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="legal.html#privacy">Legal Issues &gt; Personal Data</a>,
+         <a href="design-security.html">Security Design</a>,
+         <a href="design-persistence.html#backup">Persistence Design &gt; Retention</a>,
+         <a href="release-checklist.html">Release Checklist</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>References:</th>
+   <td>
+    <div><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">General Data Protection Regulation (GDPR), Regulation (EU) 2016/679</a></div>
+    <div><a href="https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/transparency_en">EDPB: Guidelines on transparency under Regulation 2016/679 (WP260 rev.01)</a></div>
+    <div><a href="https://eur-lex.europa.eu/eli/dir/2002/58/oj/eng">ePrivacy Directive 2002/58/EC</a>, Article 5(3) as amended by <a href="https://eur-lex.europa.eu/eli/dir/2009/136/oj/eng">Directive 2009/136/EC</a></div>
+    <div><a href="https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0130(COD)">European Parliament Legislative Observatory: Omnibus IV, 2025/0130(COD)</a></div>
+    <div><a href="https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package">European Parliament Legislative Train: Digital Omnibus, 2025/0360(COD)</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> <a href="#notice">Part 1</a> is the
+  public privacy notice: what
+  <a class="def" href="glossary-std.html#personaldata">personal data</a>
+  the product collects, why, and what rights people have, linked from
+  every place where data is collected.  <a href="#records">Part 2</a> is
+  the internal <a class="def" href="glossary-std.html#ropa">record of
+  processing activities</a>, shown to a supervisory authority on request.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Fill in Part 2 first: the notice can only promise what the record
+  shows.  Publish only the answers of Part 1, in clear, plain language;
+  keep Part 2 internal.  Delete the questions that do not apply.  Update
+  both before a release collects new data or uses it for a new purpose.
+ </div>
+
+ <div id="notice">
+ <h3>Part 1: Privacy Notice</h3>
+
+ <div id="controller">
+ <dl>
+  <dt>Who is the <a class="def" href="glossary-std.html#controller">controller</a>,
+  and how are it and its data protection officer, if required, contacted?</dt>
+
+  <dd class="sample1">COMPANY-LEGAL-NAME, COMPANY-ADDRESS, is the
+  controller.  Contact us through CONTACT-FORM-URL or by post.  Our data
+  protection officer can be reached through DPO-CONTACT-CHANNEL.</dd>
+
+  <dd class="sample2">No data protection officer is required; privacy
+  questions go to ROLE through CONTACT-CHANNEL.</dd>
+
+  <dd>Only a controller outside the EU names its EU-REPRESENTATIVE.</dd>
+ </dl>
+ </div> <!-- /controller -->
+
+ <div id="purposes">
+ <dl>
+  <dt>For each purpose: which data, on which legal basis (GDPR Article 6),
+  and for how long?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Purpose</th><th>Personal data</th><th>Legal basis (Art. 6)</th><th>Retention</th></tr>
+    <tr><td>Provide the account and the service</td><td>Name, account email, settings</td><td>Contract</td><td>Account lifetime + 30 days</td></tr>
+    <tr><td>Billing and tax records</td><td>Name, address, invoices</td><td>Legal obligation</td><td>PERIOD required by law</td></tr>
+    <tr><td>Product analytics</td><td>Device and usage events</td><td>Consent (can be withdrawn at any time)</td><td>13 months</td></tr>
+    <tr><td>Fraud prevention</td><td>IP address, sign-in events</td><td>Legitimate interest: INTEREST</td><td>N days</td></tr>
+    <tr><td>PURPOSE</td><td>DATA</td><td>BASIS</td><td>PERIOD or CRITERIA</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample1">Data marked as required is needed to open an
+  account; without it we cannot provide the service.</dd>
+
+  <dd>Only if some data does not come from the person (Article 14): add
+  its categories and source, and give the notice within one month at the
+  latest (earlier if you first contact the person or disclose the data).</dd>
+ </dl>
+ </div> <!-- /purposes -->
+
+ <div id="recipients">
+ <dl>
+  <dt>Who receives the data: <a class="def" href="glossary-std.html#processor">processors</a> and other recipients?</dt>
+
+  <dd class="sample1">Hosting, email, payment and support providers, each
+  under a data processing agreement; current list at PROCESSOR-LIST-URL.
+  We disclose data to authorities only when the law requires it.</dd>
+ </dl>
+ </div> <!-- /recipients -->
+
+ <div id="transfers">
+ <dl>
+  <dt>If it applies: does data leave the EEA, and under which safeguard?</dt>
+
+  <dd class="sample1">Analytics data is processed in COUNTRY by VENDOR on
+  the basis of an adequacy decision.  Support tickets are processed in
+  COUNTRY under the European Commission's standard contractual clauses;
+  you can ask us for a copy through CONTACT-CHANNEL.</dd>
+
+  <dd class="sample2">No personal data leaves the European Economic Area (EEA).</dd>
+ </dl>
+ </div> <!-- /transfers -->
+
+ <div id="rights">
+ <dl>
+  <dt>Which rights do people have, and how do they use them?</dt>
+
+  <dd class="sample1">You can ask for access to, correction or erasure
+  of your data, restrict or object to its processing, and receive it in
+  a portable format.  You can withdraw consent at any time in
+  SETTINGS-LOCATION.  Send requests through CONTACT-CHANNEL; we answer
+  within one month.  You can also complain to a supervisory authority,
+  e.g., SUPERVISORY-AUTHORITY in COUNTRY, at AUTHORITY-URL.</dd>
+ </dl>
+ </div> <!-- /rights -->
+
+ <div id="automated">
+ <dl>
+  <dt>If it applies: are decisions with legal or similarly significant
+  effects made solely by automated means, including profiling?</dt>
+
+  <dd class="sample1">Yes: DECISION (e.g., credit limit) is set
+  automatically from FACTORS.  You can ask for a person to review the
+  decision and give your view.</dd>
+
+  <dd class="sample2">No.  Delete this section from the notice.</dd>
+ </dl>
+ </div> <!-- /automated -->
+
+ <div id="changes">
+ <dl>
+  <dt>How are changes announced, and when was the notice last updated?</dt>
+
+  <dd class="sample1">Last updated YEAR/MONTH/DAY.  We announce material
+  changes in the product and by NOTIFICATION-CHANNEL at least N days
+  before they apply, and keep earlier versions at ARCHIVE-URL.</dd>
+ </dl>
+ </div> <!-- /changes -->
+ </div> <!-- /notice -->
+
+ <div id="records">
+ <h3>Part 2: Record of Processing Activities</h3>
+
+ <dl>
+  <dt>What does each processing activity record (GDPR Article 30(1))?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Field</th><th>Example: customer accounts</th></tr>
+    <tr><td>Controller (and joint controller, representative, DPO): name and contact</td><td>COMPANY-LEGAL-NAME, ROLE, CONTACT-CHANNEL</td></tr>
+    <tr><td>Purposes</td><td>Provide the service; billing</td></tr>
+    <tr><td>Categories of data subjects</td><td>Customers, trial users</td></tr>
+    <tr><td>Categories of personal data</td><td>Contact data, account settings, invoices</td></tr>
+    <tr><td>Categories of recipients</td><td>Hosting, email and payment processors; tax authority</td></tr>
+    <tr><td>Transfers outside the EEA and safeguard</td><td>None, or COUNTRY under SAFEGUARD</td></tr>
+    <tr><td>Time limits for erasure</td><td>See <a href="design-persistence.html#backup">retention rules</a></td></tr>
+    <tr><td>Security measures (general description)</td><td>See <a href="design-security.html#mechanisms">security mechanisms</a></td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample1">One column per activity (accounts, billing,
+  analytics, support, staff), kept in writing (electronic is fine) by
+  ROLE at RECORD-LOCATION.</dd>
+
+  <dt>Is the organisation exempt from keeping the record?</dt>
+
+  <dd>Article 30(5) exempts organisations with fewer than 250 employees,
+  but only if the processing is unlikely to result in a risk to people's
+  rights and freedoms, is occasional, and includes no special categories
+  of data (Article 9(1)) or data on criminal convictions (Article 10).
+  Customer, staff or analytics data is processed all the time, so most
+  products are not exempt for those activities.</dd>
+
+  <dt>Does any activity need a <a class="def" href="glossary-std.html#dpia">data
+  protection impact assessment (DPIA)</a>?</dt>
+
+  <dd>Article 35 requires one before processing likely to result in a high
+  risk, e.g., large-scale special-category data or monitoring of public areas,
+  profiling with significant effects, or an activity on the supervisory
+  authority's published list.  Record it in the <a href="legal.html#compliance">compliance
+  table</a>, the risks in the <a href="design-security.html#threatmodel">threat model</a>.</dd>
+
+  <dd class="sample1">DPIA done for location tracking, dated DATE; no
+  other activity is high risk (reviewed DATE).</dd>
+ </dl>
+ </div> <!-- /records -->
+
+ <div id="regulatory">
+ <h3>Which Rules Apply</h3>
+
+ <div class="todo">
+  TODO: This list is a starting point as of December 2026, not legal
+  advice.  Record which rules apply in
+  <a href="legal.html#compliance">Regulatory Compliance</a>, checked by a
+  legal adviser.
+ </div>
+
+ <dl>
+  <dt>Which of these apply to the product?</dt>
+
+  <dd>
+   <ul>
+    <li><strong>GDPR, Regulation (EU) 2016/679:</strong> Articles 13 and
+    14 set the content of Part 1, Article 30 the record in Part 2,
+    Article 35 the DPIA.</li>
+    <li><strong>Cookies and similar technologies:</strong> under Article
+    5(3) of the ePrivacy Directive 2002/58/EC, as implemented in national
+    law, storing or reading information on a user's device needs consent,
+    unless it is strictly necessary for a service the user asked for
+    (status: cookies row of <a href="legal.html#compliance">Regulatory Compliance</a>).</li>
+    <li><strong>Proposed, not in force:</strong> Omnibus IV
+    (2025/0130(COD)) would extend the Article 30(5) exemption to larger
+    organisations but keep records for high-risk processing; the Digital
+    Omnibus (2025/0360(COD)) proposes GDPR and cookie-consent changes.
+    Check their status before relying on either.</li>
+    <li><strong>Other markets</strong> (e.g., UK GDPR, US state privacy
+    laws) have their own rules: LAWS-IN-OTHER-MARKETS.</li>
+   </ul>
+  </dd>
+ </dl>
+ </div> <!-- /regulatory -->
+
+ <div id="roles">
+ <h3>Ownership and Review</h3>
+
+ <dl>
+  <dt>Who owns the notice and the record, and when are they reviewed?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Role</th><th>Responsibility</th><th>Person</th></tr>
+    <tr><td>Owner</td><td>Keeps both parts current; signs off each version</td><td>PERSONNAME</td></tr>
+    <tr><td>Data protection officer or adviser</td><td>Reviews changes; advises on DPIAs</td><td>ROLE or EXTERNAL-ADVISER</td></tr>
+    <tr><td>Request handler</td><td>Answers data subject requests within the deadline</td><td>ROLE, backup ROLE</td></tr>
+   </table>
+  </dd>
+
+  <dd class="sample1">Both parts are reviewed for each release that
+  changes what data is collected, why, or who receives it, and at least
+  once a year.  The review is a line in the
+  <a href="release-checklist.html">release checklist</a>.</dd>
+
+  <dd>A new data field, processor or retention period also changes the
+  <a href="legal.html#privacy">personal data table</a> and the
+  <a href="design-security.html">security design</a>: update them in the
+  same change.</dd>
+ </dl>
+ </div> <!-- /roles -->
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

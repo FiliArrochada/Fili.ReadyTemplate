@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>NOME-DO-PRODUTO: Registo de alterações</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.1</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>NOME-DO-PRODUTO: Registo de alterações</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação do registo de alterações</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Produto:</th>
+   <td><a href="../index.html">NOME-DO-PRODUTO</a></td>
+  </tr>
+  <tr>
+   <th>Guardado em:</th>
+   <td><code>CHANGELOG.md</code> na raiz do repositório</td>
+  </tr>
+  <tr>
+   <th>Formato:</th>
+   <td>Keep a Changelog 1.1.0; as versões seguem o <a class="def" href="../glossary-std.html#semver">versionamento semântico</a> 2.0.0</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../release-notes.html">Notas de versão</a>, escritas a partir deste registo</div>
+    <div><a href="../release-checklist.html">Lista de verificação de lançamento</a></div>
+    <div><a href="../sdm.html#cicd">Metodologia de desenvolvimento de software &gt; Integração e entrega contínuas</a></div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> O registo de alterações guarda
+  todas as alterações relevantes do produto, versão a versão, da mais
+  recente para a mais antiga.  É escrito para quem usa ou integra o
+  produto, não para a equipa: cada linha diz o que mudou para essas
+  pessoas, não como foi feito.  Cada alteração acrescenta a sua entrada
+  no mesmo pull request, na secção "Por lançar"; um lançamento dá a essa
+  secção o número da nova versão.  As <a href="../release-notes.html">notas
+  de versão</a> são o resumo cuidado de uma versão; o registo de
+  alterações guarda-as todas.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Respondam às perguntas abaixo para a vossa equipa e mantenham
+  o registo propriamente dito no repositório, como
+  <code>CHANGELOG.md</code>.  Este site oferece todos os modelos em
+  Markdown: a cópia em Markdown desta página é um ponto de partida para
+  esse ficheiro.  Apaguem as respostas de exemplo que não se aplicam.
+ </div>
+
+
+
+ <div id="conventions">
+ <h3>Convenções</h3>
+
+ <dl>
+  <dt>Quem lê o registo de alterações?</dt>
+
+  <dd class="sample1">Os utilizadores que decidem se atualizam, e os
+  programadores que integram com a nossa API ou os nossos pacotes e
+  precisam de saber o que deixa de funcionar.  As entradas são escritas
+  em linguagem simples, para essas pessoas.</dd>
+
+
+  <dt>O que conta como alteração relevante?</dt>
+
+  <dd class="sample1">Tudo o que um utilizador, administrador ou
+  integrador possa notar: funcionalidades novas ou removidas,
+  comportamento alterado, defeitos corrigidos, descontinuações,
+  correções de segurança e alterações às plataformas suportadas.
+  Refatorações e alterações aos testes ou à compilação sem efeito
+  visível ficam de fora.</dd>
+
+
+  <dt>Quem escreve as entradas, e quando?</dt>
+
+  <dd class="sample1">Quem abre cada pull request acrescenta uma linha
+  em "Por lançar" no mesmo pull request; quem revê confirma-a como parte
+  da <a href="../sdm.html#dod">definição de "done"</a>.</dd>
+
+  <dd class="sample2">Uma ferramenta prepara as entradas a partir de
+  mensagens de commit escritas segundo as Conventional Commits; quem é
+  responsável pelo lançamento reescreve o rascunho na linguagem dos
+  utilizadores antes do lançamento.  O rascunho nunca é publicado tal
+  como está: um histórico de commits não é um registo de
+  alterações.</dd>
+
+
+  <dt>Como são numeradas e datadas as versões?</dt>
+
+  <dd class="sample1">Com <a class="def"
+  href="../glossary-std.html#semver">versionamento semântico</a>: uma
+  alteração incompatível sobe a versão principal, uma funcionalidade
+  nova a versão secundária e uma correção a versão de correção.  As
+  datas escrevem-se AAAA-MM-DD.  O título de cada versão liga à
+  comparação com a versão anterior.</dd>
+
+
+  <dt>O que acontece a uma versão retirada?</dt>
+
+  <dd class="sample1">Fica no registo, marcada <code>[YANKED]</code>
+  com o motivo, para que ninguém se pergunte onde foi parar.  A
+  correção sai numa versão nova.</dd>
+
+
+  <dt>Como se registam as correções de segurança?</dt>
+
+  <dd class="sample1">Em "Segurança", com o identificador CVE e a
+  gravidade assim que o aviso for público, seguindo o processo de
+  divulgação coordenada da <a href="../security-policy.html">política de
+  segurança</a>.  Descrevam o impacto, nunca a forma de o
+  explorar.</dd>
+ </dl>
+ </div> <!-- /conventions -->
+
+
+
+ <div id="categories">
+ <h3>Tipos de alteração</h3>
+
+ <p>Cada entrada fica num destes títulos, por esta ordem.  Omitam um
+ título que não tenha entradas numa versão.</p>
+
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr><th>Título</th><th>Usem-no para</th></tr>
+  <tr><td>Adicionado</td><td>Funcionalidades novas</td></tr>
+  <tr><td>Alterado</td><td>Alterações a comportamento existente</td></tr>
+  <tr><td>Descontinuado</td><td>Funcionalidades que vão ser removidas numa versão futura, e o que usar em vez delas</td></tr>
+  <tr><td>Removido</td><td>Funcionalidades removidas nesta versão</td></tr>
+  <tr><td>Corrigido</td><td>Defeitos corrigidos</td></tr>
+  <tr><td>Segurança</td><td>Vulnerabilidades corrigidas</td></tr>
+ </table>
+ </div> <!-- /categories -->
+
+
+
+ <div id="log">
+ <h3>Registo de alterações</h3>
+
+ <div class="tip">
+  DICA: Comecem o ficheiro com uma frase que diga o que é e que
+  convenções segue, e depois a secção "Por lançar".  Ponham o número do
+  issue ou do pull request em cada linha, para que quem lê encontre o
+  detalhe.
+ </div>
+
+ <p class="sample1">Todas as alterações relevantes do NOME-DO-PRODUTO
+ ficam registadas neste ficheiro.  O formato segue o Keep a Changelog e
+ o produto usa versionamento semântico.</p>
+
+ <div id="unreleased" class="sample1">
+ <h4>Por lançar</h4>
+ <h5>Adicionado</h5>
+ <ul>
+  <li><a href="#">#1301</a> Filtrar o registo de atividade por intervalo de datas</li>
+ </ul>
+ <h5>Corrigido</h5>
+ <ul>
+  <li><a href="#">#1307</a> Os relatórios exportados para CSV perdiam os caracteres acentuados</li>
+ </ul>
+ </div>
+
+ <div id="v1-4-0" class="sample1">
+ <h4><a href="https://REPOSITORIO.example/compare/v1.3.1...v1.4.0">1.4.0</a>: AAAA-MM-DD</h4>
+ <h5>Adicionado</h5>
+ <ul>
+  <li><a href="#">#1234</a> Modo offline com sincronização automática</li>
+  <li><a href="#">#1240</a> Exportar relatórios para CSV</li>
+ </ul>
+ <h5>Alterado</h5>
+ <ul>
+  <li><a href="#">#1251</a> Os relatórios são gerados em segundo plano e abrem mais depressa</li>
+ </ul>
+ <h5>Descontinuado</h5>
+ <ul>
+  <li><a href="#">#1260</a> A definição de autenticação antiga; usem o início de sessão único.  A remoção está prevista para a versão 2.0.0.</li>
+ </ul>
+ <h5>Segurança</h5>
+ <ul>
+  <li>CVE-AAAA-NNNNN (gravidade ALTA): DESCRICAO DO IMPACTO.  Consultem o aviso <a href="#">ID-DO-AVISO</a>.</li>
+ </ul>
+ </div>
+
+ <div id="v1-3-1" class="sample1">
+ <h4><a href="https://REPOSITORIO.example/compare/v1.3.0...v1.3.1">1.3.1</a>: AAAA-MM-DD [YANKED]</h4>
+ <p>Retirada: a migração da base de dados podia falhar em instalações
+ grandes.  Atualizem para a 1.4.0.</p>
+ <h5>Corrigido</h5>
+ <ul>
+  <li><a href="#">#1212</a> O ecrã bloqueava com o caps-lock ativo</li>
+ </ul>
+ </div>
+
+ <div id="v1-3-0" class="sample1">
+ <h4><a href="https://REPOSITORIO.example/releases/v1.3.0">1.3.0</a>: AAAA-MM-DD</h4>
+ <h5>Removido</h5>
+ <ul>
+  <li><a href="#">#1199</a> O endpoint <code>/v1/reports</code> da API, descontinuado desde a 1.1.0; usem <code>/v2/reports</code></li>
+ </ul>
+ </div>
+ </div> <!-- /log -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

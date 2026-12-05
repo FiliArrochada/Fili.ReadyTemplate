@@ -63,6 +63,7 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo ReleaseChecklist = new("release-checklist.html", "Tpl_ReleaseChecklist");
     public static readonly TemplateInfo Install = new("install.html", "Tpl_Install");
     public static readonly TemplateInfo ReleaseNotes = new("release-notes.html", "Tpl_ReleaseNotes");
+    public static readonly TemplateInfo Changelog = new("changelog.html", "Tpl_Changelog");
     public static readonly TemplateInfo DemoScript = new("demo-script.html", "Tpl_DemoScript");
     public static readonly TemplateInfo Faq = new("faq.html", "Tpl_Faq");
     public static readonly TemplateInfo SecurityPolicy = new("security-policy.html", "Tpl_SecurityPolicy");
@@ -87,7 +88,7 @@ public sealed class TemplateCatalog
         UserNeeds, InterviewNotes, InterviewChecklist, Srs, UseCaseSuite, UseCases, UseCaseFormat,
         FeatureSet, Features, FeatureFormat, Design, DesignArchitecture, DesignComponents, DesignSrcOrg,
         DesignUi, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
-        TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes,
+        TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes, Changelog,
         DemoScript, Faq, SecurityPolicy, Accessibility, Privacy, Traceability, ImplementationNotes, Runbook, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
         ReviewMeetingChecklists, Postmortem, Sdm, License,
     ];
@@ -129,7 +130,7 @@ public sealed class TemplateCatalog
         ]),
         new("Group_Deployment",
         [
-            new(ReleaseChecklist), new(Install), new(ReleaseNotes), new(DemoScript),
+            new(ReleaseChecklist), new(Install), new(ReleaseNotes, new TemplateNode(Changelog)), new(DemoScript),
         ]),
         new("Group_Operations",
         [
@@ -176,7 +177,7 @@ public sealed class TemplateCatalog
         new(6, [new(ReleaseChecklist)]),
         new(7,
         [
-            new(Install), new(ReleaseNotes), new(UserGuide), new(DemoScript), new(Faq), new(SecurityPolicy),
+            new(Install), new(ReleaseNotes, new TemplateNode(Changelog)), new(UserGuide), new(DemoScript), new(Faq), new(SecurityPolicy),
             new(Privacy), new(Accessibility), new(ImplementationNotes), new(Runbook),
         ]),
         new(null, [new(StatusReport), new(Postmortem)]),

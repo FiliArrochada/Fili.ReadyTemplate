@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Conjunto de casos de uso</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+
+<h2><a href="../srs.html">ERS</a> &gt; Conjunto de casos de uso</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <div class="axial">
+ <table border="1" cellpadding="3" cellspacing="2">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../proposal.html">Proposta de projeto</a> &gt;
+         <a href="../user-needs.html">Necessidades dos utilizadores</a></div>
+    <div><a href="../srs.html">ERS</a> &gt;
+         <a href="../feature-set.html">Conjunto de funcionalidades</a></div>
+    <div><a href="../use-case-format.html">Formato de caso de uso</a></div>
+    <div><a href="../srs.html#nonfunctional">Requisitos não funcionais</a></div>
+    <div><a href="../test-suite.html">Conjunto de testes</a> &gt;
+         <a href="../test-cases.html">Testes de aceitação</a></div>
+    <div><a href="LIGACAO-PARA-DIAGRAMA">Diagrama de casos de uso</a> ou diagrama de contexto</div>
+    <div>LIGACOES PARA NORMAS RELEVANTES</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div>
+ </div> <!-- /releaseinfo -->
+
+<div id="processimpact">
+ <b>Impacto no processo:</b> Um conjunto de casos de uso é simplesmente
+ um índice dos casos de uso individuais.  Tal como num conjunto de
+ testes, organizar os casos de uso por prioridade, área funcional,
+ ator, objeto de negócio ou versão ajuda a identificar partes do
+ sistema que precisam de mais casos de uso.  É também o sítio onde se vê,
+ de relance, que casos de uso estão cobertos por testes de aceitação e
+ que incrementos os entregam.
+</div> <!-- /processimpact -->
+
+<div class="todo">
+  A FAZER: Antes de escreverem os casos de uso individuais, listem os casos
+  de uso de que pensam vir a precisar.  Organizem-nos de forma a deixar
+  propositadamente lacunas visíveis nesta página se faltarem casos de
+  uso.  Vejam, por exemplo, &quot;Classificações e certificados de notas&quot;. Escolham uma
+  ou mais das organizações apresentadas abaixo.
+</div>
+
+<div class="tip">
+  DICA: Voltem às <a href="../user-needs.html#userstories">histórias de
+  utilizador</a> e aos <a href="../user-needs.html#actors">atores</a> do vosso
+  documento de necessidades dos utilizadores, e a quaisquer mapas da jornada do utilizador, mapas de histórias ou resultados
+  de event storming.  Garantam que os cobrem a todos.  Os casos de uso são
+  mais precisos do que as histórias de utilizador, e pode haver vários casos de uso para
+  uma mesma história.  Cada evento de domínio que uma parte externa provoca ou
+  aguarda aponta normalmente para um caso de uso.
+</div>
+
+<div class="tip">
+  DICA: Os atores não são só pessoas.  Listem os sistemas externos e as APIs,
+  as tarefas agendadas e os agentes de IA que iniciam um caso de uso ou participam
+  nele, para que as integrações e a automação não fiquem de fora.  As qualidades
+  puramente internas (escalabilidade, disponibilidade, tempo de resposta) pertencem
+  aos <a href="../srs.html#nonfunctional">requisitos não funcionais</a>,
+  ligados a partir dos casos de uso que afetam.
+</div>
+
+<div class="tip">
+  DICA: O conjunto de casos de uso pode ser organizado em listas encaixadas
+  segundo outros critérios de cobertura, por exemplo, por ator.  Ou pode
+  ser organizado em tabelas que cruzam dois aspetos de cada vez,
+  por exemplo, objetos de negócio vs. ator.  Se uma secção da
+  árvore ou da tabela não precisar de casos de uso, marquem-na explicitamente &quot;N/A&quot;.
+  Caso contrário, marquem-na &quot;A FAZER&quot;.
+</div>
+
+
+
+<div id="byfunction">
+<h3>Casos de uso por área funcional</h3>
+
+<ul>
+ <li>Gestão de contas de utilizador
+  <ul>
+   <li><a href="../use-cases.html#UC-00">UC-00</a> Configurar o site</li>
+   <li><a href="../use-cases.html#UC-01">UC-01</a> Registar-se como novo utilizador</li>
+   <li><a href="../use-cases.html#UC-02">UC-02</a> Repor palavra-passe esquecida</li>
+   <li><a href="../use-cases.html#UC-03">UC-03</a> Editar perfil de utilizador</li>
+   <li><a href="../use-cases.html#UC-04">UC-04</a> Ver perfil de utilizador</li>
+  </ul>
+ </li>
+
+ <li>Gestão de cursos
+  <ul>
+   <li><a href="../use-cases.html#UC-10">UC-10</a> Criar curso</li>
+   <li><a href="../use-cases.html#UC-11">UC-11</a> Ver descrição no catálogo</li>
+   <li><a href="../use-cases.html#UC-31">UC-31</a> Atribuir sala a curso</li>
+  </ul>
+ </li>
+
+ <li>Inscrição em cursos
+  <ul>
+   <li><a href="../use-cases.html#UC-20">UC-20</a> Inscrever-se num curso</li>
+   <li><a href="../use-cases.html#UC-21">UC-21</a> Anular inscrição num curso</li>
+  </ul>
+ </li>
+
+
+ <li>Integrações e tarefas agendadas
+  <ul>
+   <li><a href="../use-cases.html#UC-31">UC-31</a> Atribuir sala a curso
+   (um serviço de horários propõe as atribuições)</li>
+   <li>A FAZER: processamento noturno da lista de espera; sincronização com o sistema de informação de estudantes</li>
+  </ul>
+ </li>
+
+ <li>Escalabilidade e disponibilidade
+  <ul>
+   <li>N/A: nenhum ator interage diretamente com estes aspetos; vejam os
+   requisitos não funcionais</li>
+  </ul>
+ </li>
+
+ <li>Gestão de instalações
+  <ul>
+   <li><a href="../use-cases.html#UC-30">UC-30</a> Ver descrição da sala</li>
+   <li><a href="../use-cases.html#UC-31">UC-31</a> Atribuir sala a curso</li>
+  </ul>
+ </li>
+
+ <li>Classificações e certificados de notas
+  <ul>
+   <li>A FAZER: é preciso escrever casos de uso aqui</li>
+  </ul>
+ </li>
+
+ <li>AREA FUNCIONAL SETE
+  <ul>
+   <li><a href="../use-cases.html#UC-70">UC-70</a> NOME DO CASO DE USO</li>
+   <li><a href="../use-cases.html#UC-71">UC-71</a> NOME DO CASO DE USO</li>
+  </ul>
+ </li>
+
+ <li>AREA FUNCIONAL OITO
+  <ul>
+   <li><a href="../use-cases.html#UC-80">UC-80</a> NOME DO CASO DE USO</li>
+   <li><a href="../use-cases.html#UC-81">UC-81</a> NOME DO CASO DE USO</li>
+  </ul>
+ </li>
+
+ <li>AREA FUNCIONAL NOVE
+  <ul>
+   <li><a href="../use-cases.html#UC-90">UC-90</a> NOME DO CASO DE USO</li>
+   <li><a href="../use-cases.html#UC-91">UC-91</a> NOME DO CASO DE USO</li>
+  </ul>
+ </li>
+
+</ul>
+
+ </div> <!-- /byfunction -->
+
+
+
+<div id="bystakeholder">
+<h3>Casos de uso por ator e parte interessada</h3>
+
+<p>Esta informação aparece no <a href="LIGACAO-PARA-DIAGRAMA">diagrama de casos
+de uso</a>, mas é apresentada aqui como lista ou tabela para que os casos
+de uso em falta se notem mais.  Incluam os atores não humanos.</p>
+
+
+<ul>
+ <li>Todas as partes interessadas
+  <ul>
+   <li><a href="../use-cases.html#UC-11">UC-11</a> Ver descrição no catálogo</li>
+   <li><a href="../use-cases.html#UC-30">UC-30</a> Ver descrição da sala</li>
+  </ul>
+ </li>
+
+ <li>Estudantes
+  <ul>
+   <li><a href="../use-cases.html#UC-01">UC-01</a> Registar-se como novo utilizador</li>
+   <li><a href="../use-cases.html#UC-02">UC-02</a> Repor palavra-passe esquecida</li>
+   <li><a href="../use-cases.html#UC-03">UC-03</a> Editar perfil de utilizador</li>
+   <li><a href="../use-cases.html#UC-20">UC-20</a> Inscrever-se num curso</li>
+   <li><a href="../use-cases.html#UC-21">UC-21</a> Anular inscrição num curso</li>
+  </ul>
+ </li>
+
+ <li>Docentes
+  <ul>
+   <li><a href="../use-cases.html#UC-04">UC-04</a> Ver perfil de utilizador</li>
+  </ul>
+ </li>
+
+ <li>Administradores
+  <ul>
+   <li><a href="../use-cases.html#UC-00">UC-00</a> Configurar o site</li>
+   <li><a href="../use-cases.html#UC-10">UC-10</a> Criar curso</li>
+   <li><a href="../use-cases.html#UC-31">UC-31</a> Atribuir sala a curso</li>
+  </ul>
+ </li>
+
+ <li>Direção
+  <ul>
+   <li>N/A: esta parte interessada nunca interage diretamente com o sistema</li>
+  </ul>
+ </li>
+
+ <li>Sistemas externos (fornecedor de identidade, sistema de informação de estudantes)
+  <ul>
+   <li><a href="../use-cases.html#UC-01">UC-01</a> Registar-se como novo utilizador (apoio)</li>
+   <li><a href="../use-cases.html#UC-20">UC-20</a> Inscrever-se num curso (apoio)</li>
+   <li>A FAZER: casos de uso iniciados pelo sistema de informação de estudantes</li>
+  </ul>
+ </li>
+
+ <li>Tarefas agendadas e agentes de IA
+  <ul>
+   <li><a href="../use-cases.html#UC-31">UC-31</a> Atribuir sala a curso (o assistente de horários propõe)</li>
+   <li>A FAZER: é preciso escrever casos de uso aqui</li>
+  </ul>
+ </li>
+
+ <li>PARTE INTERESSADA
+  <ul>
+   <li><a href="../use-cases.html#UC-70">UC-70</a> NOME DO CASO DE USO</li>
+   <li><a href="../use-cases.html#UC-71">UC-71</a> NOME DO CASO DE USO</li>
+  </ul>
+ </li>
+
+ <li>PARTE INTERESSADA
+  <ul>
+   <li><a href="../use-cases.html#UC-80">UC-80</a> NOME DO CASO DE USO</li>
+   <li><a href="../use-cases.html#UC-81">UC-81</a> NOME DO CASO DE USO</li>
+  </ul>
+ </li>
+
+ <li>PARTE INTERESSADA
+  <ul>
+   <li><a href="../use-cases.html#UC-90">UC-90</a> NOME DO CASO DE USO</li>
+   <li><a href="../use-cases.html#UC-91">UC-91</a> NOME DO CASO DE USO</li>
+  </ul>
+ </li>
+
+
+</ul>
+ </div> <!-- /bystakeholder -->
+
+
+
+<div id="bypriority">
+<h3>Casos de uso por prioridade</h3>
+
+<ul>
+ <li>Essencial
+  <ul>
+   <li><a href="../use-cases.html#UC-00">UC-00</a> Configurar o site</li>
+   <li><a href="../use-cases.html#UC-01">UC-01</a> Registar-se como novo utilizador</li>
+   <li><a href="../use-cases.html#UC-10">UC-10</a> Criar curso</li>
+   <li><a href="../use-cases.html#UC-11">UC-11</a> Ver descrição no catálogo</li>
+   <li><a href="../use-cases.html#UC-20">UC-20</a> Inscrever-se num curso</li>
+   <li><a href="../use-cases.html#UC-21">UC-21</a> Anular inscrição num curso</li>
+   <li><a href="../use-cases.html#UC-31">UC-31</a> Atribuir sala a curso</li>
+  </ul>
+ </li>
+
+ <li>Esperado
+  <ul>
+   <li><a href="../use-cases.html#UC-02">UC-02</a> Repor palavra-passe esquecida</li>
+   <li><a href="../use-cases.html#UC-03">UC-03</a> Editar perfil de utilizador</li>
+   <li><a href="../use-cases.html#UC-04">UC-04</a> Ver perfil de utilizador</li>
+   <li><a href="../use-cases.html#UC-70">UC-70</a> NOME DO CASO DE USO</li>
+   <li><a href="../use-cases.html#UC-71">UC-71</a> NOME DO CASO DE USO</li>
+   <li><a href="../use-cases.html#UC-80">UC-80</a> NOME DO CASO DE USO</li>
+   <li><a href="../use-cases.html#UC-81">UC-81</a> NOME DO CASO DE USO</li>
+  </ul>
+ </li>
+
+ <li>Desejado
+  <ul>
+   <li>N/A: não há casos de uso com Prioridade = Desejado</li>
+  </ul>
+ </li>
+
+ <li>Opcional
+  <ul>
+   <li><a href="../use-cases.html#UC-30">UC-30</a> Ver descrição da sala</li>
+   <li><a href="../use-cases.html#UC-90">UC-90</a> NOME DO CASO DE USO</li>
+   <li><a href="../use-cases.html#UC-91">UC-91</a> NOME DO CASO DE USO</li>
+  </ul>
+ </li>
+
+</ul>
+ </div> <!-- /bypriority -->
+
+
+
+<div id="bybusinessobject">
+<h3>Casos de uso por objeto de negócio e ator</h3>
+
+<table border="1" cellpadding="3" cellspacing="2" class="linklist">
+ <tr>
+  <th>ON \ Ator</th>
+  <th>Todos</th>
+  <th>Estudante</th>
+  <th>Docente</th>
+  <th>Administrador</th>
+ </tr>
+
+ <tr>
+  <th>Processo do estudante</th>
+  <td>
+   N/A
+  </td>
+  <td>
+   <a href="../use-cases.html#UC-01">Registar-se como novo utilizador</a>
+   <a href="../use-cases.html#UC-02">Repor palavra-passe esquecida</a>
+   <a href="../use-cases.html#UC-03">Editar perfil de utilizador</a>
+  </td>
+  <td><a href="../use-cases.html#UC-04">Ver perfil de utilizador</a>
+  </td>
+  <td>
+   N/A
+  </td>
+ </tr>
+
+ <tr>
+  <th>Curso</th>
+  <td>
+   <a href="../use-cases.html#UC-11">Ver descrição no catálogo</a>
+  </td>
+  <td>
+   <a href="../use-cases.html#UC-20">Inscrever-se num curso</a>
+   <a href="../use-cases.html#UC-21">Anular inscrição num curso</a>
+  </td>
+  <td>A FAZER</td>
+  <td>
+   <a href="../use-cases.html#UC-10">Criar curso</a>
+   <a href="../use-cases.html#UC-31">Atribuir sala</a>
+  </td>
+ </tr>
+
+
+ <tr>
+  <th>Sala</th>
+  <td>
+   <a href="../use-cases.html#UC-30">Ver descrição da sala</a>
+  </td>
+  <td>
+   N/A
+  </td>
+  <td>
+   N/A
+  </td>
+  <td>
+     <a href="../use-cases.html#UC-31">Atribuir sala</a>
+  </td>
+ </tr>
+</table>
+ </div> <!-- /bybusinessobject -->
+
+
+
+<div id="byslice">
+<h3>Fatias de caso de uso por versão e cobertura de testes</h3>
+
+<div class="tip">
+ DICA: Opcional.  Se planearem os incrementos com fatias (slices) do Use-Case 2.0, listem
+ cada fatia (um ou mais caminhos através de um caso de uso) com a respetiva versão
+ alvo e os testes de aceitação que a comprovam.  Um caso de uso está concluído
+ quando todas as fatias planeadas estiverem verificadas.  As linhas sem testes são
+ as lacunas a fechar primeiro.
+</div>
+
+<table border="1" cellpadding="3" cellspacing="2" class="linklist">
+ <tr>
+  <th>Caso de uso</th>
+  <th>Fatia (caminhos abrangidos)</th>
+  <th>Versão</th>
+  <th>Testes de aceitação</th>
+  <th>Estado</th>
+ </tr>
+ <tr>
+  <td><a href="../use-cases.html#UC-20">UC-20</a> Inscrever-se num curso</td>
+  <td>1: fluxo básico, há vaga</td>
+  <td>1.0</td>
+  <td><a href="../test-cases.html">ENROLL-1</a></td>
+  <td>Verificado</td>
+ </tr>
+ <tr>
+  <td><a href="../use-cases.html#UC-20">UC-20</a> Inscrever-se num curso</td>
+  <td>2: extensão 3a, turma cheia, entrar na lista de espera</td>
+  <td>1.0</td>
+  <td><a href="../test-cases.html">ENROLL-2</a></td>
+  <td>Implementado</td>
+ </tr>
+ <tr>
+  <td><a href="../use-cases.html#UC-20">UC-20</a> Inscrever-se num curso</td>
+  <td>3: extensão *a, sistema de informação de estudantes indisponível</td>
+  <td>1.1</td>
+  <td>A FAZER: ENROLL-3</td>
+  <td>Delimitado</td>
+ </tr>
+ <tr>
+  <td><a href="../use-cases.html#UC-01">UC-01</a> Registar-se como novo utilizador</td>
+  <td>1: fluxo básico com verificação do email</td>
+  <td>1.0</td>
+  <td><a href="../test-cases.html#login-1">login-1</a></td>
+  <td>Verificado</td>
+ </tr>
+ <tr>
+  <td>ID-DO-CASO-DE-USO</td>
+  <td>FATIA</td>
+  <td>X.Y</td>
+  <td>ID-DO-TESTE</td>
+  <td>Delimitado | Preparado | Analisado | Implementado | Verificado</td>
+ </tr>
+</table>
+</div> <!-- /byslice -->
+
+
+</div>
+
+  <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/use-case-suite.html">words
+  of wisdom</a> and discuss ways to improve this template.
+  </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a
+ href="../readyset-license.html">License terms</a>.  Retain this
+ copyright statement whenever this file is used as a template.
+</div>
+
+</div>
+</body>
+</html>

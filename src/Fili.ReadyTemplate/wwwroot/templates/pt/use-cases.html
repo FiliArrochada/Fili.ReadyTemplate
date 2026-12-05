@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Casos de uso</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+
+<h2><a href="../srs.html">ERS</a> &gt; <a href="../use-case-suite.html">Conjunto de casos de uso</a> &gt; Casos de uso</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../proposal.html">Proposta de projeto</a> &gt;
+         <a href="../user-needs.html">Necessidades dos utilizadores</a></div>
+    <div><a href="../feature-set.html">Conjunto de funcionalidades</a></div>
+    <div><a href="../use-case-format.html">Formato de caso de uso</a></div>
+    <div><a href="../srs.html#nonfunctional">Requisitos não funcionais</a></div>
+    <div><a href="../test-cases.html">Testes de aceitação</a></div>
+    <div><a href="LIGACAO-PARA-DIAGRAMA">Diagrama de casos de uso</a></div>
+    <div>LIGACOES PARA NORMAS RELEVANTES</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+</div> <!-- /releaseinfo -->
+
+<div class="todo">
+ A FAZER: Indiquem aqui os aspetos comuns a todos os casos de uso.  Isto
+ ajuda a manter os próprios casos de uso curtos.  Se algum caso de uso for uma
+ exceção, indiquem nele o valor específico que substitui ou acrescenta ao valor por omissão.
+</div>
+
+<div id="defaults">
+<h3>Aspetos comuns a todos os casos de uso</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Sistema em conceção:</th>
+  <td>Clientes web e móveis do NOME-DO-PROJETO e os respetivos serviços de back-end</td>
+ </tr>
+ <tr>
+  <th>Atores:</th>
+  <td>
+   <div>Estudante, Docente, Administrador: pessoas, em qualquer dispositivo suportado</div>
+   <div>Sistema: o sistema em construção</div>
+   <div>Fornecedor de identidade, sistema de informação de estudantes (SIE), serviços de email e
+   de notificações push: sistemas externos</div>
+   <div>Assistente de horários: um agente de IA que propõe a atribuição de salas para um Administrador aprovar</div>
+   <div>Quando o ator principal não é indicado, assume-se que é o Estudante.</div>
+   <div>Os passos que começam por &quot;ver&quot; indicam que o Sistema apresentou informação nova.</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Objetivo do utilizador</td>
+ </tr>
+ <tr>
+  <th>Partes interessadas e interesses:</th>
+  <td>Estudantes: inscrições corretas e justas; Serviços académicos: registos coincidentes
+  com o SIE; Operadores: um registo de auditoria de todas as alterações</td>
+ </tr>
+ <tr>
+ <th>Pré-condições:</th>
+  <td>O ator tem sessão iniciada</td>
+ </tr>
+ <tr>
+  <th>Garantia mínima:</th>
+  <td>Não são guardadas alterações parciais; as falhas são registadas sem dados pessoais</td>
+ </tr>
+ <tr>
+  <th>Requisitos não funcionais aplicáveis:</th>
+  <td>Acessibilidade: <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>
+  nível AA em todos os ecrãs; utilizável em telemóveis e em computadores;
+  dados pessoais tratados como indicado no aviso de privacidade</td>
+ </tr>
+</table>
+</div> <!-- /defaults -->
+
+<div class="todo">
+ A FAZER: Para cada caso de uso indicado no <a
+ href="../use-case-suite.html">conjunto de casos de uso</a>, criem uma âncora HTML
+ e um título com o seu ID único e depois preencham as linhas da tabela
+ para especificar o caso de uso em detalhe.  Copiem outras linhas (Acionador,
+ Atores de apoio, Requisitos não funcionais e casos de abuso relacionados, Fatias) do <a
+ href="../use-case-format.html">formato de caso de uso</a> quando um caso de uso
+ precisar delas.
+</div>
+
+
+<div class="tip">
+  DICA: Não há problema em indicar apenas os nomes de muitos casos de uso sem
+  os escrever em detalhe.  Documentem primeiro os casos de uso mais
+  importantes e voltem aos menos importantes
+  mais tarde.  Escrevam as extensões e os respetivos testes de aceitação antes de aperfeiçoar
+  o cenário principal de sucesso: é aí que estão as surpresas.
+</div>
+
+<div class="tip">
+ DICA: Consultem as dicas detalhadas nas <a
+ href="../use-case-format.html">orientações para escrever casos
+ de uso</a>.
+</div>
+
+
+<div id="UC-00">
+<h3>UC-00: Configurar o site</h3>
+<div>
+<table border="1" cellpadding="3" cellspacing="2"  class="axial">
+ <tr>
+  <th>Resumo:</th>
+
+  <td>O administrador altera definições de todo o site.  Concretamente,
+  é definido o fuso horário por omissão usado para mostrar as datas.</td>
+
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Raramente</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>
+   <div>Administrador: administrador do site</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>ir para as definições do site</li>
+    <li>ver as definições atuais, incluindo o fuso horário por omissão</li>
+    <li>procurar e escolher um fuso horário por cidade ou região (por exemplo, Europe/Lisbon)</li>
+    <li>ver uma pré-visualização de uma data de exemplo no fuso escolhido</li>
+    <li>guardar as alterações</li>
+    <li>ver a confirmação e as definições atualizadas</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>5a. A sessão do administrador é mais antiga do que o limite de verificação reforçada: o Sistema
+    pede ao administrador que confirme novamente a sua identidade e depois guarda.</li>
+    <li>5b. A alteração não é guardada: o Sistema mantém o valor antigo e
+    a escolha do administrador, e oferece-se para tentar de novo.</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>O novo fuso horário por omissão aplica-se a todos os utilizadores que não escolheram
+  o seu; a alteração fica no registo de auditoria, com quem a fez e quando.</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+
+    <li>O fuso horário de cada utilizador, obtido do seu dispositivo, deve sobrepor-se
+    ao valor por omissão do site?  As horas são guardadas em UTC em qualquer dos casos.</li>
+
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+</div>
+
+<div id="UC-01">
+<h3>UC-01: Registar-se como novo utilizador</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>Um novo estudante cria uma conta, diretamente ou iniciando sessão
+  com o fornecedor de identidade da instituição.</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Uma vez por utilizador</td>
+ </tr>
+ <tr>
+  <th>Atores de apoio:</th>
+  <td>Fornecedor de identidade; serviço de email</td>
+ </tr>
+ <tr>
+  <th>Pré-condições:</th>
+  <td>Nenhuma (o ator não tem sessão iniciada)</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>escolher criar uma conta</li>
+    <li>introduzir o nome a apresentar e o endereço de email</li>
+    <li>aceitar os termos e ver o aviso de privacidade</li>
+    <li>o Sistema envia uma ligação de verificação de utilização única e com prazo limitado</li>
+    <li>abrir a ligação em qualquer dispositivo</li>
+    <li>criar uma passkey ou definir uma palavra-passe</li>
+    <li>ver a página inicial, com sessão iniciada</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>1a. O estudante escolhe o fornecedor de identidade da instituição:
+    o fornecedor de identidade autentica o estudante e devolve o nome e o
+    email; retomar no passo 3.</li>
+    <li>2a. O endereço de email já está registado: o Sistema mostra a
+    mesma mensagem que para um endereço novo e envia ao titular uma ligação
+    de início de sessão, para que a página não revele quem tem conta.</li>
+    <li>5a. A ligação expirou: o Sistema oferece-se para enviar uma nova.</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>A conta existe com um endereço de email verificado; o consentimento fica registado com a data e a versão.</td>
+ </tr>
+ <tr>
+  <th>Requisitos não funcionais e casos de abuso relacionados:</th>
+  <td>
+   <div>Abuso: registos em massa automatizados; o Sistema limita os pedidos por endereço e por rede, com um desafio acessível sem visão.</div>
+   <div>Privacidade: recolher apenas o nome e o email nesta fase.</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td><a href="../test-cases.html#login-1">login-1</a>, <a href="../test-cases.html#login-2">login-2</a></td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-02">
+<h3>UC-02: Repor a palavra-passe esquecida</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>Um utilizador que se esqueceu da palavra-passe recebe uma ligação de utilização única
+  e com prazo limitado para definir uma nova.  O sistema nunca envia uma
+  palavra-passe por email.</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Esperado</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Raramente</td>
+ </tr>
+ <tr>
+  <th>Pré-condições:</th>
+  <td>Nenhuma (o ator não tem sessão iniciada)</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>A FAZER</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Requisitos não funcionais e casos de abuso relacionados:</th>
+  <td>Abuso: um atacante pede reposições para descobrir que endereços
+  têm conta, ou para inundar a caixa de correio de uma vítima.  O Sistema responde
+  da mesma forma a todos os endereços e limita os pedidos por endereço.</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>Os utilizadores com passkey devem ver primeiro o início de sessão com passkey, para que uma reposição raramente seja necessária?</li>
+    <li>Uma reposição termina a sessão do utilizador em todos os outros dispositivos?</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+
+<div id="UC-03">
+<h3>UC-03: Editar o perfil de utilizador</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>Os utilizadores podem editar as preferências da sua conta, como o nome
+  a apresentar, o idioma, o fuso horário e os canais de notificação.</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Esperado</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Raramente</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>A FAZER</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>Transferir e apagar os próprios dados pessoais fazem parte
+    deste caso de uso ou são casos separados?  Em qualquer caso, alguém tem de ser responsável por eles.</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+
+<div id="UC-04">
+<h3>UC-04: Ver o perfil de utilizador</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>Os docentes podem ver os perfis dos estudantes inscritos nos seus
+  cursos.  Só são mostrados os campos necessários para o ensino.</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>
+   <div>Docente</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Requisitos não funcionais e casos de abuso relacionados:</th>
+  <td>Privacidade: um docente não vê nenhum perfil fora dos seus
+  cursos; cada consulta fica registada.</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Esperado</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Raramente</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>A FAZER</li>
+   </ol>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-10">
+<h3>UC-10: Criar curso</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>Um administrador cria dezenas de ofertas de cursos antes do
+  início de cada período letivo.</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>
+   <div>Administrador: administrador do site</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Frequentemente</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>ir para a administração de cursos</li>
+    <li>escolher acrescentar um curso</li>
+    <li>introduzir a informação do curso: nome, número, docente, capacidade, modalidade (presencial, online, híbrido)</li>
+    <li>guardar o curso</li>
+    <li>ver a lista de cursos com o novo curso acrescentado</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>2a. Em vez disso, o administrador importa os cursos do período do sistema de
+    informação de estudantes: o Sistema mostra o que vai ser criado,
+    atualizado ou rejeitado, e só o aplica depois de o administrador confirmar.</li>
+    <li>4a. Já existe um curso com o mesmo número neste período: o Sistema
+    mostra-o e pergunta se, em vez disso, o deve editar.</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-11">
+<h3>UC-11: Ver a descrição no catálogo</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>Os estudantes podem ver a descrição de um curso no catálogo de cursos
+  antes de se inscreverem.  É especialmente provável que a vejam quando
+  são impedidos de se inscrever num curso por lhes faltar uma
+  precedência. </td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Por vezes</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Subfunção (acessível a partir de vários outros casos de uso)</td>
+ </tr>
+ <tr>
+  <th>Pré-condições:</th>
+  <td>Nenhuma: o catálogo é público e não exige início de sessão</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>ir para qualquer vista que liste cursos</li>
+    <li>abrir a descrição de um curso</li>
+    <li>ver a descrição, as precedências e a modalidade sem perder o sítio onde estava</li>
+    <li>voltar à vista, com a lista onde o estudante a deixou</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Requisitos não funcionais e casos de abuso relacionados:</th>
+  <td>Acessibilidade: a descrição pode ser aberta, lida e fechada
+  com o teclado e com um leitor de ecrã, e o foco volta ao curso que o
+  estudante abriu; cabe no ecrã de um telemóvel sem deslocamento horizontal.</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>Cada descrição deve ter também o seu próprio endereço partilhável, para que os estudantes a possam enviar a um orientador?</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-20">
+<h3>UC-20: Inscrever-se num curso</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>Um estudante inscreve-se numa turma de um curso para o próximo período letivo.
+  Este exemplo mostra todas as linhas do <a href="../use-case-format.html">formato de
+  caso de uso</a>.</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Frequentemente (picos de milhares por hora quando abrem as inscrições)</td>
+ </tr>
+ <tr>
+  <th>Atores de apoio:</th>
+  <td>Sistema de informação de estudantes (SIE): verifica as precedências e mantém
+  o registo oficial; serviço de notificações</td>
+ </tr>
+ <tr>
+  <th>Acionador:</th>
+  <td>O estudante decide inscrever-se, muitas vezes a partir de um lembrete enviado quando abre o seu período de inscrição</td>
+ </tr>
+ <tr>
+  <th>Pré-condições:</th>
+  <td>O estudante tem sessão iniciada; o período de inscrição do estudante está aberto</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>executar Encontrar curso (por área, número ou palavra-chave)</li>
+    <li>ver as turmas do curso, com horário, modalidade e vagas livres</li>
+    <li>escolher uma turma</li>
+    <li>o Sistema pede ao SIE que verifique as precedências e as sobreposições de horário; ambas passam</li>
+    <li>confirmar a inscrição</li>
+    <li>ver o horário atualizado e receber uma notificação de confirmação</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>3a. A turma está cheia: o Sistema oferece um lugar na lista de espera.
+     <ul>
+      <li>Mostrar a capacidade e o tamanho da lista de espera, para que os estudantes possam escolher a turma
+      em que têm mais probabilidade de conseguir entrar.</li>
+     </ul>
+    </li>
+    <li>4a. Falta uma precedência: o Sistema indica qual e liga
+    à <a href="#UC-11">respetiva descrição no catálogo</a>; o caso de uso termina.</li>
+    <li>*a. O SIE não responde: o Sistema reserva a vaga durante 15
+    minutos, informa o estudante de que o pedido está pendente e notifica-o
+    do resultado.</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>O estudante tem vaga em exatamente uma turma do curso, e o registo do SIE coincide.</td>
+ </tr>
+ <tr>
+  <th>Requisitos não funcionais e casos de abuso relacionados:</th>
+  <td>
+   <div>Desempenho: confirmação em menos de 2 segundos para 95% dos pedidos em carga máxima.</div>
+   <div>Abuso: um script ocupa vagas no instante em que abrem as inscrições; o Sistema limita os pedidos por estudante e as reservas não confirmadas são libertadas.</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>
+   <div class="sample1">Cenário: ENROLL-2 A turma está cheia<br />
+   Dado que o estudante tem sessão iniciada e a turma 101-A não tem vagas<br />
+   Quando o estudante escolhe a turma 101-A<br />
+   Então é oferecido ao estudante um lugar na lista de espera<br />
+   E não é registada nenhuma inscrição</div>
+   <div>Outros: ENROLL-1 (fluxo básico), ENROLL-3 (SIE indisponível)</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Fatias:</th>
+  <td>1: fluxo básico (versão 1.0); 2: 3a lista de espera (1.0); 3: *a SIE indisponível (1.1).
+  Consultem o <a href="../use-case-suite.html#byslice">conjunto de casos de uso</a>.</td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-21">
+<h3>UC-21: Anular a inscrição num curso</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>Um estudante pode anular a inscrição num curso em que está inscrito.</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Por vezes</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>ir para o horário dos cursos em que está inscrito</li>
+    <li>escolher o curso cuja inscrição quer anular</li>
+    <li>ver as consequências: que a vaga pode passar para a lista de espera, e qualquer reembolso ou efeito na nota à data atual</li>
+    <li>confirmar a anulação</li>
+    <li>ver o horário revisto e receber uma notificação de confirmação</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>2a. O prazo de anulação já passou: o Sistema explica quem pode
+    aprovar uma anulação fora de prazo; o caso de uso termina.</li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>O estudante deixa de ter a vaga; ela é oferecida ao primeiro estudante da lista de espera.</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>Só é possível anular um curso de cada vez.  Não é preciso
+    permitir que os estudantes anulem rapidamente mais do que um curso.</li>
+    <li>Seria útil oferecer uma operação atómica &quot;trocar de turma&quot;
+    que anula uma inscrição e faz outra, ou não faz nada.</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="UC-30">
+<h3>UC-30: Ver a descrição de uma sala</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>Os utilizadores podem ver as descrições das salas de aula.  Por exemplo, é um
+  anfiteatro ou um laboratório?  Está equipada para ensino híbrido?  Tem
+  acesso sem degraus e um sistema de anel de indução?</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Raramente</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>A FAZER</li>
+   </ol>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="UC-31">
+<h3>UC-31: Atribuir um curso a uma sala</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>Um administrador atribui cada curso a uma sala.  Isto é muitas vezes
+  feito depois de o curso ser criado, mas pode ser refeito a qualquer momento.
+  Um assistente de horários pode propor atribuições para todo o período;
+  nada é atribuído até o administrador aprovar.</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Frequentemente</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>Administrador</td>
+ </tr>
+ <tr>
+  <th>Atores de apoio:</th>
+  <td>Assistente de horários (agente de IA): propõe atribuições com base na
+  capacidade, no equipamento e nas necessidades de acessibilidade, com as suas razões;
+  só atua com a aprovação do administrador</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>A FAZER</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>O que faz o administrador quando o assistente está indisponível,
+    ou propõe uma sala que tem sobreposição ou não tem o acesso necessário?  A atribuição manual
+    tem de continuar sempre a ser possível.</li>
+    <li>Que dados de cursos e de estudantes podem ser enviados ao assistente, e onde são tratados?</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-40"> 
+<h3>UC-40: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-41"> 
+<h3>UC-41: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="UC-42"> 
+<h3>UC-42: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-50"> 
+<h3>UC-50: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-51"> 
+<h3>UC-51: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="UC-52"> 
+<h3>UC-52: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-60"> 
+<h3>UC-60: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-61"> 
+<h3>UC-61: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="UC-62"> 
+<h3>UC-62: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-70"> 
+<h3>UC-70: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-71"> 
+<h3>UC-71: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="UC-72"> 
+<h3>UC-72: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+
+<div id="UC-80">
+<h3>UC-80: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+<div id="UC-81">
+<h3>UC-81: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-82">
+<h3>UC-82: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+
+<div id="UC-90">
+<h3>UC-90: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="UC-91">
+<h3>UC-91: NOME-DO-CASO-DE-USO</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA)</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO no passo N: PASSOS-ALTERNATIVOS; retomar no passo N | o caso de uso termina.
+     <ul>
+      <li>NOTAS ou DETALHES.</li>
+     </ul>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO</td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td>ID-DO-CASO-DE-TESTE, NOME-DO-CENARIO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+    <li>PERGUNTA</li>
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+
+
+</div>
+
+  <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/use-cases.html">words
+  of wisdom</a> and discuss ways to improve this template.
+  </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

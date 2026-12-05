@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Conjunto de testes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+
+<h2><a href="../qa-plan.html">Plano de QA</a> &gt; Conjunto de testes</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../test-case-format.html">Formato de caso de teste</a></div>
+    <div>LIGACOES PARA NORMAS RELEVANTES</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+<div id="processimpact">
+ <b>Impacto no processo:</b> Este é o índice dos casos de teste de
+ sistema: testes ponta a ponta automáticos e os testes manuais ou
+ exploratórios que não faz sentido automatizar.  É apenas uma
+ atividade do <a href="../qa-plan.html">plano de QA</a> global;
+ os testes unitários, de integração e de contrato vivem no código e
+ são resumidos pelos relatórios de CI.  Organizar o conjunto por
+ prioridade, área funcional, ator, objeto de negócio ou versão ajuda a
+ identificar partes do sistema que precisam de mais casos de teste, e
+ liga cada teste ao requisito ou caso de uso que verifica.
+</div> <!-- /processimpact -->
+
+<div class="todo">
+  A FAZER: Antes de escreverem casos de teste individuais, listem os
+  casos de teste de que julgam vir a precisar.  Organizem-nos de forma
+  a deixar propositadamente lacunas visíveis nesta página se faltarem
+  casos.  Escolham uma ou mais das organizações apresentadas abaixo.
+</div>
+
+<div class="tip">
+  DICA: Voltem aos vossos <a href="../use-cases.html">casos de uso</a>
+  e às <a href="../features.html">especificações de funcionalidades</a>.  Usem-nos como fonte de ideias
+  e garantam que os cobrem a todos.  Lembrem-se de que os casos de teste
+  são mais precisos do que os casos de uso, que devem referir detalhes
+  concretos da vossa implementação e que pode haver vários casos de
+  teste para um mesmo caso de uso.  A este nível, testem apenas o que
+  mais importa; passem as verificações detalhadas para os testes
+  unitários e de integração.
+</div>
+
+<div class="tip">
+  DICA: Esta página pode ser mantida no repositório junto ao código (por
+  exemplo, como <code>docs/test-suite.md</code>) e atualizada no mesmo pull
+  request que os testes.  Deem a cada caso de teste um id estável e usem o
+  mesmo id no nome ou na etiqueta do teste automático, para que os
+  resultados de CI, esta página e os requisitos possam ser cruzados na
+  <a href="../traceability.html#matrix">matriz de rastreabilidade</a>.
+</div>
+
+<div class="tip">
+  DICA: O conjunto de casos de teste pode ser organizado em listas
+  aninhadas segundo outros critérios de cobertura, por exemplo, por ator.
+  Ou pode ser organizado em tabelas que consideram dois aspetos de cada
+  vez, por exemplo, objetos de negócio vs. ator.  Se uma secção da árvore
+  ou da tabela não precisar de casos de teste, marquem-na explicitamente
+  com "N/A".  Caso contrário, se uma secção precisar de mais casos de teste
+  do que os já escritos, marquem-na com "A FAZER".  Se uma célula ou item
+  da lista tiver muitos testes, passem essa secção para uma tabela
+  própria, como foi feito abaixo para a funcionalidade de inscrição.
+</div>
+
+<div id="bybusinessobject">
+<h3>Casos de teste por objeto de negócio e operação</h3>
+
+<div class="sample1">
+<table border="1" cellpadding="3" cellspacing="2" width="100%"  class="linklist">
+ <tr>
+  <th>ON \ Ação</th>
+  <th>adicionar</th>
+  <th>listar/navegar</th>
+  <th>editar</th>
+  <th>eliminar</th>
+  <th>pesquisar</th>
+  <th>outra</th>
+ </tr>
+
+ <tr>
+  <th>Aluno</th>
+  <td>
+   <a href="../test-cases.html">student-add-1</a>
+   <a href="../test-cases.html">student-add-2</a>
+   <a href="../test-cases.html">student-add-3</a>
+  </td>
+  <td><a href="../test-cases.html">student-list-1</a></td>
+  <td>
+   <a href="../test-cases.html">student-edit-1</a>
+   <a href="../test-cases.html">student-edit-2</a>
+  </td>
+  <td><a href="../test-cases.html">student-delete-1</a></td>
+  <td>
+   <a href="../test-cases.html">student-search-1</a>
+   <a href="../test-cases.html">student-search-2</a>
+  </td>
+  <td><a href="#enroll-grid">Ver grelha abaixo</a></td>
+ </tr>
+
+ <tr>
+  <th>Curso</th>
+  <td>
+   <a href="../test-cases.html">course-add-1</a>
+   <a href="../test-cases.html">course-add-2</a>
+  </td>
+  <td><a href="../test-cases.html">course-list-1</a></td>
+  <td>
+   <a href="../test-cases.html">course-edit-1</a>
+   <a href="../test-cases.html">course-move-1</a>
+   <a href="../test-cases.html">course-add-prereq-1</a>
+  </td>
+  <td><a href="../test-cases.html">course-cancel-1</a></td>
+  <td><a href="../test-cases.html">course-search-1</a></td>
+  <td>N/A</td>
+ </tr>
+
+ <tr>
+  <th>Sala</th>
+  <td>
+   <a href="../test-cases.html">room-add-1</a>
+   <a href="../test-cases.html">room-add-2</a>
+  </td>
+  <td><a href="../test-cases.html">room-list-1</a></td>
+  <td>A FAZER</td>
+  <td>A FAZER</td>
+  <td>A FAZER</td>
+  <td>N/A</td>
+ </tr>
+
+ <tr>
+  <th>Docente</th>
+  <td><a href="../test-cases.html">inst-add-1</a></td>
+  <td>N/A</td>
+  <td><a href="../test-cases.html">inst-edit-1</a></td>
+  <td><a href="../test-cases.html">inst-delete-1</a></td>
+  <td>N/A</td>
+  <td>
+   <a href="../test-cases.html">inst-eval-1</a>
+   <a href="../test-cases.html">inst-eval-2</a>
+  </td>
+ </tr>
+
+</table>
+
+<div class="tier2">
+<div id="enroll-grid">
+<h4>Casos de teste de inscrição em cursos</h4>
+<table border="1" cellpadding="3" cellspacing="2" width="100%" class="linklist">
+ <tr>
+  <th>Curso \ Aluno</th>
+  <th>Caloiro</th>
+  <th>Finalista</th>
+  <th>Qualquer aluno de mérito</th>
+  <th>Outro</th>
+ </tr>
+
+ <tr>
+  <th>Da própria licenciatura</th>
+  <td><a href="../test-cases.html">enroll-priority-2</a></td>
+  <td><a href="../test-cases.html">enroll-priority-1</a></td>
+  <td><a href="../test-cases.html">enroll-priority-1</a></td>
+  <td>
+   <a href="../test-cases.html">enroll-1</a>
+   <a href="../test-cases.html">enroll-2</a>
+   <a href="../test-cases.html">enroll-3</a>
+  </td>
+ </tr>
+
+ <tr>
+  <th>De outra licenciatura</th>
+  <td><a href="../test-cases.html">enroll-priority-2</a></td>
+  <td><a href="../test-cases.html">enroll-priority-1</a></td>
+  <td><a href="../test-cases.html">enroll-priority-1</a></td>
+  <td>
+   <a href="../test-cases.html">enroll-1</a>
+   <a href="../test-cases.html">enroll-2</a>
+   <a href="../test-cases.html">enroll-3</a>
+  </td>
+ </tr>
+
+ <tr>
+  <th>Curso de mérito</th>
+  <td><a href="../test-cases.html">enroll-priority-1</a></td>
+  <td><a href="../test-cases.html">enroll-priority-1</a></td>
+  <td>
+   <a href="../test-cases.html">enroll-priority-1</a>
+  </td>
+  <td><a href="../test-cases.html">enroll-restricted-1</a></td>
+ </tr>
+</table>
+</div> <!-- /enroll-grid -->
+
+</div>
+</div>
+</div> <!-- /bybusinessobject -->
+
+
+
+<div id="bypriority">
+<h3>Casos de teste por prioridade da funcionalidade</h3>
+
+<div class="todo">
+ A FAZER: Usem este esquema para garantir que as funcionalidades de alta
+ prioridade são devidamente testadas.  Listem as funcionalidades por
+ prioridade e, depois, os casos de teste de cada funcionalidade.  Se uma
+ funcionalidade precisar de mais casos de teste, assinalem-no com
+ "A FAZER".
+</div>
+
+<div class="sample1">
+<ul>
+ <li>Essencial
+  <ul>
+   <li><a href="../features.html#F-01">F-01</a>:
+       <a href="../test-cases.html">student-add-1</a>
+       <a href="../test-cases.html">student-add-2</a>
+       <a href="../test-cases.html">student-add-3</a>
+   </li>
+   <li><a href="../features.html#F-02">F-02</a>:
+       <a href="../test-cases.html">enroll-1</a>
+       <a href="../test-cases.html">enroll-2</a>
+       <a href="../test-cases.html">enroll-3</a>
+       <a href="../test-cases.html">enroll-priority-1</a>
+       <a href="../test-cases.html">enroll-priority-2</a>
+       <a href="../test-cases.html">enroll-restricted-1</a>
+   </li>
+  </ul>
+ </li>
+
+ <li>Esperado
+  <ul>
+   <li><a href="../features.html#F-22">F-22</a>:
+       <a href="../test-cases.html">student-search-1</a>
+       <a href="../test-cases.html">student-search-2</a>
+       <a href="../test-cases.html">course-search-1</a>
+   </li>
+   <li><a href="../features.html#F-23">F-23</a>:
+    <a href="../test-cases.html">room-add-1</a>
+    <a href="../test-cases.html">room-add-2</a>
+    <a href="../test-cases.html">room-edit-1</a> A FAZER
+   </li>
+  </ul>
+ </li>
+
+ <li>Desejado
+  <ul>
+   <li><a href="../features.html#F-31">F-31</a>:
+       <a href="../test-cases.html">inst-eval-1</a>
+       <a href="../test-cases.html">inst-eval-2</a>
+   </li>
+  </ul>
+ </li>
+</ul>
+</div>
+</div> <!-- /bypriority -->
+
+
+
+
+<div id="byusecase">
+<h3>Casos de teste por prioridade do caso de uso</h3>
+
+<div class="todo">
+ A FAZER: Usem este esquema para garantir que os casos de uso de alta
+ prioridade são devidamente testados.  Listem os casos de uso por
+ prioridade e, depois, os casos de teste de cada caso de uso.  Se um
+ caso de uso precisar de mais casos de teste, assinalem-no com "A FAZER".
+</div>
+
+<div class="sample1">
+<ul>
+ <li>Essencial
+  <ul>
+   <li><a href="../use-cases.html#UC-01">UC-01</a>:
+       <a href="../test-cases.html">student-add-1</a>
+       <a href="../test-cases.html">student-add-2</a>
+   </li>
+   <li><a href="../use-cases.html#UC-01">UC-01</a>:
+       <a href="../test-cases.html">student-add-3</a>
+   </li>
+   <li><a href="../use-cases.html#UC-02">UC-02</a>:
+       <a href="../test-cases.html">enroll-1</a>
+   </li>
+   <li><a href="../use-cases.html#UC-03">UC-03</a>:
+       <a href="../test-cases.html">enroll-2</a>
+   </li>
+   <li><a href="../use-cases.html#UC-04">UC-04</a>:
+       <a href="../test-cases.html">enroll-3</a>
+   </li>
+   <li><a href="../use-cases.html">UC-05</a>:
+       <a href="../test-cases.html">enroll-priority-1</a>
+       <a href="../test-cases.html">enroll-priority-2</a>
+   </li>
+   <li><a href="../use-cases.html">UC-06</a>:
+       <a href="../test-cases.html">enroll-restricted-1</a>
+   </li>
+  </ul>
+ </li>
+
+ <li>Esperado
+  <ul>
+   <li><a href="../use-cases.html">UC-22</a>:
+       <a href="../test-cases.html">student-search-1</a>
+       <a href="../test-cases.html">student-search-2</a>
+   </li>
+   <li><a href="../use-cases.html">UC-23</a>:
+       <a href="../test-cases.html">course-search-1</a>
+   </li>
+   <li><a href="../use-cases.html#UC-30">UC-30</a>:
+    <a href="../test-cases.html">room-add-1</a>
+    <a href="../test-cases.html">room-add-2</a>
+   </li>
+   <li><a href="../use-cases.html#UC-31">UC-31</a>:
+    <a href="../test-cases.html">room-edit-1</a> A FAZER
+   </li>
+   <li><a href="../use-cases.html">UC-32</a>:
+    A FAZER
+   </li>
+   <li><a href="../use-cases.html">UC-33</a>:
+    A FAZER
+   </li>
+  </ul>
+ </li>
+
+ <li>Desejado
+  <ul>
+   <li><a href="../use-cases.html#UC-40">UC-40</a>:
+       <a href="../test-cases.html">inst-eval-1</a>
+       <a href="../test-cases.html">inst-eval-2</a>
+   </li>
+  </ul>
+ </li>
+</ul>
+</div>
+</div> <!-- /byusecase -->
+
+
+
+<div id="bylevel">
+<h3>Casos de teste por nível e localização</h3>
+
+<div class="todo">
+ A FAZER: Para cada caso de teste, indiquem como é executado e onde
+ está, para que ninguém mantenha a mesma verificação em dois sítios e
+ as lacunas de automação fiquem visíveis.  Marquem com "A FAZER" os
+ candidatos a automação.
+</div>
+
+<div class="sample1">
+<table border="1" cellpadding="3" cellspacing="2" width="100%" class="linklist">
+ <tr>
+  <th>Caso de teste</th>
+  <th>Verifica</th>
+  <th>Nível</th>
+  <th>Como é executado</th>
+  <th>Localização</th>
+ </tr>
+ <tr>
+  <td><a href="../test-cases.html#login-1">login-1</a></td>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+  <td>Ponta a ponta</td>
+  <td>Automático, em cada pull request</td>
+  <td>tests/e2e/login.spec.ts</td>
+ </tr>
+ <tr>
+  <td><a href="../test-cases.html#login-2">login-2</a></td>
+  <td><a href="../use-cases.html#UC-01">UC-01</a></td>
+  <td>Ponta a ponta</td>
+  <td>Automático, todas as noites</td>
+  <td>tests/e2e/login.spec.ts</td>
+ </tr>
+ <tr>
+  <td>enroll-explore-1</td>
+  <td><a href="../features.html#F-02">F-02</a></td>
+  <td>Exploratório</td>
+  <td>Carta manual, em cada versão candidata</td>
+  <td><a href="../test-cases.html">casos de teste</a></td>
+ </tr>
+ <tr>
+  <td>a11y-audit-1</td>
+  <td>WCAG 2.2 AA</td>
+  <td>Sistema</td>
+  <td>Manual, com leitor de ecrã e teclado, em cada versão</td>
+  <td><a href="../test-cases.html">casos de teste</a></td>
+ </tr>
+</table>
+</div>
+</div> <!-- /bylevel -->
+
+
+<div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/test-suite.html">words
+  of wisdom</a> and discuss ways to improve this template.
+</div> <!-- /todo -->
+
+
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

@@ -18,18 +18,20 @@ with the new page as an intended addition.
 The decision records (`adr.html`) and the threat model worksheet (`threat-model.html`) exist, as
 children of Design, and the security policy (`security-policy.html`: private reporting, response
 times, coordinated disclosure, advisories, `security.txt`, CRA reporting) sits under Operations.
-The rest is ranked by risk and urgency first, then by how many reviews asked.
+The incident review and retrospective (`postmortem.html`: blameless incident review and iteration
+retrospective sharing one action-item table) sits under "Continuous or final". The rest is ranked
+by risk and urgency first, then by how many reviews asked.
 
-1. **Incident review and retrospective** `postmortem.html` [4]: blameless post-incident review,
-   plus an iteration retrospective; the plan's reflection step and the runbook point to it.
-2. **Accessibility statement and conformance report** [4]: the European Accessibility Act and
+1. **Accessibility statement and conformance report** [4]: the European Accessibility Act and
    public procurement make a published statement common.
-3. **Privacy notice and records of processing** [3]: personal data inventory, legal basis,
+2. **Privacy notice and records of processing** [3]: personal data inventory, legal basis,
    processors, retention; GDPR needs a document of its own beyond the legal checklist.
-4. **Traceability matrix** [3]: need to requirement to feature or use case to test to release,
+3. **Traceability matrix** [3]: need to requirement to feature or use case to test to release,
    so the SRS can stay short and coverage gaps become visible.
-5. **Operations runbook and on-call** [2]: alerts, dashboards, procedures; implementation notes
+4. **Operations runbook and on-call** [2]: alerts, dashboards, procedures; implementation notes
    and the scalability page now refer to one.
+5. **Split the incident review and the retrospective** [1], if either part grows past the page
+   budget: `postmortem.html` asks teams to delete the part they do not use on every copy.
 6. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
    reporting platform and the Annex I duties would then move out of the security policy's
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
@@ -85,11 +87,18 @@ gate every deploy.
   step), `release-notes.html` (security section), `implementation-notes.html` (patching) and
   `qa-plan.html` (vulnerability handling) to `security-policy.html#advisories` or the page;
   `legal.html#compliance` gets a CRA row linking to `security-policy.html#regulatory`.
+- **Link the incident review from the rest of the set**: the `release-checklist.html` tip and the
+  `design-scalability.html` error budget policy to `postmortem.html#incident`; the "Retrospectives"
+  rows (WBS 6.1) of `plan.html` and `status-report.html` to `postmortem.html#retrospective`.
+- **DORA metric names** [1]: the glossary and the methodology now follow dora.dev (five metrics,
+  "change fail rate", "failed deployment recovery time"); `status-report.html`, `qa-plan.html` and
+  `release-checklist.html` still use the older four-metric list or "change failure rate".
 - **Glossary**: a VEX entry once a second page uses the term. `security.txt` is defined in the
   security policy itself, so it has no entry.
 - **Re-verify the disclosure standards** when ISO/IEC 29147 and 30111 publish their third
   editions; the security policy names them without a year until then.
-- **Portuguese copies** of `adr.html`, `threat-model.html` and `security-policy.html`: their names
+- **Portuguese copies** of `adr.html`, `threat-model.html`, `security-policy.html` and
+  `postmortem.html`: their names
   are translated in the browse page, the content falls back to English.
 
 ## Process

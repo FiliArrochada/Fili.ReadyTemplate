@@ -16,22 +16,23 @@ them with `/revise-templates`, naming the new page explicitly; its `--expect` fi
 with the new page as an intended addition.
 
 The decision records (`adr.html`) and the threat model worksheet (`threat-model.html`) exist, as
-children of Design. The rest is ranked by risk and urgency first, then by how many reviews asked.
+children of Design, and the security policy (`security-policy.html`: private reporting, response
+times, coordinated disclosure, advisories, `security.txt`, CRA reporting) sits under Operations.
+The rest is ranked by risk and urgency first, then by how many reviews asked.
 
-1. **Security policy and vulnerability disclosure** `security-policy.html` [3]: reporting channel,
-   `security.txt`, response times, advisories. Ranked first because the Cyber Resilience Act's
-   reporting obligations for actively exploited vulnerabilities already apply to manufacturers of
-   products with digital elements, so the gap has a date on it.
-2. **Incident review and retrospective** `postmortem.html` [4]: blameless post-incident review,
+1. **Incident review and retrospective** `postmortem.html` [4]: blameless post-incident review,
    plus an iteration retrospective; the plan's reflection step and the runbook point to it.
-3. **Accessibility statement and conformance report** [4]: the European Accessibility Act and
+2. **Accessibility statement and conformance report** [4]: the European Accessibility Act and
    public procurement make a published statement common.
-4. **Privacy notice and records of processing** [3]: personal data inventory, legal basis,
+3. **Privacy notice and records of processing** [3]: personal data inventory, legal basis,
    processors, retention; GDPR needs a document of its own beyond the legal checklist.
-5. **Traceability matrix** [3]: need to requirement to feature or use case to test to release,
+4. **Traceability matrix** [3]: need to requirement to feature or use case to test to release,
    so the SRS can stay short and coverage gaps become visible.
-6. **Operations runbook and on-call** [2]: alerts, dashboards, procedures; implementation notes
+5. **Operations runbook and on-call** [2]: alerts, dashboards, procedures; implementation notes
    and the scalability page now refer to one.
+6. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
+   reporting platform and the Annex I duties would then move out of the security policy's
+   `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
 7. Smaller worksheets, one request each: changelog (Keep a Changelog), definition of done, lean
    canvas or opportunity assessment (discovery before the proposal), context diagram, interview
    consent form, research synthesis (affinity mapping), usability test plan and findings, design
@@ -39,8 +40,10 @@ children of Design. The rest is ranked by risk and urgency first, then by how ma
    privacy threat worksheet (LINDDUN) for data-heavy systems, and a pull-request template derived
    from the review checklist.
 
-A "Security and compliance" activity group on the browse page is probably warranted once the
-security policy or the privacy notice joins the threat model.
+A "Security and compliance" activity group on the browse page is probably warranted now that the
+security policy has joined the threat model (it would regroup `design-security.html`,
+`threat-model.html`, `security-policy.html` and `legal.html`); it is a structural change to the
+catalog, so it waits for a decision.
 
 ## Site and tooling
 
@@ -78,8 +81,16 @@ gate every deploy.
 - **Words-of-wisdom boxes on templates newer than ReadySET**: the archive has no page for them,
   so `adr.html` points at the index and `threat-model.html` at the security page. Pick one rule
   (probably the index) for every new template.
-- **Portuguese copies** of `adr.html` and `threat-model.html`: their names are translated in the
-  browse page, the content falls back to English.
+- **Link the security policy from the rest of the set**: `release-checklist.html` (advisory
+  step), `release-notes.html` (security section), `implementation-notes.html` (patching) and
+  `qa-plan.html` (vulnerability handling) to `security-policy.html#advisories` or the page;
+  `legal.html#compliance` gets a CRA row linking to `security-policy.html#regulatory`.
+- **Glossary**: a VEX entry once a second page uses the term. `security.txt` is defined in the
+  security policy itself, so it has no entry.
+- **Re-verify the disclosure standards** when ISO/IEC 29147 and 30111 publish their third
+  editions; the security policy names them without a year until then.
+- **Portuguese copies** of `adr.html`, `threat-model.html` and `security-policy.html`: their names
+  are translated in the browse page, the content falls back to English.
 
 ## Process
 

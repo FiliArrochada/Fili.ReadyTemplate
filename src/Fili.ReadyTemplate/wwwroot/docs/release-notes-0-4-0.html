@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../templates/css/inst.css" />
+ <link rel="stylesheet" href="../templates/css/print.css" media="print" />
+ <title>Fili.ReadyTemplate 0.4.0: Release Notes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Fili.ReadyTemplate 0.4.0: Release Notes</h2>
+
+<div class="app">
+<div class="readyset">
+
+ <div id="releaseinfo">
+ <h3>Product Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="../index.html">Fili.ReadyTemplate</a>, a continuation of ReadySET</td>
+  </tr>
+  <tr>
+   <th>Release Number:</th>
+   <td>0.4.0</td>
+  </tr>
+  <tr>
+   <th>Release Date:</th>
+   <td>2026/12/05</td>
+  </tr>
+  <tr>
+   <th>Previous Release:</th>
+   <td><a href="release-notes-0-3-3.html">0.3.3</a></td>
+  </tr>
+  <tr>
+   <th>Customer Support:</th>
+   <td>Questions and problem reports go to the
+       <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">issue tracker</a>.</td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="introduction">
+ <h3>Introduction</h3>
+
+ <p>This release adds two templates, a <strong>privacy notice and records of processing</strong>
+ and a <strong>traceability matrix</strong>; gathers the security, privacy, accessibility and
+ legal templates in a new <strong>Security and compliance</strong> group on the browse page; and
+ ships the first <strong>Portuguese content</strong>: European Portuguese copies of the seven
+ templates that are newer than ReadySET.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="whatsnew">
+ <h3>What's New?</h3>
+
+ <ul>
+  <li><strong>New template: privacy notice and records of processing.</strong> The
+  <a href="../templates/privacy.html">privacy page</a> has two parts. Part 1 is the public
+  privacy notice (GDPR Articles 13 and 14): who the controller is, purposes with their legal basis
+  and retention, recipients, transfers outside the EEA, people's rights, automated decisions and
+  how changes are announced. Part 2 is the internal record of processing activities (Article 30),
+  with the exemption for organisations under 250 employees and its limits, and when a data
+  protection impact assessment is needed. A short section, as of December 2026, notes the EU
+  amendments still under negotiation.</li>
+
+  <li><strong>New template: traceability matrix.</strong> The
+  <a href="../templates/traceability.html">traceability matrix</a> links needs to requirements,
+  features or use cases, tests and releases, so the requirements specification can stay short and
+  coverage gaps show. It suggests tracing in full only what is regulated, safety or security
+  related, contractual or audited.</li>
+
+  <li><strong>Security and compliance group.</strong> The browse page and the site's template
+  list have a new group holding the legal issues page, the threat model, the security policy, the
+  privacy notice and the accessibility statement. The security design worksheet stays under
+  Design.</li>
+
+  <li><strong>Portuguese copies.</strong> With the site set to Portuguese, the decision records,
+  threat model, security policy, incident review, accessibility statement, privacy notice and
+  traceability matrix open in European Portuguese. EU law names follow the official Portuguese
+  texts. The copyright footnote and the "words of wisdom" box stay in English. The other
+  templates still fall back to English.</li>
+
+  <li><strong>Links.</strong> The release checklist has a row for reviewing the accessibility
+  statement; the plan, proposal and resource needs pages link to the accessibility statement and
+  privacy notice; the legal page links to the privacy notice and records; the requirements
+  specification links to the traceability matrix.</li>
+
+  <li><strong>Glossary.</strong> Four new standard terms: controller, processor, data protection
+  impact assessment and record of processing activities.</li>
+ </ul>
+
+ </div> <!-- /whatsnew -->
+
+
+ <div id="installation">
+ <h3>Installation and Upgrade Notes</h3>
+
+ <dl>
+
+ <dt>Installation</dt>
+
+ <dd>Unchanged: download the
+ <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">archive</a>
+ or clone the repository and copy <code>src/Fili.ReadyTemplate/wwwroot/templates</code> into
+ your project. For Portuguese, copy the <code>templates/pt</code> folder as well: the translated
+ pages link to the other templates one folder up.</dd>
+
+
+ <dt>Upgrading from 0.3.3</dt>
+
+ <dd>Copy <code>privacy.html</code> and <code>traceability.html</code> into your project, and
+ <code>templates/pt</code> if you want the Portuguese copies. The link changes to existing pages
+ are small; the <a href="HOWTO-upgrade.html">upgrade guide</a> describes merging new template
+ versions with a vendor branch in git.</dd>
+
+
+ <dt>Version Compatibility</dt>
+
+ <dd>No element ids or anchors were removed or renamed. The browse page's groups changed: the
+ legal issues page and the threat model moved into the new Security and compliance group.</dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="recentchanges">
+ <h3>Recent Changes</h3>
+
+ <table>
+  <tr class="a"><th>Type</th><th>Summary</th></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: privacy notice and records of processing</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: traceability matrix</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Security and compliance group on the browse page</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>European Portuguese copies of the seven templates newer than ReadySET</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Glossary terms for controller, processor, DPIA and record of processing activities</td></tr>
+  <tr class="a"><td>DEFECT</td><td>Links inside a translated page resolve from its own folder, so they work on the site and as standalone files</td></tr>
+ </table>
+
+ </div> <!-- /recentchanges -->
+
+
+ <div id="knownproblems">
+ <h3>Known Problems and Workarounds</h3>
+
+ <ul>
+  <li>The regulatory sections of the privacy notice and accessibility statement reflect the law
+  as of December 2026 and are not legal advice. Two EU amendments that would change GDPR record
+  keeping and cookie consent were still under negotiation.</li>
+  <li>Only the seven newest templates are translated; the rest, the glossary included, open in
+  English with a note. Links from a Portuguese page to an untranslated one show the English
+  page.</li>
+  <li>The FAQ, the persistence design page, the use case format and the test suite mention privacy
+  or traceability but do not link to the new templates yet.</li>
+ </ul>
+
+ </div> <!-- /knownproblems -->
+
+
+</div>
+</div>
+</body>
+</html>

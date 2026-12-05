@@ -11,33 +11,36 @@ with no separate notice, and every template, `risks.html` included, carries the 
 ## New templates
 
 Each fits the existing pattern: a standalone page of questions, ALL-CAPS placeholders, samples and
-TODO boxes, added to `TemplateCatalog` and both string tables.
+TODO boxes, added to `TemplateCatalog`, both string tables and the static `browse.html`. Create
+them with `/revise-templates`, naming the new page explicitly; its `--expect` file lets the run pass
+with the new page as an intended addition.
 
-1. **Architecture decision record** `adr.html` [5]: design, all-in-one, release checklist and
-   the methodology page now ask for ADRs but have no form to fill in.
-2. **Threat model worksheet** `threat-model.html` [4]: data-flow diagram, trust boundaries,
-   STRIDE table, abuse cases; the security design page can only summarise one.
-3. **Incident review and retrospective** `postmortem.html` [4]: blameless post-incident review,
+The decision records (`adr.html`) and the threat model worksheet (`threat-model.html`) exist, as
+children of Design. The rest is ranked by risk and urgency first, then by how many reviews asked.
+
+1. **Security policy and vulnerability disclosure** `security-policy.html` [3]: reporting channel,
+   `security.txt`, response times, advisories. Ranked first because the Cyber Resilience Act's
+   reporting obligations for actively exploited vulnerabilities already apply to manufacturers of
+   products with digital elements, so the gap has a date on it.
+2. **Incident review and retrospective** `postmortem.html` [4]: blameless post-incident review,
    plus an iteration retrospective; the plan's reflection step and the runbook point to it.
-4. **Accessibility statement and conformance report** [4]: the European Accessibility Act and
+3. **Accessibility statement and conformance report** [4]: the European Accessibility Act and
    public procurement make a published statement common.
-5. **Security policy and vulnerability disclosure** `security-policy.html` [3]: reporting channel,
-   `security.txt`, response times, advisories; the Cyber Resilience Act requires coordinated
-   vulnerability handling.
-6. **Privacy notice and records of processing** [3]: personal data inventory, legal basis,
+4. **Privacy notice and records of processing** [3]: personal data inventory, legal basis,
    processors, retention; GDPR needs a document of its own beyond the legal checklist.
-7. **Traceability matrix** [3]: need to requirement to feature or use case to test to release,
+5. **Traceability matrix** [3]: need to requirement to feature or use case to test to release,
    so the SRS can stay short and coverage gaps become visible.
-8. **Operations runbook and on-call** [2]: alerts, dashboards, procedures; implementation notes
+6. **Operations runbook and on-call** [2]: alerts, dashboards, procedures; implementation notes
    and the scalability page now refer to one.
-9. Smaller worksheets, one request each: changelog (Keep a Changelog), definition of done, lean
+7. Smaller worksheets, one request each: changelog (Keep a Changelog), definition of done, lean
    canvas or opportunity assessment (discovery before the proposal), context diagram, interview
    consent form, research synthesis (affinity mapping), usability test plan and findings, design
-   system or component inventory, content and UI-copy style guide, OKR tracking page, and a
-   pull-request template derived from the review checklist.
+   system or component inventory, content and UI-copy style guide, OKR tracking page, an optional
+   privacy threat worksheet (LINDDUN) for data-heavy systems, and a pull-request template derived
+   from the review checklist.
 
-The browse page's "by activity" and "suggested sequence" groupings will need a place for each new
-template; a "Security and compliance" activity group is probably warranted once three of them exist.
+A "Security and compliance" activity group on the browse page is probably warranted once the
+security policy or the privacy notice joins the threat model.
 
 ## Site and tooling
 
@@ -64,6 +67,19 @@ gate every deploy.
   approximate. Add 2023-named entries and keep the old ids as aliases so no link breaks.
 - **One home for the definition of done**: it is described in both `plan.html` and `sdm.html`;
   a dedicated worksheet (see above) would let both link to it.
+- **Link the new templates from the rest of the set**: `design-architecture.html` and
+  `design-src-org.html` (where decisions and `docs/adr/` are mentioned) to `adr.html`;
+  `release-checklist.html` (security gate) and `risks.html` (security risks, accepted risks) to
+  `threat-model.html`; `qa-plan.html` and `review-meeting-checklists.html` to the new
+  `glossary-std.html#trustboundary` entry.
+- **ADR details**: offer MADR's "Rejected" status in `adr.html`, `design.html` and
+  `all-in-one.html` together, and use one name for the log's first column ("Title" in `adr.html`,
+  "Decision" in `design.html`).
+- **Words-of-wisdom boxes on templates newer than ReadySET**: the archive has no page for them,
+  so `adr.html` points at the index and `threat-model.html` at the security page. Pick one rule
+  (probably the index) for every new template.
+- **Portuguese copies** of `adr.html` and `threat-model.html`: their names are translated in the
+  browse page, the content falls back to English.
 
 ## Process
 

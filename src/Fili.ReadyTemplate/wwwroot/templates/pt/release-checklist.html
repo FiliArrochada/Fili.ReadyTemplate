@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Lista de verificação de lançamento</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Lista de verificação de lançamento</h2>
+
+ <div class="app">
+ <div class="readyset">
+
+ <div class="todo">
+  A FAZER: Para cada versão, copiem este ficheiro e preencham as respostas às perguntas.  Nos casos
+  em que já estão escritas várias respostas, apaguem as que não se aplicam.  Guardem a cópia
+  preenchida no controlo de versões, junto ao código que descreve, para que a lista de verificação
+  seja revista no mesmo pull request que prepara a versão.
+ </div>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th><a class="def" href="../glossary-std.html#internalreleasenumber">Número de versão interno</a>:</th>
+   <td>X.Y.Z (commit ou identificador de compilação ID-DA-COMPILACAO)</td>
+  </tr>
+  <tr>
+   <th><a class="def" href="../glossary-std.html#externalreleasenumber">Número de versão externo</a>:</th>
+   <td>X.Y.Z, segundo o Semantic Versioning 2.0.0</td>
+  </tr>
+  <tr>
+   <th>Público da versão:</th>
+   <td>
+    <div>Versão de disponibilidade geral</div>
+    <div>Versão específica para um cliente: CLIENTE(S)</div>
+    <div>Versão de desenvolvimento (apenas para uso interno)</div>
+    <div>Versão de acesso antecipado / pré-visualização (acesso externo controlado)</div>
+    <div>Versão de correção urgente (hotfix) ou de segurança para X.Y</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Tipo de versão:</th>
+   <td>
+    <div class="sample1">Implantação contínua: esta lista de verificação é uma auditoria periódica ao pipeline, não uma barreira em cada implantação</div>
+    <div class="sample2">Comboio de versões calendarizado (release train): DATA</div>
+    <div class="sample3">Produto versionado entregue aos clientes (pacote, instalador, imagem, loja de aplicações)</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Responsável pela versão:</th>
+   <td>NOME, que pode parar ou reverter a versão</td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> O processo de
+  percorrer esta lista de verificação ajuda a revelar as preocupações
+  que ainda restem antes da versão e lembra as partes interessadas
+  internas das responsabilidades que se aproximam.  Num pipeline de
+  entrega automatizado, a maioria dos itens deve ser imposta pelo
+  próprio pipeline (verificações obrigatórias, ramos protegidos,
+  compilações assinadas); esta lista regista os juízos humanos que
+  restam e confirma que a automatização correu.
+  Depois de cumprida esta lista de verificação, a versão pode ser
+  disponibilizada ao seu público com o pleno apoio da organização.
+ </div> <!-- /processimpact -->
+
+ <p></p>
+ <div class="todo">
+   A FAZER: Discutam cada item com as partes interessadas relevantes e
+   atualizem o seu estado.  Acrescentem comentários sempre que preciso
+   para registar decisões importantes ou ligar a documentos, execuções
+   do pipeline ou painéis resultantes.  Acrescentem novos itens conforme
+   o vosso projeto ou processo.  Os problemas ou tarefas que surjam
+   devem ser acompanhados no
+   <a class="def" href="../glossary-std.html#issuetracker">issue tracker (sistema de gestão de pedidos)</a>.
+ </div>
+
+
+
+ <div id="marketing">
+ <h3>Gestão de produto</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Item</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+
+  <tr>
+   <td>Todos os novos requisitos e defeitos corrigidos nesta versão estão registados e ligados ao marco da versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>O número de versão reflete a alteração: MAJOR para alterações incompatíveis, MINOR para funcionalidades compatíveis, PATCH para correções compatíveis</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>As <a href="../release-notes.html">notas de versão</a> e o registo de alterações (changelog) estão escritos para os utilizadores, incluindo alterações incompatíveis, descontinuações e correções de segurança</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>As funcionalidades que ainda não estão prontas para todos estão atrás de <a class="def" href="../glossary-std.html#featureflag">feature flags</a>, cada uma com um responsável e uma data de remoção</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A gestão de produto está satisfeita com esta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+ </table>
+ </div> <!-- /marketing -->
+
+
+ <div id="development">
+ <h3>Desenvolvimento</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Item</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+
+  <tr>
+   <td>Todas as alterações chegaram ao ramo principal através de pull requests revistos, com as verificações obrigatórias aprovadas</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>As decisões de desenho significativas estão registadas (p. ex., como <a class="def" href="../glossary-std.html#adr">registos de decisão de arquitetura</a>)</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Todos os defeitos atribuídos a esta versão estão corrigidos, ou foram explicitamente adiados com um motivo</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>As migrações da base de dados e dos dados são retrocompatíveis com a versão anterior (expandir/contrair), ou está aprovado um plano de migração com indisponibilidade</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Existe um plano de reversão e foi ensaiado: reimplantar o artefacto anterior, desligar a flag ou restaurar os dados</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A documentação para programadores, a referência da API e a referência de configuração estão atualizadas</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A equipa de desenvolvimento está satisfeita com esta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+ </table>
+ </div> <!-- /development -->
+
+
+
+ <div id="qa">
+ <h3>Garantia de qualidade</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Item</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+
+  <tr>
+   <td>O <a href="../qa-plan.html">plano de QA</a> e os conjuntos de testes automatizados <a href="../traceability.html#coverage">cobrem</a> o comportamento novo e alterado</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Os testes unitários, de integração e ponta a ponta passam na compilação exata que vai ser lançada</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Os testes de desempenho e de carga não mostram regressões face aos objetivos de nível de serviço acordados</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A acessibilidade foi verificada face às WCAG 2.2, nível AA (análise automática e verificação manual com teclado e leitor de ecrã)</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Todos os defeitos encontrados estão registados, e todos os defeitos corrigidos estão verificados</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A equipa de QA está satisfeita com esta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+ </table>
+ </div> <!-- /qa -->
+
+
+ <div id="security">
+ <h3>Segurança</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Item</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+
+  <tr>
+   <td>A análise estática, a análise de dependências (composição de software) e a deteção de segredos não reportam achados por aceitar</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>As vulnerabilidades conhecidas nas dependências estão corrigidas ou têm uma aceitação de risco documentada</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>O <a class="def" href="../glossary-std.html#threatmodel">modelo de ameaças</a> (<a href="../threat-model.html">folha de trabalho</a>) e o <a href="../design-security.html">desenho de segurança</a> foram revistos para as alterações desta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>As correções de segurança têm <a href="../security-policy.html#advisories">avisos de segurança (advisories)</a> (e identificadores CVE, quando aplicável) prontos a publicar com a versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A equipa de segurança aprovou esta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+ </table>
+ </div> <!-- /security -->
+
+
+ <div id="releng">
+ <h3>Engenharia de versões / cadeia de abastecimento</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Item</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+
+  <tr>
+   <td>A versão é compilada pelo pipeline de CI a partir de um commit com etiqueta, nunca na máquina de um programador, e a compilação é reprodutível</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Os artefactos (pacotes, imagens de contentor, instaladores) estão assinados, e as respetivas somas de verificação estão publicadas</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>É gerada uma lista de materiais de software (<a class="def" href="../glossary-std.html#sbom">SBOM</a>, em formato CycloneDX ou SPDX), publicada com os artefactos</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A proveniência da compilação é gerada e atestada (p. ex., segundo o nível de compilação SLSA pretendido)</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>O mesmo artefacto que passou nos testes é promovido para produção; nada é recompilado entre etapas</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>As práticas de controlo de alterações foram seguidas, o que significa que o
+   produto lançado não contém alterações não revistas</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A equipa de engenharia de versões está satisfeita com esta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+ </table>
+ </div> <!-- /releng -->
+
+
+
+ <div id="ue">
+ <h3>Experiência de utilização e documentação</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Item</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+
+  <tr>
+   <td>Todas as funcionalidades novas ou alteradas foram testadas com utilizadores representativos e consideradas utilizáveis</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>O <a href="../userguide.html">guia do utilizador</a>, o <a href="../install.html">guia de instalação</a>, as <a href="../faq.html">FAQ</a> e a ajuda no produto estão atualizados e publicados com a versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Os textos localizados e as traduções estão completos para todos os idiomas suportados</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A equipa de UX está satisfeita com esta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+ </table>
+ </div> <!-- /ue -->
+
+
+
+ <div id="support">
+ <div id="ops">
+ <h3>Operações / fiabilidade do serviço / suporte</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Item</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+
+  <tr>
+   <td>As <a href="../implementation-notes.html">notas de implementação</a> e os <a href="../runbook.html">runbooks</a> estão atualizados</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>O plano de implantação progressiva está acordado: anéis de implantação, implantação canário ou por percentagem, e as métricas que param ou revertem a implantação</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Os painéis, os alertas e os objetivos de nível de serviço cobrem a nova funcionalidade, e os alertas são encaminhados para a <a href="../runbook.html#oncall">escala de piquete</a></td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A atualização, a reversão e a reposição de cópias de segurança foram exercitadas num ambiente semelhante ao de produção</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Os programas de acesso antecipado ou de pré-visualização decorreram com êxito
+   e todos os problemas daí resultantes foram registados</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Os engenheiros de piquete e a equipa de suporte foram informados das alterações e dos problemas conhecidos</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>As equipas de operações e de suporte estão satisfeitas com esta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+ </table>
+ </div> <!-- /ops -->
+ </div> <!-- /support -->
+
+
+
+ <div id="services">
+ <div id="training">
+ <h3>Comunicação / formação</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Item</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+
+  <tr>
+   <td>Os clientes afetados por alterações incompatíveis ou descontinuações foram notificados com antecedência, com um caminho de migração</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>O anúncio da versão (blogue, página de estado, aviso na aplicação, lista de correio) está redigido e agendado</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Os materiais de formação e os <a href="../demo-script.html">guiões de demonstração</a> foram atualizados</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>As equipas em contacto com os clientes estão satisfeitas com esta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+ </table>
+ </div> <!-- /training -->
+ </div> <!-- /services -->
+
+
+
+ <div id="legal">
+ <h3>Questões legais e conformidade</h3>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Item</th>
+   <th>Estado</th>
+   <th>Comentários</th>
+  </tr>
+
+  <tr>
+   <td>As licenças de todos os componentes de terceiros (a partir da SBOM) são compatíveis com a forma como distribuímos, e os avisos exigidos estão incluídos</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>O impacto na privacidade de novas recolhas de dados foi avaliado (p. ex., segundo o Regulamento Geral sobre a Proteção de Dados (RGPD)), e o <a href="../privacy.html">aviso de privacidade e o registo das atividades de tratamento</a> estão atualizados</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A <a href="../accessibility.html">declaração de acessibilidade e o relatório de conformidade</a> foram revistos para as alterações desta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>Cumprimos todas as leis e regulamentos relevantes (p. ex., controlo de exportações, Regulamento de Ciber-Resiliência da UE, Lei Europeia da Acessibilidade, regras setoriais)</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+  <tr>
+   <td>A equipa jurídica está satisfeita com esta versão</td>
+   <td class="sample1">Pendente</td>
+   <td class="sample1"></td>
+  </tr>
+ </table>
+ </div> <!-- /legal -->
+
+
+
+ <div class="tier2">
+ <h4>Valores de estado possíveis</h4>
+ <ul>
+  <li>Pendente: ainda há trabalho por fazer</li>
+  <li>Automatizado: o pipeline impõe este item; liguem à execução que passou</li>
+  <li>N/A: este item não se pode aplicar logicamente</li>
+  <li>Dispensado: este item poderia aplicar-se, mas as partes interessadas consideram-no sem importância (registem quem e porquê)</li>
+  <li>Concluído: as partes interessadas concordam que o item foi cumprido</li>
+  <li>Falhado: este item obrigou-nos a parar ou reverter esta versão</li>
+ </ul>
+ </div>
+
+ <div class="tip">
+   DICA: Cada item que possa ser verificado por uma máquina deve tornar-se
+   uma verificação obrigatória do pipeline, para que seja verificado em cada
+   compilação e não uma vez por versão.  Se uma parte interessada tiver
+   dificuldades com esta versão depois de sair, acrescentem esses problemas
+   ao modelo da lista de verificação, para que sejam geridos explicitamente
+   na próxima versão.  Façam uma <a href="../postmortem.html#incident">revisão
+   de incidente</a> sem atribuição de culpa (blameless) para expor as dificuldades em vez de as repetir.
+ </div>
+
+ <div class="tip">
+   DICA: Acompanhem o desempenho da entrega ao longo do tempo, por exemplo com as
+   <a class="def" href="../glossary-std.html#dorametrics">métricas DORA</a>: frequência de implantação, tempo de execução das alterações,
+   taxa de falha das alterações, tempo de recuperação de implantações falhadas e taxa de retrabalho de implantações.  Considerem também
+   estas partes interessadas adicionais: equipas de hardware ou de plataforma, revisão
+   das lojas de aplicações, clientes e parceiros principais, contribuidores externos, gestão
+   de risco e patrocinadores executivos.
+ </div>
+
+  <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/release-checklist.html">words
+  of wisdom</a> and discuss ways to improve this template.
+  </div>
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

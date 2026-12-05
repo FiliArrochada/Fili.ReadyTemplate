@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Formato de caso de uso</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+
+<h2><a href="../srs.html">ERS</a> &gt;
+    <a href="../use-case-suite.html">Conjunto de casos de uso</a> &gt; Formato de caso de uso</h2>
+
+<div id="processimpact">
+ <b>Impacto no processo:</b> Esta página de referência
+ documenta o formato dos <a class="def" href="../glossary-std.html#usecase">casos
+ de uso</a> e dá dicas para os escrever.  O formato segue o estilo
+ completo (fully dressed), muito usado (nível do objetivo, atores, acionador,
+ pré-condições, cenário principal de sucesso, extensões, garantias), e acrescenta
+ ligações aos testes de aceitação e aos <a class="def" href="../glossary-std.html#nfr">requisitos não funcionais</a>.  Podem
+ copiar e colar o caso de uso de exemplo no vosso documento de <a
+ href="../use-cases.html">Casos de uso</a>.  Este ficheiro não deve
+ ser editado para conter casos de uso concretos.
+</div> <!-- /processimpact -->
+
+<div class="todo">
+ A FAZER: Usem este modelo uma vez no vosso documento de <a href="../use-cases.html">Casos
+ de uso</a>.  Tudo o que indicarem aqui aplica-se a todos os casos
+ de uso desse ficheiro.
+</div>
+
+<div id="defaults">
+<h3>Aspetos comuns a todos os casos de uso</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Sistema em conceção:</th>
+  <td>NOME-DO-PROJETO (a fronteira do âmbito: o que está dentro do sistema e o que é um ator externo)</td>
+ </tr>
+ <tr>
+  <th>Atores:</th>
+  <td>
+   <div>Utilizador: uma pessoa em qualquer função, em qualquer dispositivo suportado</div>
+   <div>Sistema: o sistema em construção</div>
+   <div>Atores de apoio, indicados em cada caso de uso: sistemas externos
+   e APIs (por exemplo, fornecedor de identidade, fornecedor de pagamentos, serviço de email ou de
+   notificações push), tarefas agendadas e agentes de IA que atuam em nome de um utilizador ou do
+   sistema.</div>
+   <div>Quando o ator principal não é indicado, assume-se que é o Utilizador.</div>
+   <div>Os passos que começam por &quot;ver&quot; indicam que o Sistema apresentou informação nova.</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Partes interessadas e interesses:</th>
+  <td>O utilizador que introduz os dados e quem os vai ler;
+  o operador, que precisa de um registo de auditoria</td>
+ </tr>
+ <tr>
+  <th>Pré-condições:</th>
+  <td>O projeto está configurado; o ator tem sessão iniciada</td>
+ </tr>
+ <tr>
+  <th>Garantia mínima:</th>
+  <td>Não são guardadas alterações parciais; as falhas são registadas sem dados pessoais</td>
+ </tr>
+ <tr>
+  <th>Requisitos não funcionais aplicáveis:</th>
+  <td><a href="../srs.html#nonfunctional">Requisitos não funcionais</a>
+  que se aplicam a todos os casos de uso, por exemplo, acessibilidade (WCAG 2.2 AA),
+  privacidade, segurança, dispositivos e locales suportados.</td>
+ </tr>
+</table>
+</div>
+
+
+<div class="todo">
+ A FAZER: Copiem e colem este modelo de caso de uso tantas vezes quantas forem necessárias
+ no vosso documento de <a href="../use-cases.html">Casos de uso</a>.  Usem apenas
+ os campos que diferem dos valores comuns a todos os casos de uso.
+</div>
+
+<div id="UC-00">
+<h3>UC-00: NOME-DO-CASO-DE-USO (verbo + objeto, por exemplo, &quot;Inscrever-se num curso&quot;)</h3>
+<table border="1" cellpadding="3" cellspacing="2" class="axial">
+ <tr>
+  <th>Resumo:</th>
+  <td>1-3 FRASES</td>
+ </tr>
+ <tr>
+  <th>Nível do objetivo:</th>
+  <td>Resumo | Objetivo do utilizador | Subfunção</td>
+ </tr>
+ <tr>
+  <th>Prioridade:</th>
+  <td>Essencial | Esperado | Desejado | Opcional</td>
+ </tr>
+ <tr>
+  <th>Frequência de utilização:</th>
+  <td>Sempre | Frequentemente | Por vezes | Raramente | Uma vez</td>
+ </tr>
+ <tr>
+  <th>Ator principal:</th>
+  <td>ATOR (pessoa, sistema externo, tarefa agendada ou agente de IA cujo objetivo é este)</td>
+ </tr>
+ <tr>
+  <th>Atores de apoio:</th>
+  <td>SISTEMA-EXTERNO, API, TAREFA-AGENDADA, AGENTE-DE-IA</td>
+ </tr>
+ <tr>
+  <th>Partes interessadas e interesses:</th>
+  <td>PARTE-INTERESSADA: INTERESSE; PARTE-INTERESSADA: INTERESSE</td>
+ </tr>
+ <tr>
+  <th>Acionador:</th>
+  <td>EVENTO que inicia o caso de uso (pedido de um ator, mensagem de outro sistema, hora do dia)</td>
+ </tr>
+ <tr>
+ <th>Pré-condições:</th>
+  <td>
+   <div>PRE-CONDICAO</div>
+   <div>PRE-CONDICAO</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Cenário principal de sucesso:</th>
+  <td>
+   <ol>
+    <li>PASSO</li>
+    <li>PASSO</li>
+    <li>PASSO</li>
+   </ol>
+  </td>
+ </tr>
+ <tr>
+  <th>Extensões:</th>
+  <td>
+   <ul>
+    <li>Na. CONDICAO detetada no passo N:
+     <ol>
+      <li>PASSO-ALTERNATIVO</li>
+     </ol>
+     Retomar no passo N | O caso de uso termina em falha.
+    </li>
+    <li>*a. A qualquer momento, CONDICAO (por exemplo, a sessão expira, um sistema externo fica indisponível):
+     <ol>
+      <li>PASSO-ALTERNATIVO</li>
+     </ol>
+    </li>
+   </ul>
+  </td>
+ </tr>
+ <tr>
+  <th>Garantia de sucesso:</th>
+  <td>POS-CONDICAO que se verifica quando o objetivo é atingido</td>
+ </tr>
+ <tr>
+  <th>Garantia mínima:</th>
+  <td>POS-CONDICAO que se verifica mesmo quando o objetivo falha</td>
+ </tr>
+ <tr>
+  <th>Requisitos não funcionais e <a class="def" href="../glossary-std.html#abusecase">casos de abuso</a> relacionados:</th>
+  <td>
+   <div>Acessibilidade: REQUISITO OU N/A</div>
+   <div>Privacidade: DADOS-PESSOAIS-ENVOLVIDOS, FINALIDADE, CONSERVACAO</div>
+   <div>Segurança: caso de abuso &quot;ATACANTE tenta UTILIZACAO-INDEVIDA&quot;, e a resposta exigida</div>
+   <div>Desempenho e disponibilidade: REQUISITO OU N/A</div>
+  </td>
+ </tr>
+ <tr>
+  <th>Testes de aceitação:</th>
+  <td><a href="../test-cases.html">ID-DO-CASO-DE-TESTE</a>, NOME-DO-CENARIO em FICHEIRO-DE-FUNCIONALIDADE</td>
+ </tr>
+ <tr>
+  <th>Fatias:</th>
+  <td>Opcional. NOME-DA-FATIA: PASSOS-E-EXTENSOES-ABRANGIDOS, VERSAO-ALVO</td>
+ </tr>
+ <tr>
+  <th>Notas e perguntas</th>
+  <td>
+   <ul>
+    <li>NOTA</li>
+
+    <li>PERGUNTA</li>
+
+   </ul>
+  </td>
+ </tr>
+</table>
+</div>
+
+
+<div id="goallevels">
+<h3>Níveis de objetivo e atores</h3>
+
+<dl>
+ <dt>Objetivo de resumo</dt>
+ <dd>Abrange várias sessões ou atores, por exemplo, &quot;Concluir um período
+ letivo&quot;; agrupa os objetivos do utilizador que estão por baixo dele.</dd>
+ <dt>Objetivo do utilizador</dt>
+ <dd>O que um ator principal consegue numa só sessão, por exemplo, &quot;Inscrever-se num
+ curso&quot;.  A maioria dos casos de uso pertence a este nível.</dd>
+ <dt>Subfunção</dt>
+ <dd>Um passo reutilizado por vários objetivos do utilizador, por exemplo, &quot;Encontrar curso&quot;.</dd>
+ <dt>Atores não humanos</dt>
+ <dd>Um <a class="def" href="../glossary-std.html#actor">ator</a> é
+ qualquer coisa fora do sistema em conceção que tenha comportamento: um
+ sistema externo ou uma API, uma tarefa agendada (&quot;todas as noites às 02:00&quot; é
+ o acionador), um dispositivo ou um agente de IA.  Para um agente de IA, indiquem sob a
+ autoridade de quem atua, que passos precisam da aprovação de uma pessoa e o que
+ o sistema faz quando o resultado do agente está errado ou indisponível.</dd>
+</dl>
+</div> <!-- /goallevels -->
+
+
+<div id="steps">
+<h3>Formato dos passos de um caso de uso</h3>
+
+<p>Escrevam cada passo como &quot;ATOR faz algo&quot;, no presente,
+indicando a intenção e não os controlos.  Tentem começar cada passo por uma
+destas palavras de ação:</p>
+
+<dl>
+ <dt>iniciar sessão [como FUNCAO ou UTILIZADOR]</dt>
+ <dd>Autenticar-se com um dado utilizador ou com um utilizador da função indicada.
+ Normalmente só é indicado explicitamente quando o caso de uso envolve um fluxo de trabalho
+ entre utilizadores diferentes ou uma verificação reforçada (por exemplo, voltar a usar uma passkey
+ antes de uma alteração sensível).</dd>
+ <dt>ir para LOCAL</dt>
+ <dd>Abrir uma página, ecrã ou vista.  Indiquem a intenção do utilizador, não
+ digam demasiado sobre escolhas de interface que possam mudar mais tarde e não
+ assumam um único dispositivo.  Por exemplo, ERRADO: &quot;Clicar no ícone da roda dentada e depois no
+ separador Avançado&quot;.  CERTO: &quot;Ir para as definições de notificações&quot;.
+ </dd>
+ <dt>introduzir INFORMACAO</dt>
+ <dd>Fornecer informação específica, por qualquer método de entrada (teclado,
+ toque, voz, colar, preenchimento automático).  Descrevam a informação com algum detalhe.
+ Por exemplo, ERRADO: &quot;Introduzir a informação do cliente.&quot; CERTO: &quot;Introduzir a morada
+ de entrega do cliente e o código de desconto.&quot; Não indiquem campos concretos da interface
+ que possam mudar mais tarde.</dd>
+ <dt>COMANDO</dt>
+ <dd>Descrevam um comando que o utilizador pode dar ao sistema. Indiquem
+ a intenção do utilizador, não a etiqueta ou o gesto de um controlo concreto.
+ Normalmente segue-se um passo &quot;ver&quot; em que o utilizador vê uma
+ confirmação da sua ação. Por exemplo, ERRADO: &quot;Tocar no ícone de partilha e depois em
+ PDF&quot;.  CERTO: &quot;Partilhar o relatório atual como documento&quot;.</dd>
+ <dt>ver CONTEUDO</dt>
+ <dd>O utilizador deve aperceber-se da informação indicada, seja ela
+ mostrada, anunciada por um leitor de ecrã ou enviada como notificação.  Sejam
+ específicos quanto à informação, não quanto aos elementos da interface.  Por exemplo, ERRADO:
+ &quot;ver o ecrã UserList&quot; (em que é que o utilizador deve reparar?) CERTO:
+ &quot;ver a lista de utilizadores com o utilizador acabado de adicionar na lista&quot;. </dd>
+ <dt>Sistema / SISTEMA-EXTERNO / TAREFA VERBO</dt>
+ <dd>Um passo executado por um ator não humano, por exemplo, &quot;O Sistema pede ao
+ fornecedor de pagamentos que autorize o montante&quot;, &quot;A tarefa noturna envia
+ lembretes&quot;.  Digam o que é trocado, não que protocolo o transporta.</dd>
+ <dt>executar NOME-DO-CASO-DE-USO</dt>
+ <dd>É como uma chamada a uma sub-rotina.  O ator executa todos os passos
+ do caso de uso indicado e depois continua com o passo seguinte deste
+ caso de uso.</dd>
+</dl>
+
+<div class="tip">
+ DICA: Numerem as extensões a seguir ao passo de onde derivam (3a, 3b, *a
+ para &quot;em qualquer passo&quot;).  Cada extensão é um teste de aceitação candidato;
+ a maioria dos defeitos esconde-se aí, não no cenário principal de sucesso.
+</div>
+</div> <!-- /steps -->
+
+
+<div id="traceability">
+<h3>Dos casos de uso aos testes e incrementos</h3>
+
+<dl>
+ <dt>Testes de aceitação e cenários BDD</dt>
+ <dd>Escrevam pelo menos um teste por caminho de sucesso e por extensão, e
+ registem o seu id ou nome de cenário na linha Testes de aceitação e na
+ <a href="../traceability.html#matrix">matriz de rastreabilidade</a>.  No estilo
+ BDD, as pré-condições passam a Dado (Given), o acionador e os passos a Quando (When), e as
+ garantias a Então (Then):
+ <div class="sample1">Cenário: O curso está cheio<br />
+ Dado que o estudante tem sessão iniciada e a turma 101-A não tem vagas<br />
+ Quando o estudante se inscreve na turma 101-A<br />
+ Então é oferecido ao estudante um lugar na lista de espera<br />
+ E não é registada nenhuma inscrição</div></dd>
+ <dt>Requisitos não funcionais e casos de abuso</dt>
+ <dd>Liguem apenas os requisitos não funcionais que mudam o comportamento deste caso de uso (um limite
+ de tempo, um fluxo com leitor de ecrã, dados que não podem ser guardados).  Quando um caso
+ de uso envolve dinheiro, dados pessoais ou permissões, acrescentem um caso de abuso:
+ o que um atacante tentaria e o que o sistema deve fazer em vez disso.</dd>
+ <dt>Fatias de caso de uso (opcional)</dt>
+ <dd>No Use-Case 2.0, um caso de uso é entregue em fatias (slices): um ou mais
+ caminhos através dele (primeiro o fluxo básico, depois &quot;o curso está cheio&quot;, depois
+ &quot;sistema de informação de estudantes indisponível&quot;), cada uma suficientemente pequena para uma iteração e
+ cada uma com os seus próprios testes.  Planeiem-nas no <a
+ href="../use-case-suite.html">conjunto de casos de uso</a> se planearem os incrementos
+ dessa forma.</dd>
+</dl>
+</div> <!-- /traceability -->
+
+
+<div id="furtherinfo">
+<h3>Mais informação</h3>
+
+<p>Para mais conselhos, consultem:</p>
+
+<ul>
+ <li>Conselhos (words of wisdom) sobre <a
+ href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/use-case-suite.html">conjuntos
+ de casos de uso</a>.</li>
+
+ <li>Conselhos (words of wisdom) sobre <a
+ href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/use-cases.html">casos de uso</a>.</li>
+
+ <li>Alistair Cockburn, <i>Writing Effective Use Cases</i> (níveis de
+ objetivo, formato completo), e Ivar Jacobson, Ian Spence e Kurt
+ Bittner, <i>Use-Case 2.0</i> (fatias de caso de uso).</li>
+</ul>
+
+</div> <!-- /furtherinfo -->
+
+
+</div>
+
+  <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/use-case-format.html">words
+  of wisdom</a> and discuss ways to improve this template.
+  </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

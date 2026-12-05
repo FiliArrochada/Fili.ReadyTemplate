@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Plano de QA</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.0</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+
+ <h2>Plano de QA</h2>
+
+ <div class="todo">
+  A FAZER: Em cada versão, atualizem este ficheiro respondendo às
+  perguntas.  Quando já houver várias respostas escritas, apaguem as
+  que não se aplicam.
+ </div>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Destinatários da versão:</th>
+   <td>
+    <div class="sample1">Versão de disponibilidade geral</div>
+    <div class="sample2">Versão específica para cliente: CLIENTE(S)</div>
+    <div class="sample3">Versão de desenvolvimento (apenas uso interno)</div>
+    <div class="sample4">Versão de acesso antecipado (acesso externo controlado)</div>
+   </td>
+  </tr>
+  <tr>
+   <th>Folhas de trabalho anexas:</th>
+   <td>
+    <div>Plano de QA &gt; <a href="../review-meeting-notes.html">Notas de reunião de revisão</a></div>
+    <div>Plano de QA &gt; <a href="../test-suite.html">Conjunto de casos de teste de sistema</a></div>
+    <div>Plano de QA &gt; <a href="../test-run-suite.html">Execuções de teste de sistema</a></div>
+    <div>Plano de QA &gt; <a href="../review-meeting-checklists.html">Listas de verificação de revisão</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../srs.html">Especificação de requisitos de software</a></div>
+    <div><a href="../use-cases.html">Casos de uso</a></div>
+    <div><a href="../design.html">Desenho</a></div>
+    <div><a href="../plan.html">Plano de projeto</a></div>
+    <div><a href="../sdm.html">Metodologia de desenvolvimento de software</a></div>
+    <div>LIGACOES PARA NORMAS RELEVANTES</div>
+    <div>LIGACOES PARA OUTROS DOCUMENTOS</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Este documento
+  especifica objetivos de qualidade, escolhe estratégias para garantir
+  que esses objetivos foram cumpridos e detalha um plano de ação para
+  executar essas estratégias.
+ </div> <!-- /processimpact -->
+
+
+ <div id="introduction">
+ <h3>Introdução</h3>
+ <dl>
+  <dt>Porque é necessário este plano de QA?</dt>
+
+  <dd>"Qualidade" refere-se a todas as coisas boas que gostaríamos de
+  ver no nosso produto.  Construímos a qualidade desde o início
+  ("shift left") e continuamos a verificá-la depois da versão sair
+  ("shift right").  Os testes são uma atividade de QA, mas não a única:
+  outras incluem a revisão de pull requests, a análise estática, a
+  análise de dependências, as revisões de desenho, a monitorização em
+  produção e a aprendizagem com os incidentes.  A maior parte das
+  verificações corre automaticamente no pipeline de CI; as pessoas
+  dedicam o seu tempo às revisões, aos <a class="def" href="../glossary-std.html#exploratorytest">testes exploratórios</a> e aos riscos que a automação
+  não consegue avaliar.  É necessário um plano para escolher, com base no
+  risco, em que atividades investir e quanto.</dd>
+
+
+  <dt>Que lições de QA foram aprendidas em versões anteriores?</dt>
+
+  <dd class="sample1">Nenhuma ainda.  Esta é a primeira versão.</dd>
+
+  <dd class="sample2">
+   <ul>
+    <li>Um layout que funcionava em navegadores de computador falhava com
+    320 píxeis CSS de largura e com zoom de texto a 200%.  Agora incluímos
+    viewports estreitos e zoom nas nossas verificações de acessibilidade.</li>
+
+    <li>Texto introduzido pelos utilizadores com aspas e sinais de menor
+    era guardado corretamente mas apresentado sem escape, o que era um
+    defeito de XSS.  Agora testamos a codificação da saída, além da
+    validação da entrada, e regras de SAST para isso bloqueiam as integrações.</li>
+
+    <li>Três testes ponta a ponta falharam de forma intermitente durante
+    semanas e a equipa habituou-se a ignorar compilações a vermelho.  Agora
+    pomos os testes instáveis em quarentena no prazo de um dia (ver a <a href="#flaky">política de testes instáveis</a>).</li>
+
+    <li>Grandes conjuntos de dados esgotaram o armazenamento temporário em
+    produção.  Os nossos testes de desempenho incluem agora cenários de
+    volume de dados.</li>
+   </ul>
+  </dd>
+
+
+  <dt>Qual é o âmbito deste plano de QA?</dt>
+
+  <dd class="sample1">Todos os componentes e aspetos do sistema serão
+  avaliados nesta versão.
+  </dd>
+
+  <dd class="sample2">Há muitos objetivos de qualidade e muitas formas de
+  os garantir.  Como temos tempo e recursos limitados para esta versão,
+  vamos concentrar-nos nos seguintes componentes e aspetos:
+  <ul>
+   <li>COMPONENTE-1</li>
+   <li>COMPONENTE-2</li>
+   <li>COMPONENTE-3</li>
+   <li>FUNCIONALIDADE-1</li>
+   <li>FUNCIONALIDADE-2</li>
+  </ul>
+  </dd>
+
+  <div class="todo">
+   A FAZER: Resumam o plano em poucas frases.  O texto abaixo é apenas um
+   exemplo.
+  </div>
+
+  <dt>Qual é o resumo deste plano?</dt>
+
+  <dd class="sample1">Nesta versão vamos continuar a usar práticas de
+  desenvolvimento que apoiam todos os nossos objetivos de qualidade, mas
+  vamos concentrar-nos na correção funcional, na segurança e na
+  acessibilidade, que a nossa análise de risco classifica como as mais
+  importantes.  Faremos isso com as seguintes atividades principais:
+
+  <ul>
+   <li>rever cada alteração num pull request antes de ser integrada</li>
+   <li>correr testes unitários, de integração e de contrato, análise
+       estática e análise de dependências em cada pull request, com
+       quality gates (critérios de passagem automáticos) que bloqueiam a integração</li>
+   <li>automatizar testes ponta a ponta apenas para os percursos críticos dos utilizadores</li>
+   <li>sessões de testes exploratórios com tempo limitado em cada versão candidata</li>
+   <li>testes de acessibilidade automáticos e manuais segundo as WCAG 2.2 AA</li>
+   <li>manter todos os pedidos atualizados no <a class="def"
+       href="../glossary-std.html#issuetracker">issue tracker</a></li>
+  </ul>
+  </dd>
+
+  <dt>Que normas e regulamentos tem este plano de cumprir?</dt>
+
+  <dd class="sample1">Nenhum além da nossa própria definição de concluído.</dd>
+
+  <dd class="sample2">ISO/IEC 25010:2023 (modelo de qualidade),
+  <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> nível AA (exigido
+  no nosso caso pela Lei Europeia da Acessibilidade),
+  <a href="https://owasp.org/www-project-application-security-verification-standard/">OWASP
+  ASVS</a> nível 2, o Regulamento Geral sobre a Proteção de Dados (RGPD) para os dados de teste, e o
+  Regulamento de Ciber-Resiliência da UE para o
+  <a href="../security-policy.html">tratamento de vulnerabilidades</a>.  O processo de teste segue de perto a
+  ISO/IEC/IEEE 29119.</dd>
+ </dl>
+ </div> <!-- /introduction -->
+
+
+
+ <div id="goals">
+ <h3>Objetivos de qualidade desta versão</h3>
+ <div class="todo">
+  A FAZER: Acrescentem ou editem objetivos para os adequar ao vosso projeto.
+  Agrupem-nos pelas prioridades que façam sentido para o vosso projeto
+  nesta versão.  Os objetivos estão organizados pelas características de
+  qualidade do produto da ISO/IEC 25010:2023 (indicadas antes do "&gt;");
+  o termo com ligação é o objetivo mais específico.  Apaguem as
+  características que não se aplicam, por exemplo, a segurança física
+  em software que não pode causar danos físicos ou financeiros.
+ </div>
+
+ <div class="tip">
+  DICA: Um objetivo só é útil se for possível saber se foi cumprido.  Para
+  cada objetivo Essencial, escrevam ao lado um alvo mensurável, por exemplo,
+  "zero defeitos críticos ou altos em aberto", "nenhuma falha WCAG 2.2 AA
+  nos percursos críticos", "tempo de resposta p95 inferior a 300 ms com 500
+  pedidos por segundo", "99,9% de disponibilidade mensal (<a class="def" href="../glossary-std.html#slo">SLO</a>)".
+ </div>
+
+ <ul>
+  <li>Essencial
+   <ul>
+    <li>Adequação funcional &gt; <a class="def" href="../glossary-std.html#qg_Func_Correctness">Correção</a>: OBJETIVO</li>
+    <li>Fiabilidade &gt; Tolerância a falhas: <a class="def" href="../glossary-std.html#qg_Func_Robustness">Robustez</a>: OBJETIVO</li>
+    <li>Segurança &gt; Confidencialidade, integridade, autenticidade, resistência: <a class="def" href="../glossary-std.html#qg_Security">Segurança</a>: OBJETIVO</li>
+    <li>Capacidade de interação &gt; Inclusividade: acessibilidade segundo as WCAG 2.2 nível AA: OBJETIVO</li>
+   </ul>
+  </li>
+  <li>Esperado
+  <ul>
+   <li>Adequação funcional &gt; Correção: <a class="def" href="../glossary-std.html#qg_Func_Accuracy">Exatidão</a></li>
+   <li>Adequação funcional &gt; Correção: <a class="def" href="../glossary-std.html#qg_Func_Factual">Correção factual</a></li>
+   <li>Compatibilidade &gt; Interoperabilidade e coexistência: <a class="def" href="../glossary-std.html#qg_Func_Compatibility">Compatibilidade</a></li>
+   <li>Capacidade de interação &gt; Reconhecibilidade da adequação: <a class="def" href="../glossary-std.html#qg_Use_Understand">Compreensibilidade e legibilidade</a></li>
+   <li>Capacidade de interação &gt; <a class="def" href="../glossary-std.html#qg_Use_Learnability">Facilidade de aprendizagem e de memorização</a></li>
+   <li>Capacidade de interação &gt; Operabilidade: <a class="def" href="../glossary-std.html#qg_Use_Task">Suporte às tarefas</a></li>
+   <li>Capacidade de interação &gt; Operabilidade: <a class="def" href="../glossary-std.html#qg_Use_Efficiency">Eficiência</a></li>
+   <li>Capacidade de interação &gt; Proteção contra erros do utilizador: <a class="def" href="../glossary-std.html#qg_Use_Safety">Segurança de utilização</a></li>
+   <li>Capacidade de interação &gt; Autodescrição: <a class="def" href="../glossary-std.html#qg_Use_Consistency">Consistência e familiaridade</a></li>
+   <li>Capacidade de interação &gt; Envolvimento do utilizador: <a class="def" href="../glossary-std.html#qg_Use_Subjective">Satisfação subjetiva</a></li>
+  </ul>
+  </li>
+  <li>Desejado
+  <ul>
+   <li>Fiabilidade &gt; Ausência de falhas: <a class="def" href="../glossary-std.html#qg_Rely_ConsistLoad">Consistência sob carga</a></li>
+   <li>Fiabilidade &gt; Ausência de falhas: <a class="def" href="../glossary-std.html#qg_Rely_ConsistConcur">Consistência sob concorrência</a></li>
+   <li>Fiabilidade &gt; Disponibilidade: <a class="def" href="../glossary-std.html#qg_Rely_AvailLoad">Disponibilidade sob carga</a></li>
+   <li>Fiabilidade &gt; Recuperabilidade: <a class="def" href="../glossary-std.html#qg_Rely_Longevity">Longevidade</a></li>
+   <li>Eficiência de desempenho &gt; Utilização de recursos: <a class="def" href="../glossary-std.html#qg_Efficiency">Eficiência</a></li>
+   <li>Eficiência de desempenho &gt; Comportamento temporal: <a class="def" href="../glossary-std.html#qg_Scalability_PerformLoad">Desempenho sob carga</a></li>
+   <li>Eficiência de desempenho &gt; Capacidade: <a class="def" href="../glossary-std.html#qg_Scalability_Volume">Grande volume de dados</a></li>
+   <li>Flexibilidade &gt; <a class="def" href="../glossary-std.html#qg_Scalability">Escalabilidade</a></li>
+   <li>Flexibilidade &gt; Instalabilidade: <a class="def" href="../glossary-std.html#qg_Operability">Operacionalidade</a> (implantação, configuração, observabilidade)</li>
+   <li>Manutenibilidade &gt; Analisabilidade: <a class="def" href="../glossary-std.html#qg_Maintainability_Understand">Compreensibilidade</a></li>
+   <li>Manutenibilidade &gt; Modificabilidade: <a class="def" href="../glossary-std.html#qg_Maintainability_Evolvability">Evolutividade</a></li>
+   <li>Manutenibilidade &gt; <a class="def" href="../glossary-std.html#qg_Maintainability_Testability">Testabilidade</a></li>
+   <li>Segurança física (safety) &gt; Falha segura, aviso de perigo (só se o produto puder causar danos)</li>
+  </ul>
+  </li>
+ </ul>
+
+ </div> <!-- /goals -->
+
+
+
+ <div id="strategy">
+ <h3>Estratégia de QA</h3>
+
+ <div class="todo">
+  A FAZER: Classifiquem primeiro os riscos do produto; depois considerem as
+  atividades listadas abaixo e apaguem as que não se aplicam ao vosso
+  projeto.  Editem e acrescentem novas atividades se for preciso.  Para
+  cada atividade, indiquem a cobertura ou a frequência que pretendem
+  atingir.  Se não pretendem realizar uma atividade, escrevam "N/A".
+ </div>
+
+ <div id="riskbased">
+ <h4>Estratégia de testes baseada no risco</h4>
+
+ <dl>
+  <dt>Que riscos do produto merecem mais esforço de teste?</dt>
+
+  <dd>Classifiquem cada funcionalidade ou componente pela probabilidade de
+  falha (novo, complexo, alterado com frequência, muitas dependências) e
+  pelo impacto da falha (dinheiro, perda de dados, segurança física,
+  questões legais, reputação).  As áreas de risco alto recebem mais níveis
+  de teste, técnicas mais profundas e testes especializados; as áreas de
+  risco baixo recebem verificações automáticas básicas.  Os riscos ao nível
+  do projeto pertencem à secção
+  <a href="../plan.html#risks">Gestão de riscos</a> do plano de projeto.</dd>
+
+  <dd class="sample1">
+   <table border="1" cellpadding="3" cellspacing="2">
+    <tr><th>Área</th><th>Probabilidade</th><th>Impacto</th><th>Profundidade dos testes</th></tr>
+    <tr><td>Pagamento e checkout</td><td>Média</td><td>Alto</td><td>Unitários, de contrato, E2E, DAST, exploratórios em cada versão</td></tr>
+    <tr><td>Início de sessão e recuperação de conta</td><td>Média</td><td>Alto</td><td>Unitários, E2E, testes de segurança, auditoria de acessibilidade</td></tr>
+    <tr><td>Relatórios</td><td>Alta</td><td>Médio</td><td>Unitários, de integração, teste de desempenho com volume de dados</td></tr>
+    <tr><td>Páginas de ajuda</td><td>Baixa</td><td>Baixo</td><td>Apenas análise automática de ligações e de acessibilidade</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /riskbased -->
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%">
+  <tr>
+   <th>Atividade</th>
+   <th>Cobertura ou frequência</th>
+   <th>Descrição</th>
+  </tr>
+
+  <tr>
+   <td>Validação de entradas e asserções</td>
+   <td>
+    <div class="sample1">Cada API pública e cada fronteira de confiança</div>
+    <div class="sample2">Todo o código que altera dados</div>
+   </td>
+   <td>Os pontos de entrada públicos validam os seus argumentos e rejeitam
+   entradas inválidas com erros claros; as asserções e o sistema de tipos
+   documentam os pressupostos internos.  A validação nas <a class="def"
+   href="../glossary-std.html#trustboundary">fronteiras de confiança</a> (pedidos
+   HTTP, ficheiros, mensagens) é um controlo de segurança e não apenas uma
+   conveniência.</td>
+  </tr>
+
+  <tr>
+   <td>Análise estática e SAST</td>
+   <td>
+    <div class="sample1">Cada pull request, a bloquear novos resultados de gravidade alta</div>
+    <div class="sample2">Avisos do compilador como erros, linter e formatador</div>
+   </td>
+   <td>A <a class="def" href="../glossary-std.html#codeanalysis">análise de
+   código</a> corre na CI: configurações rigorosas do compilador ou do
+   verificador de tipos, linters e <a class="def" href="../glossary-std.html#stylechecker">verificadores
+   de estilo</a> (por exemplo, ESLint, Ruff, analisadores .NET) e testes
+   estáticos de segurança de aplicações (por exemplo, CodeQL, Semgrep, SonarQube).
+   Só os resultados novos bloqueiam uma integração; os existentes são
+   triados como backlog.</td>
+  </tr>
+
+  <tr>
+   <td>Análise de dependências e da cadeia de abastecimento</td>
+   <td>
+    <div class="sample1">Cada pull request e diariamente no ramo predefinido</div>
+    <div class="sample2">SBOM para cada versão</div>
+   </td>
+   <td>A análise de composição de software assinala dependências com
+   vulnerabilidades conhecidas ou licenças inaceitáveis; pull requests
+   automáticos de atualização mantêm-nas em dia (por exemplo, Dependabot,
+   Renovate).  A deteção de segredos impede que credenciais sejam
+   registadas no repositório.  Cada versão inclui uma lista de materiais
+   de software (SBOM, em CycloneDX ou SPDX).</td>
+  </tr>
+
+  <tr>
+   <td>Revisão de pull requests</td>
+   <td>
+    <div class="sample1">Todas as alterações, pelo menos um revisor a aprovar</div>
+    <div class="sample2">Dois revisores para código sensível em termos de segurança</div>
+   </td>
+   <td>Cada alteração é revista antes de ser integrada, com as
+   <a href="../review-meeting-checklists.html">listas de verificação de revisão</a>.
+   A proteção de ramos exige uma compilação bem-sucedida e uma aprovação.
+   Pull requests pequenos são revistos mais depressa e melhor.</td>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Revisões de desenho e de documentos</td>
+   <td>
+    <div class="sample1">Cada registo de decisão de arquitetura</div>
+    <div class="sample2">Requisitos e modelo de ameaças, uma vez por versão</div>
+   </td>
+   <td>Os revisores examinam desenhos, requisitos e modelos de ameaças
+   antes de serem construídos, quando os defeitos são mais baratos de
+   corrigir.  As conclusões ficam registadas em <a href="../review-meeting-notes.html">notas de revisão</a>
+   ou como comentários de revisão.</td>
+  </tr>
+
+  <tr>
+   <td>Testes unitários</td>
+   <td>
+    <div class="sample1">Cada módulo com lógica; valores-limite para cada entrada</div>
+    <div class="sample2">Cobertura observada, não usada como meta (ver quality gates)</div>
+   </td>
+   <td>Os programadores escrevem <a class="def"
+   href="../glossary-std.html#unittestauto">testes unitários automáticos</a>
+   rápidos e isolados junto com o código (por exemplo, xUnit, JUnit 5, pytest,
+   Vitest).  Cada correção de um bug acrescenta um teste que falha sem a
+   correção.</td>
+  </tr>
+
+  <tr>
+   <td>Testes de integração</td>
+   <td>
+    <div class="sample1">Cada base de dados, fila e adaptador externo</div>
+   </td>
+   <td>Os testes exercitam o nosso código contra dependências reais
+   iniciadas em contentores descartáveis (por exemplo, Testcontainers) em
+   vez de mocks, para apanhar defeitos de mapeamento, de consultas e de
+   configuração.</td>
+  </tr>
+
+  <tr>
+   <td>Testes de contrato</td>
+   <td>
+    <div class="sample1">Cada API que publicamos ou consumimos</div>
+   </td>
+   <td>Contratos orientados pelo consumidor (por exemplo, Pact) ou
+   verificações de esquema contra a descrição OpenAPI ou AsyncAPI apanham
+   alterações incompatíveis de interface sem correr o sistema completo.</td>
+  </tr>
+
+  <tr>
+   <td>Testes ponta a ponta</td>
+   <td>
+    <div class="sample1">Apenas os percursos críticos dos utilizadores (cerca de 10-20 testes)</div>
+    <div class="sample2">100% dos casos de uso Essenciais</div>
+   </td>
+   <td>Os <a class="def" href="../glossary-std.html#systestauto">testes de
+   sistema automáticos</a> conduzem o sistema implantado através da sua
+   interface ou API (por exemplo, Playwright).  São lentos e frágeis, por
+   isso mantemos poucos, seguindo a pirâmide de testes.  Os detalhes estão
+   no <a href="../test-suite.html">conjunto de testes</a>.</td>
+  </tr>
+
+  <tr>
+   <td>Testes exploratórios</td>
+   <td>
+    <div class="sample1">Uma sessão de 90 minutos por área de risco alto em cada versão</div>
+    <div class="sample2">Testes manuais com guião apenas onde a automação não é viável</div>
+   </td>
+   <td>Testadores experientes exploram o produto orientados por uma carta
+   (alvo, recursos, informação procurada) e registam notas, defeitos e
+   novas ideias de teste.  A exploração encontra os defeitos para os quais
+   ninguém escreveu um teste.</td>
+  </tr>
+
+  <tr>
+   <td>Testes de regressão na CI</td>
+   <td>
+    <div class="sample1">Todos os testes automáticos em cada pull request</div>
+    <div class="sample2">Conjuntos lentos todas as noites e em cada versão candidata</div>
+   </td>
+   <td>Cada teste automático corre no pipeline de CI, e os
+   <a href="#gates">quality gates</a> abaixo decidem se uma alteração pode
+   ser integrada ou se uma compilação pode ser lançada.</td>
+  </tr>
+
+  <tr>
+   <td>Testes de mutação (opcional)</td>
+   <td>
+    <div class="sample1">Módulos centrais do domínio, semanalmente</div>
+    <div class="sample2">N/A</div>
+   </td>
+   <td>Uma ferramenta de testes de mutação (por exemplo, Stryker, PIT, mutmut)
+   introduz pequenas falhas e indica quais nenhum teste deteta.  Mede a
+   qualidade dos testes, o que a cobertura não consegue medir.</td>
+  </tr>
+
+  <tr>
+   <td>Testes de acessibilidade</td>
+   <td>
+    <div class="sample1">Análise automática em cada pull request; auditoria manual em cada versão</div>
+   </td>
+   <td>As verificações automáticas (por exemplo, axe-core, Lighthouse)
+   encontram apenas algumas falhas WCAG.  O resto exige pessoas: utilização
+   só com teclado, leitores de ecrã (por exemplo, NVDA, VoiceOver), zoom e
+   reajuste do conteúdo (reflow), contraste de cores e, quando possível,
+   testes com utilizadores com deficiência.</td>
+  </tr>
+
+  <tr>
+   <td>Testes de desempenho</td>
+   <td>
+    <div class="sample1">Teste de carga dos percursos críticos em cada versão</div>
+    <div class="sample2">Testes de stress, de picos e de resistência antes das versões principais</div>
+   </td>
+   <td>Ferramentas de carga (por exemplo, k6, Gatling, JMeter) simulam a
+   carga esperada e a de pico, definida por parâmetros como utilizadores em
+   simultâneo, pedidos por segundo e volume de dados.  Verificamos os
+   objetivos de tempo de resposta, que os resultados nunca se misturam
+   entre utilizadores nem se corrompem, e que o sistema rejeita ou adia o
+   excesso de carga em segurança.</td>
+  </tr>
+
+  <tr>
+   <td>Testes de segurança</td>
+   <td>
+    <div class="sample1">Análise DAST do ambiente de pré-produção (staging) todas as semanas</div>
+    <div class="sample2">Teste de intrusão independente antes da disponibilidade geral e anualmente</div>
+   </td>
+   <td>Os testes dinâmicos de segurança de aplicações (por exemplo, OWASP ZAP)
+   sondam o sistema em execução; os testes verificam os requisitos da ASVS
+   com que nos comprometemos; um modelo de ameaças orienta um teste de
+   intrusão feito por pessoas de fora da equipa.  As conclusões são triadas
+   com uma data-limite de correção por gravidade.</td>
+  </tr>
+
+  <tr>
+   <td>Beta e acesso antecipado</td>
+   <td>
+    <div class="sample1">4 clientes atuais</div>
+    <div class="sample2">5% dos utilizadores atrás de uma feature flag</div>
+   </td>
+   <td>Pessoas externas usam a versão antes da disponibilidade geral, ou uma
+   pequena percentagem de utilizadores recebe uma versão canário ou
+   controlada por feature flag.  Damos-lhes um foco e pedimos ativamente
+   a sua opinião.</td>
+  </tr>
+
+  <tr>
+   <td>Observabilidade e monitorização</td>
+   <td>
+    <div class="sample1">SLO com alertas sobre o consumo do orçamento de erro</div>
+    <div class="sample2">Verificações sintéticas dos percursos críticos a cada 5 minutos</div>
+   </td>
+   <td>Registos, métricas e traces (por exemplo, com OpenTelemetry) mostram
+   como o sistema se comporta em produção.  Os alertas levam a uma resposta
+   do piquete, e os incidentes terminam com uma revisão sem atribuição de
+   culpa (blameless) que pode acrescentar testes.</td>
+  </tr>
+
+  <tr>
+   <td>Relatórios de falhas no terreno</td>
+   <td>
+    <div class="sample1">"Reportar um problema" dentro da aplicação</div>
+    <div class="sample2">Relatórios automáticos de falhas e erros, com o consentimento do utilizador</div>
+   </td>
+   <td>Queremos compreender cada falha após a implantação.  Os relatórios
+   de falhas incluem o erro, o stack trace e a versão, sem dados
+   pessoais, para podermos analisar e corrigir o
+   <a class="def" href="../glossary-std.html#defect">defeito</a>.</td>
+  </tr>
+ </table>
+ </div> <!-- /strategy -->
+
+
+
+ <div id="gates">
+ <h3>Quality gates na CI</h3>
+
+ <div class="todo">
+  A FAZER: Listem as verificações automáticas que têm de passar antes de
+  uma alteração ser integrada e antes de uma compilação ser lançada.
+  Mantenham a lista curta e obrigatória; um gate que é contornado por
+  rotina não é um gate.
+ </div>
+
+ <dl>
+  <dt>O que tem de passar antes de um pull request poder ser integrado?</dt>
+  <dd class="sample1">A compilação, todos os testes unitários, de integração
+  e de contrato, os linters, o SAST sem novos resultados de gravidade alta, a
+  análise de dependências sem novas vulnerabilidades críticas, a deteção de
+  segredos, a análise automática de acessibilidade e uma revisão com
+  aprovação.</dd>
+
+  <dt>O que tem de passar antes de uma versão?</dt>
+  <dd class="sample1">Tudo o que está acima, no commit da versão, os testes
+  ponta a ponta, o teste de desempenho dentro dos objetivos, o DAST sem
+  resultados de gravidade alta em aberto, uma sessão de testes
+  exploratórios por área de risco alto, artefactos assinados com um SBOM, e
+  nenhum defeito de prioridade Essencial em aberto.</dd>
+
+  <dt>Como é usada a cobertura de código?</dt>
+  <dd>Como um sinal, não como uma meta.  Olhamos para o código não coberto
+  de uma alteração durante a revisão, e só fazemos falhar a compilação se a
+  cobertura do código novo descer muito (por exemplo, abaixo de 80%).  Não
+  perseguimos uma percentagem global: testes escritos para subir um número
+  tendem a não verificar nada.  A pontuação de mutação, onde for usada,
+  diz mais sobre a qualidade dos testes.</dd>
+ </dl>
+ </div> <!-- /gates -->
+
+
+
+ <div id="flaky">
+ <h3>Política de testes instáveis</h3>
+ <dl>
+  <dt>O que acontece quando um teste passa e falha sem alteração ao código?</dt>
+  <dd class="sample1">Quem o vir abre, no prazo de um dia, um pedido com a
+  etiqueta "flaky".  O teste é posto em quarentena (continua a correr, mas
+  não bloqueia) e é-lhe atribuído um responsável.  Um teste em quarentena é
+  corrigido ou apagado no prazo de duas semanas.  As repetições automáticas
+  só são permitidas para recolher evidências, nunca para esconder uma
+  falha.  Acompanhamos a taxa de testes instáveis e mantemo-la abaixo de 1%
+  das execuções.</dd>
+ </dl>
+ </div> <!-- /flaky -->
+
+
+
+ <div id="testdata">
+ <h3>Dados de teste e privacidade</h3>
+ <dl>
+  <dt>De onde vêm os dados de teste?</dt>
+  <dd class="sample1">Dados sintéticos gerados por fixtures e factories no
+  código de teste, versionados com o código.</dd>
+  <dd class="sample2">Um subconjunto mascarado ou anonimizado dos dados de
+  produção, atualizado mensalmente e aprovado pelo encarregado da proteção de dados.</dd>
+
+  <dt>Como são protegidos os dados pessoais?</dt>
+  <dd>Os dados pessoais de produção nunca são copiados sem máscara para
+  ambientes de teste (minimização dos dados, segundo o RGPD).  As contas,
+  chaves e segredos de teste são separados dos de produção e guardados num
+  gestor de segredos, nunca no repositório.  Os registos e as capturas de
+  ecrã das execuções de teste não contêm dados pessoais reais.</dd>
+ </dl>
+ </div> <!-- /testdata -->
+
+
+
+ <div id="environments">
+ <h3>Ambientes de teste</h3>
+ <dl>
+  <dt>Que ambientes são usados para testes?</dt>
+  <dd class="sample1">
+   <ul>
+    <li>Local e CI: contentores iniciados em cada execução de teste</li>
+    <li>Ambiente de pré-visualização efémero para cada pull request</li>
+    <li>Pré-produção (staging): semelhante à produção, infraestrutura definida
+        como código, usada para testes ponta a ponta, de desempenho e DAST</li>
+    <li>Produção: versão canário, verificações sintéticas e monitorização</li>
+   </ul>
+  </dd>
+
+  <dt>Que plataformas e configurações têm de ser cobertas?</dt>
+  <dd>Consultem o <a href="../test-run-suite.html">conjunto de execuções de teste</a> para a
+  matriz de navegadores, dispositivos, sistemas operativos, tecnologias
+  de apoio e locales.</dd>
+ </dl>
+ </div> <!-- /environments -->
+
+
+
+ <div id="evaluation">
+ <h3>Avaliação da estratégia de QA</h3>
+ <div class="todo">
+  A FAZER: Usem a tabela seguinte para avaliar até que ponto a vossa
+  estratégia de QA vai garantir os vossos objetivos de QA.  Usem uma linha
+  por cada característica de qualidade que mantiveram acima e uma coluna
+  por cada atividade que mantiveram.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+  <tr>
+   <th>Objetivo</th>
+   <th>Análise estática e SAST</th>
+   <th>Revisão de PR</th>
+   <th>Unitários</th>
+   <th>Integração e contrato</th>
+   <th>Ponta a ponta</th>
+   <th>Exploratórios</th>
+   <th>Especializados (a11y, desempenho, segurança)</th>
+   <th>Garantia global</th>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Adequação funcional</td>
+   <td>Baixa</td>
+   <td>Média</td>
+   <td>Alta</td>
+   <td>Alta</td>
+   <td>Média</td>
+   <td>Alta</td>
+   <td>Nenhuma</td>
+   <td>Forte</td>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Fiabilidade</td>
+   <td>Média</td>
+   <td>Média</td>
+   <td>Média</td>
+   <td>Alta</td>
+   <td>Baixa</td>
+   <td>Média</td>
+   <td>Média</td>
+   <td>Forte</td>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Segurança</td>
+   <td>Alta</td>
+   <td>Média</td>
+   <td>Baixa</td>
+   <td>Baixa</td>
+   <td>Baixa</td>
+   <td>Média</td>
+   <td>Alta</td>
+   <td>Forte</td>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Capacidade de interação</td>
+   <td>Baixa</td>
+   <td>Média</td>
+   <td>Nenhuma</td>
+   <td>Nenhuma</td>
+   <td>Baixa</td>
+   <td>Alta</td>
+   <td>Alta</td>
+   <td>Forte</td>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Eficiência de desempenho</td>
+   <td>Baixa</td>
+   <td>Baixa</td>
+   <td>Nenhuma</td>
+   <td>Baixa</td>
+   <td>Baixa</td>
+   <td>Baixa</td>
+   <td>Média</td>
+   <td>Fraca</td>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Compatibilidade</td>
+   <td>Nenhuma</td>
+   <td>Baixa</td>
+   <td>Nenhuma</td>
+   <td>Alta</td>
+   <td>Média</td>
+   <td>Baixa</td>
+   <td>Nenhuma</td>
+   <td>Fraca</td>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Manutenibilidade</td>
+   <td>Alta</td>
+   <td>Alta</td>
+   <td>Média</td>
+   <td>Baixa</td>
+   <td>Nenhuma</td>
+   <td>Nenhuma</td>
+   <td>Nenhuma</td>
+   <td>Forte</td>
+  </tr>
+
+  <tr>
+   <td nowrap="nowrap">Flexibilidade</td>
+   <td>Nenhuma</td>
+   <td>Baixa</td>
+   <td>Nenhuma</td>
+   <td>Baixa</td>
+   <td>Baixa</td>
+   <td>Nenhuma</td>
+   <td>Baixa</td>
+   <td>Em risco</td>
+  </tr>
+ </table>
+ </div> <!-- /evaluation -->
+
+
+
+ <p>Os valores das células da tabela acima são estimativas subjetivas da
+ eficácia de cada atividade.  Esta tabela ajuda a identificar os objetivos
+ de qualidade que não estão a ser devidamente garantidos.</p>
+
+ <div class="tier2">
+ <h4>Valores das células da avaliação:</h4>
+ <ul>
+  <li>Alta: Esta atividade dá uma garantia forte de que o objetivo foi cumprido no desenvolvimento.</li>
+  <li>Média: Esta atividade dá uma garantia média de que o objetivo foi cumprido no desenvolvimento.</li>
+  <li>Baixa: Esta atividade dá apenas uma pequena garantia de que o objetivo foi cumprido no desenvolvimento.</li>
+  <li>Nenhuma: Esta atividade não trata o objetivo.</li>
+ </ul>
+
+ <h4>Valores da garantia global:</h4>
+ <ul>
+  <li>Forte: O conjunto das atividades dá, em conjunto, uma garantia forte de que o objetivo foi cumprido no desenvolvimento.</li>
+  <li>Fraca: As atividades dão, em conjunto, uma garantia limitada de que o objetivo foi cumprido no desenvolvimento.</li>
+  <li>Em risco: Há pouca ou nenhuma garantia de que este objetivo foi cumprido.</li>
+ </ul>
+
+ <p>Nota: Como regra prática, são precisas pelo menos duas atividades
+ "altas" e uma "média" para dar uma classificação global "forte".  Do
+ mesmo modo, são precisas pelo menos duas atividades "médias" e uma
+ "baixa" para uma classificação global "fraca".</p>
+ </div>
+
+
+
+ <div id="planofaction">
+ <h3>Plano de ação</h3>
+ <div class="todo">
+  A FAZER: Adaptem este plano ao vosso projeto.
+ </div>
+ <div class="todo">
+  A FAZER: Depois de esboçado o plano, as tarefas devem ser atribuídas a
+  pessoas e acompanhadas até à conclusão no issue tracker.
+ </div>
+
+ <ol class="sample1">
+  <li>Análise de risco
+   <ul>
+    <li>Classificar os riscos do produto com a equipa e o product owner no início da versão</li>
+    <li>Rever as classificações sempre que o âmbito mudar ou ocorrer um incidente</li>
+   </ul>
+  </li>
+
+  <li>Pipeline e quality gates
+   <ul>
+    <li>Configurar a CI para correr testes, linters, SAST, análise de
+    dependências e de segredos, e a análise de acessibilidade em cada pull request</li>
+    <li>Ativar a proteção de ramos: verificações bem-sucedidas e uma aprovação obrigatórias</li>
+    <li>Gerar e assinar os artefactos da versão com um SBOM</li>
+   </ul>
+  </li>
+
+  <li>Revisões
+   <ul>
+    <li>Rever cada pull request com as <a
+    href="../review-meeting-checklists.html">listas de verificação</a>; procurar
+    dar uma primeira resposta no prazo de um dia útil</li>
+    <li>Rever o modelo de ameaças e cada decisão de arquitetura antes de ser construída</li>
+    <li>Registar as revisões de desenho e de documentos em <a href="../review-meeting-notes.html">notas
+    de revisão</a> e acompanhar os pedidos que delas resultem</li>
+   </ul>
+  </li>
+
+  <li>Testes automáticos
+   <ul>
+    <li>Escrever testes unitários com o código; cada correção acrescenta um teste de regressão</li>
+    <li>Acrescentar testes de integração por adaptador e testes de contrato por API</li>
+    <li>Automatizar testes ponta a ponta para os percursos críticos no
+    <a href="../test-suite.html">conjunto de testes</a></li>
+    <li>Aplicar a <a href="#flaky">política de testes instáveis</a></li>
+   </ul>
+  </li>
+
+  <li>Testes manuais e especializados
+   <ul>
+    <li>Realizar sessões exploratórias com carta em cada versão candidata</li>
+    <li>Realizar a auditoria manual de acessibilidade em cada versão</li>
+    <li>Correr os testes de desempenho e DAST em pré-produção; agendar o teste de intrusão</li>
+    <li>Registar cada execução no <a href="../test-run-suite.html">conjunto de execuções de teste</a></li>
+   </ul>
+  </li>
+
+  <li>Gestão de QA
+   <ul>
+    <li>Atualizar este plano sempre que os requisitos ou os riscos mudarem</li>
+
+    <li>Publicar os resultados dos testes num painel visível para toda a equipa</li>
+
+    <li>Acompanhar os defeitos que escapam, a taxa de falha das alterações e o
+    tempo de recuperação de implantações falhadas, e usá-los para ajustar este plano</li>
+
+    <li>Manter todos os pedidos atualizados no <a class="def"
+   href="../glossary-std.html#issuetracker">issue tracker</a>, disponível para
+   todos os membros do projeto <a href="LIGACAO-PARA-ISSUE-TRACKER">aqui</a>.  O
+   significado dos estados, prioridades e outros atributos dos pedidos está
+   definido na <a href="../sdm.html#issuetracking">metodologia de desenvolvimento de software</a>.</li>
+   </ul>
+  </li>
+
+ </ol>
+ </div> <!-- /planofaction -->
+
+
+ <div id="checklist">
+ <h3>Lista de verificação do plano de QA</h3>
+
+ <dl>
+
+  <dt>As atividades escolhidas na estratégia de QA dão garantia suficiente
+  de que o projeto vai cumprir os seus objetivos de qualidade?</dt>
+
+  <dd>Sim, se todas as atividades forem realizadas como planeado, estamos
+  confiantes de que os objetivos de qualidade serão cumpridos.  Vamos,
+  naturalmente, ajustar este plano conforme for preciso.</dd>
+
+  <dd>Não, este plano deixa em aberto vários riscos de qualidade que foram
+  registados na secção <a href="../plan.html#risks">Gestão de riscos</a>
+  do <a href="../plan.html">Plano de projeto</a>.</dd>
+
+
+
+  <dt>Foram atribuídos recursos humanos para realizar as atividades de QA?</dt>
+
+  <dd>Sim, foram atribuídos recursos humanos.  Estão listados no
+  documento <a href="../resource-needs.html">Necessidades de recursos</a>.</dd>
+
+  <dd>Não, não foram atribuídos recursos humanos.  Estão listados como
+  "pendentes" no documento <a href="../resource-needs.html">Necessidades de recursos</a>.</dd>
+
+
+
+  <dt>Foram atribuídos os ambientes, a capacidade de CI, os dispositivos e
+  as ferramentas necessários para as atividades de QA?</dt>
+
+  <dd>Sim, o serviço de CI, o ambiente de pré-produção e os dispositivos de
+  teste já estão disponíveis para a equipa.</dd>
+
+  <dd>Sim, os ambientes necessários, o laboratório ou a cloud de dispositivos,
+  as tecnologias de apoio e as licenças das ferramentas estão listados no
+  documento <a href="../resource-needs.html">Necessidades de recursos</a>.</dd>
+
+  <dd>Não, os ambientes e as ferramentas necessários estão listados como
+  pendentes no documento <a href="../resource-needs.html">Necessidades de recursos</a>.</dd>
+
+
+
+  <dt>Os quality gates estão automatizados e são obrigatórios?</dt>
+
+  <dd>Sim, a proteção de ramos e o pipeline de versões impõem todos os
+  gates listados em <a href="#gates">Quality gates na CI</a>.</dd>
+
+  <dd>Não, alguns gates ainda são verificados à mão: VERIFICACOES.  Isto está
+  registado na secção <a href="../plan.html#risks">Gestão de riscos</a> do
+  <a href="../plan.html">Plano de projeto</a>.</dd>
+
+
+
+  <dt>Este plano de QA foi comunicado à equipa de desenvolvimento e às
+  outras partes interessadas?</dt>
+
+  <dd>Sim, todos conhecem os nossos objetivos de qualidade priorizados para
+  esta versão e compreendem como o seu trabalho vai ajudar a atingi-los.
+  Os comentários são bem-vindos.</dd>
+
+  <dd>Sim, este documento vai ser publicado no site do projeto.
+  Os comentários são bem-vindos.</dd>
+
+  <dd>Não, alguns programadores não conhecem os objetivos de qualidade nem
+  as atividades de QA planeadas para esta versão.  Este é um risco que está
+  registado na secção <a href="../plan.html#risks">Gestão de riscos</a>
+  do <a href="../plan.html">Plano de projeto</a>.</dd>
+
+ </dl>
+ </div> <!-- /checklist -->
+
+
+ <div class="todo">
+  TODO: Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/qa-plan.html">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+</div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

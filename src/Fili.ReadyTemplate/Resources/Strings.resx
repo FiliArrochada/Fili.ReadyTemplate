@@ -142,6 +142,7 @@
   <data name="Tpl_ImplementationNotes" xml:space="preserve"><value>Implementation notes</value></data>
   <data name="Tpl_Glossary" xml:space="preserve"><value>Glossary</value></data>
   <data name="Tpl_GlossaryStd" xml:space="preserve"><value>Glossary: standard terms</value></data>
+  <data name="Tpl_Okr" xml:space="preserve"><value>OKR tracking</value></data>
   <data name="Tpl_StatusReport" xml:space="preserve"><value>Status report</value></data>
   <data name="Tpl_ReviewMeetingNotes" xml:space="preserve"><value>Review meeting notes</value></data>
   <data name="Tpl_ReviewMeetingChecklists" xml:space="preserve"><value>Review meeting checklists</value></data>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Acompanhamento dos OKR</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.5</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Acompanhamento dos OKR</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação do período</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Produto:</th>
+   <td><a href="../index.html">NOME-DO-PRODUTO</a></td>
+  </tr>
+  <tr>
+   <th>Período:</th>
+   <td>TRIMESTRE, AAAA-MM-DD a AAAA-MM-DD</td>
+  </tr>
+  <tr>
+   <th>Responsável:</th>
+   <td>NOME OU FUNÇÃO, que conduz os pontos de situação</td>
+  </tr>
+  <tr>
+   <th>Pontos de situação:</th>
+   <td>TODAS AS SEMANAS OU DE DUAS EM DUAS, em REUNIÃO</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../proposal.html#successmetrics">Proposta &gt; Métricas de sucesso</a>, onde os objetivos foram definidos</div>
+    <div><a href="../plan.html">Plano de projeto</a>, cujos marcos indicam resultados-chave</div>
+    <div><a href="../status-report.html">Relatório de estado</a></div>
+    <div>LIGAÇÃO PARA O PERÍODO ANTERIOR</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Os objetivos e resultados-chave
+  (<a class="def" href="../glossary-std.html#okr">OKR</a>) dizem o que a
+  equipa está a tentar mudar neste período e como vai saber se
+  conseguiu.  Esta página reúne-os num só lugar, regista o progresso e
+  a confiança em cada ponto de situação e fecha o período com uma
+  revisão honesta, para que a equipa mude de rumo quando um
+  resultado-chave se desvia, em vez de o descobrir no fim.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Façam uma cópia para cada período.  Fiquem por dois a quatro
+  objetivos, cada um com dois a quatro resultados-chave.  Um objetivo
+  diz, por palavras, o que deve ficar melhor; um resultado-chave é um
+  resultado mensurável com um valor de referência e uma meta, e não uma
+  tarefa ("mediana do tempo de administração abaixo de uma hora", e não
+  "lançar a funcionalidade de quotas").  Combinem de antemão se as
+  metas são compromissos ou ambições deliberadas, e mantenham os OKR
+  separados das avaliações de desempenho individuais, ou as pessoas só
+  definirão metas seguras.
+ </div>
+
+
+
+ <div id="okrs">
+ <h3>Objetivos e resultados-chave</h3>
+
+ <div class="tip">
+  DICA: A confiança é a opinião honesta da equipa sobre se a meta será
+  atingida até ao fim do período: <strong>no bom caminho</strong>,
+  <strong>em risco</strong> ou <strong>fora do caminho</strong>.
+  Atualizem-na em cada ponto de situação; um resultado-chave que fica
+  "no bom caminho" até à última semana nunca foi acompanhado.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+  <tr><th>Objetivo</th><th>Resultado-chave</th><th>Valor de referência</th><th>Meta</th><th>Atual</th><th>Confiança</th><th>Responsável</th></tr>
+  <tr><td>Os organizadores recuperam os seus serões</td><td>KR1: mediana do tempo semanal de administração declarado pelos organizadores</td><td>4 h</td><td>&lt; 1 h</td><td>2,5 h</td><td>Em risco</td><td>Gestor de produto</td></tr>
+  <tr><td>Os recém-chegados encontram um clube depressa</td><td>KR2: pesquisas no diretório que terminam num pedido de adesão em 7 dias</td><td>n/d</td><td>25%</td><td>18%</td><td>No bom caminho</td><td>Designer</td></tr>
+  <tr><td>O negócio é viável</td><td>KR3: clubes pagantes no fim do período</td><td>0</td><td>150</td><td>41</td><td>Fora do caminho</td><td>Fundador</td></tr>
+ </table>
+
+ <dl>
+  <dt>Que métricas de salvaguarda são acompanhadas, e estão a aguentar?</dt>
+
+  <dd class="sample1">Nenhuma falha WCAG 2.2 AA em aberto nos percursos
+  principais (a aguentar); pedidos de suporte por clube ativo abaixo de
+  0,5 por semana (0,7, a subir desde o lançamento da cobrança de
+  quotas).  A lista completa está na <a
+  href="../proposal.html#successmetrics">proposta</a>.</dd>
+ </dl>
+ </div> <!-- /okrs -->
+
+
+
+ <div id="checkins">
+ <h3>Pontos de situação</h3>
+
+ <dl>
+  <dt>O que mudou desde o último ponto de situação, e o que vamos fazer?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Data</th><th>Resultado-chave</th><th>Valor</th><th>Confiança</th><th>O que aprendemos, e o passo seguinte</th></tr>
+    <tr><td>AAAA-MM-DD</td><td>KR1</td><td>3,0 h</td><td>No bom caminho</td><td>Os lembretes de quotas pouparam cerca de uma hora; a seguir: conciliação automática</td></tr>
+    <tr><td>AAAA-MM-DD</td><td>KR1</td><td>2,5 h</td><td>Em risco</td><td>A conciliação atrasou duas semanas; passámos um programador do trabalho no diretório para ela</td></tr>
+    <tr><td>AAAA-MM-DD</td><td>KR3</td><td>41</td><td>Fora do caminho</td><td>Os clubes esperam pela nova época para pagar; a testar um plano anual com 10 clubes do piloto</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /checkins -->
+
+
+
+ <div id="review">
+ <h3>Revisão no fim do período</h3>
+
+ <dl>
+  <dt>Como terminou cada resultado-chave, e porquê?</dt>
+
+  <dd class="sample1">KR1 chegou a 1,6 horas (80% do caminho entre o
+  valor de referência e a meta); a conciliação automática chegou na
+  semana 10.  KR2 chegou a 27%.  KR3 chegou a 96 clubes pagantes: a
+  maioria dos clubes decide sobre ferramentas pagas antes da época, e
+  não durante.</dd>
+
+
+  <dt>O que passa para o período seguinte, e o que deixamos?</dt>
+
+  <dd class="sample1">KR1 continua, com uma meta de 45 minutos.  KR3 é
+  reformulado em função da época: "120 clubes em planos anuais até ao
+  início da época".  O objetivo do diretório é abandonado; o resultado
+  é suficiente e a sua métrica passa para a lista de salvaguarda.</dd>
+ </dl>
+ </div> <!-- /review -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

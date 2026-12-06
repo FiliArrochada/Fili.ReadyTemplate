@@ -82,6 +82,7 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo Glossary = new("glossary.html", "Tpl_Glossary");
     public static readonly TemplateInfo GlossaryStd = new("glossary-std.html", "Tpl_GlossaryStd");
     public static readonly TemplateInfo StatusReport = new("status-report.html", "Tpl_StatusReport");
+    public static readonly TemplateInfo Okr = new("okr.html", "Tpl_Okr");
     public static readonly TemplateInfo ReviewMeetingNotes = new("review-meeting-notes.html", "Tpl_ReviewMeetingNotes");
     public static readonly TemplateInfo ReviewMeetingChecklists = new("review-meeting-checklists.html", "Tpl_ReviewMeetingChecklists");
     public static readonly TemplateInfo PullRequest = new("pull-request.html", "Tpl_PullRequest");
@@ -97,7 +98,7 @@ public sealed class TemplateCatalog
         FeatureSet, Features, FeatureFormat, Design, DesignContext, DesignArchitecture, DesignComponents, DesignSrcOrg,
         DesignUi, ContentStyle, UiInventory, UsabilityTest, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes, Changelog,
-        DemoScript, Faq, SecurityPolicy, Accessibility, Privacy, Traceability, ImplementationNotes, Runbook, Glossary, GlossaryStd, StatusReport, ReviewMeetingNotes,
+        DemoScript, Faq, SecurityPolicy, Accessibility, Privacy, Traceability, ImplementationNotes, Runbook, Glossary, GlossaryStd, StatusReport, Okr, ReviewMeetingNotes,
         ReviewMeetingChecklists, PullRequest, Postmortem, Sdm, License,
     ];
 
@@ -150,6 +151,7 @@ public sealed class TemplateCatalog
         [
             new(Glossary, new TemplateNode(GlossaryStd)),
             new(StatusReport),
+            new(Okr),
             new(ReviewMeetingNotes, new TemplateNode(ReviewMeetingChecklists)),
             new(Postmortem),
             new(Sdm),
@@ -190,7 +192,7 @@ public sealed class TemplateCatalog
             new(Install), new(ReleaseNotes, new TemplateNode(Changelog)), new(UserGuide), new(DemoScript), new(Faq), new(SecurityPolicy),
             new(Privacy), new(Accessibility), new(ImplementationNotes), new(Runbook),
         ]),
-        new(null, [new(StatusReport), new(Postmortem)]),
+        new(null, [new(StatusReport), new(Okr), new(Postmortem)]),
     ];
 
     /// <summary>Every resource key the catalog expects the string tables to define.</summary>

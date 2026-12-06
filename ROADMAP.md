@@ -40,8 +40,9 @@ information; the interview checklist, interview notes and usability test link to
 synthesis (`research-synthesis.html`, under the user needs) walks a team through affinity mapping
 and records themes with their evidence, strength and effect on the jobs to be done. The UI
 component inventory (`ui-inventory.html`, under Design) lists components with their status and
-accessibility check, the duplicates an audit found, and how components are added and retired. The
-rest is
+accessibility check, the duplicates an audit found, and how components are added and retired. OKR
+tracking (`okr.html`, under "Continuous or final") follows the proposal's objectives through a
+period: confidence at each check-in, guardrails, and an end-of-period review. The rest is
 ranked by risk and urgency
 first, then by how many reviews asked.
 
@@ -50,8 +51,7 @@ first, then by how many reviews asked.
 2. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
    reporting platform and the Annex I duties would then move out of the security policy's
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
-3. Smaller worksheets, one request each: OKR tracking page, and an
-   optional privacy threat worksheet (LINDDUN) for data-heavy systems.
+3. A smaller worksheet: an optional privacy threat worksheet (LINDDUN) for data-heavy systems.
 
 ## Site and tooling
 

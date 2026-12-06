@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>OKR Tracking</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.5</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>OKR Tracking</h2>
+
+ <div id="releaseinfo">
+ <h3>Period Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="index.html">PRODUCTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Period:</th>
+   <td>QUARTER, YYYY-MM-DD to YYYY-MM-DD</td>
+  </tr>
+  <tr>
+   <th>Owner:</th>
+   <td>NAME OR ROLE, who runs the check-ins</td>
+  </tr>
+  <tr>
+   <th>Check-ins:</th>
+   <td>EVERY WEEK OR TWO, at MEETING</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="proposal.html#successmetrics">Proposal &gt; Success metrics</a>, where the objectives were first set</div>
+    <div><a href="plan.html">Project plan</a>, whose milestones name key results</div>
+    <div><a href="status-report.html">Status report</a></div>
+    <div>LINK TO THE PREVIOUS PERIOD</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> Objectives and key results (<a
+  class="def" href="glossary-std.html#okr">OKRs</a>) say what the team
+  is trying to change this period and how it will know.  This page
+  keeps them in one place, records progress and confidence at each
+  check-in, and ends the period with an honest review, so that the
+  team changes course when a key result is off track instead of
+  finding out at the end.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Make a copy for each period.  Keep to two to four objectives,
+  each with two to four key results.  An objective says what should be
+  better, in words; a key result is a measurable outcome with a
+  baseline and a target, not a task ("median admin time under one
+  hour", not "ship the fee feature").  Agree beforehand whether targets
+  are commitments or deliberate stretches, and keep OKRs apart from
+  individual performance reviews, or people will set only safe
+  targets.
+ </div>
+
+
+
+ <div id="okrs">
+ <h3>Objectives and Key Results</h3>
+
+ <div class="tip">
+  TIP: Confidence is the team's honest view of whether the target will
+  be reached by the end of the period: <strong>on track</strong>,
+  <strong>at risk</strong> or <strong>off track</strong>.  Update it at
+  every check-in; a key result that stays "on track" until the last
+  week was never tracked.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+  <tr><th>Objective</th><th>Key result</th><th>Baseline</th><th>Target</th><th>Now</th><th>Confidence</th><th>Owner</th></tr>
+  <tr><td>Organisers get their evenings back</td><td>KR1: median weekly admin time reported by organisers</td><td>4 h</td><td>&lt; 1 h</td><td>2.5 h</td><td>At risk</td><td>Product manager</td></tr>
+  <tr><td>Newcomers find a club fast</td><td>KR2: directory searches ending in a join request within 7 days</td><td>n/a</td><td>25%</td><td>18%</td><td>On track</td><td>Designer</td></tr>
+  <tr><td>The business is viable</td><td>KR3: paying clubs at the end of the period</td><td>0</td><td>150</td><td>41</td><td>Off track</td><td>Founder</td></tr>
+ </table>
+
+ <dl>
+  <dt>Which guardrail metrics are watched, and are they holding?</dt>
+
+  <dd class="sample1">No open WCAG 2.2 AA failures on core journeys
+  (holding); support tickets per active club below 0.5 a week (0.7,
+  rising since fee collection launched).  See the <a
+  href="proposal.html#successmetrics">proposal</a> for the full
+  list.</dd>
+ </dl>
+ </div> <!-- /okrs -->
+
+
+
+ <div id="checkins">
+ <h3>Check-ins</h3>
+
+ <dl>
+  <dt>What changed since the last check-in, and what will we do about it?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" class="sample1">
+    <tr><th>Date</th><th>Key result</th><th>Value</th><th>Confidence</th><th>What we learned, and the next step</th></tr>
+    <tr><td>YYYY-MM-DD</td><td>KR1</td><td>3.0 h</td><td>On track</td><td>Fee reminders saved about an hour; next: automatic reconciliation</td></tr>
+    <tr><td>YYYY-MM-DD</td><td>KR1</td><td>2.5 h</td><td>At risk</td><td>Reconciliation slipped two weeks; moved a developer from the directory work</td></tr>
+    <tr><td>YYYY-MM-DD</td><td>KR3</td><td>41</td><td>Off track</td><td>Clubs wait for the new season to pay; testing an annual plan with 10 pilot clubs</td></tr>
+   </table>
+  </dd>
+ </dl>
+ </div> <!-- /checkins -->
+
+
+
+ <div id="review">
+ <h3>End-of-period Review</h3>
+
+ <dl>
+  <dt>How did each key result end, and why?</dt>
+
+  <dd class="sample1">KR1 reached 1.6 hours (80% of the way from
+  baseline to target); automatic reconciliation arrived in week 10.
+  KR2 reached 27%.  KR3 reached 96 paying clubs: most clubs decide on
+  paid tools before the season, not during it.</dd>
+
+
+  <dt>What carries over to the next period, and what do we stop?</dt>
+
+  <dd class="sample1">KR1 continues with a target of 45 minutes.  KR3
+  is restated around the season: "120 clubs on annual plans by the
+  start of the season".  The directory objective is dropped; its
+  result is good enough and its metric goes on the guardrail
+  list.</dd>
+ </dl>
+ </div> <!-- /review -->
+
+
+ </div>
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

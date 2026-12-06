@@ -85,7 +85,9 @@ endorsed by the ReadySET author. Keep both.
 
 `tst/Fili.ReadyTemplate.UnitTests/Content/ContentGuardTests.cs` enforces these rules on every build
 and deploy: links and anchors resolve (with exact case, as on GitHub Pages), every page has one
-`sitenav`, every template except the licence page has the copyright footnote, the licence body
+`sitenav`, every template except the licence page has the copyright footnote, every translation in
+a culture folder has the same element ids as its original (ALL-CAPS placeholder ids excepted), the
+licence body
 matches the 2004 hash, and pages are LF UTF-8 without double-encoded text (MOJIBAKE: "InÃ­cio"
 for "Início" is valid UTF-8, so only this rule catches it). The rules live once, in
 `Content/ContentRules.cs`; `.claude/scripts/check-content.cs` compiles the same file with

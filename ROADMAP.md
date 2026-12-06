@@ -65,7 +65,8 @@ a Markdown copy (`build/export-markdown.cs`, run by the Pages workflow), and a w
    stays English only) has a Portuguese copy in `templates/pt/` (they link with `../`, which the
    shell resolves from the culture folder). A new or changed English page leaves its copy stale,
    so a change to a translated page should update the copy in the same change or list it as a
-   known problem. Have a native speaker read the copies; the translators listed their less
+   known problem. The guard tests catch a copy whose section ids differ from its original, but
+   not changed wording inside a section. Have a native speaker read the copies; the translators listed their less
    certain term choices in their reports. Keep the term list (TODO is "A FAZER", TIP is "DICA",
    plural imperative to the team, milestone is "marco", SRS is "ERS", use case is "caso de uso",
    maintainability is "manutenibilidade", worksheet is "folha de trabalho", on-call is

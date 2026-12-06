@@ -38,6 +38,13 @@ public sealed class ContentGuardTests
     }
 
     [Fact]
+    public void Translations_keep_the_ids_of_their_original()
+    {
+        Assert.Contains(Tree.Value.Pages.Keys, k => k.StartsWith("templates/pt/", StringComparison.Ordinal));
+        AssertNone("TRANSLATION-IDS");
+    }
+
+    [Fact]
     public void Pages_are_utf8_with_lf_line_endings()
     {
         AssertNone("CRLF", "ENCODING", "MOJIBAKE");

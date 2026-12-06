@@ -143,6 +143,9 @@ internal sealed class ContentTree
 {
     private static readonly Regex MojibakePattern = new("[ÂÃ][\u0080-¿]");
 
+    // A culture folder such as pt or pt-BR, holding translations of the pages beside it.
+    private static readonly Regex CultureFolder = new(@"^[a-z]{2}(-[A-Z]{2})?$");
+
     private readonly List<ContentProblem> problems = [];
 
     public ContentTree(string repoRoot)
@@ -176,7 +179,7 @@ internal sealed class ContentTree
     public Dictionary<ContentProblem, int> AllProblems()
     {
         var counts = new Dictionary<ContentProblem, int>();
-        foreach (var p in problems.Concat(LinkProblems()))
+        foreach (var p in problems.Concat(LinkProblems()).Concat(TranslationProblems()))
         {
             counts[p] = counts.GetValueOrDefault(p) + 1;
         }
@@ -248,6 +251,43 @@ internal sealed class ContentTree
         }
 
         return (true, true);
+    }
+
+    // A translation lives in a culture folder beside its original (templates/pt/plan.html for
+    // templates/plan.html). Other pages link to its sections by the original's ids, so a copy that
+    // lacks or adds a section id has drifted from the original. ALL-CAPS ids are fill-in
+    // placeholders a translation may translate (TERMNAME, NOME-DO-TERMO), so they are not compared.
+    private IEnumerable<ContentProblem> TranslationProblems()
+    {
+        foreach (var (rel, info) in Pages)
+        {
+            var parts = rel.Split('/');
+            if (parts.Length < 3 || !CultureFolder.IsMatch(parts[^2]) || info.Text is null)
+            {
+                continue;
+            }
+
+            var original = string.Join('/', parts[..^2].Append(parts[^1]));
+            if (!Pages.TryGetValue(original, out var orig) || orig.Text is null)
+            {
+                yield return new("TRANSLATION-IDS", rel, "no original " + original);
+                continue;
+            }
+
+            static HashSet<string> Real(IEnumerable<string> ids) =>
+                ids.Where(i => !ContentRules.Placeholder.IsMatch(i)).ToHashSet(StringComparer.Ordinal);
+            var want = Real(orig.Ids);
+            var have = Real(info.Ids);
+            foreach (var id in want.Except(have).Order(StringComparer.Ordinal))
+            {
+                yield return new("TRANSLATION-IDS", rel, "missing id " + id);
+            }
+
+            foreach (var id in have.Except(want).Order(StringComparer.Ordinal))
+            {
+                yield return new("TRANSLATION-IDS", rel, "extra id " + id);
+            }
+        }
     }
 
     private IEnumerable<ContentProblem> LinkProblems()

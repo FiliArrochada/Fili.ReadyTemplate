@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../css/readyset.css" />
+ <link rel="stylesheet" href="../css/inst.css" />
+ <link rel="stylesheet" href="../css/print.css" media="print" />
+ <title>Ameaças à privacidade (LINDDUN)</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.5</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="../design.html">Desenho</a> &gt; <a href="../design-security.html">Segurança</a> &gt; <a href="../threat-model.html">Modelo de ameaças</a> &gt; Ameaças à privacidade</h2>
+
+ <div id="releaseinfo">
+ <h3>Informação da versão</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Projeto:</th>
+   <td><a href="../index.html">NOME-DO-PROJETO</a></td>
+  </tr>
+  <tr>
+   <th>Número interno da versão:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Última revisão:</th>
+   <td>ANO/MES/DIA por NOME-DA-PESSOA</td>
+  </tr>
+  <tr>
+   <th>Documentos relacionados:</th>
+   <td>
+    <div><a href="../threat-model.html">Modelo de ameaças</a>,
+         <a href="../privacy.html">Aviso de privacidade e registo das atividades de tratamento</a>,
+         <a href="../legal.html#privacy">Questões legais &gt; Dados pessoais</a>,
+         <a href="../design-persistence.html#backup">Persistência &gt; Retenção</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>Referências:</th>
+   <td>
+    <div><a href="https://linddun.org/">LINDDUN privacy threat modeling framework</a></div>
+    <div><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/por">RGPD, Regulamento (UE) 2016/679</a>, artigo 25.º (proteção de dados desde a conceção e por defeito)</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Impacto no processo:</strong> Esta folha de trabalho opcional
+  alarga o <a href="../threat-model.html">modelo de ameaças</a> da
+  segurança à privacidade. O STRIDE pergunta como um atacante poderia
+  quebrar o sistema; esta página pergunta como o sistema, a funcionar
+  como foi desenhado, pode prejudicar as pessoas cujos
+  <a class="def" href="../glossary-std.html#personaldata">dados pessoais</a>
+  guarda. As suas conclusões alimentam o <a href="../privacy.html">aviso
+  de privacidade</a>, uma <a class="def" href="../glossary-std.html#dpia">AIPD</a>
+  quando for necessária, e o backlog.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  A FAZER: Usem esta página quando o produto trata dados pessoais em
+  grande escala, dados sensíveis, localização, comportamento ou qualquer
+  coisa que uma pessoa não esperaria que fosse guardada. Reutilizem os
+  fluxos de dados do <a href="../threat-model.html#dataflow">modelo de
+  ameaças</a>; não desenhem um segundo diagrama. Percorram cada fluxo que
+  transporta dados pessoais pelas sete categorias abaixo e fiquem apenas
+  com as ameaças plausíveis.
+ </div>
+
+ <div class="tip">
+  DICA: As sete categorias são do LINDDUN; as perguntas são nossas. As
+  árvores de ameaças e as cartas do próprio LINDDUN, em
+  <a href="https://linddun.org/">linddun.org</a>, vão mais fundo quando
+  uma categoria revela muitas ameaças.
+ </div>
+
+
+ <div id="data">
+ <h3>Dados pessoais no âmbito</h3>
+
+ <dl>
+  <dt>Que fluxos transportam dados pessoais, de quem são esses dados e
+  o que esperariam essas pessoas?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Fluxo</th><th>Dados pessoais</th><th>De quem</th><th>O que esperariam</th></tr>
+    <tr><td>F1</td><td>Credenciais, morada de entrega, conteúdo da encomenda</td><td>Clientes</td><td>Usados para entregar a encomenda e gerir a conta</td></tr>
+    <tr><td>F2</td><td>Perfis, histórico de encomendas, eventos de início de sessão</td><td>Clientes</td><td>Guardados enquanto a conta está aberta, depois apagados</td></tr>
+    <tr><td>F3</td><td>Nome e token de pagamento</td><td>Clientes</td><td>Partilhados com o prestador de pagamentos apenas para pagar</td></tr>
+    <tr><td>F5</td><td>Eventos de utilização</td><td>Visitantes e clientes</td><td>Recolhidos apenas se tiverem concordado</td></tr>
+   </table>
+  </dd>
+
+  <dd>Os identificadores dos fluxos são os do <a href="../threat-model.html#dataflow">modelo
+  de ameaças</a>; acrescentem os fluxos que só importam para a
+  privacidade, como a análise de utilização (F5 acima).</dd>
+ </dl>
+ </div> <!-- /data -->
+
+
+ <div id="categories">
+ <h3>Perguntas por categoria</h3>
+
+ <dl>
+  <dt>Ligação (linking): podem dados separados ser
+  juntos para saber mais sobre uma pessoa do que cada um mostra?</dt>
+
+  <dd>Pensem em identificadores partilhados entre serviços, registos que
+  mantêm o mesmo identificador durante anos e conjuntos de dados
+  inofensivos sozinhos mas reveladores em conjunto.</dd>
+
+  <dt>Identificação (identifying): pode alguém saber quem
+  é uma pessoa a partir de dados que deviam ser anónimos ou
+  pseudonimizados?</dt>
+
+  <dd>Pensem em exportações "anonimizadas" com código postal e data de
+  nascimento, combinações raras de atributos e campos de texto livre.</dd>
+
+  <dt>Não repúdio (non-repudiation): o sistema guarda
+  prova de algo que uma pessoa pode razoavelmente querer negar ou manter
+  privado?</dt>
+
+  <dd>Pensem em registos assinados de escolhas sensíveis, trilhos de
+  auditoria permanentes de ações privadas e um denunciante que tem de
+  poder negar. É o contrário do repúdio do STRIDE: aqui, o dano é haver
+  prova a mais.</dd>
+
+  <dt>Deteção (detecting): pode alguém saber que uma
+  pessoa usa o sistema, ou que tem dados nele, sem ler os próprios
+  dados?</dt>
+
+  <dd>Pensem em mensagens "este email já está registado", tempos de
+  resposta e tráfego para um serviço cujo nome, só por si, é
+  sensível.</dd>
+
+  <dt>Divulgação de dados (data disclosure): o sistema
+  recolhe, guarda, partilha ou mostra mais dados pessoais do que a sua
+  finalidade exige?</dt>
+
+  <dd>Pensem em campos de formulário a mais, registos completos enviados
+  onde bastaria um campo, retenção sem data de fim e demasiadas pessoas
+  com acesso.</dd>
+
+  <dt>Desconhecimento e impossibilidade de intervir (unawareness
+  and unintervenability): as pessoas sabem o que acontece aos
+  seus dados e podem agir sobre isso?</dt>
+
+  <dd>Pensem num aviso de privacidade que não corresponde ao código,
+  definições difíceis de encontrar e pedidos de acesso ou apagamento que
+  precisam de um programador.</dd>
+
+  <dt>Incumprimento (non-compliance): o tratamento
+  viola a lei, uma política ou uma promessa feita aos utilizadores?</dt>
+
+  <dd>Pensem na falta de fundamento jurídico, num subcontratante sem
+  contrato, em transferências para fora do EEE e numa finalidade
+  acrescentada depois da recolha. Verifiquem cada uma contra o
+  <a href="../privacy.html#records">registo das atividades de
+  tratamento</a>.</dd>
+ </dl>
+ </div> <!-- /categories -->
+
+
+ <div id="threats">
+ <h3>Ameaças à privacidade</h3>
+
+ <div class="tip">
+  DICA: Avaliem a probabilidade e o impacto na pessoa, não na empresa,
+  como Alto, Médio ou Baixo. Prefiram mitigações que eliminam dados
+  (recolher menos, guardar menos tempo, agregar) às que apenas os
+  protegem.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+  <tr><th>ID</th><th>Categoria</th><th>Ameaça</th><th>Fluxo</th><th>Probabilidade / Impacto</th><th>Mitigação</th><th>Responsável</th><th>Estado</th></tr>
+  <tr><td>P1</td><td>Ligação</td><td>Os eventos de análise levam o identificador da conta, por isso a navegação fica ligada às encomendas do cliente</td><td>F5</td><td>Alto / Médio</td><td>Identificador de análise rotativo, sem ligação à conta</td><td>FUNCAO</td><td>Planeado</td></tr>
+  <tr><td>P2</td><td>Identificação</td><td>A exportação "anónima" de vendas mantém código postal, data de nascimento e linhas de encomenda</td><td>F2</td><td>Médio / Alto</td><td>A exportação só tem agregados; grupos de pelo menos 10</td><td>FUNCAO</td><td>Feito</td></tr>
+  <tr><td>P3</td><td>Deteção</td><td>A reposição da palavra-passe diz se um endereço tem conta</td><td>F1</td><td>Alto / Baixo</td><td>A mesma resposta e o mesmo tempo para qualquer endereço</td><td>FUNCAO</td><td>Feito</td></tr>
+  <tr><td>P4</td><td>Divulgação de dados</td><td>O perfil completo do cliente é enviado ao prestador de pagamentos</td><td>F3</td><td>Médio / Médio</td><td>Enviar apenas os campos que o prestador exige</td><td>FUNCAO</td><td>Em curso</td></tr>
+  <tr><td>P5</td><td>Divulgação de dados</td><td>Os eventos de início de sessão são guardados para sempre</td><td>F2</td><td>Alto / Médio</td><td>Apagar ao fim de N dias; ver <a href="../design-persistence.html#backup">retenção</a></td><td>FUNCAO</td><td>Planeado</td></tr>
+  <tr><td>P6</td><td>Desconhecimento e impossibilidade de intervir</td><td>Os clientes não conseguem descarregar nem apagar os seus dados sem escrever ao suporte</td><td>F2</td><td>Médio / Médio</td><td>Ações de exportar e apagar nas definições da conta</td><td>FUNCAO</td><td>Planeado</td></tr>
+  <tr><td>P7</td><td>Incumprimento</td><td>A análise de utilização começa antes de o visitante concordar</td><td>F5</td><td>Alto / Médio</td><td>Carregar a análise só depois do consentimento</td><td>FUNCAO</td><td>Feito</td></tr>
+ </table>
+
+ <dl>
+  <dt>Que ameaças alteram também outros documentos?</dt>
+
+  <dd class="sample1">P4 e P5 alteram a <a href="../privacy.html#purposes">tabela
+  de finalidades</a> do aviso de privacidade; P7 altera a linha dos
+  cookies em <a href="../legal.html#compliance">Conformidade
+  regulamentar</a>; P2 é um <a href="../threat-model.html#abusecases">caso
+  de abuso</a> da funcionalidade de exportação.</dd>
+ </dl>
+ </div> <!-- /threats -->
+
+
+ <div id="outcome">
+ <h3>Resultado e revisão</h3>
+
+ <dl>
+  <dt>Alguma ameaça que reste torna o tratamento de alto risco, sendo
+  necessária uma AIPD?</dt>
+
+  <dd class="sample1">Não: depois de P1 a P7 estarem feitas, nenhum
+  tratamento é de alto risco. Registado no <a href="../privacy.html#records">registo
+  das atividades de tratamento</a> em DATA.</dd>
+
+  <dd class="sample2">Sim: P2 envolve definição de perfis em grande
+  escala. Está planeada uma AIPD antes da versão X.Y.Z; responsável
+  FUNCAO.</dd>
+
+
+  <dt>Que ameaças à privacidade são aceites em vez de corrigidas, por
+  quem e até quando?</dt>
+
+  <dd>Usem a tabela de <a href="../threat-model.html#acceptedrisks">riscos
+  aceites</a> do modelo de ameaças, com identificadores começados por P.</dd>
+
+
+  <dt>Quando será esta página revista?</dt>
+
+  <dd class="sample1">Sempre que o modelo de ameaças for revisto, e
+  também quando for acrescentado um novo tipo de dados pessoais, uma
+  nova finalidade ou um novo destinatário. Responsável: FUNCAO.</dd>
+ </dl>
+ </div> <!-- /outcome -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="../readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

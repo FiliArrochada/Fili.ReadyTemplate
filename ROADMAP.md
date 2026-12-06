@@ -42,16 +42,17 @@ and records themes with their evidence, strength and effect on the jobs to be do
 component inventory (`ui-inventory.html`, under Design) lists components with their status and
 accessibility check, the duplicates an audit found, and how components are added and retired. OKR
 tracking (`okr.html`, under "Continuous or final") follows the proposal's objectives through a
-period: confidence at each check-in, guardrails, and an end-of-period review. The rest is
-ranked by risk and urgency
-first, then by how many reviews asked.
+period: confidence at each check-in, guardrails, and an end-of-period review. The privacy threat
+worksheet (`privacy-threats.html`, under the threat model) walks the threat model's data flows
+through LINDDUN's seven categories, with questions in our own words, and feeds the privacy notice
+and the DPIA decision. The rest is ranked by risk and urgency first, then by how many reviews
+asked.
 
 1. **Split the incident review and the retrospective** [1], if either part grows past the page
    budget: `postmortem.html` asks teams to delete the part they do not use on every copy.
 2. **CRA readiness worksheet** [1], only if the regulation content grows: deadlines, the
    reporting platform and the Annex I duties would then move out of the security policy's
    `#regulatory` section into a worksheet linked from it and from `legal.html#compliance`.
-3. A smaller worksheet: an optional privacy threat worksheet (LINDDUN) for data-heavy systems.
 
 ## Site and tooling
 

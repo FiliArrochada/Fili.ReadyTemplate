@@ -117,6 +117,7 @@
   <data name="Tpl_DesignScalability" xml:space="preserve"><value>Desenho: escalabilidade</value></data>
   <data name="Tpl_DesignSecurity" xml:space="preserve"><value>Desenho: segurança</value></data>
   <data name="Tpl_ThreatModel" xml:space="preserve"><value>Desenho: modelo de ameaças</value></data>
+  <data name="Tpl_PrivacyThreats" xml:space="preserve"><value>Desenho: ameaças à privacidade (LINDDUN)</value></data>
   <data name="Tpl_Adr" xml:space="preserve"><value>Desenho: registo de decisões</value></data>
   <data name="Tpl_UserGuide" xml:space="preserve"><value>Guia do utilizador</value></data>
   <data name="Tpl_TestSuite" xml:space="preserve"><value>Conjunto de testes</value></data>

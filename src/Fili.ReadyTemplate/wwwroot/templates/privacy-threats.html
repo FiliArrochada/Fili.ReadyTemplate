@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="css/readyset.css" />
+ <link rel="stylesheet" href="css/inst.css" />
+ <link rel="stylesheet" href="css/print.css" media="print" />
+ <title>Privacy Threats (LINDDUN)</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.5</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2><a href="design.html">Design</a> &gt; <a href="design-security.html">Security</a> &gt; <a href="threat-model.html">Threat Model</a> &gt; Privacy Threats</h2>
+
+ <div id="releaseinfo">
+ <h3>Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Project:</th>
+   <td><a href="index.html">PROJECTNAME</a></td>
+  </tr>
+  <tr>
+   <th>Internal Release Number:</th>
+   <td>X.Y.Z</td>
+  </tr>
+  <tr>
+   <th>Last Reviewed:</th>
+   <td>YEAR/MONTH/DAY by PERSONNAME</td>
+  </tr>
+  <tr>
+   <th>Related Documents:</th>
+   <td>
+    <div><a href="threat-model.html">Threat model</a>,
+         <a href="privacy.html">Privacy notice and records of processing</a>,
+         <a href="legal.html#privacy">Legal issues &gt; Personal data</a>,
+         <a href="design-persistence.html#backup">Persistence &gt; Retention</a></div>
+   </td>
+  </tr>
+  <tr>
+   <th>References:</th>
+   <td>
+    <div><a href="https://linddun.org/">LINDDUN privacy threat modeling framework</a></div>
+    <div><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng">GDPR, Regulation (EU) 2016/679</a>, Article 25 (data protection by design and by default)</div>
+   </td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+ <div id="processimpact">
+  <strong>Process impact:</strong> This optional worksheet extends the
+  <a href="threat-model.html">threat model</a> from security to privacy.
+  STRIDE asks how an attacker could break the system; this page asks
+  how the system, working as designed, could harm the people whose
+  <a class="def" href="glossary-std.html#personaldata">personal data</a>
+  it holds. Its findings feed the <a href="privacy.html">privacy
+  notice</a>, a <a class="def" href="glossary-std.html#dpia">DPIA</a>
+  when one is needed, and the backlog.
+ </div> <!-- /processimpact -->
+
+ <div class="todo">
+  TODO: Use this page when the product handles personal data at scale,
+  sensitive data, location, behaviour or anything a person would not
+  expect to be kept. Reuse the data flows of the
+  <a href="threat-model.html#dataflow">threat model</a>; do not draw a
+  second diagram. Walk each flow that carries personal data through the
+  seven categories below and keep only the threats that are plausible.
+ </div>
+
+ <div class="tip">
+  TIP: The seven categories are LINDDUN's; the questions are ours.
+  LINDDUN's own threat trees and cards at
+  <a href="https://linddun.org/">linddun.org</a> go deeper when a
+  category turns up many threats.
+ </div>
+
+
+ <div id="data">
+ <h3>Personal Data in Scope</h3>
+
+ <dl>
+  <dt>Which flows carry personal data, whose data is it, and what
+  would they expect?</dt>
+
+  <dd>
+   <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+    <tr><th>Flow</th><th>Personal data</th><th>Whose</th><th>What they would expect</th></tr>
+    <tr><td>F1</td><td>Login, delivery address, order contents</td><td>Customers</td><td>Used to deliver the order and run the account</td></tr>
+    <tr><td>F2</td><td>Profiles, order history, sign-in events</td><td>Customers</td><td>Kept while the account is open, then deleted</td></tr>
+    <tr><td>F3</td><td>Name and payment token</td><td>Customers</td><td>Shared with the payment provider only to pay</td></tr>
+    <tr><td>F5</td><td>Usage events</td><td>Visitors and customers</td><td>Collected only if they agreed</td></tr>
+   </table>
+  </dd>
+
+  <dd>Flow ids are those of the <a href="threat-model.html#dataflow">threat
+  model</a>; add the flows that matter only for privacy, such as
+  analytics (F5 above).</dd>
+ </dl>
+ </div> <!-- /data -->
+
+
+ <div id="categories">
+ <h3>Questions per Category</h3>
+
+ <dl>
+  <dt>Linking: can separate pieces of data be joined to
+  learn more about a person than any one of them shows?</dt>
+
+  <dd>Think of shared identifiers across services, logs that keep the
+  same id for years, and datasets that are harmless alone but revealing
+  together.</dd>
+
+  <dt>Identifying: can someone tell who a person is from
+  data that was meant to be anonymous or pseudonymous?</dt>
+
+  <dd>Think of "anonymised" exports with postcodes and birth dates, rare
+  attribute combinations, and free-text fields.</dd>
+
+  <dt>Non-repudiation: does the system keep proof of
+  something a person may reasonably want to deny or keep private?</dt>
+
+  <dd>Think of signed records of sensitive choices, permanent audit trails
+  of private actions, and a whistleblower who must stay deniable. This is
+  the opposite of STRIDE's repudiation: here, too much proof is the harm.</dd>
+
+  <dt>Detecting: can someone learn that a person uses the
+  system, or has data in it, without reading the data itself?</dt>
+
+  <dd>Think of "this email is already registered" messages, response
+  times, and traffic to a service whose name alone is sensitive.</dd>
+
+  <dt>Data disclosure: does the system collect, keep,
+  share or show more personal data than its purpose needs?</dt>
+
+  <dd>Think of extra form fields, full records sent where one field
+  would do, retention without an end date, and too many staff with
+  access.</dd>
+
+  <dt>Unawareness and unintervenability: do people know
+  what happens to their data, and can they act on it?</dt>
+
+  <dd>Think of a privacy notice that does not match the code, settings
+  that are hard to find, and requests for access or erasure that need a
+  developer.</dd>
+
+  <dt>Non-compliance: does the processing break the law,
+  a policy or a promise made to users?</dt>
+
+  <dd>Think of a missing legal basis, a processor without an agreement,
+  transfers outside the EEA, and a purpose added after collection. Check
+  each against the <a href="privacy.html#records">record of
+  processing</a>.</dd>
+ </dl>
+ </div> <!-- /categories -->
+
+
+ <div id="threats">
+ <h3>Privacy Threats</h3>
+
+ <div class="tip">
+  TIP: Rate likelihood and impact on the person, not on the company, as
+  High, Medium or Low. Prefer mitigations that remove data (collect less,
+  keep it shorter, aggregate it) over ones that only protect it.
+ </div>
+
+ <table border="1" cellpadding="3" cellspacing="2" width="100%" class="sample1">
+  <tr><th>ID</th><th>Category</th><th>Threat</th><th>Flow</th><th>Likelihood / Impact</th><th>Mitigation</th><th>Owner</th><th>Status</th></tr>
+  <tr><td>P1</td><td>Linking</td><td>Analytics events carry the account id, so browsing is joined to the customer's orders</td><td>F5</td><td>High / Medium</td><td>Rotating analytics id with no link to the account</td><td>ROLE</td><td>Planned</td></tr>
+  <tr><td>P2</td><td>Identifying</td><td>The "anonymous" sales export keeps postcode, birth date and order lines</td><td>F2</td><td>Medium / High</td><td>Export aggregates only; minimum group size of 10</td><td>ROLE</td><td>Done</td></tr>
+  <tr><td>P3</td><td>Detecting</td><td>Password reset says whether an address has an account</td><td>F1</td><td>High / Low</td><td>Same answer and timing for every address</td><td>ROLE</td><td>Done</td></tr>
+  <tr><td>P4</td><td>Data disclosure</td><td>The full customer profile is sent to the payment provider</td><td>F3</td><td>Medium / Medium</td><td>Send only the fields the provider requires</td><td>ROLE</td><td>In progress</td></tr>
+  <tr><td>P5</td><td>Data disclosure</td><td>Sign-in events are kept forever</td><td>F2</td><td>High / Medium</td><td>Delete after N days; see <a href="design-persistence.html#backup">retention</a></td><td>ROLE</td><td>Planned</td></tr>
+  <tr><td>P6</td><td>Unawareness and unintervenability</td><td>Customers cannot download or delete their data without writing to support</td><td>F2</td><td>Medium / Medium</td><td>Export and delete actions in account settings</td><td>ROLE</td><td>Planned</td></tr>
+  <tr><td>P7</td><td>Non-compliance</td><td>Analytics starts before the visitor agrees</td><td>F5</td><td>High / Medium</td><td>Load analytics only after consent</td><td>ROLE</td><td>Done</td></tr>
+ </table>
+
+ <dl>
+  <dt>Which threats also change other documents?</dt>
+
+  <dd class="sample1">P4 and P5 change the <a href="privacy.html#purposes">purposes
+  table</a> of the privacy notice; P7 changes the cookies row of
+  <a href="legal.html#compliance">Regulatory Compliance</a>; P2 is an
+  <a href="threat-model.html#abusecases">abuse case</a> for the export
+  feature.</dd>
+ </dl>
+ </div> <!-- /threats -->
+
+
+ <div id="outcome">
+ <h3>Outcome and Review</h3>
+
+ <dl>
+  <dt>Does any remaining threat make the processing high risk, so that a
+  DPIA is needed?</dt>
+
+  <dd class="sample1">No: after P1 to P7 are done, no processing is high
+  risk. Recorded in the <a href="privacy.html#records">record of
+  processing</a> on DATE.</dd>
+
+  <dd class="sample2">Yes: P2 involves large-scale profiling. A DPIA is
+  planned before release X.Y.Z; owner ROLE.</dd>
+
+
+  <dt>Which privacy threats are accepted rather than fixed, by whom, and
+  until when?</dt>
+
+  <dd>Use the <a href="threat-model.html#acceptedrisks">accepted risks</a>
+  table of the threat model, with ids starting with P.</dd>
+
+
+  <dt>When will this page be revisited?</dt>
+
+  <dd class="sample1">Whenever the threat model is revisited, and also
+  when a new kind of personal data, a new purpose or a new recipient is
+  added. Owner: ROLE.</dd>
+ </dl>
+ </div> <!-- /outcome -->
+
+
+</div>
+
+
+ <div class="todo">
+  TODO:  Check for <a
+  href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">words
+  of wisdom</a> and discuss ways to improve this template.
+ </div>
+
+<div class="legal1">Company Proprietary</div>
+
+<div class="footnote">
+ Copyright &#169; 2003-2004 Jason Robbins.  All rights reserved. <a href="readyset-license.html">License terms</a>.
+ Retain this copyright statement whenever this file is used as a
+ template.
+</div>
+
+</div>
+</body>
+</html>

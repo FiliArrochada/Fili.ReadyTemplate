@@ -60,6 +60,7 @@ public sealed class TemplateCatalog
     public static readonly TemplateInfo DesignScalability = new("design-scalability.html", "Tpl_DesignScalability");
     public static readonly TemplateInfo DesignSecurity = new("design-security.html", "Tpl_DesignSecurity");
     public static readonly TemplateInfo ThreatModel = new("threat-model.html", "Tpl_ThreatModel");
+    public static readonly TemplateInfo PrivacyThreats = new("privacy-threats.html", "Tpl_PrivacyThreats");
     public static readonly TemplateInfo Adr = new("adr.html", "Tpl_Adr");
     public static readonly TemplateInfo UserGuide = new("userguide.html", "Tpl_UserGuide");
     public static readonly TemplateInfo TestSuite = new("test-suite.html", "Tpl_TestSuite");
@@ -96,7 +97,7 @@ public sealed class TemplateCatalog
         AllInOne, Overview, Proposal, Opportunity, TargetAndBenefits, Plan, ResourceNeeds, Risks, Legal, QaPlan,
         UserNeeds, InterviewNotes, InterviewChecklist, InterviewConsent, ResearchSynthesis, Srs, UseCaseSuite, UseCases, UseCaseFormat,
         FeatureSet, Features, FeatureFormat, Design, DesignContext, DesignArchitecture, DesignComponents, DesignSrcOrg,
-        DesignUi, ContentStyle, UiInventory, UsabilityTest, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, Adr, UserGuide, TestSuite,
+        DesignUi, ContentStyle, UiInventory, UsabilityTest, DesignPersistence, DesignScalability, DesignSecurity, ThreatModel, PrivacyThreats, Adr, UserGuide, TestSuite,
         TestCaseFormat, TestCases, TestRunSuite, TestRuns, ReleaseChecklist, Install, ReleaseNotes, Changelog,
         DemoScript, Faq, SecurityPolicy, Accessibility, Privacy, Traceability, ImplementationNotes, Runbook, Glossary, GlossaryStd, StatusReport, Okr, ReviewMeetingNotes,
         ReviewMeetingChecklists, PullRequest, Postmortem, Sdm, License,
@@ -129,7 +130,7 @@ public sealed class TemplateCatalog
         ]),
         new("Group_Compliance",
         [
-            new(Legal), new(ThreatModel), new(SecurityPolicy), new(Privacy), new(Accessibility),
+            new(Legal), new(ThreatModel, new TemplateNode(PrivacyThreats)), new(SecurityPolicy), new(Privacy), new(Accessibility),
         ]),
         new("Group_Implementation",
         [
@@ -178,7 +179,7 @@ public sealed class TemplateCatalog
             new(Design,
                 new TemplateNode(DesignContext), new TemplateNode(DesignArchitecture), new TemplateNode(DesignSrcOrg), new TemplateNode(DesignUi), new TemplateNode(ContentStyle),
                 new TemplateNode(UiInventory), new TemplateNode(UsabilityTest), new TemplateNode(DesignPersistence), new TemplateNode(DesignSecurity), new TemplateNode(ThreatModel),
-                new TemplateNode(Adr)),
+                new TemplateNode(PrivacyThreats), new TemplateNode(Adr)),
         ]),
         new(4,
         [

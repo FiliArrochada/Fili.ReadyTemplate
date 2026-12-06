@@ -120,6 +120,7 @@
   <data name="Tpl_DesignScalability" xml:space="preserve"><value>Design: scalability</value></data>
   <data name="Tpl_DesignSecurity" xml:space="preserve"><value>Design: security</value></data>
   <data name="Tpl_ThreatModel" xml:space="preserve"><value>Design: threat model</value></data>
+  <data name="Tpl_PrivacyThreats" xml:space="preserve"><value>Design: privacy threats (LINDDUN)</value></data>
   <data name="Tpl_Adr" xml:space="preserve"><value>Design: decision records</value></data>
   <data name="Tpl_UserGuide" xml:space="preserve"><value>User guide</value></data>
   <data name="Tpl_TestSuite" xml:space="preserve"><value>Test suite</value></data>

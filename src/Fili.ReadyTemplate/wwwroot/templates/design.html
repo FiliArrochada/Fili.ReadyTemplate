@@ -10,7 +10,7 @@
 </head>
 
 <body>
-<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.5</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.6</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
 <div class="app">
 <div class="readyset">
  <h2>Design</h2>
@@ -59,50 +59,39 @@
  <div id="processimpact">
   <strong>Process impact:</strong> This design document describes a
   system that will satisfy the requirements of the
-  <a href="srs.html">SRS</a>.  It records the quality goals and
-  constraints that shape the design, the main structural and runtime
-  views, and the significant decisions with their rationale.  Draft it
-  just ahead of the work it guides and keep it current as the system
-  changes: a design kept in the repository next to the code (text and
-  diagrams-as-code) and reviewed in the same pull requests is far more
-  likely to stay true than one written once up front.
+  <a href="srs.html">SRS</a>.  It records the quality goals,
+  constraints, main structural and runtime views, and significant
+  decisions of the design.  Keep it current as the system changes: a
+  design kept in the repository next to the code and reviewed in the
+  same pull requests is far more likely to stay true.
  </div> <!-- /processimpact -->
 
  <div class="todo">
-  TODO: Fill in the sections below.  Add or remove items as needed
-  for your project.  A small project may answer each question in one
-  line; that is fine.
+  TODO: Fill in the sections below.  A small project may answer each
+  question in one line.
  </div>
-
 
  <div id="introduction">
  <h3>Introduction</h3>
 
  <dl>
-
   <dt>How is this design document organized?</dt>
 
-  <dd>This main page states the goals, constraints and key decisions,
-  and links to the structural and runtime views of the system.
-  Attached worksheets address specific aspects of the design, such as
-  architecture and deployment, persistence, scalability and
-  observability, security and user interface.</dd>
-
+  <dd>This page states the goals, constraints and key decisions, and
+  links to the structural and runtime views.  Attached worksheets
+  cover specific aspects of the design.</dd>
 
   <dt>What are the most important facts that a developer should know
   about this design?</dt>
 
   <dd>PARAGRAPH or BULLETS</dd>
 
-
   <dt>Who are the stakeholders of this design, and what are their main
   concerns?</dt>
 
   <dd class="sample1">Developers (how to extend it), operations and
-  on-call (how to run, observe and recover it), security and privacy
-  reviewers (where personal data flows), product owner (cost and time
-  to deliver).</dd>
-
+  on-call (how to run and recover it), security and privacy reviewers
+  (where personal data flows), product owner (cost and time).</dd>
 
   <dt>What are the prioritized goals of this design?</dt>
 
@@ -110,23 +99,17 @@
   <ol>
     <li><a class="def" href="glossary-std.html#dg_correctness">Correctness</a></li>
     <li><a class="def" href="glossary-std.html#dg_feasibility">Feasibility</a></li>
-    <li><a class="def" href="glossary-std.html#dg_understandability">Understandability</a> </li>
-    <li><a class="def" href="glossary-std.html#dg_guidance">Implementation phase guidance</a></li>
+    <li><a class="def" href="glossary-std.html#dg_understandability">Understandability</a></li>
     <li><a class="def" href="glossary-std.html#dg_modularity">Modularity</a></li>
-    <li><a class="def" href="glossary-std.html#dg_extensibility">Extensibility</a></li>
     <li><a class="def" href="glossary-std.html#dg_testability">Testability</a></li>
-    <li><a class="def" href="glossary-std.html#dg_efficiency">Efficiency</a></li>
   </ol>
-
   </dd>
-
 
   <dt>Which top 3-5 quality goals drive the architecture, stated as
   measurable scenarios?</dt>
 
-  <dd class="tip">TIP: Use the product quality characteristics of
-  ISO/IEC 25010:2023 as a checklist, and write each goal as a scenario
-  with a stimulus and a measurable response, so it can be tested.</dd>
+  <dd class="tip">TIP: Write each goal as a scenario with a stimulus
+  and a measurable response, so it can be tested.</dd>
 
   <dd class="sample1">
    <ol>
@@ -135,54 +118,43 @@
     <a href="design-scalability.html#slos">scalability worksheet</a>).</li>
     <li>Availability: losing one availability zone causes no data loss
     and at most 5 minutes of degraded service.</li>
-    <li>Modifiability: a new payment provider can be added by one
-    developer in under two weeks without changing the order module.</li>
     <li>Security and privacy: personal data never leaves the EU region
     and is encrypted at rest and in transit (see the
     <a href="design-security.html">security worksheet</a>).</li>
    </ol>
   </dd>
 
-
   <dt>What constraints limit the design?</dt>
 
   <dd class="sample1">
    <ul>
     <li>Technical: must run on the organization's existing container
-    platform; the browser client must support the last two versions of
-    the major browsers.</li>
+    platform.</li>
     <li>Organizational: a team of FOUR developers with experience in
-    LANGUAGE/FRAMEWORK; first release by DATE; hosting budget of
-    AMOUNT per month.</li>
+    LANGUAGE/FRAMEWORK; first release by DATE.</li>
     <li>Regulatory: GDPR applies to customer data; the product must meet
     WCAG 2.2 level AA.</li>
-    <li>Conventions: follow the organization's API style guide and
-    logging standard.</li>
    </ul>
   </dd>
-
  </dl>
  </div> <!-- /introduction -->
-
-
 
  <div id="structuraldesign">
  <h3>Structural Design</h3>
 
  <div class="todo">
   TODO: Link to a design model and/or diagrams that describe your
-  system's structure.  Work from the outside in: system context
-  (people and external systems), containers (separately deployable or
-  runnable units such as web apps, APIs, databases, queues), then
-  components inside the containers that need explaining.  Stop at the
-  level where the code speaks for itself.
+  system's structure, from the outside in: system context, containers
+  (separately deployable units such as web apps, APIs, databases),
+  then components that need explaining.  Stop where the code speaks
+  for itself.
  </div>
 
  <div class="tip">
   TIP: The <a href="https://c4model.com/">C4 model</a> is a suggested
-  notation; UML or any consistent notation with a legend also works.
-  Diagrams-as-code (e.g., Structurizr DSL, PlantUML, Mermaid) kept in
-  the repository are versioned, diffable and reviewed with the code.
+  notation; any consistent notation with a legend also works.
+  Diagrams-as-code kept in the repository are versioned and reviewed
+  with the code.
  </div>
 
  <p class="sample1">The system's structure is described in the following
@@ -202,11 +174,6 @@
     <li><a href="LINK-TO-DIAGRAM">DIAGRAMNAME</a></li>
    </ul>
   </li>
-  <li>CONTAINERNAME
-   <ul>
-    <li><a href="LINK-TO-DIAGRAM">COMPONENT DIAGRAM</a></li>
-   </ul>
-  </li>
   <li><a href="LINK-TO-DIAGRAM">DOMAIN MODEL / DATA MODEL</a></li>
  </ul>
  </div>
@@ -215,15 +182,14 @@
 
  </div> <!-- /structuraldesign -->
 
-
  <div id="behavioraldesign">
  <h3>Runtime (Behavioral) Design</h3>
 
  <div class="todo">
   TODO: Link to diagrams that show how the parts collaborate at run
-  time for the few scenarios that matter most: the main user journeys,
-  anything asynchronous or long-running, and the lifecycle of key
-  entities.  Deployment, startup and failure scenarios belong in the
+  time for the few scenarios that matter most: main user journeys,
+  asynchronous or long-running work, and key entity lifecycles.
+  Deployment, startup and failure scenarios belong in the
   <a href="design-architecture.html#scenarios">architecture
   worksheet</a>.
  </div>
@@ -240,18 +206,12 @@
   <li>Sequence or dynamic diagrams
    <ul>
     <li><a href="LINK-TO-DIAGRAM">SCENARIO NAME, e.g., Place order</a></li>
-    <li><a href="LINK-TO-DIAGRAM">SCENARIO NAME, e.g., Sign in with single sign-on</a></li>
     <li><a href="LINK-TO-DIAGRAM">DIAGRAMNAME</a></li>
    </ul>
   </li>
   <li>State machines
    <ul>
     <li><a href="LINK-TO-DIAGRAM">ENTITY lifecycle, e.g., Order states</a></li>
-   </ul>
-  </li>
-  <li>Event and message flows
-   <ul>
-    <li><a href="LINK-TO-DIAGRAM">FLOW NAME, e.g., Order placed to invoice sent</a></li>
    </ul>
   </li>
  </ul>
@@ -261,16 +221,13 @@
 
  </div> <!-- /behavioraldesign -->
 
-
  <div id="decisions">
  <h3>Architecture Decisions</h3>
 
  <div class="todo">
   TODO: Record each significant decision, one that is costly to
-  reverse or that shapes many parts of the system, as an
-  <a href="https://adr.github.io/">architecture decision record</a>
-  (ADR): its context, the options considered, the decision and its
-  consequences.  List the key ones here; the full log and the record
+  reverse, as an <a href="https://adr.github.io/">architecture decision
+  record</a> (ADR).  List the key ones here; the full log and record
   format are in the <a href="adr.html">decision records</a> template.
  </div>
 
@@ -279,9 +236,8 @@
 
   <dd class="sample1">In <tt>docs/adr/</tt> in the repository, one
   numbered Markdown file per decision, reviewed in pull requests like
-  code.  Any developer may propose one; the tech lead accepts it.
-  Decisions are never deleted: a reversed decision is marked
-  Superseded and links to its replacement.</dd>
+  code.  A reversed decision is marked Superseded and links to its
+  replacement.</dd>
 
   <dd class="sample2">We do not keep ADRs yet.  This is a risk that is
   noted in the <a href="plan.html#risks">Risk Management</a>
@@ -296,12 +252,6 @@
    <td>Accepted</td>
    <td>YYYY-MM-DD</td>
   </tr>
-  <tr class="sample1">
-   <td><a href="adr.html#adr-0002">ADR-0002</a></td>
-   <td>Use a relational database as the system of record</td>
-   <td>Accepted</td>
-   <td>YYYY-MM-DD</td>
-  </tr>
   <tr>
    <td><a href="adr.html#adr-nnnn">ADR-NNNN</a></td>
    <td>TITLE</td>
@@ -311,15 +261,13 @@
  </table>
  </div> <!-- /decisions -->
 
-
  <div id="checklist">
  <h3>Design Checklist</h3>
 
  <div class="todo">
   TODO: Answer the following questions to help evaluate your design.
-  Add or remove questions to fit your project.  If you cannot answer a
-  question positively, that may indicate an aspect of the design that
-  should be revised.
+  If you cannot answer one positively, revise that aspect of the
+  design.
  </div>
 
  <dl>
@@ -327,56 +275,25 @@
 
   <dd>2-4 SENTENCES</dd>
 
-
   <dt>Feasibility: What indicates that this design can be implemented
-  and tested with the planned amount of time and effort?  Which risky
-  parts have been proven early with a spike or prototype?</dt>
+  and tested with the planned time and effort?  Which risky parts have
+  been proven early with a spike?</dt>
 
   <dd>2-4 SENTENCES</dd>
-
 
   <dt>Understandability: What makes this design understandable? </dt>
 
   <dd>2-4 SENTENCES</dd>
 
-
-  <dt>Implementation phase guidance: Does the design suggest
-  reasonable implementation tasks?</dt>
-
-  <dd>2-4 SENTENCES</dd>
-
-
-  <dt>Modularity: How have concerns been separated and addressed in
-  distinct modules?  How are module boundaries enforced (e.g., by
-  build dependencies or architecture tests)?</dt>
+  <dt>Modularity: How have concerns been separated into distinct
+  modules, and how are module boundaries enforced?</dt>
 
   <dd>2-4 SENTENCES</dd>
-
-
-  <dt>Extensibility: How can new features be easily added later?</dt>
-
-  <dd>2-4 SENTENCES</dd>
-
 
   <dt>Testability: What makes this system easy to test automatically
   at each level?</dt>
 
   <dd>2-4 SENTENCES</dd>
-
-
-  <dt>Efficiency: Does the system consume an acceptable amount of time,
-  storage space, bandwidth, energy, money and other resources?</dt>
-
-  <dd>2-4 SENTENCES</dd>
-
-  <dd>See the <a href="design-scalability.html">scalability worksheet</a>.</dd>
-
-
-  <dt>Decisions: Is every significant decision recorded as an ADR with
-  the alternatives considered?</dt>
-
-  <dd>2-4 SENTENCES</dd>
-
 
   <dt>Currency: How will drift between this design and the code be
   noticed and corrected?</dt>
@@ -384,7 +301,6 @@
   <dd class="sample1">Diagrams are generated from code or from a model in
   the repository, and the pull request template asks whether the
   design or an ADR needs updating.</dd>
-
 
   <dt>Has the design been communicated to the development
   team and other stakeholders?</dt>
@@ -394,11 +310,9 @@
 
   <dd class="sample1">No, this is a risk that is noted in the <a
   href="plan.html#risks">Risk Management</a> section.</dd>
-
  </dl>
 
  </div> <!-- /checklist -->
-
 
 </div>
 

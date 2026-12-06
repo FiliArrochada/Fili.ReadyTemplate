@@ -10,7 +10,7 @@
 </head>
 
 <body>
-<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.5</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.6</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
 <div class="app">
 <div class="readyset">
  <h2>Desenho</h2>
@@ -59,52 +59,41 @@
  <div id="processimpact">
   <strong>Impacto no processo:</strong> Este documento de desenho descreve
   um sistema que vai satisfazer os requisitos da
-  <a href="../srs.html">ERS</a>.  Regista os objetivos de qualidade e as
-  restrições que moldam o desenho, as principais vistas estruturais e de
-  execução, e as decisões importantes com a sua justificação.  Escrevam-no
-  pouco antes do trabalho que orienta e mantenham-no atualizado à medida
-  que o sistema muda: um desenho guardado no repositório junto ao código
-  (texto e diagramas como código) e revisto nos mesmos pull requests tem
-  muito mais probabilidade de se manter fiel do que um escrito de uma só
-  vez no início.
+  <a href="../srs.html">ERS</a>.  Regista os objetivos de qualidade, as
+  restrições, as principais vistas estruturais e de execução, e as
+  decisões importantes do desenho.  Mantenham-no atualizado à medida que
+  o sistema muda: um desenho guardado no repositório junto ao código e
+  revisto nos mesmos pull requests tem muito mais probabilidade de se
+  manter fiel.
  </div> <!-- /processimpact -->
 
  <div class="todo">
-  A FAZER: Preencham as secções abaixo.  Acrescentem ou retirem itens
-  conforme o vosso projeto precisar.  Um projeto pequeno pode responder
-  a cada pergunta numa linha; não faz mal.
+  A FAZER: Preencham as secções abaixo.  Um projeto pequeno pode
+  responder a cada pergunta numa linha.
  </div>
-
 
  <div id="introduction">
  <h3>Introdução</h3>
 
  <dl>
-
   <dt>Como está organizado este documento de desenho?</dt>
 
-  <dd>Esta página principal indica os objetivos, as restrições e as
-  decisões-chave, e tem ligações para as vistas estruturais e de execução
-  do sistema.  As folhas de trabalho anexas tratam aspetos específicos do
-  desenho, como a arquitetura e a implantação, a persistência, a
-  escalabilidade e a observabilidade, a segurança e a interface de
-  utilizador.</dd>
-
+  <dd>Esta página indica os objetivos, as restrições e as decisões-chave,
+  e tem ligações para as vistas estruturais e de execução.  As folhas de
+  trabalho anexas tratam aspetos específicos do desenho.</dd>
 
   <dt>Quais são os factos mais importantes que um programador deve saber
   sobre este desenho?</dt>
 
   <dd>PARAGRAFO OU PONTOS</dd>
 
-
   <dt>Quem são as partes interessadas neste desenho, e quais são as suas
   principais preocupações?</dt>
 
   <dd class="sample1">Programadores (como o estender), operações e
-  piquete (como o executar, observar e recuperar), revisores de segurança
-  e privacidade (por onde passam os dados pessoais), product owner (custo
-  e prazo de entrega).</dd>
-
+  piquete (como o executar e recuperar), revisores de segurança e
+  privacidade (por onde passam os dados pessoais), product owner (custo
+  e prazo).</dd>
 
   <dt>Quais são os objetivos prioritários deste desenho?</dt>
 
@@ -112,24 +101,17 @@
   <ol>
     <li><a class="def" href="../glossary-std.html#dg_correctness">Correção</a></li>
     <li><a class="def" href="../glossary-std.html#dg_feasibility">Viabilidade</a></li>
-    <li><a class="def" href="../glossary-std.html#dg_understandability">Compreensibilidade</a> </li>
-    <li><a class="def" href="../glossary-std.html#dg_guidance">Orientação para a fase de implementação</a></li>
+    <li><a class="def" href="../glossary-std.html#dg_understandability">Compreensibilidade</a></li>
     <li><a class="def" href="../glossary-std.html#dg_modularity">Modularidade</a></li>
-    <li><a class="def" href="../glossary-std.html#dg_extensibility">Extensibilidade</a></li>
     <li><a class="def" href="../glossary-std.html#dg_testability">Testabilidade</a></li>
-    <li><a class="def" href="../glossary-std.html#dg_efficiency">Eficiência</a></li>
   </ol>
-
   </dd>
-
 
   <dt>Que 3 a 5 objetivos de qualidade principais orientam a arquitetura,
   expressos como cenários mensuráveis?</dt>
 
-  <dd class="tip">DICA: Usem as características de qualidade do produto
-  da ISO/IEC 25010:2023 como lista de verificação, e escrevam cada
-  objetivo como um cenário com um estímulo e uma resposta mensurável,
-  para que possa ser testado.</dd>
+  <dd class="tip">DICA: Escrevam cada objetivo como um cenário com um
+  estímulo e uma resposta mensurável, para que possa ser testado.</dd>
 
   <dd class="sample1">
    <ol>
@@ -138,56 +120,44 @@
     <a href="../design-scalability.html#slos">folha de trabalho de escalabilidade</a>).</li>
     <li>Disponibilidade: a perda de uma zona de disponibilidade não causa
     perda de dados e no máximo 5 minutos de serviço degradado.</li>
-    <li>Modificabilidade: um programador consegue acrescentar um novo
-    fornecedor de pagamentos em menos de duas semanas sem alterar o módulo de encomendas.</li>
     <li>Segurança e privacidade: os dados pessoais nunca saem da região da
     UE e são cifrados em repouso e em trânsito (ver a
     <a href="../design-security.html">folha de trabalho de segurança</a>).</li>
    </ol>
   </dd>
 
-
   <dt>Que restrições limitam o desenho?</dt>
 
   <dd class="sample1">
    <ul>
     <li>Técnicas: tem de funcionar na plataforma de contentores que a
-    organização já tem; o cliente de browser tem de suportar as duas
-    últimas versões dos principais browsers.</li>
+    organização já tem.</li>
     <li>Organizacionais: uma equipa de QUATRO programadores com experiência em
-    LINGUAGEM/FRAMEWORK; primeira versão até DATA; orçamento de alojamento de
-    MONTANTE por mês.</li>
+    LINGUAGEM/FRAMEWORK; primeira versão até DATA.</li>
     <li>Regulamentares: o Regulamento Geral sobre a Proteção de Dados (RGPD)
     aplica-se aos dados dos clientes; o produto tem de cumprir o
     nível AA das WCAG 2.2.</li>
-    <li>Convenções: seguir o guia de estilo de APIs e a norma de
-    registo de logs da organização.</li>
    </ul>
   </dd>
-
  </dl>
  </div> <!-- /introduction -->
-
-
 
  <div id="structuraldesign">
  <h3>Desenho estrutural</h3>
 
  <div class="todo">
   A FAZER: Coloquem a ligação para um modelo de desenho e/ou diagramas
-  que descrevam a estrutura do vosso sistema.  Trabalhem de fora para
-  dentro: contexto do sistema (pessoas e sistemas externos), contentores
-  (unidades implantáveis ou executáveis em separado, como aplicações web,
-  APIs, bases de dados, filas), e depois os componentes dentro dos
-  contentores que precisem de explicação.  Parem no nível em que o
-  código fala por si.
+  que descrevam a estrutura do vosso sistema, de fora para dentro:
+  contexto do sistema, contentores (unidades implantáveis em separado,
+  como aplicações web, APIs, bases de dados), e depois os componentes
+  que precisem de explicação.  Parem onde o código fala por si.
  </div>
 
  <div class="tip">
   DICA: O <a href="https://c4model.com/">modelo C4</a> é uma notação
-  sugerida; a UML ou qualquer notação consistente com uma legenda também
-  serve.  Diagramas como código (p. ex., Structurizr DSL, PlantUML, Mermaid)
-  guardados no repositório ficam versionados, comparáveis e revistos com o código.
+  sugerida; qualquer notação consistente com uma legenda também serve.
+  Diagramas como código guardados no repositório ficam versionados e
+  revistos com o código.
  </div>
 
  <p class="sample1">A estrutura do sistema está descrita no seguinte
@@ -207,11 +177,6 @@
     <li><a href="LIGACAO-PARA-DIAGRAMA">NOME-DO-DIAGRAMA</a></li>
    </ul>
   </li>
-  <li>NOME-DO-CONTENTOR
-   <ul>
-    <li><a href="LIGACAO-PARA-DIAGRAMA">DIAGRAMA DE COMPONENTES</a></li>
-   </ul>
-  </li>
   <li><a href="LIGACAO-PARA-DIAGRAMA">MODELO DE DOMINIO / MODELO DE DADOS</a></li>
  </ul>
  </div>
@@ -220,15 +185,14 @@
 
  </div> <!-- /structuraldesign -->
 
-
  <div id="behavioraldesign">
  <h3>Desenho de execução (comportamental)</h3>
 
  <div class="todo">
   A FAZER: Coloquem ligações para diagramas que mostrem como as partes
   colaboram em tempo de execução nos poucos cenários que mais importam:
-  os principais percursos dos utilizadores, tudo o que seja assíncrono ou
-  de longa duração, e o ciclo de vida das entidades principais.  Os
+  os principais percursos dos utilizadores, o trabalho assíncrono ou de
+  longa duração, e o ciclo de vida das entidades principais.  Os
   cenários de implantação, arranque e falha pertencem à
   <a href="../design-architecture.html#scenarios">folha de trabalho de
   arquitetura</a>.
@@ -246,18 +210,12 @@
   <li>Diagramas de sequência ou dinâmicos
    <ul>
     <li><a href="LIGACAO-PARA-DIAGRAMA">NOME DO CENARIO, p. ex., Fazer uma encomenda</a></li>
-    <li><a href="LIGACAO-PARA-DIAGRAMA">NOME DO CENARIO, p. ex., Iniciar sessão com início de sessão único</a></li>
     <li><a href="LIGACAO-PARA-DIAGRAMA">NOME-DO-DIAGRAMA</a></li>
    </ul>
   </li>
   <li>Máquinas de estados
    <ul>
     <li><a href="LIGACAO-PARA-DIAGRAMA">Ciclo de vida de ENTIDADE, p. ex., Estados da encomenda</a></li>
-   </ul>
-  </li>
-  <li>Fluxos de eventos e de mensagens
-   <ul>
-    <li><a href="LIGACAO-PARA-DIAGRAMA">NOME DO FLUXO, p. ex., Da encomenda feita à fatura enviada</a></li>
    </ul>
   </li>
  </ul>
@@ -267,17 +225,15 @@
 
  </div> <!-- /behavioraldesign -->
 
-
  <div id="decisions">
  <h3>Decisões de arquitetura</h3>
 
  <div class="todo">
-  A FAZER: Registem cada decisão importante, isto é, cara de reverter
-  ou que molda muitas partes do sistema, como um
-  <a href="https://adr.github.io/">registo de decisão de arquitetura</a>
-  (ADR): o seu contexto, as opções consideradas, a decisão e as suas
-  consequências.  Listem aqui as principais; o registo completo e o
-  formato dos registos estão no modelo de <a href="../adr.html">registos de decisões</a>.
+  A FAZER: Registem cada decisão importante, isto é, cara de reverter,
+  como um <a href="https://adr.github.io/">registo de decisão de
+  arquitetura</a> (ADR).  Listem aqui as principais; o registo completo
+  e o formato dos registos estão no modelo de
+  <a href="../adr.html">registos de decisões</a>.
  </div>
 
  <dl>
@@ -285,9 +241,8 @@
 
   <dd class="sample1">Em <tt>docs/adr/</tt> no repositório, um ficheiro
   Markdown numerado por decisão, revisto em pull requests como o
-  código.  Qualquer programador pode propor um; o líder técnico aceita-o.
-  As decisões nunca são apagadas: uma decisão revertida é marcada como
-  Substituída e tem uma ligação para a que a substitui.</dd>
+  código.  Uma decisão revertida é marcada como Substituída e tem uma
+  ligação para a que a substitui.</dd>
 
   <dd class="sample2">Ainda não mantemos ADR.  Este é um risco que está
   registado na secção <a href="../plan.html#risks">Gestão de riscos</a>.</dd>
@@ -301,12 +256,6 @@
    <td>Aceite</td>
    <td>AAAA-MM-DD</td>
   </tr>
-  <tr class="sample1">
-   <td><a href="../adr.html#adr-0002">ADR-0002</a></td>
-   <td>Usar uma base de dados relacional como sistema de registo</td>
-   <td>Aceite</td>
-   <td>AAAA-MM-DD</td>
-  </tr>
   <tr>
    <td><a href="../adr.html#adr-nnnn">ADR-NNNN</a></td>
    <td>TITULO</td>
@@ -316,15 +265,13 @@
  </table>
  </div> <!-- /decisions -->
 
-
  <div id="checklist">
  <h3>Lista de verificação do desenho</h3>
 
  <div class="todo">
   A FAZER: Respondam às perguntas seguintes para ajudar a avaliar o
-  vosso desenho.  Acrescentem ou retirem perguntas conforme o vosso
-  projeto.  Se não conseguirem responder positivamente a uma pergunta,
-  isso pode indicar um aspeto do desenho que deve ser revisto.
+  vosso desenho.  Se não conseguirem responder positivamente a uma,
+  revejam esse aspeto do desenho.
  </div>
 
  <dl>
@@ -332,56 +279,25 @@
 
   <dd>2-4 FRASES</dd>
 
-
   <dt>Viabilidade: O que indica que este desenho pode ser implementado
   e testado com o tempo e o esforço planeados?  Que partes arriscadas
-  foram comprovadas cedo com um spike ou protótipo?</dt>
+  foram comprovadas cedo com um spike?</dt>
 
   <dd>2-4 FRASES</dd>
-
 
   <dt>Compreensibilidade: O que torna este desenho compreensível? </dt>
 
   <dd>2-4 FRASES</dd>
 
-
-  <dt>Orientação para a fase de implementação: O desenho sugere
-  tarefas de implementação razoáveis?</dt>
-
-  <dd>2-4 FRASES</dd>
-
-
-  <dt>Modularidade: Como foram as responsabilidades separadas e tratadas
-  em módulos distintos?  Como são impostas as fronteiras entre módulos
-  (p. ex., por dependências de compilação ou testes de arquitetura)?</dt>
+  <dt>Modularidade: Como foram as responsabilidades separadas em módulos
+  distintos, e como são impostas as fronteiras entre módulos?</dt>
 
   <dd>2-4 FRASES</dd>
-
-
-  <dt>Extensibilidade: Como se podem acrescentar facilmente novas funcionalidades mais tarde?</dt>
-
-  <dd>2-4 FRASES</dd>
-
 
   <dt>Testabilidade: O que torna este sistema fácil de testar
   automaticamente em cada nível?</dt>
 
   <dd>2-4 FRASES</dd>
-
-
-  <dt>Eficiência: O sistema consome uma quantidade aceitável de tempo,
-  espaço de armazenamento, largura de banda, energia, dinheiro e outros recursos?</dt>
-
-  <dd>2-4 FRASES</dd>
-
-  <dd>Ver a <a href="../design-scalability.html">folha de trabalho de escalabilidade</a>.</dd>
-
-
-  <dt>Decisões: Cada decisão importante está registada como um ADR com
-  as alternativas consideradas?</dt>
-
-  <dd>2-4 FRASES</dd>
-
 
   <dt>Atualidade: Como será detetado e corrigido o desvio entre este
   desenho e o código?</dt>
@@ -389,7 +305,6 @@
   <dd class="sample1">Os diagramas são gerados a partir do código ou de
   um modelo no repositório, e o modelo de pull request pergunta se o
   desenho ou um ADR precisa de ser atualizado.</dd>
-
 
   <dt>O desenho foi comunicado à equipa de desenvolvimento
   e a outras partes interessadas?</dt>
@@ -399,11 +314,9 @@
 
   <dd class="sample1">Não, este é um risco que está registado na secção <a
   href="../plan.html#risks">Gestão de riscos</a>.</dd>
-
  </dl>
 
  </div> <!-- /checklist -->
-
 
 </div>
 

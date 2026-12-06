@@ -10,7 +10,7 @@
 </head>
 
 <body>
-<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.5</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.6</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
 <div class="app">
 <div class="readyset">
  <h2><a href="design.html">Design</a> &gt; Security</h2>
@@ -83,10 +83,9 @@
   apply?</dt>
 
   <dd class="sample1">OWASP Top 10:2025 as the awareness baseline; NIST
-  SSDF (SP 800-218) for development practice; EU Cyber Resilience Act
-  obligations (see <a href="legal.html#compliance">Regulatory
-  Compliance</a>); PCI DSS for card payments; the organisation's
-  information security policy.</dd>
+  SSDF (SP 800-218); EU Cyber Resilience Act obligations (see
+  <a href="legal.html#compliance">Regulatory Compliance</a>); PCI DSS for
+  card payments.</dd>
 
 
   <dt id="asvs">What verification level is targeted?</dt>
@@ -96,9 +95,6 @@
   ASVS</a> 5.0 Level 2 for the whole application, Level 3 for payment
   and administration functions.</dd>
 
-  <dd class="sample2">ASVS 5.0 Level 1: internal tool, no personal or
-  confidential data, reachable only from the corporate network.</dd>
-
  </dl>
  </div> <!-- /overview -->
 
@@ -107,11 +103,10 @@
  <h3><a class="def" href="glossary-std.html#threatmodel">Threat Model</a></h3>
 
  <div class="todo">
-  TODO: Summarise the threat model here. The full worksheet (data flows,
-  entry points, STRIDE table, abuse cases, assumptions, accepted risks
-  and review triggers) is the <a href="threat-model.html">threat
-  model</a>; keep its data-flow diagram next to the
-  <a href="design-architecture.html">architecture</a> diagrams.
+  TODO: Summarise the threat model here. The full worksheet is the
+  <a href="threat-model.html">threat model</a>; keep its data-flow
+  diagram next to the <a href="design-architecture.html">architecture</a>
+  diagrams.
  </div>
 
  <dl>
@@ -123,11 +118,9 @@
     <li>Personal data of customers (names, addresses, order history)</li>
     <li>Payment data (tokenised by the payment provider, never stored by us)</li>
     <li>Signing keys, cloud credentials and deployment pipeline</li>
-    <li>Audit logs</li>
     <li>Availability of the checkout service</li>
    </ul>
   </dd>
-
 
   <dt>Where are the <a class="def" href="glossary-std.html#trustboundary">trust boundaries</a>?</dt>
 
@@ -137,10 +130,8 @@
     <li>API &harr; database and internal services (private network)</li>
     <li>Our services &harr; third-party APIs (payment, email, identity provider)</li>
     <li>CI/CD pipeline &harr; production environment</li>
-    <li>Administration console &harr; everything else</li>
    </ul>
   </dd>
-
 
   <dt>What are the most serious threats and <a class="def" href="glossary-std.html#abusecase">abuse cases</a>, and what is their status?</dt>
 
@@ -148,7 +139,6 @@
    <ul>
     <li>Credential stuffing against login: passkeys/MFA and rate limiting (done).</li>
     <li>Changing an id in the URL shows another user's order: object-level authorisation (done).</li>
-    <li>Expensive searches overload the database: accepted risk, see <a href="plan.html#risks">risks</a>.</li>
    </ul>
    Full list: <a href="threat-model.html#stride">threats</a> and
    <a href="threat-model.html#abusecases">abuse cases</a> in the threat model.
@@ -176,16 +166,10 @@
     shared-responsibility matrix.</li>
     <li>Separate cloud accounts per environment; owner accounts use
     hardware security keys and are not used day to day.</li>
-    <li>Infrastructure is defined as code, reviewed, and checked for drift.</li>
     <li>Backups are encrypted, kept in a separate account and region, and
     a restore is tested every PERIOD.</li>
    </ul>
   </dd>
-
-  <dd class="sample2">On premises: servers in a locked rack in an
-  access-controlled room with logged entry; staff laptops use full-disk
-  encryption and can be wiped remotely.</dd>
-
 
   <dt>What network security mechanisms will be used?</dt>
 
@@ -196,11 +180,8 @@
     everything else sits in private networks with default-deny rules.</li>
     <li>Administrative access goes through an identity-aware proxy with
     SSO and MFA; no SSH or RDP is open to the Internet.</li>
-    <li>Service-to-service traffic uses mutual TLS; outbound traffic is
-    limited to an allow-list.</li>
    </ul>
   </dd>
-
 
   <dt>What platform, container and operating system security will be used?</dt>
 
@@ -208,31 +189,23 @@
    <ul>
     <li>Minimal base images, rebuilt and redeployed automatically when
     patches are released; hosts are replaced, not changed by hand.</li>
-    <li>Containers run as non-root with a read-only file system; each
-    component has its own workload identity with least privilege.</li>
-    <li>Runtime threat detection alerts on unexpected processes or file
-    changes.</li>
+    <li>Containers run as non-root with a read-only file system and
+    least-privilege workload identities.</li>
    </ul>
   </dd>
-
 
   <dt id="authn">How are users and services authenticated?</dt>
 
   <dd class="sample1">
    <ul>
     <li>Single sign-on through OpenID Connect; clients use the OAuth 2.0
-    authorization code flow with PKCE, following the OAuth 2.0 Security
-    Best Current Practice (RFC 9700).</li>
+    authorization code flow with PKCE (RFC 9700).</li>
     <li>Passkeys (WebAuthn/FIDO2) are offered to all users;
     phishing-resistant MFA is required for administrators.</li>
     <li>Where passwords exist: minimum length, breached-password check, no
-    forced periodic change, hashed with Argon2id, scrypt or bcrypt (see
-    NIST SP 800-63B). Account recovery is as strong as login.</li>
-    <li>Services authenticate with short-lived workload tokens, not
-    long-lived shared API keys.</li>
+    forced periodic change, hashed with Argon2id (see NIST SP 800-63B).</li>
    </ul>
   </dd>
-
 
   <dt id="sessions">How are sessions handled?</dt>
 
@@ -242,12 +215,9 @@
     <code>HttpOnly</code> and <code>SameSite</code>, rotated at login and
     on privilege change, with idle and absolute timeouts.</li>
     <li>Access tokens live MINUTES; refresh tokens are rotated and
-    revocable by the user or an administrator.</li>
-    <li>State-changing requests are protected against CSRF by
-    <code>SameSite</code> cookies plus anti-forgery tokens.</li>
+    revocable.</li>
    </ul>
   </dd>
-
 
   <dt id="authz">How is authorisation enforced?</dt>
 
@@ -255,30 +225,20 @@
    <ul>
     <li>Deny by default; every request is checked on the server, including
     ownership of the specific object requested.</li>
-    <li>Users are given roles that define their permissions (RBAC):
-     <ul>
-      <li>Guest: not logged in, can only read public content</li>
-      <li>RegisteredUser: logged in, has permissions for X, Y, and Z</li>
-      <li>Administrator: manages users and settings; every action is audited</li>
-     </ul>
-    </li>
-    <li>Attribute rules (ABAC) refine roles, e.g., managers approve
-    expenses only in their own department and below LIMIT. Policies live
-    in one module or policy engine and have their own tests.</li>
+    <li>Users are given roles that define their permissions (RBAC), refined
+    by attribute rules (ABAC) kept in one module or policy engine with
+    their own tests.</li>
     <li>Sensitive actions require recent re-authentication; access rights
     are reviewed every PERIOD.</li>
    </ul>
   </dd>
 
-
   <dt id="secrets">How are secrets managed?</dt>
 
   <dd class="sample1">Secrets live in a secrets manager and are injected at
   run time, never in source control, images or logs. Secret scanning with
-  push protection runs on every repository; CI/CD reaches the cloud through
-  OIDC federation instead of stored keys; secrets rotate automatically and
-  on staff departure.</dd>
-
+  push protection runs on every repository; secrets rotate automatically
+  and on staff departure.</dd>
 
   <dt id="encryption">How is data protected in transit and at rest?</dt>
 
@@ -287,13 +247,9 @@
     <li>TLS 1.2 or later (1.3 preferred) everywhere, with HSTS and
     automated certificate renewal.</li>
     <li>Storage and backups are encrypted with keys held in a key
-    management service; especially sensitive fields are also encrypted by
-    the application.</li>
-    <li>Card numbers never reach our servers: the payment provider returns
-    a token. Data is deleted automatically when its retention ends.</li>
+    management service.</li>
    </ul>
   </dd>
-
 
   <dt id="input">How is untrusted input handled?</dt>
 
@@ -303,13 +259,9 @@
     <li>Parameterised queries only, preventing injection; auto-escaping
     templates and a Content Security Policy, preventing XSS.</li>
     <li>Uploads are checked by content, size-limited and stored outside
-    the web root; user-supplied URLs pass an allow-list (no SSRF).</li>
-    <li>Language-model output is treated as untrusted input, and prompt
-    injection is in the threat model (see the OWASP Top 10 for LLM
-    Applications).</li>
+    the web root.</li>
    </ul>
   </dd>
-
 
   <dt id="logging">What is logged and audited, and how are the logs protected?</dt>
 
@@ -318,10 +270,8 @@
     <li>Security events (logins, MFA and permission changes,
     administrative actions, data exports) are logged with who, what, when
     and from where.</li>
-    <li>Logs are centralised, tamper-evident and kept for PERIOD; access to
-    them is restricted and audited.</li>
-    <li>Passwords, tokens, card numbers and unneeded personal data are never
-    logged; identifiers are pseudonymised where possible.</li>
+    <li>Logs are centralised, tamper-evident and kept for PERIOD; passwords,
+    tokens and card numbers are never logged.</li>
     <li>Alerts go to the on-call rotation, which follows an incident
     response <a href="runbook.html#incidents">runbook</a>.</li>
    </ul>
@@ -339,54 +289,39 @@
 
   <dd class="sample1">New dependencies are reviewed for maintenance
   health and licence (see <a href="legal.html#ip">Intellectual
-  Property</a>). Lock files are committed, update requests are automated,
-  and software composition analysis fails the build on critical or known
-  exploited vulnerabilities. Packages come through an internal registry
-  proxy to limit typosquatting and dependency confusion.</dd>
-
+  Property</a>). Lock files are committed, updates are automated, and
+  software composition analysis fails the build on critical or known
+  exploited vulnerabilities.</dd>
 
   <dt>How is the build protected?</dt>
 
   <dd class="sample1">Builds run on ephemeral runners from reviewed code
-  only; CI actions are pinned to commit hashes. Releases carry build
-  provenance (target: SLSA Build Level LEVEL), artifacts and container
-  images are signed, and signatures are verified before deployment.</dd>
-
+  only. Releases carry build provenance, artifacts and container images
+  are signed, and signatures are verified before deployment.</dd>
 
   <dt>Is a software bill of materials (<a class="def" href="glossary-std.html#sbom">SBOM</a>) produced?</dt>
 
   <dd class="sample1">Yes. A CycloneDX or SPDX SBOM is generated for
-  every release, published with it, and kept for the whole support
-  period. VEX statements explain vulnerabilities that do not affect
-  us.</dd>
-
+  every release and kept for the whole support period.</dd>
 
   <dt>How are vulnerabilities reported, triaged and fixed?</dt>
 
-  <dd>The reporting channel, response targets, disclosure rules,
-  security.txt and any regulatory reporting are written in the
-  <a href="security-policy.html">security policy</a>; summarise them
-  here.</dd>
-
   <dd class="sample1">A <code>/.well-known/security.txt</code> (RFC 9116)
-  and a SECURITY file describe a private reporting channel and our
+  describes a private reporting channel and our
   <a class="def" href="glossary-std.html#cvd">coordinated
-  disclosure</a> policy. Reports are acknowledged within N days;
-  fix targets depend on severity (CVSS 4.0) and known exploitation.
-  Fixes ship with security advisories and CVE ids. Where the EU Cyber
-  Resilience Act applies, actively exploited vulnerabilities and severe
-  incidents are reported within its deadlines (early warning within 24
-  hours; see <a href="security-policy.html#regulatory">regulatory
+  disclosure</a> policy (see the <a href="security-policy.html">security
+  policy</a>). Reports are acknowledged within N days; fix targets depend
+  on severity (CVSS 4.0). Where the EU Cyber Resilience Act applies,
+  actively exploited vulnerabilities are reported within its deadlines
+  (see <a href="security-policy.html#regulatory">regulatory
   reporting</a>).</dd>
-
 
   <dt>What security testing is done?</dt>
 
-  <dd class="sample1">Static analysis, secret scanning, dependency and
-  infrastructure-as-code scanning on every pull request; dynamic scanning
-  against staging; fuzzing of parsers; an independent penetration test
-  every PERIOD. Security requirements have <a href="test-cases.html">test
-  cases</a> like any other requirement.</dd>
+  <dd class="sample1">Static analysis, secret scanning and dependency
+  scanning on every pull request; dynamic scanning against staging; an
+  independent penetration test every PERIOD. Security requirements have
+  <a href="test-cases.html">test cases</a> like any other requirement.</dd>
  </dl>
  </div> <!-- /supplychain -->
 
@@ -397,52 +332,32 @@
 
  <dl>
   <dt>Protection of data: To what extent has this been achieved?</dt>
-
   <dd>2-4 SENTENCES</dd>
-
 
   <dt>Privacy: Is personal data minimised, protected and deleted on time?</dt>
-
   <dd>2-4 SENTENCES</dd>
-
 
   <dt>Prevention of intrusion: To what extent has this been achieved?</dt>
-
   <dd>2-4 SENTENCES</dd>
-
 
   <dt>Prevention of abuse: To what extent has this been achieved?</dt>
-
   <dd>2-4 SENTENCES</dd>
-
 
   <dt>Accountability/auditing: To what extent has this been achieved?</dt>
-
   <dd>2-4 SENTENCES</dd>
-
 
   <dt>Supply chain: Are SBOM, signing, provenance and the disclosure
   process (<a href="security-policy.html">security policy</a>) in place?</dt>
-
   <dd>2-4 SENTENCES</dd>
 
-
   <dt>Has the targeted verification level been verified, and by whom?</dt>
-
   <dd class="sample1">Yes, ASVS Level 2 self-assessment completed on
   DATE; independent review scheduled for DATE.</dd>
 
-
   <dt>Have these security mechanisms been communicated to the
   development team and other stakeholders?</dt>
-
   <dd class="sample1">Yes, everyone understands.  Feedback is
   welcome.</dd>
-
-  <dd class="sample1">No, this is a risk that is noted in the <a
-  href="plan.html#risks">Risk Management</a> section.</dd>
-
-
  </dl>
  </div> <!-- /checklist -->
 

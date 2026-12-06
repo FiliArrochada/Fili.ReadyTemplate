@@ -10,7 +10,7 @@
 </head>
 
 <body>
-<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.5</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.6</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
 <div class="app">
 <div class="readyset">
  <h2><a href="../design.html">Desenho</a> &gt; Segurança</h2>
@@ -83,10 +83,9 @@
   se aplicam?</dt>
 
   <dd class="sample1">OWASP Top 10:2025 como base de sensibilização; NIST
-  SSDF (SP 800-218) para as práticas de desenvolvimento; obrigações do
-  Regulamento de Ciber-Resiliência da UE (ver <a href="../legal.html#compliance">Conformidade
-  regulamentar</a>); PCI DSS para pagamentos com cartão; a política de
-  segurança da informação da organização.</dd>
+  SSDF (SP 800-218); obrigações do Regulamento de Ciber-Resiliência da UE
+  (ver <a href="../legal.html#compliance">Conformidade regulamentar</a>);
+  PCI DSS para pagamentos com cartão.</dd>
 
 
   <dt id="asvs">Que nível de verificação se pretende atingir?</dt>
@@ -96,9 +95,6 @@
   ASVS</a> 5.0 Nível 2 para toda a aplicação, Nível 3 para as funções de
   pagamento e de administração.</dd>
 
-  <dd class="sample2">ASVS 5.0 Nível 1: ferramenta interna, sem dados pessoais nem
-  confidenciais, acessível apenas a partir da rede da empresa.</dd>
-
  </dl>
  </div> <!-- /overview -->
 
@@ -107,10 +103,9 @@
  <h3><a class="def" href="../glossary-std.html#threatmodel">Modelo de ameaças</a></h3>
 
  <div class="todo">
-  A FAZER: Resumam aqui o modelo de ameaças. A folha de trabalho completa (fluxos de dados,
-  pontos de entrada, tabela STRIDE, casos de abuso, pressupostos, riscos aceites
-  e motivos de revisão) é o <a href="../threat-model.html">modelo de
-  ameaças</a>; mantenham o seu diagrama de fluxo de dados junto dos diagramas de
+  A FAZER: Resumam aqui o modelo de ameaças. A folha de trabalho completa é o
+  <a href="../threat-model.html">modelo de ameaças</a>; mantenham o seu diagrama
+  de fluxo de dados junto dos diagramas de
   <a href="../design-architecture.html">arquitetura</a>.
  </div>
 
@@ -123,11 +118,9 @@
     <li>Dados pessoais de clientes (nomes, moradas, histórico de encomendas)</li>
     <li>Dados de pagamento (tokenizados pelo fornecedor de pagamentos, nunca guardados por nós)</li>
     <li>Chaves de assinatura, credenciais da cloud e pipeline de implantação</li>
-    <li>Registos de auditoria</li>
     <li>Disponibilidade do serviço de pagamento</li>
    </ul>
   </dd>
-
 
   <dt>Onde estão as <a class="def" href="../glossary-std.html#trustboundary">fronteiras de confiança</a>?</dt>
 
@@ -137,10 +130,8 @@
     <li>API &harr; base de dados e serviços internos (rede privada)</li>
     <li>Os nossos serviços &harr; APIs de terceiros (pagamento, email, fornecedor de identidade)</li>
     <li>Pipeline de CI/CD &harr; ambiente de produção</li>
-    <li>Consola de administração &harr; tudo o resto</li>
    </ul>
   </dd>
-
 
   <dt>Quais são as ameaças e os <a class="def" href="../glossary-std.html#abusecase">casos de abuso</a> mais graves, e qual o seu estado?</dt>
 
@@ -148,7 +139,6 @@
    <ul>
     <li>Credential stuffing contra o início de sessão: passkeys/MFA e limitação de pedidos (concluído).</li>
     <li>Alterar um id no URL mostra a encomenda de outro utilizador: autorização ao nível do objeto (concluído).</li>
-    <li>Pesquisas dispendiosas sobrecarregam a base de dados: risco aceite, ver <a href="../plan.html#risks">riscos</a>.</li>
    </ul>
    Lista completa: <a href="../threat-model.html#stride">ameaças</a> e
    <a href="../threat-model.html#abusecases">casos de abuso</a> no modelo de ameaças.
@@ -176,16 +166,10 @@
     matriz de responsabilidade partilhada.</li>
     <li>Contas de cloud separadas por ambiente; as contas de proprietário usam
     chaves de segurança físicas e não são usadas no dia a dia.</li>
-    <li>A infraestrutura é definida como código, revista e verificada quanto a desvios.</li>
     <li>As cópias de segurança são cifradas, guardadas numa conta e região separadas, e
     é testada uma reposição a cada PERIODO.</li>
    </ul>
   </dd>
-
-  <dd class="sample2">Nas instalações próprias: servidores num bastidor fechado à chave numa
-  sala com controlo de acesso e registo de entradas; os portáteis do pessoal usam cifragem
-  integral do disco e podem ser apagados remotamente.</dd>
-
 
   <dt>Que mecanismos de segurança de rede serão usados?</dt>
 
@@ -196,11 +180,8 @@
     tudo o resto fica em redes privadas com regras de negação por omissão.</li>
     <li>O acesso administrativo passa por um proxy com reconhecimento de identidade, com
     SSO e MFA; nenhum SSH ou RDP está aberto à Internet.</li>
-    <li>O tráfego entre serviços usa TLS mútuo; o tráfego de saída está
-    limitado a uma lista de permissões.</li>
    </ul>
   </dd>
-
 
   <dt>Que segurança de plataforma, contentores e sistema operativo será usada?</dt>
 
@@ -208,31 +189,23 @@
    <ul>
     <li>Imagens base mínimas, recompiladas e reimplantadas automaticamente quando
     saem correções; os servidores são substituídos, não alterados à mão.</li>
-    <li>Os contentores correm sem privilégios de root e com sistema de ficheiros só de leitura; cada
-    componente tem a sua própria identidade de carga de trabalho com privilégio mínimo.</li>
-    <li>A deteção de ameaças em tempo de execução alerta para processos ou alterações
-    de ficheiros inesperados.</li>
+    <li>Os contentores correm sem privilégios de root e com sistema de ficheiros só de leitura,
+    e identidades de carga de trabalho com privilégio mínimo.</li>
    </ul>
   </dd>
-
 
   <dt id="authn">Como são autenticados os utilizadores e os serviços?</dt>
 
   <dd class="sample1">
    <ul>
     <li>Início de sessão único (SSO) através de OpenID Connect; os clientes usam o fluxo
-    de código de autorização do OAuth 2.0 com PKCE, seguindo o OAuth 2.0 Security
-    Best Current Practice (RFC 9700).</li>
+    de código de autorização do OAuth 2.0 com PKCE (RFC 9700).</li>
     <li>São oferecidas passkeys (WebAuthn/FIDO2) a todos os utilizadores;
     é exigida MFA resistente a phishing aos administradores.</li>
     <li>Onde existam palavras-passe: comprimento mínimo, verificação de palavras-passe comprometidas, sem
-    alteração periódica forçada, com hash Argon2id, scrypt ou bcrypt (ver
-    NIST SP 800-63B). A recuperação de conta é tão forte como o início de sessão.</li>
-    <li>Os serviços autenticam-se com tokens de carga de trabalho de curta duração, e não com
-    chaves de API partilhadas de longa duração.</li>
+    alteração periódica forçada, com hash Argon2id (ver NIST SP 800-63B).</li>
    </ul>
   </dd>
-
 
   <dt id="sessions">Como são geridas as sessões?</dt>
 
@@ -242,12 +215,9 @@
     <code>HttpOnly</code> e <code>SameSite</code>, renovados no início de sessão e
     em cada alteração de privilégios, com tempos limite de inatividade e absolutos.</li>
     <li>Os tokens de acesso duram MINUTOS; os tokens de atualização são renovados a cada uso e
-    podem ser revogados pelo utilizador ou por um administrador.</li>
-    <li>Os pedidos que alteram estado são protegidos contra CSRF por
-    cookies <code>SameSite</code> e tokens anti-falsificação.</li>
+    revogáveis.</li>
    </ul>
   </dd>
-
 
   <dt id="authz">Como é aplicada a autorização?</dt>
 
@@ -255,30 +225,20 @@
    <ul>
     <li>Negação por omissão; cada pedido é verificado no servidor, incluindo
     a posse do objeto concreto pedido.</li>
-    <li>Os utilizadores recebem funções que definem as suas permissões (RBAC):
-     <ul>
-      <li>Guest: sem sessão iniciada, só pode ler conteúdo público</li>
-      <li>RegisteredUser: com sessão iniciada, tem permissões para X, Y e Z</li>
-      <li>Administrator: gere utilizadores e definições; todas as ações são auditadas</li>
-     </ul>
-    </li>
-    <li>Regras de atributos (ABAC) refinam as funções, por exemplo, os gestores aprovam
-    despesas apenas no seu próprio departamento e abaixo de LIMITE. As políticas ficam
-    num único módulo ou motor de políticas e têm os seus próprios testes.</li>
+    <li>Os utilizadores recebem funções que definem as suas permissões (RBAC), refinadas
+    por regras de atributos (ABAC) mantidas num único módulo ou motor de políticas
+    com os seus próprios testes.</li>
     <li>As ações sensíveis exigem uma reautenticação recente; os direitos de acesso
     são revistos a cada PERIODO.</li>
    </ul>
   </dd>
 
-
   <dt id="secrets">Como são geridos os segredos?</dt>
 
   <dd class="sample1">Os segredos ficam num gestor de segredos e são injetados em
   tempo de execução, nunca no controlo de versões, em imagens ou em registos. A deteção de segredos
-  com proteção no push corre em todos os repositórios; o CI/CD chega à cloud através de
-  federação OIDC em vez de chaves guardadas; os segredos são renovados automaticamente e
+  com proteção no push corre em todos os repositórios; os segredos são renovados automaticamente e
   quando alguém sai da equipa.</dd>
-
 
   <dt id="encryption">Como são protegidos os dados em trânsito e em repouso?</dt>
 
@@ -287,13 +247,9 @@
     <li>TLS 1.2 ou posterior (de preferência 1.3) em todo o lado, com HSTS e
     renovação automática de certificados.</li>
     <li>O armazenamento e as cópias de segurança são cifrados com chaves guardadas num serviço
-    de gestão de chaves; os campos especialmente sensíveis são também cifrados pela
-    aplicação.</li>
-    <li>Os números de cartão nunca chegam aos nossos servidores: o fornecedor de pagamentos devolve
-    um token. Os dados são apagados automaticamente quando termina o seu prazo de conservação.</li>
+    de gestão de chaves.</li>
    </ul>
   </dd>
-
 
   <dt id="input">Como são tratados os dados de entrada não fidedignos?</dt>
 
@@ -303,13 +259,9 @@
     <li>Só consultas parametrizadas, para impedir injeção; templates com escape
     automático e uma Content Security Policy, para impedir XSS.</li>
     <li>Os ficheiros carregados são verificados pelo conteúdo, limitados em tamanho e guardados fora
-    da raiz web; os URLs fornecidos pelos utilizadores passam por uma lista de permissões (sem SSRF).</li>
-    <li>A saída de modelos de linguagem é tratada como entrada não fidedigna, e a injeção de
-    prompts está no modelo de ameaças (ver o OWASP Top 10 for LLM
-    Applications).</li>
+    da raiz web.</li>
    </ul>
   </dd>
-
 
   <dt id="logging">O que é registado e auditado, e como são protegidos os registos?</dt>
 
@@ -318,10 +270,8 @@
     <li>Os eventos de segurança (inícios de sessão, alterações de MFA e de permissões,
     ações administrativas, exportações de dados) são registados com quem, o quê, quando
     e a partir de onde.</li>
-    <li>Os registos são centralizados, à prova de adulteração e guardados durante PERIODO; o acesso
-    a eles é restrito e auditado.</li>
-    <li>Palavras-passe, tokens, números de cartão e dados pessoais desnecessários nunca são
-    registados; os identificadores são pseudonimizados sempre que possível.</li>
+    <li>Os registos são centralizados, à prova de adulteração e guardados durante PERIODO;
+    palavras-passe, tokens e números de cartão nunca são registados.</li>
     <li>Os alertas vão para a escala de piquete, que segue um
     <a href="../runbook.html#incidents">runbook</a> de resposta a incidentes.</li>
    </ul>
@@ -339,54 +289,39 @@
 
   <dd class="sample1">As novas dependências são avaliadas quanto à saúde da
   manutenção e à licença (ver <a href="../legal.html#ip">Propriedade
-  intelectual</a>). Os ficheiros de bloqueio (lock files) são versionados, os pedidos de atualização são automáticos,
+  intelectual</a>). Os ficheiros de bloqueio (lock files) são versionados, as atualizações são automáticas,
   e a análise de composição de software faz falhar a compilação perante vulnerabilidades críticas ou
-  conhecidas como exploradas. Os pacotes vêm através de um proxy de registo interno
-  para limitar o typosquatting e a confusão de dependências.</dd>
-
+  conhecidas como exploradas.</dd>
 
   <dt>Como é protegida a compilação?</dt>
 
   <dd class="sample1">As compilações correm em agentes efémeros e apenas a partir de código
-  revisto; as ações de CI estão fixadas em hashes de commit. As versões levam
-  proveniência da compilação (alvo: SLSA Build Level NIVEL), os artefactos e as imagens
+  revisto. As versões levam proveniência da compilação, os artefactos e as imagens
   de contentor são assinados, e as assinaturas são verificadas antes da implantação.</dd>
-
 
   <dt>É produzida uma lista de materiais de software (<a class="def" href="../glossary-std.html#sbom">SBOM</a>)?</dt>
 
   <dd class="sample1">Sim. É gerado um SBOM CycloneDX ou SPDX para
-  cada versão, publicado com ela, e guardado durante todo o período de
-  suporte. As declarações VEX explicam as vulnerabilidades que não nos
-  afetam.</dd>
-
+  cada versão e guardado durante todo o período de suporte.</dd>
 
   <dt>Como são reportadas, triadas e corrigidas as vulnerabilidades?</dt>
 
-  <dd>O canal de reporte, os tempos-alvo de resposta, as regras de divulgação,
-  o security.txt e qualquer notificação regulamentar estão escritos na
-  <a href="../security-policy.html">política de segurança</a>; resumam-nos
-  aqui.</dd>
-
   <dd class="sample1">Um <code>/.well-known/security.txt</code> (RFC 9116)
-  e um ficheiro SECURITY descrevem um canal de reporte privado e a nossa política de
+  descreve um canal de reporte privado e a nossa política de
   <a class="def" href="../glossary-std.html#cvd">divulgação
-  coordenada de vulnerabilidades</a>. A receção dos reportes é confirmada no prazo de N dias;
-  os prazos de correção dependem da gravidade (CVSS 4.0) e de exploração conhecida.
-  As correções saem com avisos de segurança e identificadores CVE. Quando se aplica o
-  Regulamento de Ciber-Resiliência da UE, as vulnerabilidades ativamente exploradas e os incidentes
-  graves são notificados dentro dos prazos nele previstos (alerta precoce no prazo de 24
-  horas; ver <a href="../security-policy.html#regulatory">notificação
-  regulamentar</a>).</dd>
-
+  coordenada de vulnerabilidades</a> (ver a <a href="../security-policy.html">política
+  de segurança</a>). A receção dos reportes é confirmada no prazo de N dias;
+  os prazos de correção dependem da gravidade (CVSS 4.0). Quando se aplica o
+  Regulamento de Ciber-Resiliência da UE, as vulnerabilidades ativamente exploradas
+  são notificadas dentro dos prazos nele previstos (ver
+  <a href="../security-policy.html#regulatory">notificação regulamentar</a>).</dd>
 
   <dt>Que testes de segurança são feitos?</dt>
 
-  <dd class="sample1">Análise estática, deteção de segredos, análise de dependências e de
-  infraestrutura como código em cada pull request; análise dinâmica
-  contra o ambiente de pré-produção; fuzzing dos parsers; um teste de intrusão independente
-  a cada PERIODO. Os requisitos de segurança têm <a href="../test-cases.html">casos
-  de teste</a> como qualquer outro requisito.</dd>
+  <dd class="sample1">Análise estática, deteção de segredos e análise de dependências
+  em cada pull request; análise dinâmica contra o ambiente de pré-produção (staging);
+  um teste de intrusão independente a cada PERIODO. Os requisitos de segurança têm
+  <a href="../test-cases.html">casos de teste</a> como qualquer outro requisito.</dd>
  </dl>
  </div> <!-- /supplychain -->
 
@@ -397,52 +332,32 @@
 
  <dl>
   <dt>Proteção dos dados: em que medida foi alcançada?</dt>
-
   <dd>2-4 FRASES</dd>
-
 
   <dt>Privacidade: os dados pessoais são minimizados, protegidos e apagados a tempo?</dt>
-
   <dd>2-4 FRASES</dd>
-
 
   <dt>Prevenção de intrusões: em que medida foi alcançada?</dt>
-
   <dd>2-4 FRASES</dd>
-
 
   <dt>Prevenção de abusos: em que medida foi alcançada?</dt>
-
   <dd>2-4 FRASES</dd>
-
 
   <dt>Responsabilização/auditoria: em que medida foi alcançada?</dt>
-
   <dd>2-4 FRASES</dd>
-
 
   <dt>Cadeia de fornecimento: estão em vigor o SBOM, a assinatura, a proveniência e o processo
   de divulgação (<a href="../security-policy.html">política de segurança</a>)?</dt>
-
   <dd>2-4 FRASES</dd>
 
-
   <dt>O nível de verificação pretendido foi verificado, e por quem?</dt>
-
   <dd class="sample1">Sim, autoavaliação ASVS Nível 2 concluída em
   DATA; revisão independente agendada para DATA.</dd>
 
-
   <dt>Estes mecanismos de segurança foram comunicados à
   equipa de desenvolvimento e às restantes partes interessadas?</dt>
-
   <dd class="sample1">Sim, todos compreendem. Os comentários são
   bem-vindos.</dd>
-
-  <dd class="sample1">Não, este é um risco registado na secção <a
-  href="../plan.html#risks">Gestão de riscos</a>.</dd>
-
-
  </dl>
  </div> <!-- /checklist -->
 

@@ -10,7 +10,7 @@
 </head>
 
 <body>
-<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.5</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.6</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
  <h2>Legal Issues</h2>
 
  <div class="app">
@@ -73,10 +73,8 @@
 
  <div id="processimpact">
   <strong>Process impact:</strong> This document
-  outlines legal issues that may affect this release.  Failure to
-  carefully consider these issues may put the development organization
-  at risk for legal action, regulatory fines, or being unable to sell
-  the product in some markets.
+  outlines legal issues that may affect this release.  Ignoring them
+  risks legal action, fines, or losing access to some markets.
  </div> <!-- /processimpact -->
 
 
@@ -121,20 +119,6 @@
    <td>SPDX headers in every file; contributors sign the CLA (or DCO sign-off)</td>
   </tr>
   <tr>
-   <td>Database</td>
-   <td>VENDOR</td>
-   <td>Commercial license</td>
-   <td>In compliance, subscription paid</td>
-   <td>Licensed per vCPU; check before scaling out</td>
-  </tr>
-  <tr>
-   <td>Web framework</td>
-   <td>OS Project</td>
-   <td><code>MIT</code></td>
-   <td>In compliance</td>
-   <td>Copyright notice shipped in third-party notices file</td>
-  </tr>
-  <tr>
    <td>Encryption library</td>
    <td>OS Project</td>
    <td><code>Apache-2.0</code></td>
@@ -156,13 +140,6 @@
    <td>Network use would oblige us to offer our source; replace before release</td>
   </tr>
   <tr>
-   <td>Fonts and icons</td>
-   <td>OS Project</td>
-   <td><code>OFL-1.1</code>, <code>CC-BY-4.0</code></td>
-   <td>In compliance</td>
-   <td>Attribution in the About screen</td>
-  </tr>
-  <tr>
    <td>AI-assisted code and content</td>
    <td>Us, where protectable</td>
    <td>Tool terms of service</td>
@@ -175,13 +152,6 @@
    <td>LICENSE</td>
    <td>Under review</td>
    <td>Confirm the licence permits this use (e.g., model training, redistribution)</td>
-  </tr>
-  <tr>
-   <td>Special algorithm patent</td>
-   <td>Us</td>
-   <td>Patent pending</td>
-   <td>In compliance</td>
-   <td>Patent search done, patent application submitted</td>
   </tr>
  </table>
 
@@ -212,18 +182,6 @@
    <td>See <a href="#privacy">Personal Data</a> below; DPIA completed for location tracking; <a href="privacy.html#notice">privacy notice</a> and <a href="privacy.html#records">record of processing</a> kept current</td>
   </tr>
   <tr>
-   <td>Privacy</td>
-   <td>Children's data (GDPR Art. 8, COPPA)</td>
-   <td>In compliance</td>
-   <td>We ask for user age before asking for other information</td>
-  </tr>
-  <tr>
-   <td>Privacy</td>
-   <td>Cookies and similar tracking (ePrivacy rules)</td>
-   <td>In compliance</td>
-   <td>Non-essential cookies only after opt-in consent</td>
-  </tr>
-  <tr>
    <td>Accessibility</td>
    <td>European Accessibility Act (Directive (EU) 2019/882), EN 301 549, <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> level AA</td>
    <td>In progress</td>
@@ -236,12 +194,6 @@
    <td>Vulnerability and incident reporting applies from 11 September 2026, the remaining requirements from 11 December 2027; support period, SBOM and CE marking needed (see <a href="design-security.html#supplychain">Security</a>; reporting deadlines in the <a href="security-policy.html#regulatory">security policy</a>)</td>
   </tr>
   <tr>
-   <td>Product liability</td>
-   <td>EU Product Liability Directive (Directive (EU) 2024/2853)</td>
-   <td>In progress</td>
-   <td>Software counts as a product; keep security updates available</td>
-  </tr>
-  <tr>
    <td>Artificial intelligence</td>
    <td>EU AI Act (Regulation (EU) 2024/1689)</td>
    <td>In compliance</td>
@@ -252,12 +204,6 @@
    <td>EU Dual-Use Regulation (Regulation (EU) 2021/821), US Export Administration Regulations; sanctions lists</td>
    <td>In compliance</td>
    <td>Encryption classified as mass-market; customers screened against sanctions lists</td>
-  </tr>
-  <tr>
-   <td>Industry</td>
-   <td>Card payments (PCI DSS); game age rating (PEGI, ESRB or IARC)</td>
-   <td>In compliance</td>
-   <td>Card data handled only by the payment provider; we follow guidelines for "Everyone" rating</td>
   </tr>
  </table>
  </div> <!-- /compliance -->
@@ -302,13 +248,6 @@
    <td>13 months</td>
    <td>Analytics vendor (US, under standard contractual clauses)</td>
   </tr>
-  <tr>
-   <td>Invoices</td>
-   <td>Tax records</td>
-   <td>Legal obligation</td>
-   <td>PERIOD required by law</td>
-   <td>Billing provider (EU)</td>
-  </tr>
  </table>
  </div> <!-- /privacy -->
 
@@ -316,10 +255,6 @@
 
  <div id="checklist">
  <h3>Legal Issues Checklist</h3>
-
- <p>The goal of this checklist is to help expose legal issues that
- might otherwise be missed.  It does not help with the actual
- management of legal issues.</p>
 
  <div class="todo">
   TODO: Answer the questions below.  If multiple sample answers are
@@ -340,11 +275,6 @@
   <dd>Yes.  Make sure to defend your ownership.</dd>
   <dd>No.  Make sure not to impinge on the patents of others.</dd>
 
-  <dt>Does the development organization hold or license copyrights on
-  source code that is used in the product?</dt>
-  <dd>Yes.  Make sure to defend your ownership.</dd>
-  <dd>No.  Make sure not to impinge on the copyrights of others.</dd>
-
   <dt>Do outside contributors grant the rights we need?</dt>
   <dd>Yes.  Contributors sign a contributor licence agreement (CLA).</dd>
   <dd>Yes.  Contributions are inbound=outbound under the project licence with a Developer Certificate of Origin sign-off.</dd>
@@ -354,15 +284,6 @@
   in a way that complies with its license?</dt>
   <dd>Fill in details in table above.  Check notices and attribution,
   source-code offers for copyleft components, and network-use clauses.</dd>
-
-  <dt>For each piece of copyrighted data in the product, is that data
-  being used in a way that complies with its license?</dt>
-  <dd>Fill in details in table above.</dd>
-
-  <dt>Was any component or data produced by another organization under
-  contract?</dt>
-  <dd>Yes.  Review the contract details for ownership, assignment and licensing.</dd>
-  <dd>No.  No action required.</dd>
 
   <dt>Are AI tools used to produce code, text, images or other content?</dt>
   <dd>Yes.  Use only approved tools whose terms grant us the output and
@@ -400,24 +321,15 @@
   <dd>Yes.  But, we have no plans to export.  Note that publishing a
   download worldwide counts as export.</dd>
   <dd>Yes.  Take steps to obtain needed export permissions.</dd>
-  <dd>No.  No action required.</dd>
 
   <dt>Does the product need to meet industry-specific regulations?</dt>
   <dd>Yes. Take steps to meet them.  Specifically...</dd>
   <dd>No. No action needed.</dd>
 
-  <dt>Are customer-facing terms published and versioned?</dt>
-  <dd>Yes.  Terms of service or EULA, <a href="privacy.html#notice">privacy
-  notice</a>, cookie notice,
-  accessibility statement and third-party notices, each with a date
-  and change history.</dd>
-  <dd>No.  Describe steps to publish them before release.</dd>
-
   <dt>Does the product satisfy corporate policies (e.g., on privacy
   and security)?</dt>
   <dd>Yes.  Describe how each policy is satisfied..</dd>
   <dd>No.  Describe steps to bring the product into compliance.</dd>
-  <dd>No.  No policies apply.</dd>
 
  </dl>
  </div> <!-- /checklist -->

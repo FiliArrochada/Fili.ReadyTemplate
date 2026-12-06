@@ -10,7 +10,7 @@
 </head>
 
 <body>
-<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.5</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.6</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
 <div class="app">
 <div class="readyset">
  <h2><a href="../design.html">Desenho</a> &gt; Escalabilidade</h2>
@@ -41,16 +41,13 @@
  </div> <!-- /releaseinfo -->
 
 
-
  <div id="overview">
  <h3>Visão geral</h3>
 
  <div class="todo">
   A FAZER: Descrevam brevemente a abordagem à escalabilidade, à fiabilidade
-  e à observabilidade.  Ordenem os objetivos deste desenho por prioridade
-  (por exemplo, latência previsível, disponibilidade, elasticidade, custo).
-  Escalem só até onde a carga esperada o exige, com margem: preparar o
-  sistema para tráfego que nunca chega custa dinheiro e complexidade.
+  e à observabilidade.  Ordenem os objetivos (por exemplo, latência,
+  disponibilidade, custo) e escalem só até onde a carga esperada o exige.
  </div>
 
  <p>2-4 FRASES.</p>
@@ -64,8 +61,8 @@
  <div class="todo">
   A FAZER: Escolham alguns indicadores de nível de serviço (<a class="def" href="../glossary-std.html#sli">SLI</a>) que reflitam
   o que os utilizadores sentem, definam um alvo (<a class="def" href="../glossary-std.html#slo">SLO</a>) para cada um num período,
-  e combinem de antemão o que acontece quando o <a class="def" href="../glossary-std.html#errorbudget">orçamento de erro</a> (error
-  budget, a falha permitida) se esgota.  Os <a class="def" href="../glossary-std.html#sla">SLA</a> externos, se existirem, devem ser menos exigentes
+  e combinem de antemão o que acontece quando o <a class="def" href="../glossary-std.html#errorbudget">orçamento de erro</a> se esgota.
+  Os <a class="def" href="../glossary-std.html#sla">SLA</a> externos, se existirem, devem ser menos exigentes
   do que os SLO internos.
  </div>
 
@@ -85,11 +82,6 @@
    <td>Latência: proporção de pesquisas respondidas em 500 ms</td>
    <td>95%</td>
    <td>Últimos 30 dias (janela móvel)</td>
-  </tr>
-  <tr class="sample3">
-   <td>Atualidade: proporção de ficheiros carregados processados em 5 minutos</td>
-   <td>99%</td>
-   <td>Últimos 7 dias (janela móvel)</td>
   </tr>
   <tr>
    <td>SLI</td>
@@ -117,7 +109,7 @@
  <div class="todo">
   A FAZER: Listem os parâmetros de carga de trabalho e de volume de dados
   que determinam o uso de recursos, com o valor atual e o valor que o
-  desenho tem de suportar (por exemplo, o esperado daqui a 12-24 meses, com margem).
+  desenho tem de suportar.
  </div>
 
  <table border="1" cellpadding="3" cellspacing="2" width="100%">
@@ -134,12 +126,6 @@
    <td>N</td>
   </tr>
   <tr>
-   <td>peak_concurrent_users</td>
-   <td>Utilizadores ativos em simultâneo na hora de maior movimento.</td>
-   <td>N</td>
-   <td>N</td>
-  </tr>
-  <tr>
    <td>peak_requests_per_second</td>
    <td>Pedidos à API por segundo no pico, e a sua razão face à média.</td>
    <td>N</td>
@@ -148,12 +134,6 @@
   <tr>
    <td>data_growth_per_month</td>
    <td>Novas linhas, documentos ou gigabytes guardados por mês.</td>
-   <td>N</td>
-   <td>N</td>
-  </tr>
-  <tr>
-   <td>tenants</td>
-   <td>Número de organizações clientes (tenants), e a dimensão da maior.</td>
    <td>N</td>
    <td>N</td>
   </tr>
@@ -173,40 +153,30 @@
   máximo VINTE); os workers escalam conforme o tamanho da fila e podem
   descer a zero.</dd>
 
-  <dd class="sample2">O sistema corre como uma instância numa só máquina.
-  Escala verticalmente (uma máquina maior) até DATA ou CARGA, o que cobre o
-  alvo do desenho; esta escolha é deliberada e está registada num ADR.</dd>
-
 
   <dt>O que fica em cache, onde, e como se mantém correto?</dt>
 
   <dd class="sample1">Os recursos estáticos têm uma impressão digital no
   nome e ficam em cache durante um ano nos browsers e na rede de
-  distribuição de conteúdos.  As respostas da API que são iguais para
-  todos os utilizadores levam cabeçalhos HTTP de cache.  Uma cache
-  partilhada de chave-valor guarda os resultados de consultas caras
-  durante 5 minutos, e as entradas são removidas quando os dados de
-  origem mudam.  Os pedidos pela mesma entrada em falta são agrupados,
-  para que uma chave muito usada que expira não sobrecarregue a base de
-  dados de uma só vez.</dd>
+  distribuição de conteúdos.  Uma cache partilhada de chave-valor guarda
+  os resultados de consultas caras durante 5 minutos, e as entradas são
+  removidas quando os dados de origem mudam.</dd>
 
 
   <dt>Como escala a camada de dados?</dt>
 
   <dd class="sample1">Pool de ligações; índices verificados com os registos
   de consultas lentas; consultas de leitura intensiva servidas por uma
-  réplica de leitura (aceitando alguns segundos de atraso); dados
-  particionados por tenant se uma só base de dados deixar de chegar.</dd>
+  réplica de leitura; dados particionados por tenant se uma só base de
+  dados deixar de chegar.</dd>
 
 
   <dt>O que acontece em sobrecarga?</dt>
 
   <dd class="sample1">O trabalho lento passa por filas, para que os picos
   sejam absorvidos.  Cada cliente tem um limite de pedidos e recebe HTTP
-  429 com um tempo de espera para nova tentativa quando o ultrapassa.  Se
-  uma dependência estiver lenta, o sistema degrada-se de forma controlada
-  (por exemplo, esconde as recomendações) em vez de falhar a página
-  inteira, e descarta primeiro a carga de baixa prioridade.</dd>
+  429 quando o ultrapassa.  Se uma dependência estiver lenta, o sistema
+  degrada-se de forma controlada em vez de falhar a página inteira.</dd>
  </dl>
  </div> <!-- /mechanisms -->
 
@@ -233,34 +203,16 @@
    <td>O(log(catalog_size) + page_size)</td>
    <td>Tempo para devolver a primeira página de resultados da pesquisa.</td>
   </tr>
-  <tr>
-   <td>export_report</td>
-   <td>99% em menos de 2 minutos</td>
-   <td>O(rows_in_report)</td>
-   <td>Corre de forma assíncrona num worker; o utilizador é notificado
-   quando o ficheiro está pronto.</td>
-  </tr>
  </table>
 
  <dl>
   <dt>Como serão verificados estes objetivos antes e depois da versão?</dt>
 
-  <dd class="sample1">Os testes de carga (por exemplo, com k6, Gatling,
-  JMeter ou Locust) ficam no repositório e correm num ambiente semelhante
-  ao de produção, com volumes de dados realistas, antes de cada versão
-  importante: um teste de carga no alvo do desenho, um teste de stress
-  para encontrar o ponto de rutura, e um teste de resistência (soak) de
-  várias horas para revelar fugas.  Um teste de fumo de desempenho curto
-  corre na CI para apanhar regressões.  Depois da versão, as métricas de
-  produção são comparadas com as estimativas.</dd>
-
-
-  <dt>Que margem de capacidade se mantém, e como é revista a
-  capacidade?</dt>
-
-  <dd class="sample1">O uso no pico deve ficar abaixo de 60% da capacidade
-  testada.  A capacidade, o crescimento e o custo são revistos todos os
-  trimestres face aos parâmetros acima.</dd>
+  <dd class="sample1">Os testes de carga (por exemplo, com k6 ou Locust)
+  ficam no repositório e correm num ambiente semelhante ao de produção
+  antes de cada versão importante: um teste de carga no alvo do desenho e
+  um teste de stress para encontrar o ponto de rutura.  Depois da versão,
+  as métricas de produção são comparadas com as estimativas.</dd>
  </dl>
  </div> <!-- /estimates -->
 
@@ -270,46 +222,41 @@
 
  <div class="todo">
   A FAZER: Descrevam como a equipa vai saber o que o sistema em execução
-  está a fazer.  Prefiram uma norma aberta e independente de fornecedores
-  para a instrumentação, como o <a href="https://opentelemetry.io/">OpenTelemetry</a>,
-  para que o backend possa mudar sem voltar a instrumentar o código.
+  está a fazer.  Prefiram uma norma independente de fornecedores para a
+  instrumentação, como o <a href="https://opentelemetry.io/">OpenTelemetry</a>.
  </div>
 
  <dl>
   <dt>Registos (logs): o que é registado, em que formato, e durante quanto tempo?</dt>
 
   <dd class="sample1">Registos estruturados (JSON) com data e hora, nível,
-  serviço, versão e id de rastreio.  Não se registam segredos, tokens nem
-  dados pessoais desnecessários.  Os registos são guardados durante 30
-  dias, os registos de auditoria de segurança durante UM ano.</dd>
+  serviço, versão e id de rastreio, sem segredos nem dados pessoais
+  desnecessários.  Os registos são guardados durante 30 dias, os registos
+  de auditoria de segurança durante UM ano.</dd>
 
 
   <dt>Métricas: quais são recolhidas?</dt>
 
   <dd class="sample1">Para cada serviço: taxa de pedidos, erros e
-  duração; para cada recurso: utilização, saturação e erros (CPU,
-  memória, pools de ligações, tamanho das filas).  Além dos SLI acima e
-  de algumas métricas de negócio (por exemplo, encomendas por minuto).</dd>
+  duração; para cada recurso: utilização, saturação e erros.  Além dos
+  SLI acima.</dd>
 
 
   <dt>Rastreios (traces): como se seguem os pedidos entre componentes?</dt>
 
-  <dd class="sample1">Cada serviço é instrumentado com OpenTelemetry e
-  propaga o contexto com cabeçalhos W3C Trace Context, incluindo através
-  do message broker, para que um pedido possa ser seguido desde o
-  browser até à base de dados.  Os rastreios são amostrados, mantendo
-  todos os erros e pedidos lentos.</dd>
+  <dd class="sample1">Cada serviço propaga os cabeçalhos W3C Trace
+  Context, incluindo através do message broker, para que um pedido possa
+  ser seguido desde o browser até à base de dados.  Os rastreios são
+  amostrados, mantendo todos os erros e pedidos lentos.</dd>
 
 
   <dt>Alertas e resposta: quem é avisado de quê, e como?</dt>
 
-  <dd class="sample1">Os alertas disparam com a taxa de consumo do SLO e
-  com sintomas que os utilizadores notariam, não com cada leitura alta
-  de CPU.  Cada alerta liga a um painel e a uma entrada do <a
-  href="../runbook.html#alerts">runbook</a>; ou faz uma chamada à pessoa
-  de <a href="../runbook.html#oncall">piquete</a> no horário combinado,
-  ou abre um pedido.  Cada serviço expõe verificações de saúde de
-  liveness e readiness.</dd>
+  <dd class="sample1">Os alertas disparam com a taxa de consumo do SLO, não
+  com cada leitura alta de CPU.  Cada alerta liga a um painel e a uma
+  entrada do <a href="../runbook.html#alerts">runbook</a>; ou faz uma
+  chamada à pessoa de <a href="../runbook.html#oncall">piquete</a>, ou
+  abre um pedido.</dd>
  </dl>
  </div> <!-- /observability -->
 
@@ -321,19 +268,8 @@
   <dt>Quanto vai custar a operação, e como cresce o custo com a carga?</dt>
 
   <dd class="sample1">Cerca de MONTANTE por mês com a carga atual e
-  MONTANTE no alvo do desenho; os maiores itens são a base de dados e a
-  transferência de dados de saída.  O custo unitário a acompanhar é o
-  custo por 1000 encomendas (ou por tenant ativo).</dd>
-
-
-  <dt>Como se mantém o custo sob controlo?</dt>
-
-  <dd class="sample1">Cada recurso na cloud tem etiquetas de serviço e de
-  ambiente; os orçamentos alertam a 80% e a 100%.  Os ambientes de
-  pré-visualização são apagados quando o pull request fecha, os ambientes
-  fora de produção descem a zero fora do horário de trabalho, e a
-  dimensão das instâncias é revista face ao uso real todos os
-  trimestres.</dd>
+  MONTANTE no alvo do desenho; o custo unitário a acompanhar é o custo por
+  1000 encomendas (ou por tenant ativo).</dd>
  </dl>
  </div> <!-- /cost -->
 
@@ -349,20 +285,8 @@
   <dd>2-4 FRASES</dd>
 
 
-  <dt>Os SLO são medidos a partir de tráfego real e estão visíveis num
-  painel que toda a equipa usa?</dt>
-
-  <dd>2-4 FRASES</dd>
-
-
   <dt>O sistema foi testado em carga no alvo do desenho, e quando foi
   isso feito pela última vez?</dt>
-
-  <dd>2-4 FRASES</dd>
-
-
-  <dt>Alguém de piquete conseguiria diagnosticar um pedido lento usando
-  apenas os registos, métricas e rastreios descritos acima?</dt>
 
   <dd>2-4 FRASES</dd>
 

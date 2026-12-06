@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../templates/css/inst.css" />
+ <link rel="stylesheet" href="../templates/css/print.css" media="print" />
+ <title>Fili.ReadyTemplate 0.4.6: Release Notes</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../index.html">Fili.ReadyTemplate <small>0.4.6</small></a><a href="../templates/browse.html">Browse templates</a><a href="../docs/faq.html">FAQ</a><a href="../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+ <h2>Fili.ReadyTemplate 0.4.6: Release Notes</h2>
+
+<div class="app">
+<div class="readyset">
+
+ <div id="releaseinfo">
+ <h3>Product Release Information</h3>
+ <table border="1" cellpadding="3" cellspacing="2" class="axial">
+  <tr>
+   <th>Product:</th>
+   <td><a href="../index.html">Fili.ReadyTemplate</a>, a continuation of ReadySET</td>
+  </tr>
+  <tr>
+   <th>Release Number:</th>
+   <td>0.4.6</td>
+  </tr>
+  <tr>
+   <th>Release Date:</th>
+   <td>2026/12/06</td>
+  </tr>
+  <tr>
+   <th>Previous Release:</th>
+   <td><a href="release-notes-0-4-5.html">0.4.5</a></td>
+  </tr>
+  <tr>
+   <th>Customer Support:</th>
+   <td>Questions and problem reports go to the
+       <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">issue tracker</a>.</td>
+  </tr>
+ </table>
+ </div> <!-- /releaseinfo -->
+
+
+ <div id="introduction">
+ <h3>Introduction</h3>
+
+ <p>This release adds a <strong>privacy threat worksheet</strong> and shortens five of the
+ longest templates. There are now 65 templates; every one except the ReadySET licence has a
+ European Portuguese copy.</p>
+
+ </div> <!-- /introduction -->
+
+
+ <div id="whatsnew">
+ <h3>What's New?</h3>
+
+ <ul>
+  <li><strong>New template: privacy threat worksheet.</strong> The
+  <a href="../templates/privacy-threats.html">privacy threat worksheet</a> is an optional child
+  of the threat model. It walks the threat model's data flows through LINDDUN's seven privacy
+  threat categories (linking, identifying, non-repudiation, detecting, data disclosure,
+  unawareness and unintervenability, non-compliance) with questions written in the project's own
+  words, a sample threat table, and the decision on whether a data protection impact assessment
+  is needed. The threat model and the privacy notice link to it.</li>
+
+  <li><strong>Editorial pass.</strong> Five of the longest templates were shortened by about a
+  fifth, in both languages, without removing any section, question or anchor:
+  <a href="../templates/test-cases.html">test cases</a>,
+  <a href="../templates/design-security.html">security design</a>,
+  <a href="../templates/legal.html">legal issues</a>,
+  <a href="../templates/design.html">design</a> and
+  <a href="../templates/design-scalability.html">scalability design</a>.</li>
+ </ul>
+
+ </div> <!-- /whatsnew -->
+
+
+ <div id="installation">
+ <h3>Installation and Upgrade Notes</h3>
+
+ <dl>
+
+ <dt>Installation</dt>
+
+ <dd>Unchanged: download the
+ <a href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">archive</a>
+ or clone the repository and copy <code>src/Fili.ReadyTemplate/wwwroot/templates</code> into
+ your project. For Portuguese, copy the <code>templates/pt</code> folder as well. To work in
+ Markdown instead, download each page's Markdown copy from the site.</dd>
+
+
+ <dt>Upgrading from 0.4.5</dt>
+
+ <dd>Copy <code>privacy-threats.html</code> into your project, and its copy in
+ <code>templates/pt</code> if you use the Portuguese pages. The five shortened templates
+ replace their earlier versions; the
+ <a href="HOWTO-upgrade.html">upgrade guide</a> describes merging new template versions with a
+ vendor branch in git.</dd>
+
+
+ <dt>Version Compatibility</dt>
+
+ <dd>No element ids or anchors were removed or renamed.</dd>
+
+ </dl>
+
+ </div> <!-- /installation -->
+
+
+ <div id="recentchanges">
+ <h3>Recent Changes</h3>
+
+ <table>
+  <tr class="a"><th>Type</th><th>Summary</th></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>New template: privacy threat worksheet</td></tr>
+  <tr class="a"><td>ENHANCEMENT</td><td>Five of the longest templates shortened by about a fifth</td></tr>
+ </table>
+
+ </div> <!-- /recentchanges -->
+
+
+ <div id="knownproblems">
+ <h3>Known Problems and Workarounds</h3>
+
+ <ul>
+  <li>The regulatory sections reflect the law as of December 2026 and are not legal advice; nor is
+  the consent form, which a data protection officer should review before use.</li>
+  <li>The Portuguese copies have not yet been read by a native speaker; report wording problems on
+  the issue tracker.</li>
+  <li>A Portuguese copy is a translation of the English page as of this release; a later change to
+  the English page reaches the copy only when the copy is updated.</li>
+  <li>The Markdown copies exist only on the published site, not in the repository.</li>
+ </ul>
+
+ </div> <!-- /knownproblems -->
+
+
+</div>
+</div>
+</body>
+</html>

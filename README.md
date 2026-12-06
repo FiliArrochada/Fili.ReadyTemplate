@@ -92,6 +92,9 @@ the `<nav class="sitenav">` line at the top of a copied template; it is the site
 
 ## Release history
 
+- **0.4.5** (2026-12-06): new research synthesis, UI component inventory and OKR tracking
+  templates, all with European Portuguese copies. See
+  [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-4-5.html).
 - **0.4.4** (2026-12-05): new opportunity assessment, system context and interview consent form
   templates, all with European Portuguese copies. See
   [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-4-4.html).

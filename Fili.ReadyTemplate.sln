@@ -26,6 +26,14 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Pipelines", "Pipelines", "{7C2E3D4F-5A6B-4C7D-8E9F-0A1B2C3D4E5F}"
 	ProjectSection(SolutionItems) = preProject
 		.github\workflows\pages.yml = .github\workflows\pages.yml
+		.github\workflows\links.yml = .github\workflows\links.yml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{3D9A6E21-7C4B-4F0E-9A85-5B2E8C1F6D47}"
+	ProjectSection(SolutionItems) = preProject
+		docs\built.md = docs\built.md
+		docs\plan.md = docs\plan.md
+		docs\decisions.md = docs\decisions.md
 	EndProjectSection
 EndProject
 Global

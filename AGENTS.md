@@ -11,6 +11,15 @@ engineering document templates (Jason Robbins, 2003-2004) in more than one langu
 deployed to GitHub Pages at `https://filiarrochada.github.io/Fili.ReadyTemplate/`. The README
 explains the shape; this file records the constraints that are not obvious from the code.
 
+**The trail of work:** `docs/built.md` is what exists (update it with every change to what the
+site or the templates do); `docs/plan.md` is what is left, including the open bugs;
+`docs/decisions.md` holds the owner's decisions (D1…, in their own words, dated), open questions
+(Q1…) and choices agents made without the owner (C1…). A finished plan item moves to built.md in
+the change that finishes it. A decision the owner makes in a session goes into decisions.md in
+that session; a recommendation they have not confirmed is a question. A git script's commit body
+names the decision, question or plan row it carries out. Release notes are not in `docs/`: they
+are pages of the site (see [Release notes and versions](#release-notes-and-versions)).
+
 ## Commands
 
 ```powershell

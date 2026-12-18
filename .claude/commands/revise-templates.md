@@ -78,7 +78,7 @@ Read:
 
 - `CLAUDE.md`
 - `README.md`
-- `ROADMAP.md`
+- `docs/plan.md`
 - Relevant content validation scripts.
 - Relevant test execution instructions.
 
@@ -805,7 +805,7 @@ If a blocker remains, preserve the current working tree for human review and rep
 
 ## 13. Phase 5 — Roadmap update
 
-Update `ROADMAP.md` only if it is authorised and was not already modified by the human before this run.
+Update `docs/plan.md` only if it is authorised and was not already modified by the human before this run.
 
 Remove an existing roadmap item only when:
 

@@ -18,8 +18,8 @@ endorsed by the ReadySET author.
 Directory.Build.props            shared block + this repo's settings (version, publisher)
 Directory.Packages.props         Central Package Management: every package version lives here
 Fili.ReadyTemplate.sln           classic solution; Solution Items and Pipelines folders
-global.json                      opts `dotnet test` into Microsoft.Testing.Platform (xunit v3)
-ROADMAP.md                       proposed templates, site features and follow-ups
+global.json                      the .NET 10 SDK line; `dotnet test` on Microsoft.Testing.Platform
+docs/                            built.md (what exists), plan.md (what is left), decisions.md (why)
 
 src/Fili.ReadyTemplate           the Blazor WebAssembly site (net10.0)
   wwwroot/templates              the templates: plain HTML, standalone, revised in 0.3.0
@@ -52,7 +52,7 @@ the original: `templates/pt/proposal.html` translates `templates/proposal.html`,
 `docs/pt/faq.html` translates `docs/faq.html`. The shell tries the culture's copy first and falls
 back to the English original with a notice. A translated template reaches the shared stylesheets
 with `../css/`, so it also works as a standalone file when the `templates` folder is copied into
-a project. No template has been translated yet; the mechanism is in place.
+a project. Every template except the licence page has a European Portuguese copy.
 
 **Adding a language.** Add `Resources/Strings.<code>.resx` with every key from `Strings.resx`,
 add the code to `CultureService.Supported` and to the `supported` list in `wwwroot/js/app.js`,

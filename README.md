@@ -92,6 +92,9 @@ the `<nav class="sitenav">` line at the top of a copied template; it is the site
 
 ## Release history
 
+- **0.4.7** (2026-12-18): .NET packages updated to 10.0.16 for a security advisory, and a check
+  that translations keep their original's element ids. See
+  [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-4-7.html).
 - **0.4.6** (2026-12-06): new privacy threat worksheet template with a European Portuguese copy,
   and five of the longest templates shortened. See
   [the release notes](src/Fili.ReadyTemplate/wwwroot/docs/release-notes-0-4-6.html).

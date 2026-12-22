@@ -10,10 +10,10 @@ QA, DevOps, technical writing, editorial) asked for the item independently.
 
 ## Next
 
-Nothing in progress. Next: copy the words-of-wisdom pages into the site, waiting on the Internet
-Archive coming back online.
+Nothing in progress. The next item is on hold until the owner answers Q3: on 2026-12-22 the
+archive's captures turned out to be mostly empty stubs with no licence of their own.
 
-- **Copy the words-of-wisdom pages into the site** (D1), released as 0.5.0. The templates' "words
+- **Copy the words-of-wisdom pages into the site** (D1, on hold: Q3), released as 0.5.0. The templates' "words
   of wisdom" boxes, the home and browse quick links and the upgrade guide all link to ReadySET's
   2006 advice pages on the Internet Archive (about 33 pages plus the index). An archive outage
   fails the weekly link check (see Open bugs). Done means:
@@ -80,12 +80,14 @@ urgency first, then by how many reviews asked.
     (`web.archive.org/web/2006/http://readyset.tigris.org/servlets/SummarizeList?listName=dev`,
     `docs/faq.html`) answered 404 on 2026-12-18, but passed the run of 2026-12-07 unchanged.
 
-  Re-run the workflow once the archive is back. If the 404 stays, link an archived search page
-  instead or drop the link. The words-of-wisdom copy above removes most of these links.
+  On 2026-12-22 the archive answered again: the words-of-wisdom index loads, and the mail-archive
+  link still gives 404 (the archive's newest capture, of 2017, is itself a 404), so Q2 now applies.
+  Re-run the workflow, and fix the rest by the answers to Q2 and Q3.
 
 ## Waiting on the owner or on hardware
 
 - **A native speaker reads the Portuguese copies**: the owner, or someone they ask. Until then
   every release note lists the copies as unread. The translators listed their less certain term
   choices in their reports.
-- **The Internet Archive coming back online**, for the open bug and for the words-of-wisdom copy.
+- **The owner's answers to Q2 and Q3** (the mail-archive link; whether to copy the words-of-wisdom
+  pages at all), for the open bug and the next item.

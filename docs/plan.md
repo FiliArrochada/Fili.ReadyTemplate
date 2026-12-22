@@ -12,7 +12,11 @@ QA, DevOps, technical writing, editorial) asked for the item independently.
 
 Nothing in progress, and nothing that needs no decision. The words-of-wisdom copy (D1) was
 dropped for D15: the links stay on the Internet Archive, and the weekly check now lists an archive
-outage as blocked (built.md). What is left of the open bug waits on Q2.
+outage as blocked (built.md), and the FAQ no longer links the mail archive (D16), so the check
+passes again (built.md). The content follow-ups
+were checked on 2026-12-22: only Omnibus IV had moved (signed, not yet published), and the
+privacy page now says so; the rest wait on outside events. The VEX glossary entry still waits:
+only the security policy uses the term.
 
 ## Planned
 
@@ -43,15 +47,20 @@ urgency first, then by how many reviews asked.
 ### Content follow-ups
 
 - **Re-verify the GDPR record-keeping exemption** once the "Omnibus IV" amendment (2025/0130(COD))
-  is in the Official Journal: it would widen Art. 30(5); the privacy page calls it a proposal.
-  Likewise the cookie-consent changes of the Digital Omnibus (2025/0360(COD)).
+  is in the Official Journal. The Parliament's Legislative Observatory showed on 2026-12-22 that it
+  was signed on 2026-12-16 and awaits publication; the privacy page (both languages) now says
+  "adopted and signed, not yet published". On publication, state the new threshold and the date
+  it applies, checked against the published text. The Digital Omnibus (2025/0360(COD)) is still a
+  proposal (Council mandate of October 2026, no Parliament position found).
 - **Re-verify EN 301 549** once V4.1.1 (September 2026) is cited in the EU Official Journal
-  (expected around January 2027); the accessibility page keeps a "check which version the law
-  cites" qualifier until then.
+  (now expected 22 January 2027; no citation found on 2026-12-22); the accessibility page keeps a
+  "check which version the law cites" qualifier until then.
 - **Glossary**: a VEX entry once a second page uses the term. `security.txt` is defined in the
   security policy itself, so it has no entry.
 - **Re-verify the disclosure standards** when ISO/IEC 29147 and 30111 publish their third
-  editions; the security policy names them without a year until then.
+  editions; the security policy names them without a year until then. On 2026-12-22 both were
+  still drafts (30111's draft is retitled "Vulnerability handling and disclosure processes", so
+  the two may merge).
 
 ### Process
 
@@ -63,21 +72,11 @@ urgency first, then by how many reviews asked.
 
 ## Open bugs
 
-- **The weekly external-links check fails** (`links.yml`, since the run of 2026-12-15). The
-  words-of-wisdom links that failed during archive outages are now listed as blocked (D15). A run
-  by hand on 2026-12-22 still found two dead links:
-  - the FAQ's mail-archive link
-    (`web.archive.org/web/2006/http://readyset.tigris.org/servlets/SummarizeList?listName=dev`,
-    `docs/faq.html`): 404 on 2026-12-18 and 2026-12-22 (the archive's newest capture, of 2017, is
-    itself a 404), though it passed the run of 2026-12-07 unchanged. Waits on Q2; the archive's
-    search API, which would show whether any capture of the list exists, was offline on 2026-12-22;
-  - `https://validator.w3.org/nu/` (`docs/recommended-tools.html`): 503 three times on
-    2026-12-22. Recheck at the next run before changing anything: it may be an outage, or the W3C
-    refusing automated clients.
+None known. The weekly external-links check, failing since 2026-12-15, passes by hand on
+2026-12-22 (built.md); confirm at its next scheduled run.
 
 ## Waiting on the owner or on hardware
 
 - **A native speaker reads the Portuguese copies** (D14): the owner, or someone they ask. Until
   then they stay published, and every release note lists them as unread. The translators listed
   their less certain term choices in their reports.
-- **The owner's answer to Q2** (the mail-archive link), for the open bug.

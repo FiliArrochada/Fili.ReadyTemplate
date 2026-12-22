@@ -11,7 +11,7 @@ line in `global.json`.
 
 ## Decisions
 
-The owner's words are on record from 2026-12-04 on, in the session transcripts (D3 to D15 quote
+The owner's words are on record from 2026-12-04 on, in the session transcripts (D3 to D16 quote
 the owner's typed messages and question-dialog answers). Nothing earlier was found. Checked:
 - the repo's docs and the bodies of all 102 commits, which quote no owner words;
 - MemPalace (searches for ReadyTemplate and ReadySET decisions, the Blazor shell, the Portuguese
@@ -38,13 +38,14 @@ owner.
 | D13 | Releases cut on the owner's word: 0.3.1, 0.3.2, 0.3.3, 0.4.0, 0.4.1, 0.4.2. | "release as 0.3.1"; "release as 0.3.2"; "release as 0.3.3"; "release as 0.4.0"; "release 0.4.1, …"; "do 1 and 3, then release 0.4.2" | 2026-12-05 | done |
 | D14 | The Portuguese copies stay published, with the "not yet read by a native speaker" notice, until the owner or someone they ask reads them. Answers Q1. | picked in a question dialog, on Q1: "Stay published" | 2026-12-22 | in force; the reading waits on the owner |
 | D15 | Keep the words-of-wisdom links to the Internet Archive instead of copying the pages, and have the weekly check report an archive outage (5xx or no answer) as blocked, not dead. Answers Q3; supersedes D1. | picked in a question dialog, on Q3: "Keep links, outage = blocked" | 2026-12-22 | done (`LinkVerdicts.cs`, unreleased) |
+| D16 | Drop the FAQ's link to the ReadySET mail archive and keep only the sentence that the developers' list closed with Tigris.org, since the archive holds the list's index but not its messages. Answers Q2. | picked in a question dialog, on Q2: "Drop the link" | 2026-12-22 | done (`docs/faq.html`, unreleased) |
 
 ## Open questions
 
 | # | Question | Options, and the recommendation | Asked |
 |---|---|---|---|
 | Q1 | Answered by D14. Who reads the Portuguese copies, and do they stay published, marked unread, until then? | (a) the owner or someone they ask reads them, and they stay published with the "not yet read by a native speaker" notice meanwhile; (b) hide them until read; recommended (a), since the notice is in every release note and the guard tests keep their structure right. | by 2026-12-05 (0.4.0 release notes) |
-| Q2 | If the FAQ's mail-archive link (`.../servlets/SummarizeList?listName=dev`) still gives a 404 once the Internet Archive is back, replace it or drop it? | (a) link the archive's list of captures for `readyset.tigris.org/servlets/*`; (b) drop the link and keep the sentence that the list closed with Tigris.org; recommended (b) if no capture of the list exists, since a link to an empty search misleads. | 2026-12-18 |
+| Q2 | Answered by D16. If the FAQ's mail-archive link (`.../servlets/SummarizeList?listName=dev`) still gives a 404 once the Internet Archive is back, replace it or drop it? | (a) link the archive's list of captures for `readyset.tigris.org/servlets/*`; (b) drop the link and keep the sentence that the list closed with Tigris.org; recommended (b) if no capture of the list exists, since a link to an empty search misleads. Checked on 2026-12-22 with the archive's search API: the only capture of the linked page (2017) is a redirect to a 404. The list's topic index on Tigris.org's newer forum pages (`ds/viewForumSummary.do?dsForumId=1039`, `dev@readyset.tigris.org`) has a 2009 capture listing 25 subjects, but none of the three messages tried was captured, so there is nothing to search. That adds (c): link that topic index as "the list's last subjects". Recommended (b) still: neither (a) nor (c) leads to an answer. | 2026-12-18 |
 | Q3 | Answered by D15. The archive's words-of-wisdom pages turned out to be almost empty, and they carry no licence. Of the 19 captures fetched on 2026-12-22 (the index and 18 pages), 17 pages are ReadySET's unfilled stub ("INSTRUCTIONS", "HEADLINE", "BODY OF ADVICE", a link to recommended books) and only `features.html` holds real advice. They were pages of the project's website, not part of the 2004 ReadySET archive whose licence the templates carry, and their only notice is the host's footer. Copy them anyway (D1), or change course? | (a) copy them as D1 says, relying on the ReadySET licence; (b) drop the words-of-wisdom boxes and links from the templates, since they lead to empty pages; (c) keep the archive links and have the weekly check report an archive outage (5xx, timeout on `web.archive.org`) as blocked rather than dead; recommended (c) now, which fixes the open bug without copying unlicensed pages, with (b) as a later content change. | 2026-12-22 |
 
 An answered question becomes a decision and its row says `answered by D<n>`.

@@ -1,4 +1,5 @@
 #!/usr/bin/env dotnet
+#:include ../tst/Fili.ReadyTemplate.UnitTests/Content/LinkVerdicts.cs
 // Reports dead external links in the templates and docs. Run weekly by .github/workflows/links.yml,
 // not on every push: the web changes on its own schedule, and link rot is what dated these pages.
 //
@@ -6,13 +7,16 @@
 //
 // Every distinct http(s) URL is requested once (HEAD, then GET when HEAD is refused). 404, 410,
 // 5xx and network failures are DEAD and fail the run; 401, 403 and 429 are BLOCKED (many sites
-// refuse automated clients) and only reported. The ReadySET 2003-2004 archive under docs/readyset
-// is skipped: its dated links are part of the historical record.
+// refuse automated clients) and only reported. On the Internet Archive, a server error or no answer
+// is an outage of the archive and is reported as BLOCKED too; its 404 is still DEAD. The verdicts
+// live in LinkVerdicts.cs, which the unit tests compile too. The ReadySET 2003-2004 archive under
+// docs/readyset is skipped: its dated links are part of the historical record.
 
 using System.Collections.Concurrent;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
+using Fili.ReadyTemplate.ContentChecks;
 
 if (args.Length is < 1 or > 2 || !Directory.Exists(args[0]))
 {
@@ -68,8 +72,8 @@ await Parallel.ForEachAsync(pagesByUrl.Keys, new ParallelOptions { MaxDegreeOfPa
     results[url] = await Check(http, url, ct);
 });
 
-var dead = pagesByUrl.Keys.Where(u => results[u].Verdict == "DEAD").ToList();
-var blocked = pagesByUrl.Keys.Where(u => results[u].Verdict == "BLOCKED").ToList();
+var dead = pagesByUrl.Keys.Where(u => results[u].Verdict == LinkVerdicts.Dead).ToList();
+var blocked = pagesByUrl.Keys.Where(u => results[u].Verdict == LinkVerdicts.Blocked).ToList();
 var report = new StringBuilder();
 report.AppendLine($"## External links: {pagesByUrl.Count} checked, {dead.Count} dead, {blocked.Count} blocked");
 foreach (var (title, list) in new[] { ("Dead", dead), ("Blocked (not a failure)", blocked) })
@@ -107,17 +111,10 @@ static async Task<(string Verdict, string Detail)> Check(HttpClient http, string
             code = get.StatusCode;
         }
 
-        return Verdict((int)code);
+        return LinkVerdicts.ForStatus(url, (int)code);
     }
     catch (Exception e) when (e is HttpRequestException or TaskCanceledException)
     {
-        return ("DEAD", e is TaskCanceledException ? "timeout" : e.Message);
+        return LinkVerdicts.ForFailure(url, e is TaskCanceledException ? "timeout" : e.Message);
     }
 }
-
-static (string, string) Verdict(int code) => code switch
-{
-    < 400 => ("OK", code.ToString()),
-    401 or 403 or 429 => ("BLOCKED", code.ToString()),
-    _ => ("DEAD", code.ToString()),
-};

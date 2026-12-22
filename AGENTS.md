@@ -119,8 +119,11 @@ text alone. `ContentParser.MarkdownPathFor` decides where the viewer's download 
 `.md` files exist only in the published site, so the link is a 404 under `dotnet run`.
 
 `.github/workflows/links.yml` runs `build/check-external-links.cs` weekly and on demand. Dead links
-(404, 410, 5xx, unreachable) fail it; 401/403/429 are reported as blocked. It skips the ReadySET
-archive, the licence page and placeholder hosts written in capitals (`https://COMPANY.example/`).
+(404, 410, 5xx, unreachable) fail it; 401/403/429 are reported as blocked, and so is an Internet
+Archive outage (a 5xx or no answer from `web.archive.org`; the archive's 404 still fails). The
+verdicts live in `tst/.../Content/LinkVerdicts.cs`, which the script compiles with `#:include` and
+the unit tests cover. It skips the ReadySET archive, the licence page and placeholder hosts written
+in capitals (`https://COMPANY.example/`).
 
 ## Release notes and versions
 

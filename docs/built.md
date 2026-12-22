@@ -22,7 +22,7 @@ every deploy (`pages.yml` runs `dotnet test` before publishing).
 
 **Limits:**
 - The words-of-wisdom boxes link to ReadySET's 2006 advice pages on the Internet Archive, not to
-  copies in this repo. Templates newer than ReadySET point at the archive's index, since the
+  copies in this repo (D15); most of those pages are ReadySET's unfilled stub. Templates newer than ReadySET point at the archive's index, since the
   archive has no page for them. So do the review meeting checklists, test case format and use
   case format, whose pages the archive never captured.
 - The Markdown copies exist only on the published site, not in the repository, so the viewer's
@@ -44,7 +44,7 @@ every deploy (`pages.yml` runs `dotnet test` before publishing).
 |---|---|---|---|---|---|
 | ✅ | Deploy to GitHub Pages | On every push to `main`: tests, publishes, exports Markdown, rewrites `<base href>` to `/Fili.ReadyTemplate/`, copies `index.html` to `404.html`, deploys. The repository's Pages source is "GitHub Actions". | `.github/workflows/pages.yml` | Run on `d9e729c` succeeded and the live site served 0.4.7 (2026-12-18) | 0.2.0 |
 | ✅ | Content guards | Links and anchors resolve with exact case; ids unique; translations keep their original's ids; LF UTF-8 without double-encoded text; one `sitenav` per page; footnotes; licence hash. | `tst/.../Content/ContentGuardTests.cs`, `Content/ContentRules.cs` | the tests themselves, on every build and deploy | 0.3.1; translation ids 0.4.7 |
-| ⚠️ | External link check | Weekly and on demand; dead links (404, 410, 5xx, unreachable) fail the run, 401/403/429 are listed as blocked. Skips the ReadySET archive and the licence page. | `build/check-external-links.cs`, `.github/workflows/links.yml` | Runs weekly; **failing since 2026-12-15** on Internet Archive links (plan.md, Open bugs) | 0.4.2 |
+| ⚠️ | External link check | Weekly and on demand; dead links (404, 410, 5xx, unreachable) fail the run, 401/403/429 are listed as blocked, and so is an Internet Archive outage (5xx or no answer from the archive; D15). Skips the ReadySET archive and the licence page. | `build/check-external-links.cs`, `.github/workflows/links.yml`, `tst/.../Content/LinkVerdicts.cs` | `LinkVerdictsTests`; run by hand on 2026-12-22: archive outage listed as blocked. Still fails on two links (plan.md, Open bugs) | 0.4.2; outage rule unreleased |
 | ✅ | Template revision workflow | `/revise-templates`: specialist editors, a trimmer, an editor-in-chief and quality gates, backed by a content checker that compiles the same rules as the tests. | `.claude/commands/revise-templates.md`, `.claude/scripts/check-content.cs` | used for 0.3.0 to 0.4.6 | 0.3.0 |
 
 ## Release notes

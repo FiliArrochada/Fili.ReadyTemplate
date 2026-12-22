@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../../templates/css/inst.css" />
+ <link rel="stylesheet" href="../../templates/css/print.css" media="print" />
+ <title>FAQ para utilizadores</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.7</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>ReadySET: FAQ para utilizadores</h2>
+
+ <h3>Informações gerais</h3>
+
+ <dl>
+  <dt>O que é o ReadySET?</dt>
+
+  <dd>É um conjunto de modelos de engenharia de software prontos a usar:
+  páginas HTML com perguntas, marcadores de posição e respostas de
+  exemplo que uma equipa preenche para produzir os documentos do seu
+  projeto.  Jason Robbins publicou-o entre 2003 e 2004; a 0.9.3 foi a
+  sua última versão.</dd>
+
+
+  <dt>O que é o Fili.ReadyTemplate?</dt>
+
+  <dd>Uma continuação do ReadySET.  Mantém os modelos disponíveis depois
+  de o site original ter fechado, apresenta-os em mais do que uma
+  língua e atualiza o seu conteúdo para a prática atual (por exemplo,
+  segurança e privacidade, acessibilidade, testes automatizados e
+  entrega contínua), mantendo o seu estilo de preencher os espaços em
+  branco.  O Fili.ReadyTemplate não é afiliado nem aprovado pelo autor
+  do ReadySET.  Consultem a <a href="../../index.html">página inicial</a>.</dd>
+
+
+  <dt>De onde vem o nome "ReadySET"?</dt>
+
+  <dd>"ReadySET" é a abreviatura de "Ready-to-use Software Engineering
+  Templates" (modelos de engenharia de software prontos a usar).  Também
+  soa à expressão inglesa "ready, set, go!" ("preparar, apontar, já!"),
+  dita no início de uma corrida para dar a todos uma partida justa.
+  </dd>
+
+
+  <dt>De onde vieram as ideias para os modelos do ReadySET?</dt>
+
+  <dd>O autor original precisava de dar muita orientação a estudantes
+  universitários que aprendiam engenharia de software, sem gastar tempo
+  a dar-lhes aulas expositivas, e queria facilitar a adoção de práticas
+  de engenharia de software na indústria.  O conteúdo dos modelos veio
+  da literatura de engenharia de software, da experiência em projetos de
+  desenvolvimento de software e da compreensão dos desafios cognitivos
+  da tomada de decisões em engenharia.  As atualizações baseiam-se em
+  normas atuais e em práticas amplamente usadas.
+  </dd>
+
+
+  <dt>Quais são as alternativas ao ReadySET?</dt>
+
+  <dd>A principal alternativa é fazerem tudo vocês mesmos e reinventarem
+  a roda, ou generalizarem a partir dos documentos que produziram no
+  último projeto.  Outras opções incluem as estruturas de normas como a
+  ISO/IEC/IEEE 29148 (requisitos), modelos de arquitetura como o
+  <a href="https://arc42.org/">arc42</a>, registos leves como os
+  <a href="https://adr.github.io/">registos de decisões de arquitetura</a>
+  e os modelos de página que acompanham as ferramentas de wiki e de
+  gestão de pedidos.  As perguntas e respostas de exemplo do ReadySET
+  podem ser usadas a par de qualquer uma delas.</dd>
+
+ </dl>
+
+
+ <h3>Transferência e instalação</h3>
+
+ <dl>
+  <dt>Como posso obter o ReadySET?</dt>
+
+  <dd>Leiam e copiem os modelos diretamente deste site, ou <a
+  href="https://github.com/FiliArrochada/Fili.ReadyTemplate/archive/refs/heads/main.zip">transfiram
+  o repositório</a>; os modelos estão em
+  <code>src/Fili.ReadyTemplate/wwwroot/templates</code>.</dd>
+
+
+  <dt>Que licença abrange o ReadySET?</dt>
+
+  <dd>A <a href="../../templates/readyset-license.html">licença do
+  ReadySET</a> é uma licença de estilo BSD.  Permite modificações, mas a
+  declaração de direitos de autor tem de permanecer em todos os
+  modelos.</dd>
+
+
+  <dt>De que preciso para usar o ReadySET?</dt>
+
+  <dd>De um navegador web e de um editor de texto ou de HTML.  Consultem
+  a nossa lista de <a href="../recommended-tools.html">ferramentas
+  recomendadas</a>.</dd>
+
+  <dd>Recomenda-se também vivamente que guardem os documentos do projeto
+  no controlo de versões, junto ao código, numa plataforma de alojamento
+  de código com gestão de pedidos, revisão de código e CI, para que os
+  documentos sejam revistos e atualizados com as alterações que
+  descrevem.</dd>
+
+
+  <dt>Como instalo o ReadySET?</dt>
+
+  <dd>Não há nada a instalar.  Copiem os ficheiros dos modelos (e a
+  respetiva pasta <code>css</code>) para o repositório do vosso projeto,
+  por exemplo para uma pasta <code>docs</code>, e editem as cópias como
+  documentos do projeto.</dd>
+
+
+  <dt>Como atualizo a partir de uma versão mais antiga do ReadySET?</dt>
+
+  <dd>Copiem e colem o texto que quiserem dos novos modelos para os
+  documentos do projeto ou, se os documentos estiverem em Git, usem uma
+  fusão a três vias, como descrito nos <a
+  href="../HOWTO-upgrade.html">passos de atualização</a>.
+  </dd>
+
+ </dl>
+
+
+ <h3>Conceitos principais</h3>
+
+ <dl>
+  <dt>O que é um "modelo do ReadySET"?</dt>
+
+  <dd>É um ficheiro HTML com perguntas e texto de exemplo que usam para
+  criar um documento do projeto.</dd>
+
+
+  <dt>O que é um "documento do projeto"?</dt>
+
+  <dd>É um ficheiro HTML, copiado de um modelo do ReadySET, que contém
+  informação específica sobre o vosso projeto.</dd>
+
+
+  <dt>O que é uma "pergunta-guia"?</dt>
+
+  <dd>Na maioria dos outros conjuntos de modelos de documentos, os
+  modelos são basicamente estruturas com títulos e subtítulos.  No
+  ReadySET, os subtítulos estão escritos sob a forma de uma pergunta ou
+  pergunta-guia.  Isso ajuda a tornar os documentos mais
+  autoexplicativos e a que outras partes interessadas os leiam ou
+  respondam rapidamente.</dd>
+
+
+  <dt>O que são as barras coloridas na margem direita?</dt>
+
+  <dd>Essas barras indicam secções de texto de exemplo.  Estão marcadas
+  explicitamente para que possam ver de relance que partes já foram
+  preenchidas e que partes ainda são o texto de exemplo original.
+  Depois de editarem o texto, removam a classe HTML (sample1 a sample4)
+  para retirar a barra.</dd>
+
+  <dt>Porque há várias respostas (e barras coloridas) para cada pergunta-guia?</dt>
+
+  <dd>Em vez de dar uma longa explicação do significado de cada
+  pergunta-guia, o ReadySET inclui algumas respostas de exemplo para a
+  maioria delas.  Isso funciona melhor quando uma das respostas de
+  exemplo inclui ideias relacionadas com o vosso projeto concreto.  Em
+  muitos casos, grande parte do trabalho de preencher um modelo
+  resume-se a "desbastar" o texto de exemplo, removendo o que não se
+  aplica ao vosso projeto.</dd>
+
+  <dt id="chipaway">O que é "desbastar"?</dt>
+
+  <dd>O termo "desbastar" vem de uma velha anedota: quando perguntam a
+  um escultor como esculpiu a estátua de mármore de um cavalo, ele
+  responde "Foi fácil, comecei com um grande bloco de mármore e
+  desbastei tudo o que não parecia um cavalo."</dd>
+
+
+  <dt>O que é uma "folha de trabalho anexa"?</dt>
+
+  <dd>A ideia é semelhante a preencher uma declaração de impostos e
+  usar folhas de trabalho para calcular subtotais ou tomar decisões
+  específicas.  Ou seja, há uma hierarquia nos modelos: há os modelos
+  principais e depois folhas de trabalho para temas específicos.
+  Dividimos a informação por vários ficheiros para que cada ficheiro se
+  concentre num tema e para que cada um possa ser trabalhado por uma
+  pessoa num tempo razoável.</dd>
+
+  <dt>Para que serve a caixa "impacto no processo"?</dt>
+
+  <dd>A caixa de impacto no processo explica onde o modelo atual se
+  enquadra no processo de desenvolvimento de software.  Normalmente
+  inclui um breve comentário sobre quem deve criar o documento e quem se
+  espera que o use.  Podem alterar a caixa de impacto no processo, mas
+  não deverá ser necessário.</dd>
+
+
+  <dt>O que é uma "lista de verificação"?</dt>
+
+  <dd>Há dois tipos de listas de verificação:
+   <ul>
+    <li>Muitos dos modelos têm uma secção com perguntas que vos ajudam a
+    verificar o trabalho feito nesse modelo.  Muitas vezes, as respostas
+    de exemplo a essas perguntas levam-vos a tomar alguma medida
+    corretiva.</li>
+
+    <li>Para as revisões de desenho e de código, há ligações para
+    diretrizes e listas de verificação que ajudam a identificar erros
+    comuns nesses artefactos.</li>
+   </ul>
+  </dd>
+
+
+  <dt>O que é uma "nota autocolante"?</dt>
+
+  <dd>A ideia é semelhante a uma nota autocolante colada num documento
+  a dizer "assine aqui" ou a pedir que se preencha uma certa parte.  Há
+  dois tipos de notas autocolantes:
+  <ul>
+   <li>A FAZER: indica como preencher o modelo.  É o mínimo que têm de
+   fazer.  Um dos principais objetivos do ReadySET é ajudar a vossa
+   equipa a realizar <i>rapidamente</i> as atividades básicas de
+   engenharia de software.  As notas A FAZER facilitam isso, tornando
+   os modelos mais autoexplicativos.</li>
+
+   <li>DICA: ajuda a pensar em melhores formas de preencher o modelo.
+   Outro dos principais objetivos do ReadySET é ajudar a vossa equipa a
+   tomar melhores decisões, que podem tornar todo o projeto mais bem
+   sucedido.  As notas DICA ajudam nisso.</li>
+  </ul>
+
+  Depois de fazerem o que a nota autocolante diz, podem apagá-la.  No
+  ficheiro HTML, estão marcadas com class="todo" ou class="tip".
+  </dd>
+
+
+  <dt>Porque é que algumas ligações têm um sublinhado tracejado?</dt>
+
+  <dd>São ligações para as definições de termos do glossário <a
+  href="../../templates/glossary-std.html">padrão</a> ou do <a
+  href="../../templates/glossary.html">projeto</a>.  São visualmente
+  diferentes para que os leitores saibam que podem ler rapidamente a
+  definição desse termo sem se desviarem.  Além disso, o sublinhado
+  tracejado não aparece quando o documento é impresso.</dd>
+
+ </dl>
+
+
+
+ <h3>Configurar e personalizar o ReadySET</h3>
+
+ <dl>
+
+  <dt>Um dos modelos do ReadySET não é necessário para o meu projeto.
+  Como o removo?</dt>
+
+  <dd>Basta apagá-lo e remover as ligações que apontam para ele.  Para
+  um projeto pequeno, o modelo de <a
+  href="../../templates/all-in-one.html">resumo</a> numa só página pode
+  ser tudo o que precisam.</dd>
+
+
+  <dt>Como acrescento um novo ficheiro ao conjunto?</dt>
+
+  <dd>Copiem um modelo existente, substituam o conteúdo pelo vosso e
+  acrescentem ligações para ele a partir de outros modelos, como
+  acharem melhor.  Assim, o novo ficheiro mantém o cabeçalho HTML e as
+  ligações às folhas de estilo corretos.</dd>
+
+
+  <dt>Posso escrever os documentos em Markdown em vez de HTML?</dt>
+
+  <dd>Sim.  O valor está nas perguntas, não no formato do ficheiro.
+  Podem converter um modelo com uma ferramenta como o Pandoc e manter as
+  perguntas como títulos; perdem a formatação das notas autocolantes e
+  do texto de exemplo.</dd>
+
+
+  <dt>Como posso usar o ReadySET em projetos que usam uma tecnologia ou
+  um método em particular?</dt>
+
+  <dd>O ReadySET não tem ferramentas de personalização complexas.  Não
+  há "plug-ins" nem metamodelos.  Essas camadas de abstração tornam mais
+  difícil começar.  O ReadySET é apenas um conjunto de modelos HTML
+  simples, independentes da linguagem, da plataforma ou do método (ágil
+  ou não).  Podem editá-los como quiserem.</dd>
+
+  <dt>Como posso acrescentar "Propriedade da empresa" a todas as páginas?</dt>
+
+  <dd>Esse texto já lá está, num parágrafo com a classe CSS
+  class="legal1".  Normalmente esse estilo CSS é invisível.  Podem
+  torná-lo visível editando css/inst.css para descomentar a linha
+  "display: block !important".  Se precisarem de alterar o texto, podem
+  usar uma pesquisa e substituição global no editor de texto.</dd>
+
+ </dl>
+
+
+
+ <h3>Contribuir para o projeto</h3>
+
+ <dl>
+
+ <dt>Quem pode contribuir para este projeto?</dt>
+
+ <dd>Todos são bem-vindos, em especial gestores de projeto, líderes de
+ equipa, testadores, designers e engenheiros com experiência direta em
+ projetos onde modelos como estes teriam ajudado.</dd>
+
+
+ <dt>Como se pode começar a contribuir?</dt>
+
+ <dd>Familiarizem-se com os modelos e depois abram um pedido (issue) ou
+ um pull request no <a
+ href="https://github.com/FiliArrochada/Fili.ReadyTemplate">repositório
+ do projeto no GitHub</a>.  Traduções dos modelos também são
+ bem-vindas.</dd>
+
+ <dd>Não enviem conteúdo proprietário ou protegido por direitos de
+ autor.  Teremos de o apagar imediatamente.  Por exemplo, se têm um
+ modelo de documento que usam na vossa empresa atual, não o enviem.  Em
+ vez disso, podem dar-nos alguns pontos ou exemplos sobre aspetos
+ concretos que, pela vossa experiência geral, ajudam a tornar esse tipo
+ de documento mais útil.  Naturalmente, nunca devem enviar um documento
+ real que contenha informação real sobre o vosso negócio, planos de
+ produto, calendários, orçamentos, pessoal ou clientes.</dd>
+
+ </dl>
+
+
+
+ <h3>Outras perguntas</h3>
+
+ <dl>
+  <dt>A minha pergunta não está nesta página.  Como encontro a resposta?</dt>
+
+  <dd>A lista de correio dos programadores do projeto original fechou
+  com o Tigris.org, e as suas mensagens não foram preservadas.  Se não
+  encontrarem aqui uma resposta, abram um pedido no <a
+  href="https://github.com/FiliArrochada/Fili.ReadyTemplate/issues">sistema
+  de gestão de pedidos</a> deste projeto.</dd>
+
+ </dl>
+
+</div>
+</div>
+
+</body>
+</html>

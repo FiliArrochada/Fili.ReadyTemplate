@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../../templates/css/inst.css" />
+ <link rel="stylesheet" href="../../templates/css/print.css" media="print" />
+ <title>Ferramentas recomendadas</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.7</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>Ferramentas recomendadas</h2>
+
+ <p>Os modelos não precisam de mais do que um navegador web e um editor
+ de texto.  As ferramentas abaixo ajudam uma equipa a manter os
+ documentos do projeto junto ao código e a verificá-los
+ automaticamente.  São exemplos de cada categoria, de código aberto e
+ comerciais, listados por ordem alfabética; nenhuma é obrigatória,
+ recomendada oficialmente ou associada a este projeto.  Escolham o que
+ a vossa equipa já utiliza.</p>
+
+
+ <h3>Escrever e verificar documentos</h3>
+
+ <dl>
+  <dt>Editores de texto e de código</dt>
+  <dd>
+   <ul>
+    <li>Qualquer editor com suporte para HTML e Markdown, pré-visualização
+    em tempo real e verificação ortográfica, p. ex., <a href="https://www.gnu.org/software/emacs/">GNU
+    Emacs</a>, IDE da JetBrains, Sublime Text, <a
+    href="https://www.vim.org/">Vim</a>/Neovim ou <a
+    href="https://code.visualstudio.com/">Visual Studio Code</a>.</li>
+   </ul>
+  </dd>
+
+  <dt>Conversão de formatos</dt>
+  <dd>
+   <ul>
+    <li><a href="https://pandoc.org/">Pandoc</a>: converte entre HTML,
+    Markdown, Word, PDF e muitos outros formatos, p. ex., para
+    transformar um modelo preenchido num documento para pessoas de fora
+    da equipa.</li>
+   </ul>
+  </dd>
+
+  <dt>Validadores e linters</dt>
+  <dd>
+   <ul>
+    <li><a href="https://validator.w3.org/nu/">Nu HTML Checker</a>
+    (W3C): verifica o HTML face à norma atual.</li>
+    <li>Verificadores de ligações (p. ex., lychee) e linters de Markdown
+    (p. ex., markdownlint) que correm na CI.</li>
+    <li>Linters de texto como o <a href="https://vale.sh/">Vale</a>, para
+    impor um guia de estilo e uma terminologia.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+ <h3>Diagramas como código</h3>
+
+ <dl>
+  <dt>Ferramentas de diagramas baseadas em texto</dt>
+  <dd>
+   <ul>
+    <li><a href="https://d2lang.com/">D2</a>, <a
+    href="https://graphviz.org/">Graphviz</a>, <a
+    href="https://mermaid.js.org/">Mermaid</a> (apresentado de forma nativa
+    por várias plataformas de alojamento de código), <a
+    href="https://plantuml.com/">PlantUML</a> e <a
+    href="https://structurizr.com/">Structurizr</a> para diagramas de
+    arquitetura segundo o <a href="https://c4model.com/">modelo C4</a>.
+    O código-fonte dos diagramas fica no controlo de versões e
+    compara-se como código.</li>
+    <li>Editores visuais que guardam um ficheiro-fonte editável, p. ex., <a
+    href="https://www.drawio.com/">draw.io</a> (diagrams.net) ou
+    Excalidraw.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+ <h3>Colaboração e entrega</h3>
+
+ <dl>
+  <dt>Controlo de versões e alojamento de código</dt>
+  <dd>
+   <ul>
+    <li><a href="https://git-scm.com/">Git</a>, alojado numa plataforma
+    com pull requests (merge requests) e revisão de código, p. ex., Azure
+    DevOps, Bitbucket, <a href="https://forgejo.org/">Forgejo</a>, Gitea, <a
+    href="https://github.com/">GitHub</a> ou GitLab.</li>
+   </ul>
+  </dd>
+
+  <dt>Gestão de pedidos e planeamento</dt>
+  <dd>
+   <ul>
+    <li>O gestor de pedidos integrado no vosso alojamento de código, ou
+    uma ferramenta dedicada como Jira, Linear, <a
+    href="https://www.redmine.org/">Redmine</a> ou YouTrack.</li>
+   </ul>
+  </dd>
+
+  <dt>CI/CD</dt>
+  <dd>
+   <ul>
+    <li>Os pipelines integrados no vosso alojamento de código (p. ex.,
+    Azure Pipelines, Bitbucket Pipelines, Forgejo/Gitea Actions, GitHub
+    Actions, GitLab CI/CD), ou um servidor autónomo como <a
+    href="https://www.jenkins.io/">Jenkins</a> ou Woodpecker CI.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+ <h3>Testes</h3>
+
+ <dl>
+  <dt>Testes unitários e de integração</dt>
+  <dd>
+   <ul>
+    <li>A framework padrão da vossa linguagem, p. ex., o pacote testing
+    de Go, Jest ou Vitest, <a href="https://junit.org/">JUnit</a>,
+    NUnit ou xUnit.net, pytest, RSpec.</li>
+    <li>Testes de contrato entre serviços, p. ex., <a
+    href="https://pact.io/">Pact</a>.</li>
+   </ul>
+  </dd>
+
+  <dt>Testes ponta a ponta e de desempenho</dt>
+  <dd>
+   <ul>
+    <li>Automação de navegador, p. ex., Cypress, <a
+    href="https://playwright.dev/">Playwright</a> ou <a
+    href="https://www.selenium.dev/">Selenium</a>.</li>
+    <li>Testes de carga, p. ex., Apache JMeter, Gatling, k6 ou Locust.</li>
+   </ul>
+  </dd>
+
+  <dt>Verificação de acessibilidade</dt>
+  <dd>
+   <ul>
+    <li>Verificadores automáticos, p. ex., axe-core (e as ferramentas
+    baseadas nele), Lighthouse, <a href="https://pa11y.org/">Pa11y</a> ou <a
+    href="https://wave.webaim.org/">WAVE</a>.  Encontram apenas parte
+    dos problemas; testem também com o teclado e com um leitor de ecrã.</li>
+    <li>Leitores de ecrã, p. ex., JAWS, <a
+    href="https://www.nvaccess.org/">NVDA</a>, TalkBack ou
+    VoiceOver.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+ <h3>Segurança e cadeia de fornecimento</h3>
+
+ <dl>
+  <dt>Análise de código e de dependências</dt>
+  <dd>
+   <ul>
+    <li>Análise estática (SAST), p. ex., CodeQL, Semgrep ou SonarQube.</li>
+    <li>Análise de vulnerabilidades em dependências e bots de
+    atualização, p. ex., Dependabot, Grype, OSV-Scanner, Renovate ou
+    Trivy.</li>
+    <li>Deteção de segredos, p. ex., Gitleaks ou a deteção integrada no
+    vosso alojamento de código.</li>
+    <li>Testes dinâmicos de uma aplicação web em execução, p. ex., <a
+    href="https://www.zaproxy.org/">ZAP</a>.</li>
+   </ul>
+  </dd>
+
+  <dt>SBOM e proveniência</dt>
+  <dd>
+   <ul>
+    <li>Formatos de SBOM <a href="https://cyclonedx.org/">CycloneDX</a> e
+    <a href="https://spdx.dev/">SPDX</a>, gerados por ferramentas como
+    Syft, Trivy ou o plugin da vossa ferramenta de build.</li>
+    <li>Proveniência e assinatura de builds, p. ex., <a
+    href="https://slsa.dev/">SLSA</a> e <a
+    href="https://www.sigstore.dev/">Sigstore</a>.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+ <h3>Publicar documentação</h3>
+
+ <dl>
+  <dt>Geradores de sites de documentação</dt>
+  <dd>
+   <ul>
+    <li>Geradores de sites estáticos que constroem um site pesquisável a
+    partir de ficheiros no repositório, p. ex., Antora, <a
+    href="https://docusaurus.io/">Docusaurus</a>, <a
+    href="https://gohugo.io/">Hugo</a>, <a
+    href="https://www.mkdocs.org/">MkDocs</a> ou <a
+    href="https://www.sphinx-doc.org/">Sphinx</a>, publicados a partir da
+    CI em qualquer alojamento estático.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+ <h3>Leituras e recursos adicionais</h3>
+
+ <dl>
+  <dt>Sites</dt>
+  <dd>
+   <ul>
+    <li><a href="https://developer.mozilla.org/">MDN Web Docs</a>:
+    referência e tutoriais de HTML, CSS e APIs web.</li>
+    <li><a href="https://www.w3.org/WAI/">W3C Web Accessibility
+    Initiative</a>: as WCAG e como cumpri-las.</li>
+    <li><a href="https://owasp.org/">OWASP</a>: normas de segurança de
+    aplicações, cheat sheets e ferramentas.</li>
+    <li><a href="https://diataxis.fr/">Di&aacute;taxis</a>: uma framework
+    para organizar documentação técnica.</li>
+    <li><a href="https://www.writethedocs.org/">Write the Docs</a>: uma
+    comunidade e um guia para a prática de docs-as-code.</li>
+   </ul>
+  </dd>
+ </dl>
+
+
+
+</div>
+</div>
+
+</body>
+</html>

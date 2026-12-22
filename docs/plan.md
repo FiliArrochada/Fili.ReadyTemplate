@@ -16,7 +16,8 @@ outage as blocked (built.md), and the FAQ no longer links the mail archive (D16)
 passes again (built.md). The content follow-ups
 were checked on 2026-12-22: only Omnibus IV had moved (signed, not yet published), and the
 privacy page now says so; the rest wait on outside events. The VEX glossary entry still waits:
-only the security policy uses the term.
+only the security policy uses the term. The site's help pages now have Portuguese copies too
+(C9); every page that is not a record of a release is translated.
 
 ## Planned
 

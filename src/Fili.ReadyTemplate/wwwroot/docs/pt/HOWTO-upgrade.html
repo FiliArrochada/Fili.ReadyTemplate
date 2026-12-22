@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="../../templates/css/readyset.css" />
+ <link rel="stylesheet" href="../../templates/css/inst.css" />
+ <link rel="stylesheet" href="../../templates/css/print.css" media="print" />
+ <title>Como atualizar</title>
+</head>
+
+<body>
+<nav class="sitenav" aria-label="Site"><a class="brand" href="../../index.html">Fili.ReadyTemplate <small>0.4.7</small></a><a href="../../templates/browse.html">Browse templates</a><a href="../../docs/faq.html">FAQ</a><a href="../../docs/recommended-tools.html">Tools</a><a href="https://github.com/FiliArrochada/Fili.ReadyTemplate">GitHub</a></nav>
+<div class="app">
+<div class="readyset">
+ <h2>ReadySET: Como atualizar</h2>
+
+
+ <h3>Antes de começar</h3>
+
+ <p>Estes passos trazem modelos mais recentes para documentos de
+ projeto que criaram a partir de uma versão anterior, seja uma versão
+ original 0.9.x do ReadySET ou uma versão do Fili.ReadyTemplate.  O
+ Fili.ReadyTemplate é uma continuação do ReadySET e não tem qualquer
+ ligação ao autor do ReadySET nem é por ele apoiado.</p>
+
+ <p>O conteúdo dos modelos está a ser atualizado de acordo com as
+ práticas atuais, pelo que as diferenças entre versões podem ser
+ grandes: há perguntas reformuladas, acrescentadas e removidas, e as
+ respostas de exemplo mudam.  Leiam as notas de versão de cada versão
+ que saltarem antes de começar, e atualizem apenas os documentos que
+ ainda estão em uso ativo.</p>
+
+ <p>Alguns dos conselhos originais do ReadySET nunca fizeram parte
+ dos modelos: são as <a
+ href="https://web.archive.org/web/2006/http://readyset.tigris.org/words-of-wisdom/">palavras
+ de sabedoria</a> do site original, preservadas pelo Internet
+ Archive.</p>
+
+
+
+ <h3>Procedimento de atualização simples</h3>
+
+ <p>Abram o novo modelo e o documento do projeto lado a lado, e
+ copiem para o vosso documento as novas perguntas, secções ou
+ respostas de exemplo que quiserem.</p>
+
+ <p>Embora possa ser fastidioso, este método não exige formação nem
+ ferramentas específicas, e permite-vos atualizar tantos ou tão poucos
+ ficheiros quanto quiserem.  Uma comparação lado a lado do modelo antigo
+ e do novo (no vosso editor, ou com <code>git diff --no-index OLD-FILE NEW-FILE</code>)
+ mostra exatamente o que mudou.</p>
+
+
+
+ <h3>Procedimento de atualização com Git</h3>
+
+ <p>Se os documentos do projeto estiverem num repositório Git,
+ mantenham uma cópia intacta dos modelos num ramo "vendor" separado.
+ O Git pode então integrar as alterações entre duas versões dos modelos
+ nos vossos documentos preenchidos com uma integração a três vias
+ normal, e mostrar conflitos apenas onde tanto vocês como o modelo
+ alteraram as mesmas linhas.</p>
+
+ <p>Os exemplos assumem que os documentos estão em <code>docs/</code>
+ no vosso ramo <code>main</code>, que o ramo vendor se chama
+ <code>templates-vendor</code> e que estão a atualizar da versão
+ OLD para a versão NEW.  Adaptem os nomes ao vosso projeto.</p>
+
+ <p>Passos:</p>
+
+ <ol>
+
+  <li>Uma vez: criem o ramo vendor com os modelos
+  <strong>antigos</strong>, exatamente como foram publicados.
+  <pre>
+  git switch --orphan templates-vendor
+  # copiem os modelos OLD (e a respetiva pasta css) para docs/
+  git add docs
+  git commit -m "Templates OLD"
+  git switch main
+  </pre>
+  </li>
+
+  <li>Uma vez: registem que os vossos documentos já contêm essa versão.
+  Se começaram a partir destes modelos neste ramo, a estratégia
+  <code>-s ours</code> marca o ramo vendor como integrado sem alterar
+  os vossos ficheiros.
+  <pre>
+  git merge --allow-unrelated-histories -s ours templates-vendor -m "Record templates OLD"
+  </pre>
+  </li>
+
+  <li>Substituam os modelos no ramo vendor pela versão
+  <strong>nova</strong>.  Apaguem primeiro os ficheiros antigos, para
+  que os modelos removidos e renomeados apareçam como tal.
+  <pre>
+  git switch templates-vendor
+  git rm -r --quiet docs
+  # copiem os modelos NEW (e a respetiva pasta css) para docs/
+  git add docs
+  git commit -m "Templates NEW"
+  git switch main
+  </pre>
+  </li>
+
+  <li>Integrem as <strong>diferenças</strong> entre as duas versões dos
+  modelos nos vossos documentos, num ramo próprio, para que a equipa
+  possa rever o resultado.
+  <pre>
+  git switch -c upgrade-templates-NEW
+  git merge templates-vendor
+  </pre>
+  </li>
+
+  <li>O Git lista os ficheiros com conflitos; <code>git status</code>
+  mostra-os de novo a qualquer momento.  Editem cada um para manter as
+  vossas respostas e aceitar as novas perguntas, e depois façam
+  <code>git add</code>.  Os ficheiros que apagaram do projeto mas que
+  mudaram no modelo são reportados como conflitos modify/delete:
+  apaguem-nos de novo com <code>git rm</code> se continuarem a não
+  precisar deles.</li>
+
+  <li>Percorram os documentos para confirmar que têm bom aspeto e que
+  as ligações entre eles continuam a funcionar.  Se um modelo foi
+  renomeado, passem o vosso conteúdo do nome de ficheiro antigo para o
+  novo.</li>
+
+  <li>Concluam a integração e abram um pull request para que a equipa
+  possa rever a atualização antes de chegar ao <code>main</code>.
+  <pre>
+  git commit
+  </pre>
+  </li>
+
+ </ol>
+
+ <p>Em cada atualização seguinte, repitam os passos 3 a 7.  Outros
+ sistemas de controlo de versões com integração de ramos suportam a
+ mesma abordagem.</p>
+
+</div>
+</div>
+
+</body>
+</html>

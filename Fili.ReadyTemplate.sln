@@ -34,6 +34,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{3D9A6E21-7
 		docs\built.md = docs\built.md
 		docs\plan.md = docs\plan.md
 		docs\decisions.md = docs\decisions.md
+		docs\design\patterns.md = docs\design\patterns.md
 	EndProjectSection
 EndProject
 Global
